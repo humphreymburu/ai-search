@@ -21,6 +21,9 @@
       "@unep/store/*": [
         "src/store/*"
       ],
+      "@unep/utils/*": [
+        "src/utils/*"
+      ]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],

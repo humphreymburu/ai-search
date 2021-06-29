@@ -4,6 +4,10 @@ export const searchSlice = createSlice({
   name: 'search',
   initialState: {
     keywords: '',
+    langcode: "en",
+    pagination: {
+      offset: 0
+    }
   },
   reducers: {
     setKeyword: (state, action) => {

@@ -1,6 +1,7 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from 'next'
 import EsClient from "../../services/es/Client";
+import QueryBuilder from "@unep/utils/query-builder";
 
 type Data = {
   name: string
@@ -8,27 +9,16 @@ type Data = {
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<Data>
+  res: any, //NextApiResponse<Data>
 ) {
-  console.log(EsClient);
-
-  let body = {
-    size: 0,
-    aggs: {
-      language: {
-        "terms": {
-          "field": "langcode.keyword",
-        }
-      },
-    }
-  }
+  const q = new QueryBuilder(req.body);
 
   const results = await EsClient().search({
     index: process.env.ELASTIC_SEARCH_INDEX as string,
-    body
+    body: q.build(),
   });
 
   console.log(JSON.stringify(results))
 
-  res.status(200).json({ name: 'John Doe' })
+  res.status(200).json(results.body)
 }
