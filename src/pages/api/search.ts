@@ -18,7 +18,14 @@ export default async function handler(
     body: q.build(),
   });
 
-  console.log(JSON.stringify(results))
+  console.log(JSON.stringify(q.buildForSearch()))
+  const searchResults = await EsClient().search({
+    index: process.env.ELASTIC_SEARCH_INDEX as string,
+    body: q.buildForSearch(),
+  });
 
-  res.status(200).json(results.body)
+  res.status(200).json({
+    aggResults: results.body,
+    searchResults: searchResults.body
+  })
 }

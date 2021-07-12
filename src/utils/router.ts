@@ -11,15 +11,14 @@
  */
 
 import {RootState} from "@unep/store/Store";
+import {SearchSliceState} from "@unep/store/slices/Search/search-slice";
 
 /**
  * Takes in state values and returns a url encoded json object.
  */
-function paramUpdater(state: RootState): string{
+function paramUpdater(state: SearchSliceState): string{
   console.log(state);
-  console.log(JSON.stringify(state.search))
-
-  return JSON.stringify(state.search);
+  return JSON.stringify(state);
 }
 
 export {paramUpdater}

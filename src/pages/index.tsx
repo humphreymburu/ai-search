@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import axios from "axios";
-import {Provider, useSelector} from 'react-redux';
+import {Provider, useDispatch, useSelector} from 'react-redux';
 import { useRouter } from 'next/router';
 
 import FacetWrapper from "../components/Search/Facets";
@@ -8,31 +8,37 @@ import {RootState} from '@unep/store/Store';
 import {useEffect} from "react";
 import {paramUpdater} from "../utils/router";
 import useSWR from "swr";
+import SearchResults from "@unep/components/Search/Results";
+import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/search-results.slice";
 
 const fetcher = (url: string, payload: any) => axios.post(url,payload).then(res => res.data)
 
 export default function Home() {
   const router = useRouter();
+  const dispatch = useDispatch();
 
-  const searchParameters = useSelector((state: RootState) => state.search);
+  const {search:searchParameters} = useSelector((state: RootState) => state);
 
-  const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {revalidateOnFocus: false})
+  const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {revalidateOnFocus: false});
 
-  console.log(data);
-  console.log(error);
-
-
-  // axios.get('/api/search', {data: {langcode: 'en', keywords:"test"}}).then((res) => {
-  //   console.log(res.data)
-  // });
+  console.log(data)
 
   useEffect(() => {
-    const params = paramUpdater({search: searchParameters});
+    // console.log(data)
+    if (data !== undefined) {
+      dispatch(setSearchResults(data.searchResults.hits.hits));
+      dispatch(setAggregationData(data.aggResults.aggregations));
+    }
+  },[data])
+
+  useEffect(() => {
+    const params = paramUpdater(searchParameters);
     router.push(`/?searchParams=${params}`, undefined, { shallow: true })
   },[searchParameters])
 
   return (
-      <div className={'container flex flex-col md:flex-row mx-auto bg-white font-sans min-h-screen'}>
+      <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
+        <SearchResults/>
         <FacetWrapper/>
       </div>
   )

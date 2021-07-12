@@ -1,0 +1,33 @@
+type ResourceType = {
+  id: number;
+  name: string;
+  url: string;
+}
+
+type Image = {
+  url: string;
+  image_credit: string;
+}
+
+type Node = {
+  title: string;
+  publication_date: string;
+  synopsis: string;
+  resource_type?: ResourceType;
+  story_type?: ResourceType;
+  type: string;
+  billboard_image?: Image;
+  path: string;
+}
+
+export type Result = {
+  _index: string;
+  _id: string;
+  _score: number;
+  _source: Node;
+}
+
+export type AggregationBucket = {
+  key: string;
+  doc_count: number;
+}

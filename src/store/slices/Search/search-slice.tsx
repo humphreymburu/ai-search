@@ -1,5 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+export type SearchSliceState = {
+  keywords: string
+}
+
 export const searchSlice = createSlice({
   name: 'search',
   initialState: {
@@ -7,8 +11,8 @@ export const searchSlice = createSlice({
     langcode: "en",
     pagination: {
       offset: 0
-    }
-  },
+    },
+  } as SearchSliceState,
   reducers: {
     setKeyword: (state, action) => {
       state.keywords = action.payload;

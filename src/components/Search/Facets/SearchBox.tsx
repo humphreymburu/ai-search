@@ -1,30 +1,36 @@
-import {FC, useEffect} from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useRouter } from 'next/router';
+import { FC, useEffect, useCallback, useState } from "react";
+import { useDispatch } from "react-redux";
+import { debounce } from 'lodash';
 
-import { RootState } from "@unep/store/Store";
-import {setKeyword} from "@unep/store/slices/Search/search-slice";
+import { setKeyword } from "@unep/store/slices/Search/search-slice";
 
 const SearchBox: FC = () => {
   const dispatch = useDispatch();
-  const router = useRouter();
 
-  const { keywords } = useSelector((state: RootState) => state.search);
+  const [query, setQuery] = useState('');
+
+  const changeHandler = () => {
+    dispatch(setKeyword(query))
+  }
+
+  const keywordHandler = useCallback(debounce(changeHandler, 500), [query])
 
   useEffect(() => {
-    console.log('Update the search query shallow router')
-  },[keywords])
+    keywordHandler();
+
+    return keywordHandler.cancel;
+  },[query])
 
   return (
-      <div className={'w-full'}>
+      <div className={'w-full mb-4'}>
         <div>Keyword(s)</div>
 
         <input
             type={'search'}
             className={'form-input h-10 w-full'}
-            value={keywords}
+            value={query}
             onChange={(e) => {
-              dispatch(setKeyword(e.target.value))
+              setQuery(e.target.value)
             }}
         />
       </div>

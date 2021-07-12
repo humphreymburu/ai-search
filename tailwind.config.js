@@ -8,10 +8,14 @@ module.exports = {
       },
       colors: {
         grey: {
-          100: "#f2f2f2"
+          100: "#f2f2f2",
+          200: "#656565"
         },
         darkgrey: {
           100: "#1e1e1e"
+        },
+        blue: {
+          100: "#0084b4"
         }
       }
     },

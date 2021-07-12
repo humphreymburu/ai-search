@@ -1,0 +1,78 @@
+import {useSelector} from "react-redux";
+import {RootState} from "@unep/store/Store";
+import {Result} from "@unep/utils/types/search-result.type";
+
+function SearchResults () {
+  const {search_results} = useSelector((state: RootState) => state);
+
+  const parseImageURL = (node: Result) => {
+    let url;
+
+    if (node._source.type === 'article') {
+      url = node._source.billboard_image?.url
+    }
+
+    return url;
+  }
+
+  const parseResultType = (node: Result) => {
+    let type;
+
+    if (node._source.resource_type !== undefined) {
+      type = node._source.resource_type.name
+    }
+
+    if (node._source.story_type !== undefined) {
+      type = node._source.story_type.name
+    }
+
+    if (node._source.type === 'press_release') {
+      return 'Press Release';
+    }
+
+    return type;
+  }
+
+  return (
+      <div className={'mx-auto w-11/12 md:w-2/3 flex-grow px-0 md:px-6'}>
+        {
+          search_results.data.map((node: Result, key) => {
+            console.log(node)
+            return (
+                <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
+                  <div className={'flex uppercase text-sm text-grey-200'}>
+                    <div className={'mr-2'}>{node._source.publication_date}</div>
+                    { parseResultType(node) !== undefined &&
+                      <>
+                        <span className={'mr-2'}>|</span>
+                        <div>
+                          {parseResultType(node)}
+                        </div>
+                      </>
+                    }
+                  </div>
+
+                  <div className={'flex flex-col-reverse md:flex-row'}>
+                    <div className={'w-full md:w-2/3'}>
+                      <div className={'text-2xl font-bold leading-loose text-blue-100'}>
+                        <a href={`https://www.unep.org${node._source.path}`}>
+                          {node._source.title}
+                        </a>
+                      </div>
+                      <div dangerouslySetInnerHTML={{__html:node._source.synopsis}}/>
+                    </div>
+                    { parseImageURL(node) !== undefined &&
+                      <div className={'w-full md:w-1/3'}>
+                        <img src={parseImageURL(node)} alt="Some Image" className={'h-32'}/>
+                      </div>
+                    }
+                  </div>
+                </div>
+            )
+          })
+        }
+      </div>
+  )
+}
+
+export default SearchResults;

@@ -1,7 +1,6 @@
 /**
  * Unep speficic query builder for ES.
  *
- * Many of these implemen
  */
 import {QueryParameterType} from "./types/query-parameter.type";
 
@@ -31,22 +30,60 @@ class QueryBuilder {
     return this.searchByKeywords().setLangcode().compile();
   }
 
+  /**
+   * Hack for building search.
+   */
+  public buildForSearch() {
+    return this.resetBuild().searchByKeywords().setLangcode().compileSortedSearch();
+  }
+
+  /**
+   * Reset the parameters for the ES query.
+   *
+   * @private
+   */
+  private resetBuild() {
+    this.must = [];
+    this.should = [];
+
+    return this;
+  }
+
   private compile(){
     return {
+      from: this.payload.offset || 0,
       query: {
         bool: {
           must: this.must,
           should: this.should,
         }
       },
+      // sort: [
+      //   {
+      //     "publication_date": {
+      //       "order": "desc"
+      //     }
+      //   }
+      // ],
       aggs: {
+        publication_date: {
+          terms: {
+            field: "publication_date",
+            order: {
+              _term: "desc"
+            }
+          }
+        },
         topics: {
           "nested": {
             "path": "topics"
           },
           aggs: {
             topics: {
-              "terms": {"field": "topics.name.keyword"},
+              "terms": {
+                "field": "topics.name.keyword",
+                 size: 50,
+              },
             },
           },
         },
@@ -86,6 +123,26 @@ class QueryBuilder {
     };
   }
 
+
+  private compileSortedSearch() {
+    return {
+      from: this.payload.offset || 0,
+      query: {
+        bool: {
+          must: this.must,
+          should: this.should,
+        }
+      },
+      sort: [
+        {
+          "publication_date": {
+            "order": "desc"
+          }
+        }
+      ],
+    };
+  }
+
   /**
    * If keywords are provided search in the title and body for relevant content.
    *
@@ -115,6 +172,7 @@ class QueryBuilder {
    * @private
    */
   private setLangcode() {
+    this.must.push({ match: { status: true } });
     this.must.push({ match: { langcode: this.payload.langcode } });
 
     return this;

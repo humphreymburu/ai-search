@@ -1,34 +1,50 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+UNEP Search 2.0
+---
+This project is based on NextJS(https://nextjs.org/) + Elastic Search.
 
-## Getting Started
+Credentials for Elastic search are as shared for the other projects.
 
-First, run the development server:
+Local Setup
+---
+- You will need Node 12+
+- Clone the repository and install the dependencies using `npm i`
+- Create a `.env.local` file with the following values;
 
-```bash
-npm run dev
-# or
-yarn dev
 ```
+ELASTIC_CLOUD_ID=""
+ELASTIC_CLOUD_PASSWORD=""
+ELASTIC_SEARCH_INDEX="unep"
+```
+- Start the application by running `npm run start`. The application will be available at `http://localhost:3310`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Folder Structure
+---
+All the project code is under the `src` folder .
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+As per NextJS conformities, the server side rendered pages are under `src/pages`. It should be easy to 
+check the components and modify as you see fit.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.tsx`.
+The components have been named in an easy to follow pattern. All custom components are under `src/components`.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+There is a `src/utils` folder for functions that help with the query building and providing some Typescript types.
 
-## Learn More
+The redux store is found in `src/store`. Redux toolkit has been used for building the store and the `src/store/slices` has some useful structure to follow.
 
-To learn more about Next.js, take a look at the following resources:
+Lastly the api calls to elastic search are made using NextJS api routes. These are found under `src/pages/api`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Deployment
+---
+This will be deployed to AWS Fargate behind our current ALB. The ALB should be routing all requests to the `/resources/*` page.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Another alternative for a quick setup before going to fargate will be to use an iframe to simply embed the app.
 
-## Deploy on Vercel
+TBD
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Main Dependencies
+---
+- Tailwindcss
+- NextJS
+- ReactJS
+- Redux Toolkit
+- Typescript
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.

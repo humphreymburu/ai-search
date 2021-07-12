@@ -1,4 +1,5 @@
-export interface QueryParameterType{
+export type QueryParameterType = {
   keywords?: string
-  langcode: string
+  langcode: string,
+  offset: number
 }
