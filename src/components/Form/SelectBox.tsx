@@ -22,7 +22,7 @@ function SelectBox({
                      className, label, options, onChange, defaultValue, dark,
                    }: SelectBoxProps): ReactElement {
   return (
-      <div className={`w-32 ${label === undefined ? 'pt-8' : 'pt-2'}`}>
+      <div className={`w-100 ${label === undefined ? 'pt-1' : 'pt-1'}`}>
         <label>
           {label !== undefined && (
               <div
@@ -34,7 +34,7 @@ function SelectBox({
 
           <div className="pt-0.5">
             <Select
-                className="form-select rounded w-full"
+                className="form-select rounded w-full text-xs"
                 options={options}
                 onChange={onChange}
                 defaultValue={defaultValue}

@@ -11,10 +11,10 @@ function Topics() {
 
   return (
       <div className={'mb-4'}>
-        <div className={'font-bold'}>
+        <div className={'font-semibold uppercase text-sm'}>
           Topics
         </div>
-        <div>
+        <div className={'pt-2'}>
           {
             topics.topics.buckets.map((bucket:AggregationBucket, key) => {
               return (

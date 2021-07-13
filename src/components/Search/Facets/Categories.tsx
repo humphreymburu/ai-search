@@ -36,10 +36,11 @@ const availableOptions = [
 function Categories() {
   return (
       <div className={'mb-4'}>
-        <div className={'font-semibold'}>
-          Categories
+        <div className={'font-semibold uppercase text-sm'}>
+          Filter by category
         </div>
-        {
+        <div className={'pt-2'}>
+          {
           availableOptions.map((option, key) => {
             return (
                 <CheckBox
@@ -51,6 +52,7 @@ function Categories() {
             )
           })
         }
+        </div>
       </div>
   )
 }

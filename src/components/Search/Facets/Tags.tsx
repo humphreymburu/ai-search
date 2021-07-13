@@ -27,8 +27,8 @@ function Tags() {
 
   return (
       <div>
-        <div>Tags</div>
-        <div>
+        <div className={'font-semibold uppercase text-sm'}>Tags</div>
+        <div className={'pt-2'}>
           <SelectBox
               dark={false}
               options={mapOptions()}

@@ -34,14 +34,14 @@ function SearchResults () {
   }
 
   return (
-      <div className={'mx-auto w-11/12 md:w-2/3 flex-grow px-0 md:px-6'}>
+      <div className={'mx-auto w-11/12 md:w-2/3 flex-grow py-6 px-0 md:px-8'}>
         {
           search_results.data.map((node: Result, key) => {
             console.log(node)
             return (
                 <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
-                  <div className={'flex uppercase text-sm text-grey-200'}>
-                    <div className={'mr-2'}>{node._source.publication_date}</div>
+                  <div className={'flex uppercase text-xs text-grey-200 pb-3'}>
+                    <div className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}</div>
                     { parseResultType(node) !== undefined &&
                       <>
                         <span className={'mr-2'}>|</span>
@@ -53,8 +53,8 @@ function SearchResults () {
                   </div>
 
                   <div className={'flex flex-col-reverse md:flex-row'}>
-                    <div className={'w-full md:w-2/3'}>
-                      <div className={'text-2xl font-bold leading-loose text-blue-100'}>
+                    <div className={'w-100 md:w-9/12'}>
+                      <div className={'text-lg md:text-2xl font-bold leading-snug md:leading-8 pr-0 md:pr-6 pb-3 md:pb-0 text-blue-100'}>
                         <a href={`https://www.unep.org${node._source.path}`}>
                           {node._source.title}
                         </a>
@@ -62,8 +62,8 @@ function SearchResults () {
                       <div dangerouslySetInnerHTML={{__html:node._source.synopsis}}/>
                     </div>
                     { parseImageURL(node) !== undefined &&
-                      <div className={'w-full md:w-1/3'}>
-                        <img src={parseImageURL(node)} alt="Some Image" className={'h-32'}/>
+                      <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3'}>
+                        <img src={parseImageURL(node)} alt={node._source.title} className={'h-auto'}/>
                       </div>
                     }
                   </div>
