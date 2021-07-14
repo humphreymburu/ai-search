@@ -34,8 +34,8 @@ function SelectBox({
 
           <div className="pt-0.5">
             <Select
-                className="form-select rounded w-full text-xs"
-                options={options}
+                className="form-select rounded w-100 text-xs"
+                options={options.sort((a, b) => a.label.localeCompare(b.label))}
                 onChange={onChange}
                 defaultValue={defaultValue}
             />
