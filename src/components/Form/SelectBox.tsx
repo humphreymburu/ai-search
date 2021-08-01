@@ -14,13 +14,13 @@ interface SelectBoxProps {
   label?: string,
   defaultValue: Option,
   options: Option[],
-  onChange: Function,
+  onChange?: any,
   dark: Boolean,
 }
 
 function SelectBox({
-                     className, label, options, onChange, defaultValue, dark,
-                   }: SelectBoxProps): ReactElement {
+  className, label, options, onChange, defaultValue, dark,
+}: SelectBoxProps): ReactElement {
   return (
       <div className={`w-100 ${label === undefined ? 'pt-1' : 'pt-1'}`}>
         <label>
@@ -45,18 +45,5 @@ function SelectBox({
       </div>
   );
 }
-
-SelectBox.defaultProps = {
-  onChange: () => {
-  },
-  dark: true,
-};
-
-SelectBox.propTypes = {
-  className: PropTypes.string,
-  onChange: PropTypes.func,
-  defaultValue: PropTypes.object,
-  dark: PropTypes.bool,
-};
 
 export default SelectBox;

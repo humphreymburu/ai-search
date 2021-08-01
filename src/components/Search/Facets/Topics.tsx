@@ -18,7 +18,7 @@ function Topics() {
           {
             topics.topics.buckets.map((bucket:AggregationBucket, key) => {
               return (
-                  <div>
+                  <div key={key}>
                     <CheckBox
                         key={key}
                         label={bucket.key}
