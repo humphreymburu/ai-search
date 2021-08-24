@@ -16,6 +16,9 @@ spec:
         - name: search-unenvironment-org
           image: registry.gitlab.com/unep/js/search-2.0:0bcaecfb
           imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+              protocol: TCP
           env:
             - name: QUEUE
               value: unenvironment
