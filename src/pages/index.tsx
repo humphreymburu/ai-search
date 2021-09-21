@@ -37,9 +37,18 @@ export default function Home() {
   },[searchParameters])
 
   return (
-      <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
-        <SearchResults/>
-        <FacetWrapper/>
-      </div>
+      <>
+        <div
+            className={'h-40 bg-blue-250 text-white flex justify-start items-center text-6xl font-bold max-w-8xl mx-auto'}
+            style={{lineHeight: 65}}
+        >
+          <div className={'container max-w-7xl mx-auto'}>Resources</div>
+        </div>
+        <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
+          <SearchResults/>
+          <FacetWrapper/>
+        </div>
+      </>
+
   )
 }

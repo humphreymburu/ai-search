@@ -6,6 +6,9 @@ module.exports = {
       fontFamily: {
         sans: ['Roboto', 'Helvetica', 'sans-serif'],
       },
+      maxWidth: {
+        '8xl': '87.5rem'
+      },
       colors: {
         grey: {
           100: "#f2f2f2",
@@ -15,7 +18,8 @@ module.exports = {
           100: "#1e1e1e"
         },
         blue: {
-          100: "#0084b4"
+          100: "#0084b4",
+          250:"#00abf1"
         }
       }
     },
