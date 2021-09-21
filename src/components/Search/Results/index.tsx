@@ -4,6 +4,7 @@ import {Result} from "@unep/utils/types/search-result.type";
 
 function SearchResults () {
   const {search_results} = useSelector((state: RootState) => state);
+  console.log(search_results)
 
   const parseImageURL = (node: Result) => {
     let url;
@@ -37,7 +38,6 @@ function SearchResults () {
       <div className={'mx-auto w-11/12 md:w-2/3 flex-grow py-6 px-0 md:px-8'}>
         {
           search_results.data.map((node: Result, key) => {
-            console.log(node)
             return (
                 <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
                   <div className={'flex uppercase text-xs text-grey-200 pb-3'}>

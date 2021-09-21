@@ -24,6 +24,7 @@ export default async function handler(
     body: q.buildForSearch(),
   });
 
+  // console.log(JSON.stringify(searchResults.body))
   res.status(200).json({
     aggResults: results.body,
     searchResults: searchResults.body

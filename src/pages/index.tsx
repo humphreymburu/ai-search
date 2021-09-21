@@ -21,12 +21,12 @@ export default function Home() {
 
   const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {revalidateOnFocus: false});
 
-  console.log(data)
+  console.log(data);
 
   useEffect(() => {
     // console.log(data)
     if (data !== undefined) {
-      dispatch(setSearchResults(data.searchResults.hits.hits));
+      dispatch(setSearchResults(data.aggResults.hits.hits));
       dispatch(setAggregationData(data.aggResults.aggregations));
     }
   },[data])
@@ -39,7 +39,7 @@ export default function Home() {
   return (
       <>
         <div
-            className={'h-40 bg-blue-250 text-white flex justify-start items-center text-6xl font-bold max-w-8xl mx-auto'}
+            className={'h-40 bg-blue-250 text-white flex justify-start items-center text-5xl font-bold max-w-8xl mx-auto'}
             style={{lineHeight: 65}}
         >
           <div className={'container max-w-7xl mx-auto'}>Resources</div>
