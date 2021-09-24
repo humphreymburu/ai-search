@@ -42,7 +42,7 @@ function SearchResults () {
             return (
                 <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
                   <div className={'flex uppercase text-xs text-grey-200 pb-3'}>
-                    <div className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}{node._source.langcode}</div>
+                    <div className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}</div>
                     { parseResultType(node) !== undefined &&
                       <>
                         <span className={'mr-2'}>|</span>
@@ -72,7 +72,7 @@ function SearchResults () {
             )
           })
         }
-        <Pagination/>
+        {/*<Pagination/>*/}
       </div>
   )
 }
