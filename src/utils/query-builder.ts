@@ -9,6 +9,8 @@ class QueryBuilder {
 
   private must: any[];
 
+  private must_not: any[];
+
   private should: any[];
 
   private aggs: {};
@@ -16,7 +18,17 @@ class QueryBuilder {
   constructor(queryParameters: QueryParameterType) {
     this.payload = queryParameters;
 
-    this.must = [];
+    this.must = [
+      {
+        range: {
+          "nid" : {
+            "gt" : 0,
+          }
+        }
+      }
+    ];
+
+    this.must_not = [];
 
     this.should = [];
 
@@ -34,7 +46,11 @@ class QueryBuilder {
    * Hack for building search.
    */
   public buildForSearch() {
-    return this.resetBuild().searchByKeywords().setLangcode().compileSortedSearch();
+    return this.resetBuild()
+        .searchByKeywords()
+        .setLangcode()
+        .setPath()
+        .compileSortedSearch();
   }
 
   /**
@@ -56,7 +72,8 @@ class QueryBuilder {
         bool: {
           must: this.must,
           should: this.should,
-        }
+          must_not: this.must_not,
+        },
       },
       // sort: [
       //   {
@@ -173,7 +190,18 @@ class QueryBuilder {
    */
   private setLangcode() {
     this.must.push({ match: { status: true } });
-    this.must.push({ match: { langcode: this.payload.langcode } });
+    this.must.push({ match: { langcode: 'en' } });
+
+    return this;
+  }
+
+  /**
+   * Many of the conflict in languages is coming from stories without a path value
+   *
+   * @private
+   */
+  private setPath() {
+    this.must_not.push({match: { path: ""}})
 
     return this;
   }

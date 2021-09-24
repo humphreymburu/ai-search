@@ -21,8 +21,6 @@ export default function Home() {
 
   const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {revalidateOnFocus: false});
 
-  console.log(data);
-
   useEffect(() => {
     // console.log(data)
     if (data !== undefined) {
