@@ -166,15 +166,10 @@ class QueryBuilder {
    */
   private searchByKeywords() {
     if (this.payload.keywords !== "") {
-      this.should.push({
-        match: {
-          title: this.payload.keywords
-        }
-      });
-
-      this.should.push({
-        match: {
-          body: this.payload.keywords
+      this.must.push({
+        multi_match:{
+          "query": this.payload.keywords,
+          "fields": ["title.keyword","body"]
         }
       });
     }
