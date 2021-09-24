@@ -22,9 +22,9 @@ export default function Home() {
   const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {revalidateOnFocus: false});
 
   useEffect(() => {
-    // console.log(data)
+    console.log(data)
     if (data !== undefined) {
-      dispatch(setSearchResults(data.aggResults.hits.hits));
+      dispatch(setSearchResults(data.searchResults.hits.hits));
       dispatch(setAggregationData(data.aggResults.aggregations));
     }
   },[data])

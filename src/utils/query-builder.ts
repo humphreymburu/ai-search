@@ -49,7 +49,6 @@ class QueryBuilder {
     return this.resetBuild()
         .searchByKeywords()
         .setLangcode()
-        .setPath()
         .compileSortedSearch();
   }
 
