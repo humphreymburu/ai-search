@@ -34,10 +34,8 @@ export default function Pagination() {
           {`Page ${offset + 1 } of ${totalPages()}`}
         </div>
         <div
-            className={'w-1/2 md:w-2/12'}
+            className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex flex-row-reverse px-2 text-sm uppercase items-center'}
             onClick={() => {
-              console.log('clicked')
-
               const total = totalPages();
 
               const newOffset = offset + 1;
