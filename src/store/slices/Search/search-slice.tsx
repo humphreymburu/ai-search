@@ -1,7 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 export type SearchSliceState = {
-  keywords: string
+  keywords: string;
+  langcode: string;
+  pagination: {
+    offset: number;
+    limit: number;
+    total?: number
+  }
 }
 
 export const searchSlice = createSlice({
@@ -12,7 +18,7 @@ export const searchSlice = createSlice({
     pagination: {
       offset: 0,
       limit: 25,
-      total: null
+      total: 0
     },
   } as SearchSliceState,
   reducers: {
