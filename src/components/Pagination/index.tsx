@@ -20,7 +20,11 @@ export default function Pagination() {
   const totalPages = () => {
     const total = searchParameters.pagination.total;
 
-    return Math.ceil(total/25);
+    if(total) {
+      return Math.ceil(total/25);
+    }
+
+    return 1;
   }
 
   return (
