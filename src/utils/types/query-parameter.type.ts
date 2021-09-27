@@ -1,5 +1,9 @@
 export type QueryParameterType = {
   keywords?: string
   langcode: string,
-  offset: number
+  offset: number,
+  pagination: {
+    offset,
+    limit
+  }
 }

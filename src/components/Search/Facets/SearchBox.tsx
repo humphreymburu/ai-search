@@ -2,7 +2,7 @@ import { FC, useEffect, useCallback, useState } from "react";
 import { useDispatch } from "react-redux";
 import { debounce } from 'lodash';
 
-import { setKeyword } from "@unep/store/slices/Search/search-slice";
+import {setKeyword, setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 
 const SearchBox: FC = () => {
   const dispatch = useDispatch();
@@ -11,6 +11,7 @@ const SearchBox: FC = () => {
 
   const changeHandler = () => {
     dispatch(setKeyword(query))
+    dispatch(setPaginationPayload({offset: 0}))
   }
 
   const keywordHandler = useCallback(debounce(changeHandler, 500), [query])

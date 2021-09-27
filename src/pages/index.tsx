@@ -10,6 +10,7 @@ import {paramUpdater} from "../utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
 import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/search-results.slice";
+import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 
 const fetcher = (url: string, payload: any) => axios.post(url,payload).then(res => res.data)
 
@@ -22,10 +23,12 @@ export default function Home() {
   const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {revalidateOnFocus: false});
 
   useEffect(() => {
-    console.log(data)
     if (data !== undefined) {
       dispatch(setSearchResults(data.searchResults.hits.hits));
       dispatch(setAggregationData(data.aggResults.aggregations));
+
+      // Update pagination totals
+      dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
     }
   },[data])
 

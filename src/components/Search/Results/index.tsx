@@ -5,7 +5,6 @@ import Pagination from "@unep/components/Pagination";
 
 function SearchResults () {
   const {search_results} = useSelector((state: RootState) => state);
-  console.log(search_results)
 
   const parseImageURL = (node: Result) => {
     let url;
@@ -72,7 +71,9 @@ function SearchResults () {
             )
           })
         }
-        {/*<Pagination/>*/}
+        {search_results.data.length > 0 &&
+          <Pagination/>
+        }
       </div>
   )
 }
