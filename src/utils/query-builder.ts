@@ -30,7 +30,9 @@ class QueryBuilder {
 
     this.must_not = [];
 
-    this.should = [];
+    this.should = [
+
+    ];
 
     this.aggs = {};
   }
@@ -170,7 +172,8 @@ class QueryBuilder {
       this.must.push({
         multi_match:{
           "query": this.payload.keywords,
-          "fields": ["title.keyword","body"]
+          "type": "phrase",
+          "fields": ["title","body"]
         }
       });
     }

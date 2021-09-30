@@ -31,6 +31,10 @@ function SearchResults () {
       return 'Press Release';
     }
 
+    if (node._source.type === 'resource') {
+      return 'Report';
+    }
+
     return type;
   }
 

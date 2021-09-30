@@ -13,14 +13,11 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
-  console.log(JSON.stringify(q.build()));
-
   const results = await EsClient().search({
     index: process.env.ELASTIC_SEARCH_INDEX as string,
     body: q.build(),
   });
 
-  console.log(JSON.stringify(q.buildForSearch()))
   const searchResults = await EsClient().search({
     index: process.env.ELASTIC_SEARCH_INDEX as string,
     body: q.buildForSearch(),

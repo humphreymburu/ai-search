@@ -1,4 +1,6 @@
 import CheckBox from "@unep/components/Form/Checkbox";
+import {useDispatch} from "react-redux";
+import {setContentCategory} from "@unep/store/slices/Search/search-slice";
 
 const availableOptions = [
   {
@@ -34,6 +36,8 @@ const availableOptions = [
 ];
 
 function Categories() {
+  const dispatch = useDispatch();
+
   return (
       <div className={'mb-4'}>
         <div className={'font-semibold uppercase text-sm'}>
@@ -46,7 +50,10 @@ function Categories() {
                 <CheckBox
                     key={key}
                     label={option.name}
-                    onChange={() => {}}
+                    onChange={(e) => {
+                      console.log(e.target);
+                      dispatch(setContentCategory(option.name))
+                    }}
                     dark={false}
                 />
             )

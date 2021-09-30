@@ -12,27 +12,32 @@ import SearchResults from "@unep/components/Search/Results";
 import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/search-results.slice";
 import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 
-const fetcher = (url: string, payload: any) => axios.post(url,payload).then(res => res.data)
-
 export default function Home() {
   const router = useRouter();
   const dispatch = useDispatch();
 
   const {search:searchParameters} = useSelector((state: RootState) => state);
 
-  const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {revalidateOnFocus: false});
+  // const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {
+  //   revalidateOnFocus: false,
+  //   revalidateOnMount: false,
+  // });
+  const fetcher = async() => axios.post('/api/search',searchParameters)
 
-  useEffect(() => {
+  useEffect(async () => {
+    const{data} = await fetcher();
     if (data !== undefined) {
       dispatch(setSearchResults(data.searchResults.hits.hits));
       dispatch(setAggregationData(data.aggResults.aggregations));
 
       // Update pagination totals
-      dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+      // dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
     }
-  },[data])
+    console.log(data)
+  },[searchParameters])
 
   useEffect(() => {
+    console.log('change bat')
     const params = paramUpdater(searchParameters);
     router.push(`/?searchParams=${params}`, undefined, { shallow: true })
   },[searchParameters])

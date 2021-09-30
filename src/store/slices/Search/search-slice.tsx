@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 export type SearchSliceState = {
   keywords: string;
   langcode: string;
+  category: string;
   pagination: {
     offset: number;
     limit: number;
@@ -15,6 +16,7 @@ export const searchSlice = createSlice({
   initialState: {
     keywords: '',
     langcode: "en",
+    category: '',
     pagination: {
       offset: 0,
       limit: 25,
@@ -30,6 +32,9 @@ export const searchSlice = createSlice({
 
       const obj = {...pagination, ...action.payload}
       state.pagination = obj;
+    },
+    setContentCategory: (state, action) => {
+      state.category = action.payload;
     }
   },
 });
@@ -37,6 +42,7 @@ export const searchSlice = createSlice({
 export const {
   setKeyword,
   setPaginationPayload,
+  setContentCategory,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;
