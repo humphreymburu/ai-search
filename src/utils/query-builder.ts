@@ -173,7 +173,7 @@ class QueryBuilder {
         multi_match:{
           "query": this.payload.keywords,
           "type": "phrase",
-          "fields": ["title","body"]
+          "fields": ["title", "body"]
         }
       });
     }
