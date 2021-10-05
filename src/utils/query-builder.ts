@@ -173,7 +173,35 @@ class QueryBuilder {
         multi_match:{
           "query": this.payload.keywords,
           "type": "phrase",
-          "fields": ["title", "body"]
+          "fields": [
+              "title",
+              "title.original",
+              "title.shingle",
+              "title.phonetic"
+          ]
+        }
+      });
+
+      this.should.push({
+        multi_match:{
+          "query": this.payload.keywords,
+          "type": "best_fields",
+          "fields": [
+            "title",
+            "title.original",
+            "title.shingle",
+            "title.phonetic"
+          ]
+        }
+      });
+
+      this.should.push({
+        multi_match:{
+          "query": this.payload.keywords,
+          "type": "most_fields",
+          "fields": [
+            "body"
+          ]
         }
       });
     }
