@@ -174,10 +174,11 @@ class QueryBuilder {
           "query": this.payload.keywords,
           "type": "phrase",
           "fields": [
-              "title",
+              "title^5",
               "title.original",
               "title.shingle",
-              "title.phonetic"
+              "title.phonetic",
+              "body"
           ]
         }
       });
