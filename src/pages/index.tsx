@@ -24,16 +24,20 @@ export default function Home() {
   // });
   const fetcher = async() => axios.post('/api/search',searchParameters)
 
-  useEffect(async () => {
-    const{data} = await fetcher();
-    if (data !== undefined) {
-      dispatch(setSearchResults(data.searchResults.hits.hits));
-      dispatch(setAggregationData(data.aggResults.aggregations));
+  useEffect(() => {
+    async function fetchSearchResults () {
+      const{data} = await fetcher();
+      if (data !== undefined) {
+        dispatch(setSearchResults(data.searchResults.hits.hits));
+        dispatch(setAggregationData(data.aggResults.aggregations));
 
-      // Update pagination totals
-      // dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+        // Update pagination totals
+        // dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+      }
+      console.log(data)
     }
-    console.log(data)
+
+    fetchSearchResults();
   },[searchParameters])
 
   useEffect(() => {
