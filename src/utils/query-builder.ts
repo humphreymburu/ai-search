@@ -172,9 +172,9 @@ class QueryBuilder {
       this.must.push({
         multi_match:{
           "query": this.payload.keywords,
-          "type": "phrase",
+          "type": "best_fields",
           "fields": [
-              "title^5",
+              "title",
               "title.original",
               "title.shingle",
               "title.phonetic",
@@ -186,7 +186,7 @@ class QueryBuilder {
       this.should.push({
         multi_match:{
           "query": this.payload.keywords,
-          "type": "best_fields",
+          "type": "phrase",
           "fields": [
             "title",
             "title.original",
