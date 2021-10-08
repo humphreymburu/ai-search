@@ -152,13 +152,13 @@ class QueryBuilder {
           should: this.should,
         }
       },
-      sort: [
-        {
-          "publication_date": {
-            "order": "desc"
-          }
-        }
-      ],
+      // sort: [
+      //   {
+      //     "publication_date": {
+      //       "order": "desc"
+      //     }
+      //   }
+      // ],
     };
   }
 
@@ -178,7 +178,6 @@ class QueryBuilder {
               "title.original",
               "title.shingle",
               "title.phonetic",
-              "body"
           ]
         }
       });

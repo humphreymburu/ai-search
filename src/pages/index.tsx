@@ -41,7 +41,6 @@ export default function Home() {
   },[searchParameters])
 
   useEffect(() => {
-    console.log('change bat')
     const params = paramUpdater(searchParameters);
     router.push(`/?searchParams=${params}`, undefined, { shallow: true })
   },[searchParameters])

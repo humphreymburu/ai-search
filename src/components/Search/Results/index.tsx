@@ -35,6 +35,10 @@ function SearchResults () {
       return 'Report';
     }
 
+    if (node._source.type === 'report_flagship') {
+      return 'Flagship Report';
+    }
+
     return type;
   }
 
