@@ -152,13 +152,13 @@ class QueryBuilder {
           should: this.should,
         }
       },
-      // sort: [
-      //   {
-      //     "publication_date": {
-      //       "order": "desc"
-      //     }
-      //   }
-      // ],
+      sort: [
+        {
+          "publication_date": {
+            "order": "desc"
+          }
+        }
+      ],
     };
   }
 
@@ -172,13 +172,14 @@ class QueryBuilder {
       this.must.push({
         multi_match:{
           "query": this.payload.keywords,
-          "type": "best_fields",
+          "type": "phrase",
           "fields": [
               "title",
               "title.original",
               "title.shingle",
               "title.phonetic",
-          ]
+          ],
+          boost: 2
         }
       });
 
@@ -200,6 +201,7 @@ class QueryBuilder {
           "query": this.payload.keywords,
           "type": "most_fields",
           "fields": [
+              "title",
             "body"
           ]
         }
