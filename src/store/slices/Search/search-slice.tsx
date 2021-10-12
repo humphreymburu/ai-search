@@ -1,9 +1,9 @@
-import { createSlice } from '@reduxjs/toolkit';
+import {createSlice} from '@reduxjs/toolkit';
 
 export type SearchSliceState = {
   keywords: string;
   langcode: string;
-  category: string;
+  category: string[];
   pagination: {
     offset: number;
     limit: number;
@@ -16,7 +16,7 @@ export const searchSlice = createSlice({
   initialState: {
     keywords: '',
     langcode: "en",
-    category: '',
+    category: [],
     pagination: {
       offset: 0,
       limit: 25,
@@ -34,7 +34,18 @@ export const searchSlice = createSlice({
       state.pagination = obj;
     },
     setContentCategory: (state, action) => {
-      state.category = action.payload;
+      const { category: currentCategories } = state;
+
+      // Add items to array
+      state.category = [...currentCategories, ...[action.payload]];
+    },
+    unsetContentCategory: (state, action) => {
+      const { category: currentCategories } = state;
+
+      // Find the value in the array and remove
+      state.category = currentCategories.filter((category) => {
+        return category !== action.payload
+      });
     }
   },
 });
@@ -43,6 +54,7 @@ export const {
   setKeyword,
   setPaginationPayload,
   setContentCategory,
+    unsetContentCategory,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

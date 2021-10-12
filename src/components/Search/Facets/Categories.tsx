@@ -1,42 +1,13 @@
 import CheckBox from "@unep/components/Form/Checkbox";
-import {useDispatch} from "react-redux";
-import {setContentCategory} from "@unep/store/slices/Search/search-slice";
-
-const availableOptions = [
-  {
-    name: 'News and stories',
-    types: ['press_releases', 'article'],
-    subtypes: []
-  },
-  {
-    name: 'Reports and publications',
-    types: ['resource'],
-    subtypes: []
-  },
-  {
-    name: 'Event Resources',
-    types: ['event'],
-    subtypes: []
-  },
-  {
-    name: 'Multimedia',
-    types: ['article'],
-    subtypes: ['video']
-  },
-  {
-    name: 'Technical Highlights',
-    types: ['resource'],
-    subtypes: []
-  },
-  {
-    name: 'Evaluations',
-    types: ['resource'],
-    subtypes: []
-  }
-];
+import {useDispatch, useSelector} from "react-redux";
+import {setContentCategory, unsetContentCategory} from "@unep/store/slices/Search/search-slice";
+import {RootState} from "@unep/store/Store";
+import {availableCategories} from "@unep/utils/facets";
 
 function Categories() {
   const dispatch = useDispatch();
+
+  const { search } = useSelector((state: RootState) => state);
 
   return (
       <div className={'mb-4'}>
@@ -45,15 +16,19 @@ function Categories() {
         </div>
         <div className={'pt-2'}>
           {
-          availableOptions.map((option, key) => {
+          availableCategories.map((option, key) => {
             return (
                 <CheckBox
                     key={key}
                     label={option.name}
                     onChange={(e) => {
-                      console.log(e.target);
-                      dispatch(setContentCategory(option.name))
+                      if(e.target.checked) {
+                        dispatch(setContentCategory(option.name))
+                      } else {
+                        dispatch(unsetContentCategory(option.name))
+                      }
                     }}
+                    checked={search.category.includes(option.name)}
                     dark={false}
                 />
             )

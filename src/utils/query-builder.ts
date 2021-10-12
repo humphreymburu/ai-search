@@ -2,7 +2,10 @@
  * Unep speficic query builder for ES.
  *
  */
+import {find as Find} from 'lodash';
+
 import {QueryParameterType} from "./types/query-parameter.type";
+import {availableCategories} from "@unep/utils/facets";
 
 class QueryBuilder {
   private payload: QueryParameterType;
@@ -51,6 +54,7 @@ class QueryBuilder {
     return this.resetBuild()
         .searchByKeywords()
         .setLangcode()
+        .setContentCategory()
         .compileSortedSearch();
   }
 
@@ -170,42 +174,47 @@ class QueryBuilder {
   private searchByKeywords() {
     if (this.payload.keywords !== "") {
       this.must.push({
+        // multi_match:{
+        //   "query": this.payload.keywords,
+        //   "type": "phrase",
+        //   "fields": [
+        //       "title",
+        //       "title.original",
+        //       "title.shingle",
+        //       "title.phonetic",
+        //   ],
+        //   boost: 2
+        // }
         multi_match:{
           "query": this.payload.keywords,
           "type": "phrase",
-          "fields": [
-              "title",
-              "title.original",
-              "title.shingle",
-              "title.phonetic",
-          ],
-          boost: 2
+          "fields": ["title^3","body"]
         }
       });
 
-      this.should.push({
-        multi_match:{
-          "query": this.payload.keywords,
-          "type": "phrase",
-          "fields": [
-            "title",
-            "title.original",
-            "title.shingle",
-            "title.phonetic"
-          ]
-        }
-      });
-
-      this.should.push({
-        multi_match:{
-          "query": this.payload.keywords,
-          "type": "most_fields",
-          "fields": [
-              "title",
-            "body"
-          ]
-        }
-      });
+      // this.should.push({
+      //   multi_match:{
+      //     "query": this.payload.keywords,
+      //     "type": "phrase",
+      //     "fields": [
+      //       "title",
+      //       "title.original",
+      //       "title.shingle",
+      //       "title.phonetic"
+      //     ]
+      //   }
+      // });
+      //
+      // this.should.push({
+      //   multi_match:{
+      //     "query": this.payload.keywords,
+      //     "type": "most_fields",
+      //     "fields": [
+      //         "title",
+      //       "body"
+      //     ]
+      //   }
+      // });
     }
 
     return this;
@@ -224,12 +233,52 @@ class QueryBuilder {
   }
 
   /**
-   * Many of the conflict in languages is coming from stories without a path value
+   * Filter content based on a given category.
+   *
+   * A user can select more than one category
    *
    * @private
    */
-  private setPath() {
-    this.must_not.push({match: { path: ""}})
+  private setContentCategory() {
+    const categories = availableCategories;
+
+    const selectedCategories = this.payload.category;
+
+    if (selectedCategories.length > 0) {
+      console.log(this.payload)
+      console.log(selectedCategories);
+
+      const should = []
+
+
+
+      for (let i = 0; i < selectedCategories.length; i += 1) {
+        // Hunt for the item in the available categories
+        const availableCategory = Find(availableCategories, (option) => {
+          return option.name === selectedCategories[i]
+        })
+
+        // get the types
+        if (availableCategory) {
+          const { types } = availableCategory;
+          console.log(types)
+          types.forEach((type) => {
+            // @ts-ignore
+            should.push({term: {type} })
+          })
+        }
+
+        const baseQuery = {
+          bool: {
+            should
+          }
+        }
+
+      this.must.push(baseQuery)
+
+      console.log(JSON.stringify(baseQuery))
+      }
+    }
 
     return this;
   }

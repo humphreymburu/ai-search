@@ -14,6 +14,39 @@ function processRegions(): any[]{
   return []
 }
 
+export const availableCategories = [
+  {
+    name: 'News and stories',
+    types: ['press_release', 'article'],
+    subtypes: []
+  },
+  {
+    name: 'Reports and publications',
+    types: ['resource', 'report_flagship'],
+    subtypes: []
+  },
+  {
+    name: 'Event Resources',
+    types: ['event'],
+    subtypes: []
+  },
+  {
+    name: 'Multimedia',
+    types: ['article'],
+    subtypes: ['video']
+  },
+  {
+    name: 'Technical Highlights',
+    types: ['resource'],
+    subtypes: []
+  },
+  {
+    name: 'Evaluations',
+    types: ['resource'],
+    subtypes: []
+  }
+];
+
 export default function ProcessFacets() {
   return {
     topics: processTopics(),
