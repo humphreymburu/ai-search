@@ -186,48 +186,45 @@ class QueryBuilder {
    */
   private searchByKeywords() {
     if (this.payload.keywords !== "") {
+      console.log(this.payload.keywords);
+      const firstChar = this.payload.keywords?.charAt(0);
+      const lastChar = this.payload.keywords?.split('').pop();
+
+      // if((firstChar === lastChar) && firstChar === '"' && lastChar === '"') {
+      //   this.must.push({
+      //     multi_match:{
+      //       "query": this.payload.keywords,
+      //       "type": "phrase",
+      //       "fields": [
+      //           "title",
+      //           "title.original",
+      //           "title.shingle",
+      //           "title.phonetic",
+      //       ],
+      //     }
+      //   });
+      // } else {
+      //   this.must.push({
+      //     multi_match:{
+      //       "query": this.payload.keywords,
+      //       "type": "phrase",
+      //       "fields": ["title^3","body"]
+      //     }
+      //   });
+      // }
       this.must.push({
-        // multi_match:{
-        //   "query": this.payload.keywords,
-        //   "type": "phrase",
-        //   "fields": [
-        //       "title",
-        //       "title.original",
-        //       "title.shingle",
-        //       "title.phonetic",
-        //   ],
-        //   boost: 2
-        // }
         multi_match:{
           "query": this.payload.keywords,
-          "type": "phrase",
-          "fields": ["title^3","body"]
+          "type": "most_fields",
+          "fuzziness": "AUTO",
+          "fields": [
+            "title",
+            "title.original",
+            "title.shingle",
+            "title.phonetic",
+          ],
         }
       });
-
-      // this.should.push({
-      //   multi_match:{
-      //     "query": this.payload.keywords,
-      //     "type": "phrase",
-      //     "fields": [
-      //       "title",
-      //       "title.original",
-      //       "title.shingle",
-      //       "title.phonetic"
-      //     ]
-      //   }
-      // });
-      //
-      // this.should.push({
-      //   multi_match:{
-      //     "query": this.payload.keywords,
-      //     "type": "most_fields",
-      //     "fields": [
-      //         "title",
-      //       "body"
-      //     ]
-      //   }
-      // });
     }
 
     return this;
