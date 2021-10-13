@@ -14,6 +14,12 @@ export const searchResultsSlice = createSlice({
         tags: {
           buckets: []
         }
+      },
+      story_type: {
+        buckets: []
+      },
+      resource_type: {
+        buckets: []
       }
     }
   },

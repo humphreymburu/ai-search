@@ -44,7 +44,11 @@ class QueryBuilder {
    * Build an elastic search query
    */
   public build() {
-    return this.searchByKeywords().setLangcode().compile();
+    return this.searchByKeywords()
+        .setLangcode()
+        .setContentCategory()
+        .filterByResourceType()
+        .compile();
   }
 
   /**
@@ -55,6 +59,7 @@ class QueryBuilder {
         .searchByKeywords()
         .setLangcode()
         .setContentCategory()
+        .filterByResourceType()
         .compileSortedSearch();
   }
 
@@ -138,6 +143,12 @@ class QueryBuilder {
         story_type: {
           terms: {
             field: "story_type.name.keyword",
+            size: 20,
+          },
+        },
+        resource_type: {
+          terms: {
+            field: "resource_type.name.keyword",
             size: 20,
           },
         },
@@ -240,17 +251,10 @@ class QueryBuilder {
    * @private
    */
   private setContentCategory() {
-    const categories = availableCategories;
-
     const selectedCategories = this.payload.category;
 
     if (selectedCategories.length > 0) {
-      console.log(this.payload)
-      console.log(selectedCategories);
-
       const should = []
-
-
 
       for (let i = 0; i < selectedCategories.length; i += 1) {
         // Hunt for the item in the available categories
@@ -261,7 +265,7 @@ class QueryBuilder {
         // get the types
         if (availableCategory) {
           const { types } = availableCategory;
-          console.log(types)
+
           types.forEach((type) => {
             // @ts-ignore
             should.push({term: {type} })
@@ -275,9 +279,39 @@ class QueryBuilder {
         }
 
       this.must.push(baseQuery)
-
-      console.log(JSON.stringify(baseQuery))
       }
+    }
+
+    return this;
+  }
+
+  /**
+   * A resource type is best understood as a subcategory.
+   *
+   * More than one subcategory can be selected.
+   *
+   * @private
+   */
+  private filterByResourceType() {
+    const selectedSubCategories = this.payload.resourceType;
+
+    if (selectedSubCategories.length > 0) {
+      const should = [];
+
+      for (let i = 0; i < selectedSubCategories.length; i += 1) {
+        // @ts-ignore
+        should.push({match: {"story_type.name": selectedSubCategories[i]} })
+        // @ts-ignore
+        should.push({match: {"resource_type.name": selectedSubCategories[i]} })
+      }
+
+      const baseQuery = {
+        bool: {
+          should
+        }
+      }
+
+      this.must.push(baseQuery);
     }
 
     return this;

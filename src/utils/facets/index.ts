@@ -18,7 +18,7 @@ export const availableCategories = [
   {
     name: 'News and stories',
     types: ['press_release', 'article'],
-    subtypes: []
+    subtypes: ['Speech','Story', 'Press release', 'Series'],
   },
   {
     name: 'Reports and publications',
@@ -28,7 +28,7 @@ export const availableCategories = [
   {
     name: 'Event Resources',
     types: ['event'],
-    subtypes: []
+    subtypes: ['Agenda', 'Report', 'Flagship Report', 'Newsletter']
   },
   {
     name: 'Multimedia',

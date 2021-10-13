@@ -2,7 +2,8 @@ export type QueryParameterType = {
   keywords?: string
   langcode: string
   offset: number
-  category: string[]
+  category: string[],
+  resourceType: string[]
   pagination: {
     offset,
     limit

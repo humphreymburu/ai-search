@@ -20,7 +20,7 @@ function CheckBox({ label, className, checked, onChange, value, dark } : CheckBo
             onChange={onChange}
             value={value}
         />
-        <span className={`${dark ? 'text-white' : 'text-membio-dark-300'} font-normal text-sm leading-6`}>{label}</span>
+        <span className={`${dark ? 'text-white' : 'text-membio-dark-300'} font-light text-sm leading-6`}>{label}</span>
       </div>
   );
 }
