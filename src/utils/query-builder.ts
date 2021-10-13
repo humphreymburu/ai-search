@@ -48,6 +48,7 @@ class QueryBuilder {
         .setLangcode()
         .setContentCategory()
         .filterByResourceType()
+        .filterByTopics()
         .compile();
   }
 
@@ -60,6 +61,7 @@ class QueryBuilder {
         .setLangcode()
         .setContentCategory()
         .filterByResourceType()
+        .filterByTopics()
         .compileSortedSearch();
   }
 
@@ -312,6 +314,55 @@ class QueryBuilder {
       }
 
       this.must.push(baseQuery);
+    }
+
+    return this;
+  }
+
+  /**
+   * Filter content by topic
+   *
+   * @private
+   */
+  private filterByTopics() {
+    const selectedTopics = this.payload.topics;
+
+    if (selectedTopics.length > 0) {
+      const shouldTopics = [];
+
+      const shouldSecondaryTopics = [];
+
+      for (let i = 0; i < selectedTopics.length; i += 1) {
+        // @ts-ignore
+        shouldTopics.push({match: {"topics.name": selectedTopics[i]} })
+        // @ts-ignore
+        shouldSecondaryTopics.push({match: {"secondary_topics.name": selectedTopics[i]} })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "topics",
+          query: {
+            bool: {
+              should: shouldTopics
+            }
+          }
+        }
+      }
+
+      const baseQuerySecondaryTopics = {
+        nested: {
+          path: "secondary_topics",
+          query: {
+            bool: {
+              should: shouldSecondaryTopics
+            }
+          }
+        }
+      }
+
+      this.must.push(baseQuery);
+      this.should.push(baseQuerySecondaryTopics)
     }
 
     return this;

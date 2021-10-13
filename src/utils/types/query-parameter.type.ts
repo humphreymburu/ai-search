@@ -4,6 +4,7 @@ export type QueryParameterType = {
   offset: number
   category: string[],
   resourceType: string[]
+  topics: string []
   pagination: {
     offset,
     limit

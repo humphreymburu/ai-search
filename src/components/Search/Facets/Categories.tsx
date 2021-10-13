@@ -9,11 +9,7 @@ import {
 import {RootState} from "@unep/store/Store";
 import {availableCategories} from "@unep/utils/facets";
 import {useEffect} from "react";
-
-interface AggregationBucket {
-  key:string;
-  doc_count: number
-}
+import {AggregationBucket} from "@unep/utils/types/search-result.type";
 
 function Categories() {
   const dispatch = useDispatch();
@@ -41,7 +37,6 @@ function Categories() {
       resourceTypes = [...resourceTypes, ...bucket.buckets]
     }
 
-    console.log(resourceTypes);
     return resourceTypes;
   }
 

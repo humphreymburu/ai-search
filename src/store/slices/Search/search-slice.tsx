@@ -5,6 +5,7 @@ export type SearchSliceState = {
   langcode: string;
   category: string[];
   resourceType: string[];
+  topics: string[];
   pagination: {
     offset: number;
     limit: number;
@@ -19,6 +20,7 @@ export const searchSlice = createSlice({
     langcode: "en",
     category: [],
     resourceType: [],
+    topics: [],
     pagination: {
       offset: 0,
       limit: 25,
@@ -62,6 +64,20 @@ export const searchSlice = createSlice({
       state.resourceType = currentTypes.filter((type) => {
         return type !== action.payload
       });
+    },
+    setContentTopic: (state, action) => {
+      const { topics: currentTopics } = state;
+
+      // Add items to array
+      state.topics = [...currentTopics, ...[action.payload]];
+    },
+    unsetContentTopic: (state, action) => {
+      const { topics: currentTopics } = state;
+
+      // Find the value in the array and remove
+      state.topics = currentTopics.filter((topic) => {
+        return topic !== action.payload
+      });
     }
   },
 });
@@ -73,6 +89,8 @@ export const {
   unsetContentCategory,
   setResourceType,
   unsetResourceType,
+  setContentTopic,
+  unsetContentTopic,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;
