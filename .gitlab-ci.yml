@@ -6,5 +6,5 @@ stages:
 
 include:
   - project: 'unep/infra/deploykit'
-    ref: bnandwa/nextjs-stack
+    ref: main
     file: 'stacks/nextjs/environment/staging/gitlab/deploy.yaml'
