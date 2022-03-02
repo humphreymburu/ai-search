@@ -8,6 +8,28 @@
     "start": "next start",
     "lint": "next lint"
   },
+  "deployment": {
+    "appName": "search",
+    "stack": "nextjs",
+    "ingress_weight": "402",
+    "host": "www.unep.org",
+    "prefix": "/resources",
+    "redis": "true",
+    "s3Bucket": "cdn.unenvironment.org",
+    "staging": {
+        "minInstances": 3,
+        "maxInstances": 5,
+        "port": "80",
+        "branch": "develop"
+    },
+    "prod": {
+        "minInstances": 5,
+        "maxInstances": 15,
+        "port": "80",
+        "branch": "main",
+        "gtm_tag": "GTM-NJMQCNK"
+    }
+  },
   "dependencies": {
     "@elastic/elasticsearch": "^7.8.0",
     "@reduxjs/toolkit": "^1.5.1",
