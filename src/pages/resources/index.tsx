@@ -3,10 +3,10 @@ import axios from "axios";
 import {Provider, useDispatch, useSelector} from 'react-redux';
 import { useRouter } from 'next/router';
 
-import FacetWrapper from "../components/Search/Facets";
+import FacetWrapper from "@unep/components/Search/Facets";
 import {RootState} from '@unep/store/Store';
 import {useEffect} from "react";
-import {paramUpdater} from "../utils/router";
+import {paramUpdater} from "@unep/utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
 import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/search-results.slice";
