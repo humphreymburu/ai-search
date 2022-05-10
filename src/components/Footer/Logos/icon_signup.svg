@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 23.0.2, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 119.06 141.73" style="enable-background:new 0 0 119.06 141.73;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#ABE1FA;}
+	.st1{fill:#FFFFFF;}
+	.st2{fill:#00AEEF;}
+	.st3{fill:#44C8F5;}
+	.st4{fill:none;stroke:#00AEEF;stroke-width:1.5;stroke-miterlimit:10;}
+	.st5{fill:#E1F4FD;}
+	.st6{fill:#FFFFFF;stroke:#00AEEF;stroke-width:1.5;stroke-miterlimit:10;}
+</style>
+<g>
+	<g>
+		<g>
+			
+				<rect x="5.89" y="5.83" transform="matrix(-1 -4.495394e-11 4.495394e-11 -1 84.0533 120.0268)" class="st5" width="72.27" height="108.38"/>
+			<path class="st5" d="M80.04,116.08H4.02V3.95h76.02V116.08z M7.77,112.33h68.52V7.7H7.77V112.33z"/>
+		</g>
+		<rect x="17.97" y="15.98" class="st2" width="24.11" height="3.75"/>
+		<rect x="17.97" y="28.03" class="st2" width="48.16" height="3.75"/>
+		<rect x="17.97" y="40.08" class="st2" width="36.16" height="3.75"/>
+		<rect x="17.97" y="52.14" class="st2" width="48.16" height="3.75"/>
+		<rect x="17.97" y="64.19" class="st2" width="48.16" height="3.75"/>
+	</g>
+	<g>
+		<g>
+			
+				<rect x="30" y="78.09" transform="matrix(-1 -4.475721e-11 4.475721e-11 -1 144.2985 216.375)" class="st0" width="84.29" height="60.19"/>
+			<path class="st0" d="M110.54,81.84v52.69H33.75V81.84H110.54 M114.29,78.09H30v60.19h84.29V78.09L114.29,78.09z"/>
+		</g>
+		<g>
+			<polygon class="st3" points="29.97,138.28 114.18,138.28 72.08,96.18 			"/>
+			<path class="st3" d="M72.08,101.48l33.05,33.05h-66.1L72.08,101.48 M72.08,96.18l-42.1,42.1h84.21L72.08,96.18L72.08,96.18z"/>
+		</g>
+		<g>
+			<polygon class="st5" points="29.97,78.09 114.18,78.09 72.08,120.2 			"/>
+			<path class="st5" d="M105.12,81.84l-33.05,33.05L39.03,81.84H105.12 M114.18,78.09H29.97l42.1,42.1L114.18,78.09L114.18,78.09z"
+				/>
+		</g>
+	</g>
+</g>
+</svg>

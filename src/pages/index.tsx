@@ -11,6 +11,19 @@ import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
 import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/search-results.slice";
 import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
+
+
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...await serverSideTranslations(locale, ['common']),
+  }
+})
+
+
+
+
 
 export default function Home() {
   const router = useRouter();
@@ -23,6 +36,9 @@ export default function Home() {
   //   revalidateOnMount: false,
   // });
   const fetcher = async() => axios.post('/api/search',searchParameters)
+
+  const { t } = useTranslation('common');
+
 
   useEffect(() => {
     async function fetchSearchResults () {
@@ -45,13 +61,12 @@ export default function Home() {
     router.push(`/?searchParams=${params}`, undefined, { shallow: true })
   },[searchParameters])
 
+
   return (
       <>
-        <div
-            className={'h-40 bg-blue-250 text-white flex justify-start items-center text-5xl font-bold max-w-8xl mx-auto'}
-            style={{lineHeight: 65}}
+        <div className={'py-13 bg-blue-250 text-white flex justify-start items-center text-5xl font-bold mx-auto'}
         >
-          <div className={'container max-w-7xl mx-auto'}>Resources</div>
+        <div className={'container max-w-7xl mx-auto leading-19'}>{t("Resources")}</div>
         </div>
         <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
           <SearchResults/>
@@ -61,3 +76,4 @@ export default function Home() {
 
   )
 }
+
