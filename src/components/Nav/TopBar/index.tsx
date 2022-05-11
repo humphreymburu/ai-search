@@ -6,7 +6,7 @@ import {faChevronUp, faChevronDown, faSearch} from '@fortawesome/free-solid-svg-
 library.add(faChevronUp, faChevronDown, faSearch);
 import TopbarLink from "./TopbarLink";
 import Search from "./Search";
-//import LanguageSwitcher from "../LanguageSwitcher";
+import LanguageSwitcher from "../LanguageSwitcher";
 import { useTranslation } from 'next-i18next';
 
 function TopBar() {
@@ -26,7 +26,9 @@ function TopBar() {
               <TopbarLink liststyles='' name={t('News & Stories')} to='/news-and-stories' />
               <TopbarLink liststyles='' name={t('Events')} to='/events' />
               <TopbarLink liststyles='' name={t('Get Involved')} to='/get-involved' />
-              
+              <li className='px-1 relative leading-10 z-0'>
+                <LanguageSwitcher menuStatus={menuStatus} toggleMenuStatus={toggleMenuStatus}/>
+              </li>
             </ul>
           </div>
           <Search/>

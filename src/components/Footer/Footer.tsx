@@ -5,7 +5,6 @@ import MainFooter from "./MainFooter";
 const Footer = () => {
   return (
       <footer>
-        <GetInvolved/>
         <MainFooter/>
       </footer>
   );

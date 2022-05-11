@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {library} from '@fortawesome/fontawesome-svg-core'
 import {faChevronUp, faChevronDown, faSearch} from '@fortawesome/free-solid-svg-icons'
 
@@ -8,11 +8,17 @@ import LanguageLink from "./LanguageLink";
 import OutsideClickHandler from 'react-outside-click-handler';
 import PropTypes from "prop-types";
 import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router'
 
-function LanguageSwitcher({menuStatus, toggleMenuStatus, pageContext}) {
-  const {available_translations, available_translations_links} = pageContext.node;
-
+function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
+  //const {available_translations, available_translations_links} = pageContext.node;
+  
+  const router = useRouter();
+  const { locale } = router;
   const { t } = useTranslation();
+
+  const available_translations = ['fr', 'en', 'es'];
+  let available_translations_links;
 
   /**
    * This can be found in a utility somewhere in the web.
@@ -55,6 +61,11 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus, pageContext}) {
     return languageName;
   }
 
+
+
+
+
+
   const mapLanguagePaths = (lang) => {
     if (available_translations_links === null || available_translations_links === undefined) {
       return '/';
@@ -76,20 +87,24 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus, pageContext}) {
            className='hover:bg-unep-gray active:bg-gray-600 px-2 py-3' href='#'>Languages <FontAwesomeIcon
           icon={`${menuStatus ? 'chevron-up' : 'chevron-down'}`} className='ml-1 text-sm font-black'/></a>
         <ul
-          className={`bg-unep-gray text-white max-w-lg w-auto absolute left-0 p-0 m-0 z-30 ${menuStatus ? 'block' : 'hidden'}`}>
+          className={`bg-unep-gray text-white max-w-lg w-auto absolute left-0 p-0 m-0 z-30 
+          ${menuStatus ? 'block' : 'hidden'}`}>
+
           {available_translations.map((language, key) => {
             return <LanguageLink
               name={t(parseLanguageAbbreviations(language))}
-              to={mapLanguagePaths(language)}
+              to={router.locale=language}
               styles=''
               key={key}
             />
+
           })}
         </ul>
       </div>
     </OutsideClickHandler>
   );
 }
+
 
 LanguageSwitcher.propTypes = {
   menuStatus: PropTypes.bool,
