@@ -4,6 +4,8 @@ import Emblem from './Emblem'
 import InfoBox from './InfoBox'
 import {FaFacebookSquare, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo} from 'react-icons/fa';
 import {useTranslation} from 'react-i18next';
+import Link from 'next/link'
+
 
 
 const MainFooter = () => {
@@ -20,15 +22,15 @@ const MainFooter = () => {
           <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">{t('Governance & Leadership')}</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/cpr" target="_blank"
+                <li><a href="https://unep.org/cpr" target="_blank"
                        rel="noopener noreferrer">{t('Committee of Permanent Representatives')}</a></li>
-                <li><a href="/people/joyce-msuya" target="_blank"
+                                                          <li><a href="https://unep.org/people/joyce-msuya" target="_blank"
                        rel="noopener noreferrer">{t('Deputy Executive Director')}</a></li>
                 <li><a href="https://environmentassembly.unenvironment.org/" target="_blank"
                        rel="noopener noreferrer">{t('Environment Assembly - UNEA')}</a></li>
-                <li><a href="/people/inger-andersen" target="_blank"
+                                                          <li><a href="https://unep.org/people/inger-andersen" target="_blank"
                        rel="noopener noreferrer">{t('Executive Director')}</a></li>
-                <li><a href="/people/leadership" target="_blank"
+                                                          <li><a href="https://unep.org/people/leadership" target="_blank"
                        rel="noopener noreferrer">{t('Senior Management Team')}</a></li>
              </ul>
           </span>
@@ -37,22 +39,23 @@ const MainFooter = () => {
           <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">{t('Key Documents')}</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/resources/annual-report/letter-executive-director-2020-review" target="_blank"
+                                                          <li><a href="https://unep.org/resources/annual-report/letter-executive-director-2020-review" target="_blank"
                        rel="noopener noreferrer">{t('Annual Report')}</a></li>
-                <li><a href="/resources/emissions-gap-report-2020" target="_blank"
+                                                          <li><a href="https://unep.org/resources/emissions-gap-report-2020" target="_blank"
                        rel="noopener noreferrer">{t('Emissions Gap Report')}</a></li>
                 <li><a
-                  href="/pt-br/sobre-o-pnuma/por-que-o-pnuma-e-importante/estrutura-de-sustentabilidade-ambiental-social-e?_ga=2.198542767.146621213.1615878635-571671085.1613646746"
+                                                                 href="https://unep.org/pt-br/sobre-o-pnuma/por-que-o-pnuma-e-importante/estrutura-de-sustentabilidade-ambiental-social-e?_ga=2.198542767.146621213.1615878635-571671085.1613646746"
                   target="_blank" rel="noopener noreferrer">{t('Environment and Social Safeguards')}</a></li>
-                <li><a href="/resources/frontiers-201819-emerging-issues-environmental-concern" target="_blank"
+                                                          <li><a href="https://unep.org/resources/frontiers-201819-emerging-issues-environmental-concern" target="_blank"
                        rel="noopener noreferrer">{t('Frontiers')}</a></li>
-                <li><a href="/about-un-environment/private-sector-engagement" target="_blank"
+                                                          <li><a href="https://unep.org/about-un-environment/private-sector-engagement" target="_blank"
                        rel="noopener noreferrer">{t('Global Environment Outlook (GEO) 6')}</a></li>
-                <li><a href="/about-un-environment-programme/funding-and-partnerships/funding-facts/environment-fund"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/funding-and-partnerships/funding-facts/environment-fund"
                        target="_blank" rel="noopener noreferrer">{t('Invest in a Healthy Planet')}</a></li>
-                <li><a href="/gef/" target="_blank" rel="noopener noreferrer">{t('Medium Term Strategy')}</a></li>
-                <li><a href="/about-un-environment/funding-and-partnerships/green-climate-fund" target="_blank"
-                       rel="noopener noreferrer">{t('Programme of Work')}</a></li>
+                                                          <li><a href="https://unep.org/gef/" target="_blank" rel="noopener noreferrer">{t('Medium Term Strategy')}</a></li>
+                                                          <li>
+                                                                 <Link href="https://unep.org/about-un-environment/funding-and-partnerships/green-climate-fund"><a  target="_blank"
+                                                                 rel="noopener noreferrer">{t('Programme of Work')}</a></Link></li>
              </ul>
           </span>
             </div>
@@ -68,7 +71,7 @@ const MainFooter = () => {
                        target="_blank" rel="noopener noreferrer">{t('Clean Seas')}</a></li>
                 <li><a href="https://www.glowing.org/" target="_blank"
                        rel="noopener noreferrer">{t('Glowing Glowing Gone')}</a></li>
-                <li><a href="/https://www.solvedifferent.eco/?_ga=2.261922957.146621213.1615878635-571671085.1613646746"
+                <li><a href="https://www.solvedifferent.eco/?_ga=2.261922957.146621213.1615878635-571671085.1613646746"
                        target="_blank" rel="noopener noreferrer">{t('Solve Different')}</a></li>
                 <li><a href="https://www.decadeonrestoration.org/" target="_blank"
                        rel="noopener noreferrer">{t('UN Decade of Ecosystem Restoration')}</a></li>
@@ -86,19 +89,19 @@ const MainFooter = () => {
           <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">{t('Funding &amp;amp; Partners')}</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/about-un-environment/funding-and-partnerships" target="_blank"
+                                                          <li><a href="https://unep.org/about-un-environment/funding-and-partnerships" target="_blank"
                        rel="noopener noreferrer">{t('Overview')}</a></li>
-                <li><a href="/civil-society-engagement" target="_blank"
+                                                          <li><a href="https://unep.org/civil-society-engagement" target="_blank"
                        rel="noopener noreferrer">{t('Engagement - Faith for Earth')}</a></li>
-                <li><a href="/about-un-environment/funding-and-partnerships/partnering-member-states" target="_blank"
+                                                          <li><a href="https://unep.org/about-un-environment/funding-and-partnerships/partnering-member-states" target="_blank"
                        rel="noopener noreferrer">{t('Engagement - Member States')}</a></li>
-                <li><a href="/about-un-environment/private-sector-engagement" target="_blank"
+                                                          <li><a href="https://unep.org/about-un-environment/private-sector-engagement" target="_blank"
                        rel="noopener noreferrer">{t('Engagement - Private Sector')}</a></li>
-                <li><a href="/about-un-environment-programme/funding-and-partnerships/environment-fund" target="_blank"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/funding-and-partnerships/environment-fund" target="_blank"
                        rel="noopener noreferrer">{t('Environment Fund')}</a></li>
-                <li><a href="/gef/" target="_blank"
+                                                          <li><a href="https://unep.org/gef/" target="_blank"
                        rel="noopener noreferrer">{t('Global Environment Facility')}</a></li>
-                <li><a href="/about-un-environment/funding-and-partnerships/green-climate-fund" target="_blank"
+                                                          <li><a href="https://unep.org/about-un-environment/funding-and-partnerships/green-climate-fund" target="_blank"
                        rel="noopener noreferrer">{t('Green Climate Fund')}</a></li>
              </ul>
           </span>
@@ -117,9 +120,9 @@ const MainFooter = () => {
           <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">{t('Awards')}</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/championsofearth/?_ga=2.190613931.146621213.1615878635-571671085.1613646746"
+                                                          <li><a href="https://unep.org/championsofearth/?_ga=2.190613931.146621213.1615878635-571671085.1613646746"
                        target="_blank" rel="noopener noreferrer">{t('Champions of the Earth')}</a></li>
-                <li><a href="/youngchampions/?_ga=2.190613931.146621213.1615878635-571671085.1613646746" target="_blank"
+                                                          <li><a href="https://unep.org/youngchampions/?_ga=2.190613931.146621213.1615878635-571671085.1613646746" target="_blank"
                        rel="noopener noreferrer">{t('Young Champions of the Earth')}</a></li>
              </ul>
           </span>
@@ -128,21 +131,21 @@ const MainFooter = () => {
           <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">Structure</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                        target="_blank" rel="noopener noreferrer">{t('Communication')}</a></li>
-                <li><a href="/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                        target="_blank" rel="noopener noreferrer">{t('Corporate Services')}</a></li>
-                <li><a href="/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                        target="_blank" rel="noopener noreferrer">{t('Economy')}</a></li>
-                <li><a href="/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                        target="_blank" rel="noopener noreferrer">{t('Ecosystems')}</a></li>
-                <li><a href="/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                        target="_blank" rel="noopener noreferrer">{t('Governance Affairs')}</a></li>
-                <li><a href="/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                        target="_blank" rel="noopener noreferrer">{t('Law')}</a></li>
-                <li><a href="/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                        target="_blank" rel="noopener noreferrer">{t('Policy and Programme')}</a></li>
-                <li><a href="/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                                                          <li><a href="https://unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                        target="_blank" rel="noopener noreferrer">{t('Science')}</a></li>
              </ul>
           </span>
@@ -151,20 +154,20 @@ const MainFooter = () => {
           <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">{t('Regional Presence')}</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/regions/africa" target="_blank" rel="noopener noreferrer">{t('Africa')}</a></li>
-                <li><a href="/regions/asia-and-pacific" target="_blank"
+                                                          <li><a href="https://unep.org/regions/africa" target="_blank" rel="noopener noreferrer">{t('Africa')}</a></li>
+                                                          <li><a href="https://unep.org/regions/asia-and-pacific" target="_blank"
                        rel="noopener noreferrer">{t('Asia and the Pacific')}</a></li>
-                <li><a href="/regions/europe" target="_blank" rel="noopener noreferrer">{t('Europe')}</a></li>
-                <li><a href="/regions/latin-america-and-caribbean" target="_blank"
+                                                          <li><a href="https://unep.org/regions/europe" target="_blank" rel="noopener noreferrer">{t('Europe')}</a></li>
+                                                          <li><a href="https://unep.org/regions/latin-america-and-caribbean" target="_blank"
                        rel="noopener noreferrer">{t('Latin America and the Caribbean')}</a></li>
-                <li><a href="/regions/north-america" target="_blank" rel="noopener noreferrer">{t('North America')}</a></li>
-                <li><a href="/regions/west-asia" target="_blank" rel="noopener noreferrer">{t('West Asia')}</a></li>
+                                                          <li><a href="https://unep.org/regions/north-america" target="_blank" rel="noopener noreferrer">{t('North America')}</a></li>
+                                                          <li><a href="https://unep.org/regions/west-asia" target="_blank" rel="noopener noreferrer">{t('West Asia')}</a></li>
              </ul>
           </span>
               <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">{t('Work with us')}</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/cpr" target="_blank" rel="noopener noreferrer">{t('Current Opportunities')}</a></li>
+                                                          <li><a href="https://unep.org/cpr" target="_blank" rel="noopener noreferrer">{t('Current Opportunities')}</a></li>
              </ul>
           </span>
             </div>
@@ -172,17 +175,17 @@ const MainFooter = () => {
           <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">{t('Voices')}</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/people/unenvironment-voices#ambassadors" target="_blank"
+                                                          <li><a href="https://unep.org/people/unenvironment-voices#ambassadors" target="_blank"
                        rel="noopener noreferrer">{t('Goodwill Ambassadors')}</a></li>
-                <li><a href="/people/unenvironment-voices#patrons" target="_blank"
+                                                          <li><a href="https://unep.org/people/unenvironment-voices#patrons" target="_blank"
                        rel="noopener noreferrer">{t('Patrons')}</a></li>
              </ul>
           </span>
               <span className="block text-left">
              <h2 className="text-white leading-10 font-bold uppercase">{t('Media')}</h2>
              <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                <li><a href="/media-centre" target="_blank" rel="noopener noreferrer">{t('Media Centre')}</a></li>
-                <li><a href="/news-and-stories" target="_blank" rel="noopener noreferrer">{t('News & Stories')}</a></li>
+                                                          <li><a href="https://unep.org/media-centre" target="_blank" rel="noopener noreferrer">{t('Media Centre')}</a></li>
+                                                          <li><a href="https://unep.org/news-and-stories" target="_blank" rel="noopener noreferrer">{t('News & Stories')}</a></li>
              </ul>
           </span>
             </div>
@@ -214,7 +217,7 @@ const MainFooter = () => {
                     </a>
                   </li>
                   <li className="inline-block leading-3">
-                    <a href="/about-un-environment/why-does-un-environment-matter/un-environment-project-concern"
+                                                                 <a href="https://unep.org/about-un-environment/why-does-un-environment-matter/un-environment-project-concern"
                        className="mx-2.5 text-white text-opacity-50">
                       {t('Report a project concern')}
                     </a>
