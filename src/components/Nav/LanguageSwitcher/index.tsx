@@ -8,7 +8,8 @@ import LanguageLink from "./LanguageLink";
 import OutsideClickHandler from 'react-outside-click-handler';
 import PropTypes from "prop-types";
 import { useTranslation } from 'next-i18next';
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/router';
+import useLangContext  from '../../context/LanguageList.context'
 
 function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
   //const {available_translations, available_translations_links} = pageContext.node;
@@ -17,8 +18,10 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
   const { locale } = router;
   const { t } = useTranslation();
 
-  const available_translations = ['fr', 'en', 'es'];
-  let available_translations_links;
+
+  const langs = useLangContext();
+
+
 
   /**
    * This can be found in a utility somewhere in the web.
@@ -66,13 +69,18 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
 
 
 
-  const mapLanguagePaths = (lang) => {
-    if (available_translations_links === null || available_translations_links === undefined) {
-      return '/';
-    }
+  //const mapLanguagePaths = (lang) => {
+    //if (available_translations_links === null || available_translations_links === undefined) {
+     // return '/';
+   // }
 
-    return available_translations_links[lang];
-  }
+   // return available_translations_links[lang];
+  //}
+
+
+  //const { visibileLanguages} = useLangContext();
+
+  //console.log(visibleLanguages);
 
   return (
     <OutsideClickHandler
@@ -90,7 +98,7 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
           className={`bg-unep-gray text-white max-w-lg w-auto absolute left-0 p-0 m-0 z-30 
           ${menuStatus ? 'block' : 'hidden'}`}>
 
-          {available_translations.map((language, key) => {
+          {langs.langs.map((language, key) => {
             return <LanguageLink
               name={t(parseLanguageAbbreviations(language))}
               to={router.locale=language}

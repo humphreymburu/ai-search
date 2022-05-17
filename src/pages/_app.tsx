@@ -6,20 +6,23 @@ import {Provider, useSelector} from 'react-redux';
 import '../styles/globals.css'
 import Store from "@unep/store/Store";
 import Layout from '@unep/components/Layout/Layout';
-import LanguageContext from "../components/context/language.context";
 import { appWithTranslation } from 'next-i18next';
-
+import { LangWrapper } from '../components/context/LanguageList.context'
 
 function MyApp({ Component, pageProps }: AppProps) {
-  
-  const language = useContext(LanguageContext);
+
+
 
   return <Provider store={Store}>
-
-    <Layout>
-    <Component {...pageProps} />
-    </Layout>
+   
+   <LangWrapper>
+          <Layout>
+            <Component {...pageProps} />
+          </Layout>
+    </LangWrapper>
+   
   </Provider>
+ 
 }
 
 export default appWithTranslation(MyApp);

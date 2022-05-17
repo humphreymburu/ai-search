@@ -3,14 +3,11 @@ import Footer from "../Footer/Footer"
 import Header from "../Header/Header"
 //import LanguageContext from "../context/language.context";
 import { withTranslation } from "react-i18next";
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, createContext} from "react";
 //import  i18n  from "../../../next-i18next.config";
 
 
 function Layout({ children }) {
-
-
-
     return (
         <>
             <div className="w-full font-sans text-gray-900">
