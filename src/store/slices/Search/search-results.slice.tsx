@@ -15,6 +15,16 @@ export const searchResultsSlice = createSlice({
           buckets: []
         }
       },
+      countries: {
+        countries: {
+          buckets: []
+        }
+      },
+      regions: {
+        regions: {
+          buckets: []
+        }
+      },
       story_type: {
         buckets: []
       },

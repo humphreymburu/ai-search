@@ -1,11 +1,15 @@
 import {createSlice} from '@reduxjs/toolkit';
+import Regions from '@unep/components/Search/Facets/Regions';
 
 export type SearchSliceState = {
   keywords: string;
   langcode: string;
   category: string[];
   resourceType: string[];
+  countries: string[];
   topics: string[];
+  regions: string[];
+  tags: string[];
   pagination: {
     offset: number;
     limit: number;
@@ -21,6 +25,9 @@ export const searchSlice = createSlice({
     category: [],
     resourceType: [],
     topics: [],
+    tags: [],
+    regions: [],
+    countries: [],
     pagination: {
       offset: 0,
       limit: 25,
@@ -78,8 +85,51 @@ export const searchSlice = createSlice({
       state.topics = currentTopics.filter((topic) => {
         return topic !== action.payload
       });
+    },
+    setContentTag: (state, action) => {
+      const { tags: currentTags } = state;
+
+      // Add items to array
+      state.tags = [...currentTags, ...[action.payload]];
+    },
+    unsetContentTag: (state, action) => {
+      const { tags: currentTags } = state;
+
+      // Find the value in the array and remove
+      state.tags = currentTags.filter((tags) => {
+        return tags !== action.payload
+      });
+    },
+    setContentCountry: (state, action) => {
+      const { countries: currentCountries } = state;
+
+      // Add items to array
+      state.countries = [...currentCountries, ...[action.payload]];
+    },
+    unsetContentCountry: (state, action) => {
+      const { countries: currentCountries } = state;
+
+      // Find the value in the array and remove
+      state.countries = currentCountries.filter((countries) => {
+        return countries !== action.payload
+      });
+    },
+    setContentRegion: (state, action) => {
+      const { regions: currentRegions } = state;
+
+      // Add items to array
+      state.regions = [...currentRegions, ...[action.payload]];
+    },
+    unsetContentRegion: (state, action) => {
+      const { regions: currentRegions } = state;
+
+      // Find the value in the array and remove
+      state.regions = currentRegions.filter((countries) => {
+        return Regions !== action.payload
+      });
     }
   },
+  
 });
 
 export const {
@@ -91,6 +141,12 @@ export const {
   unsetResourceType,
   setContentTopic,
   unsetContentTopic,
+  setContentTag,
+  unsetContentTag,
+  setContentCountry,
+  unsetContentCountry,
+  setContentRegion,
+  unsetContentRegion
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

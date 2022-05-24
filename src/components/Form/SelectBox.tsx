@@ -15,11 +15,13 @@ interface SelectBoxProps {
   defaultValue: Option,
   options: Option[],
   onChange?: any,
+  //isOptionSelected: boolean,
   dark: Boolean,
+  checked?: Boolean
 }
 
 function SelectBox({
-  className, label, options, onChange, defaultValue, dark,
+  className, label, options, onChange, checked, defaultValue, dark,
 }: SelectBoxProps): ReactElement {
   return (
       <div className={`w-100 ${label === undefined ? 'pt-1' : 'pt-1'}`}>
@@ -38,6 +40,8 @@ function SelectBox({
                 options={options.sort((a, b) => a.label.localeCompare(b.label))}
                 onChange={onChange}
                 defaultValue={defaultValue}
+                checked={checked}
+      
             />
           </div>
 

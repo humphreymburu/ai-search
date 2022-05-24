@@ -22,11 +22,10 @@ export const getStaticProps = async ({ locale }) => ({
 })
 
 
-
-
-
 export default function Home() {
   const router = useRouter();
+  const { t } = useTranslation('common');
+
   const dispatch = useDispatch();
 
   const {search:searchParameters} = useSelector((state: RootState) => state);
@@ -37,12 +36,10 @@ export default function Home() {
   // });
   const fetcher = async() => axios.post('/api/search',searchParameters)
 
-  const { t } = useTranslation('common');
-
-
   useEffect(() => {
     async function fetchSearchResults () {
       const{data} = await fetcher();
+      console.log("the data", data);
       if (data !== undefined) {
         dispatch(setSearchResults(data.searchResults.hits.hits));
         dispatch(setAggregationData(data.aggResults.aggregations));

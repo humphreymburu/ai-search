@@ -49,6 +49,9 @@ class QueryBuilder {
         .setContentCategory()
         .filterByResourceType()
         .filterByTopics()
+        .filterByTags()
+        .filterByCountries()
+        .filterByRegions()
         .compile();
   }
 
@@ -62,6 +65,9 @@ class QueryBuilder {
         .setContentCategory()
         .filterByResourceType()
         .filterByTopics()
+        .filterByTags()
+        .filterByCountries()
+        .filterByRegions()
         .compileSortedSearch();
   }
 
@@ -104,39 +110,75 @@ class QueryBuilder {
           }
         },
         topics: {
-          "nested": {
-            "path": "topics"
+          nested: {
+            path: "topics"
           },
           aggs: {
             topics: {
-              "terms": {
-                "field": "topics.name.keyword",
+              terms: {
+                field: "topics.name",
                  size: 50,
               },
             },
           },
         },
+        countries: {
+          nested: {
+            path: "countries"
+          },
+          aggs: {
+            countries: {
+              terms: {
+                field: "countries.name",
+                size: 50,
+              },
+            },
+          },
+        },
         languages: {
-          "terms": {
-            "field": "langcode.keyword",
+          terms: {
+            field: "langcode.keyword",
           },
         },
         type: {
-          "terms": {
-            "field": "type.keyword",
+          terms: {
+            field: "type.keyword",
           },
         },
         regions: {
-          "terms": {"field": "regions.name.keyword"},
+          nested: {
+            path: "regions"
+          },
+          aggs: {
+            regions: {
+              terms: {
+                field: "regions.name",
+                size: 70,
+              },
+            },
+          },
         },
         tags: {
           nested: {
-            "path": "tags"
+            path: "tags"
           },
           aggs: {
             tags: {
               terms: {
-                field: "tags.name.keyword",
+                field: "tags.name",
+                size: 70,
+              },
+            },
+          },
+        },
+        main_tag: {
+          nested: {
+            path: "main_tag"
+          },
+          aggs: {
+            main_tag: {
+              terms: {
+                field: "main_tag.name",
                 size: 70,
               },
             },
@@ -360,6 +402,112 @@ class QueryBuilder {
 
       this.must.push(baseQuery);
       this.should.push(baseQuerySecondaryTopics)
+    }
+
+    return this;
+  }
+
+  private filterByTags() {
+    const selectedTags = this.payload.tags;
+
+    if (selectedTags.length > 0) {
+      const shouldTags = [];
+
+      const shouldSecondaryTags = [];
+
+      for (let i = 0; i < selectedTags.length; i += 1) {
+        // @ts-ignore
+        shouldTags.push({ match: { "tags.name": selectedTags[i] } })
+        // @ts-ignore
+        shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "tags",
+          query: {
+            bool: {
+              should: shouldTags
+            }
+          }
+        }
+      }
+
+      const baseQuerySecondaryTags = {
+        nested: {
+          path: "main_tag",
+          query: {
+            bool: {
+              should: shouldSecondaryTags
+            }
+          }
+        }
+      }
+
+      this.must.push(baseQuery);
+      this.should.push(baseQuerySecondaryTags)
+    }
+
+    return this;
+  }
+
+  private filterByCountries() {
+    const selectedCountries = this.payload.countries;
+
+    if (selectedCountries.length > 0) {
+      const shouldCountries = [];
+
+      //const shouldSecondaryTags = [];
+
+      for (let i = 0; i < selectedCountries.length; i += 1) {
+        // @ts-ignore
+        shouldCountries.push({ match: { "countries.name": selectedCountries[i] } })
+        // @ts-ignore
+       // shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "countries",
+          query: {
+            bool: {
+              should: shouldCountries
+            }
+          }
+        }
+      }
+
+      this.must.push(baseQuery);
+    }
+
+    return this;
+  }
+
+  private filterByRegions() {
+    const selectedRegions = this.payload.regions;
+
+    if (selectedRegions.length > 0) {
+      const shouldRegions = [];
+
+      for (let i = 0; i < selectedRegions.length; i += 1) {
+        // @ts-ignore
+        shouldRegions.push({ match: { "regions.name": selectedRegions[i] } })
+        // @ts-ignore
+        // shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "regions",
+          query: {
+            bool: {
+              should: shouldRegions
+            }
+          }
+        }
+      }
+
+      this.must.push(baseQuery);
     }
 
     return this;

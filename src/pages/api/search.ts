@@ -1,6 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from 'next'
-import EsClient from "../../services/es/Client";
+import OpensearchClient from "../../services/op/Client";
 import QueryBuilder from "@unep/utils/query-builder";
 
 type Data = {
@@ -13,13 +13,16 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
-  const results = await EsClient().search({
-    index: process.env.ELASTIC_SEARCH_INDEX as string,
+
+  console.log(process.env.OPENSEARCH_SEARCH_INDEX)
+
+  const results = await OpensearchClient().search({    
+    index: process.env.OPENSEARCH_SEARCH_INDEX as string,
     body: q.build(),
   });
 
-  const searchResults = await EsClient().search({
-    index: process.env.ELASTIC_SEARCH_INDEX as string,
+  const searchResults = await OpensearchClient().search({
+    index: process.env.OPENSEARCH_SEARCH_INDEX as string,
     body: q.buildForSearch(),
   });
 

@@ -65,10 +65,6 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
   }
 
 
-
-
-
-
   //const mapLanguagePaths = (lang) => {
     //if (available_translations_links === null || available_translations_links === undefined) {
      // return '/';

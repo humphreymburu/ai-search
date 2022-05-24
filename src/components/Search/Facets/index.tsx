@@ -3,6 +3,8 @@ import SearchBox from "./SearchBox";
 import Categories from "@unep/components/Search/Facets/Categories";
 import Topics from "@unep/components/Search/Facets/Topics";
 import Tags from "@unep/components/Search/Facets/Tags";
+import Countries from "@unep/components/Search/Facets/Countries";
+import Regions from "@unep/components/Search/Facets/Regions";
 
 const FacetWrapper: FC = () => {
   return (
@@ -12,6 +14,8 @@ const FacetWrapper: FC = () => {
         <Categories/>
         <Topics/>
         <Tags/>
+        <Countries />
+        <Regions />
       </div>
   )
 }

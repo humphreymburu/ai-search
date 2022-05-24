@@ -7,6 +7,7 @@ import {
   unsetContentTopic
 } from "@unep/store/slices/Search/search-slice";
 
+
 function Topics() {
   const dispatch = useDispatch();
 
@@ -14,8 +15,12 @@ function Topics() {
 
   const { search } = useSelector((state: RootState) => state);
 
+ 
   // Get the topics from the aggregations
   const {topics} =aggregations;
+
+  console.log("aggregations", topics.topics.buckets)
+
 
   return (
       <div className={'mb-4'}>
