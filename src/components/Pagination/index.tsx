@@ -17,6 +17,10 @@ export default function Pagination() {
 
   const offset = searchParameters.pagination.offset;
 
+  console.log(offset);
+
+  console.log(searchParameters.pagination.total);
+
   const totalPages = () => {
     const total = searchParameters.pagination.total;
 

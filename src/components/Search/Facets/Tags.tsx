@@ -46,7 +46,7 @@ function Tags() {
 
   function handleSelect(e) {
     setSelected(e.label)
-    console.log(e.label)
+   // console.log(e.label)
   }
 
   return (

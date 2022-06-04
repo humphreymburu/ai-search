@@ -2,6 +2,8 @@ import {useSelector} from "react-redux";
 import {RootState} from "@unep/store/Store";
 import {Result} from "@unep/utils/types/search-result.type";
 import Pagination from "@unep/components/Pagination";
+import SearchBox from "../Facets/SearchBox";
+
 
 function SearchResults () {
   const {search_results} = useSelector((state: RootState) => state);
@@ -44,6 +46,7 @@ function SearchResults () {
 
   return (
       <div className={'mx-auto w-11/12 md:w-2/3 flex-grow py-6 px-0 md:px-8'}>
+      <SearchBox /> 
         {
           search_results.data.map((node: Result, key) => {
             return (

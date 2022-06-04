@@ -10,6 +10,9 @@ export const searchResultsSlice = createSlice({
           buckets: []
         }
       },
+      title: {
+          buckets: []
+      },
       tags: {
         tags: {
           buckets: []

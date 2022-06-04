@@ -8,6 +8,7 @@ export type SearchSliceState = {
   resourceType: string[];
   countries: string[];
   topics: string[];
+  title: string[];
   regions: string[];
   tags: string[];
   pagination: {
@@ -25,6 +26,7 @@ export const searchSlice = createSlice({
     category: [],
     resourceType: [],
     topics: [],
+    title: [],
     tags: [],
     regions: [],
     countries: [],
@@ -124,8 +126,23 @@ export const searchSlice = createSlice({
       const { regions: currentRegions } = state;
 
       // Find the value in the array and remove
-      state.regions = currentRegions.filter((countries) => {
-        return Regions !== action.payload
+      state.regions = currentRegions.filter((regions) => {
+        return regions !== action.payload
+      });
+    },
+
+    setTitle: (state, action) => {
+      const { title: currentTitles } = state;
+
+      // Add items to array
+      state.title = [...currentTitles, ...[action.payload]];
+    },
+    unsetTitle: (state, action) => {
+      const { title: currentTitles } = state;
+
+      // Find the value in the array and remove
+      state.title = currentTitles.filter((titles) => {
+        return titles !== action.payload
       });
     }
   },
@@ -146,7 +163,9 @@ export const {
   setContentCountry,
   unsetContentCountry,
   setContentRegion,
-  unsetContentRegion
+  unsetContentRegion,
+  setTitle,
+  unsetTitle
 } = searchSlice.actions;
 
 export default searchSlice.reducer;
