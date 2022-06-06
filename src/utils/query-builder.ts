@@ -104,8 +104,9 @@ class QueryBuilder {
            }
         }
      ],
-      aggs: {
-        publication_date: {
+     
+     aggs: {
+         publication_date: {
           terms: {
             field: "publication_date",
             order: {
@@ -221,8 +222,8 @@ class QueryBuilder {
 
   private compileSortedSearch() {
     return {
-      from: this.payload.pagination.offset * 8 || 0,
-      size: 8,
+      from: this.payload.pagination.offset * 25 || 0,
+      size: 25,
       query: {
         bool: {
           filter: this.filter,
@@ -230,15 +231,15 @@ class QueryBuilder {
           should: this.should,
         }
       },
-     //sort: [
-        //{
-          //publication_date: {
-         // order: "desc"
-         // }
-       // }
-     // ],
-    };
-  }
+/**sort: [
+        {
+          publication_date: {
+         order: "desc"
+          }
+        }
+      ],*/ 
+    }; 
+  } 
 
   /**
    * If keywords are provided search in the title and body for relevant content.
@@ -281,23 +282,27 @@ class QueryBuilder {
       
       
       this.must.push({
+        multi_match: {
+          "query": this.payload.keywords,
+          "type": "most_fields",
+          "auto_generate_synonyms_phrase_query": true,
+          "fuzzy_transpositions": true,
+          "fields": [
+            "title",
+            "body",
+            "topics^3",
+            "country^1",
+            "tags^10",
+            "region^2"
+          ],
+        }
+      })  
+
+
+
+      this.should.push({
         "bool": {
           should: [
-            {
-              multi_match: {
-                "query": this.payload.keywords,
-                "type": "most_fields",
-                "fuzziness": "AUTO",
-                "auto_generate_synonyms_phrase_query": true,
-                "fuzzy_transpositions": true,
-                "fields": [
-                  "title^5",
-                  "body",
-                  "tags^10"
-                ],
-                "boost": 10
-              },
-            },
             {
               multi_match: {
                 "query": this.payload.keywords,
@@ -311,73 +316,11 @@ class QueryBuilder {
             },
             {
               match: {
-                "body": {
-                "query": this.payload.keywords,
-                "boost": 5
-                }
-              }    
-            },
-          ]
-        }
-      });
-
-      
-
-      
-
-
-      this.should.push({
-       "bool": {
-          "should": [
-                {
-                  match: {
-                    "title": {
-                    "query": this.payload.keywords,
-                    }
-                  }
-                },
-                {
-                  match: {
-                    "title": {
-                      "query": this.payload.keywords,
-                      "analyzer": "standard"
-                    }
-                  }      
-                }
-            ],
-
-        }
-        
-      });
-
-     
-      
-/** 
-      this.should.push({
-        multi_match: {
-         "query": this.payload.keywords,
-          "type": "cross_fields",
-           "operator": "OR",
-            "fields": [
-            "title^5",
-            "tags^10"
-          ]
-        },
-      });
-
-      this.should.push({
-        "bool": {
-          must: [
-            {
-              match: {
                 "title": {
                   "query": this.payload.keywords,
                 }
-              }
-            }
-          ], 
-
-          should: [
+              },
+            },
             {
               match: {
                 "title": {
@@ -386,15 +329,9 @@ class QueryBuilder {
                 }
               }
             }
-          ]
-
-        },
+          ], 
+        }
       })
-
-      
-*/ 
-
-
     }
 
     return this;

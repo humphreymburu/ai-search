@@ -44,6 +44,7 @@ export const searchSlice = createSlice({
       const pagination = state.pagination;
 
       const obj = {...pagination, ...action.payload}
+      console.log("pag", obj)
       state.pagination = obj;
     },
     setContentCategory: (state, action) => {
