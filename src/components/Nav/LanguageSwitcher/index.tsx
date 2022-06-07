@@ -12,7 +12,10 @@ import { useRouter } from 'next/router';
 import useLangContext  from '../../context/LanguageList.context'
 
 function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
+  
   //const {available_translations, available_translations_links} = pageContext.node;
+
+  //console.log("available translation",available_translations, available_translations_links)
   
   const router = useRouter();
   const { locale } = router;

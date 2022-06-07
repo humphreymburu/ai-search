@@ -9,7 +9,12 @@ import {
   unsetContentTag
 } from "@unep/store/slices/Search/search-slice";
 
+import { useTranslation } from 'next-i18next';
+
+
 function Tags() {
+
+  const { t } = useTranslation();
 
   const dispatch = useDispatch();
 
@@ -51,18 +56,13 @@ function Tags() {
 
   return (
     <div className={'mb-4'}>
-        <div className={'font-semibold uppercase text-sm'}>Tags</div>
+        <div className={'font-semibold uppercase text-sm'}>{t('Tags')}</div>
         <div className={'pt-2'}>
-      
-
-
-         
-
-      
                   <SelectBox 
                       dark={false}
                       options={mapOptions()}
-                      defaultValue={{ label: 'Tags', value: 'Tags' }}
+                      
+                      defaultValue={{ label: t('Tags'), value: t('Tags') }}
                       checked={search.tags.includes(selected)}
                       onChange={(e) => {
 

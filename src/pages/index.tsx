@@ -11,22 +11,46 @@ import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
 import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/search-results.slice";
 import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
+import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 
 
-export const getStaticProps = async ({ locale }) => ({
+export const getStaticProps = async({locale}) => ({
   props: {
     ...await serverSideTranslations(locale, ['common']),
+    locale
   }
 })
 
 
-export default function Home() {
-  const router = useRouter();
+export default function Home(props) {
+
+ 
+  const router= useRouter();
+
   const { t } = useTranslation('common');
 
+  console.log("get router", router)
+
   const dispatch = useDispatch();
+
+
+
+  useEffect(() => {
+
+    const setLang = () => {
+      const { locale } = props
+        if (locale) {
+          dispatch(setLangcode(locale));
+        }
+    };
+
+    setLang()
+
+   },[dispatch])
+
+
 
   const {search:searchParameters} = useSelector((state: RootState) => state);
 
@@ -56,7 +80,7 @@ export default function Home() {
     fetchSearchResults();
 
 
-  },[searchParameters, dispatch] )
+  },[searchParameters] )
 
 
 

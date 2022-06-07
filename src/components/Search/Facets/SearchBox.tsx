@@ -8,12 +8,17 @@ import SearchInput from "@unep/components/Form/SearchInput";
 
 import {setKeyword, setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 
+import { useTranslation } from 'next-i18next';
+
+
 import {
   setTitle,
   unsetTitle
 } from "@unep/store/slices/Search/search-slice";
 
 const SearchBox: FC = () => {
+
+  const { t } = useTranslation();
 
   const { aggregations } = useSelector((state: RootState) => state.search_results);
 
@@ -84,13 +89,7 @@ const SearchBox: FC = () => {
   const [input, setInput] = useState("");
 
 
-  
 
-
-
-
-
-  
 
   const onChanged = (value) => {
     const input = value;
@@ -144,7 +143,7 @@ console.log("unlinked", unLinked)
       </ul>
     ) : (
       <div className="no-suggestions">
-        <em>No suggestions</em>
+        <em>{t('No suggestions')}</em>
       </div>
     );
   };
@@ -155,7 +154,7 @@ console.log("unlinked", unLinked)
       
        <SearchInput
         type={'search'}
-        placeholder={'Search ...'}
+        placeholder={t('Search ...')}
         className={'form-input h-10 w-full'}
         dark={false}
         value={query}

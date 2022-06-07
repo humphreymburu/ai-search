@@ -8,8 +8,12 @@ import {
   setContentCountry,
   unsetContentCountry
 } from "@unep/store/slices/Search/search-slice";
+import { useTranslation } from 'next-i18next';
+
+
 
 function Countries() {
+  const { t } = useTranslation();
 
   const dispatch = useDispatch();
 
@@ -53,16 +57,16 @@ function Countries() {
 
   return (
     <div className={'mb-4'}>
-        <div className={'font-semibold uppercase text-sm'}>Country</div>
+      <div className={'font-semibold uppercase text-sm'}>{t('Country')} </div>
         <div className={'pt-2'}>
                   <SelectBox 
                       dark={false}
                       options={mapOptions()}
-                      defaultValue={{ label: 'Country', value: 'Country' }}
+                      defaultValue={{ label: t('Country'), value: t('Country') }}
                       checked={search.countries.includes(selected)}
                       onChange={(e) => {
 
-console.log("e", e)
+
 
 handleSelect(e.value)
 

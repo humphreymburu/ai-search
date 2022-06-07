@@ -40,11 +40,13 @@ export const searchSlice = createSlice({
     setKeyword: (state, action) => {
       state.keywords = action.payload;
     },
+    setLangcode: (state, action) => {
+      state.langcode = action.payload;
+      console.log("langgcode",state.langcode)
+    },
     setPaginationPayload: (state, action) => {
       const pagination = state.pagination;
-
       const obj = {...pagination, ...action.payload}
-      console.log("pag", obj)
       state.pagination = obj;
     },
     setContentCategory: (state, action) => {
@@ -152,6 +154,7 @@ export const searchSlice = createSlice({
 
 export const {
   setKeyword,
+  setLangcode,
   setPaginationPayload,
   setContentCategory,
   unsetContentCategory,

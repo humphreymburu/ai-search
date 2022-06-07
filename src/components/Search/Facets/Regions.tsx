@@ -3,6 +3,7 @@ import { RootState } from "@unep/store/Store";
 import { AggregationBucket } from "@unep/utils/types/search-result.type";
 import SelectBox from "@unep/components/Form/SelectBox";
 import React, { useState } from "react"
+import { useTranslation } from 'next-i18next';
 
 import {
     setContentRegion,
@@ -10,6 +11,8 @@ import {
 } from "@unep/store/slices/Search/search-slice";
 
 function Regions() {
+
+    const { t } = useTranslation();
 
     const dispatch = useDispatch();
 
@@ -51,12 +54,12 @@ function Regions() {
 
     return (
         <div className={'mb-4'}>
-            <div className={'font-semibold uppercase text-sm'}>Region</div>
+            <div className={'font-semibold uppercase text-sm'}>{t('Region')}</div>
             <div className={'pt-2'}>
                 <SelectBox
                     dark={false}
                     options={mapOptions()}
-                    defaultValue={{ label: 'Region', value: 'Region' }}
+                    defaultValue={{ label: t('Region'), value: t('Region') }}
                     checked={search.regions.includes(selected)}
                     onChange={(e) => {
 
