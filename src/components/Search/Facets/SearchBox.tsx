@@ -133,7 +133,7 @@ console.log("unlinked", unLinked)
           let className;
           // Flag the active suggestion with a class
           if (index === activeSuggestionIndex) {
-            className = "active:bg-neutral-100";
+            className = "text-unep-blue hover:bg-gray-100  dark:bg-hover:bg-gray-600 dark:hover:text-white";
           }
           return (
             <li className={className} key={suggestion.value} onClick={onClick}>
@@ -143,8 +143,8 @@ console.log("unlinked", unLinked)
         })}
       </ul>
     ) : (
-      <div className="no-suggestions">
-        <em>No suggestions</em>
+        <div className="relative">
+          <em className="text-unep-blue">No suggestions</em>
       </div>
     );
   };

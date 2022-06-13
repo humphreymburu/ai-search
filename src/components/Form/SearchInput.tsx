@@ -46,8 +46,6 @@ function SearchInput({
                         placeholder={placeholder}
                         value={value}
                         type={type}
-                        
-
                     />
                 </div>
 

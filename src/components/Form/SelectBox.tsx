@@ -40,8 +40,7 @@ function SelectBox({
                 options={options.sort((a, b) => a.label.localeCompare(b.label))}
                 onChange={onChange}
                 defaultValue={defaultValue}
-                checked={checked}
-      
+                checked={checked}    
             />
           </div>
 
