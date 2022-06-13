@@ -291,9 +291,10 @@ class QueryBuilder {
                 "auto_generate_synonyms_phrase_query": true,
                 "fuzzy_transpositions": true,
                 "fields": [
-                  "title^5",
-                  "body",
-                  "tags^10"
+                  "title",
+                  "body^15",
+                  "tags^10",
+                  "topics^5"
                 ],
                 "boost": 10
               },
@@ -304,8 +305,10 @@ class QueryBuilder {
                 "type": "cross_fields",
                 "operator": "OR",
                 "fields": [
-                  "title^5",
-                  "tags^10"
+                  "body^15",
+                  "tags^10",
+                  "topics^5",
+                  "title"
                 ]
               },
             },
