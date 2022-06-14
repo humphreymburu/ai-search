@@ -306,7 +306,6 @@ class QueryBuilder {
             {
               multi_match: {
                 "query": this.payload.keywords,
-<<<<<<< HEAD
                 "type": "most_fields",
                 "fuzziness": "AUTO",
                 "auto_generate_synonyms_phrase_query": true,
@@ -323,8 +322,6 @@ class QueryBuilder {
             {
               multi_match: {
                 "query": this.payload.keywords,
-=======
->>>>>>> pagination
                 "type": "cross_fields",
                 "operator": "OR",
                 "fields": [
