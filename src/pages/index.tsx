@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 
 import FacetWrapper from "../components/Search/Facets";
 import {RootState} from '@unep/store/Store';
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {paramUpdater} from "../utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
@@ -36,6 +36,7 @@ export default function Home() {
   // });
   const fetcher = async() => axios.post('/api/search',searchParameters)
 
+
   useEffect(() => {
     async function fetchSearchResults () {
       const{data} = await fetcher();
@@ -45,13 +46,38 @@ export default function Home() {
         dispatch(setAggregationData(data.aggResults.aggregations));
 
         // Update pagination totals
-        // dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+         //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+        //setTotal(data.searchResults.hits.total.value)
+
       }
-      console.log(data)
     }
 
+
     fetchSearchResults();
-  },[searchParameters])
+
+
+  },[searchParameters, dispatch] )
+
+
+
+  useEffect(() => {
+    async function fetchSearchResults() {
+      const { data } = await fetcher();
+      if (data !== undefined) {
+
+        // Update pagination totals
+        dispatch(setPaginationPayload({ total: data.searchResults.hits.total.value }))
+        //setTotal(data.searchResults.hits.total.value)
+
+      }
+    }
+
+
+    fetchSearchResults();
+
+
+  }, [dispatch])
+
 
   useEffect(() => {
     const params = paramUpdater(searchParameters);
