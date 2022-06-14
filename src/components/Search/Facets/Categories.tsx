@@ -10,8 +10,12 @@ import {RootState} from "@unep/store/Store";
 import {availableCategories} from "@unep/utils/facets";
 import {useEffect} from "react";
 import {AggregationBucket} from "@unep/utils/types/search-result.type";
+import { useTranslation } from 'next-i18next';
 
 function Categories() {
+
+  const { t } = useTranslation();
+
   const dispatch = useDispatch();
 
   const { search, search_results } = useSelector((state: RootState) => state);
@@ -47,7 +51,7 @@ function Categories() {
   return (
       <div className={'mb-4'}>
         <div className={'font-semibold uppercase text-sm'}>
-          Filter by category
+        {t('Filter by category')} 
         </div>
         <div className={'pt-2'}>
           {
@@ -55,7 +59,7 @@ function Categories() {
             return (
                 <CheckBox
                     key={key}
-                    label={option.name}
+                    label={t(option.name)}
                     onChange={(e) => {
                       if(e.target.checked) {
                         dispatch(setContentCategory(option.name))

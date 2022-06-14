@@ -10,7 +10,6 @@ interface contextState {
   pageContext: object;
 }
 
-
 export default function Header() {
   return (
     <>
@@ -29,6 +28,8 @@ export default function Header() {
     </>
   )
 }
+
+
 
 Header.propTypes = {
   pageContext: PropTypes.object,

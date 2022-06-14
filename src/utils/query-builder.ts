@@ -365,7 +365,7 @@ class QueryBuilder {
    */
   private setLangcode() {
     this.must.push({ match: { status: true } });
-    this.must.push({ match: { langcode: 'en' } });
+    this.must.push({ match: { langcode: this.payload.langcode } });
 
     return this;
   }

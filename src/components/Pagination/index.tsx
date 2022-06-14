@@ -4,6 +4,7 @@ import {RootState} from "@unep/store/Store";
 import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 import axios from "axios";
 import { useState } from "react";
+import { useTranslation } from 'next-i18next';
 
 
 /**
@@ -15,13 +16,11 @@ import { useState } from "react";
  */
 export default function Pagination() {
 
+  const { t } = useTranslation();
+
   const { data, aggregations} = useSelector((state: RootState) => state.search_results);
 
   const { search } = useSelector((state: RootState) => state);
-
-
- 
-
 
 console.log("data", data)
   // Get the topics from the aggregations
@@ -90,7 +89,7 @@ console.log("data", data)
               dispatch(setPaginationPayload({offset: (newOffset > 0) ? newOffset : 0}))
             }}
         >
-          Previous
+          {t('Previous')}
         </div>
 
         <div className={'hidden md:block md:w-8/12 flex-grow flex items-center justify-center px-4'}>
@@ -113,7 +112,7 @@ console.log("data", data)
               dispatch(setPaginationPayload({offset: offSetValue}))
             }}
         >
-          Next
+          {t('Next')}
         </div>
       </div>
   )

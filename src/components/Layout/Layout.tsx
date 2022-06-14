@@ -3,9 +3,13 @@ import Footer from "../Footer/Footer"
 import Header from "../Header/Header"
 //import LanguageContext from "../context/language.context";
 import { withTranslation } from "react-i18next";
-import React, { useContext, useEffect, createContext} from "react";
-//import  i18n  from "../../../next-i18next.config";
+import React, { useContext, useEffect,createContext} from "react";
+import { Provider, useDispatch } from 'react-redux';
+import axios from "axios";
 
+import { RootState } from '@unep/store/Store';
+
+//import  i18n  from "../../../next-i18next.config";
 
 function Layout({ children }) {
     return (
@@ -23,6 +27,7 @@ function Layout({ children }) {
         </>
     )
 }
+
 
 
 Layout.propTypes = {
