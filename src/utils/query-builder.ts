@@ -330,7 +330,8 @@ class QueryBuilder {
                   "body^15",
                   "tags^10",
                   "topics^5",
-                  "title"
+                  "title",
+                  "country^1",
                 ]
               },
             },
