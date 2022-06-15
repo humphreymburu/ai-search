@@ -289,8 +289,8 @@ class QueryBuilder {
           "fuzzy_transpositions": true,
           "fields": [
             "title",
-            "body",
-            "topics^3",
+            "body^15",
+            "topics^5",
             "country^1",
             "tags^10",
             "region^2"
@@ -314,7 +314,9 @@ class QueryBuilder {
                   "title",
                   "body^15",
                   "tags^10",
-                  "topics^5"
+                  "topics^5",
+                  "region^2",
+                  "country^1",
                 ],
                 "boost": 10
               },
