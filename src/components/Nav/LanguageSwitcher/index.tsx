@@ -41,26 +41,26 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
       case 'en':
         languageName = 'English';
         break;
-      case 'es':
-        languageName = 'Spanish';
-        break;
       case 'ar':
-        languageName = 'Arabic';
+        languageName = 'Arabic'
         break;
-      case 'sw':
-        languageName = 'Swahili';
-        break;
-      case 'ru':
-        languageName = 'Russian';
-        break;
-      case 'zh_hans':
-        languageName = 'Chinese';
-        break;
-      case 'pt_br':
-        languageName = 'Portuguese';
+      case 'es':
+        languageName = 'Español';
         break;
       case 'fr':
-        languageName = 'French';
+        languageName = 'Français';
+        break;
+      case 'sw':
+        languageName = 'Kiswahili';
+        break;
+      case 'pt-br':
+        languageName = 'Portuguese';
+        break;
+      case 'ru':
+        languageName = 'Русский';
+        break;
+      case 'zh-hans':
+        languageName = 'Chinese';
         break;
     }
 

@@ -13,7 +13,8 @@ import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/se
 import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
 
 
 export const getStaticProps = async({locale}) => ({
@@ -52,6 +53,8 @@ export default function Home(props) {
 
 
 
+  const [records, setRecords] = useState(0);
+
   const {search:searchParameters} = useSelector((state: RootState) => state);
 
   // const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {
@@ -73,7 +76,6 @@ export default function Home(props) {
         // Update pagination totals
          //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
         //setTotal(data.searchResults.hits.total.value)
-
       }
     }
 
@@ -82,7 +84,6 @@ export default function Home(props) {
 
 
   },[searchParameters] )
-
 
 
   useEffect(() => {
@@ -112,9 +113,11 @@ export default function Home(props) {
 
   return (
       <>
-        <div className={'py-13 bg-blue-250 text-white flex justify-start items-center text-5xl font-bold mx-auto'}
-        >
+        <div className={'py-13 bg-blue-250 text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
         <div className={'container max-w-7xl mx-auto leading-19'}>{t("Resources")}</div>
+        </div>
+        <div className="container max-w-7xl flex flex-col md:flex-row mx-auto bg-white font-sans pt-6 mt-8">
+        <div className="flex relative"><PaginationNumber/></div>
         </div>
         <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
           <SearchResults/>

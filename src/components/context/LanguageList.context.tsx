@@ -12,7 +12,7 @@ interface languages {
 
 
 const visibleLanguages: languages = {
-    langs: ['en', 'es', 'fr', 'ar', 'sw', 'pt_br', 'ru', 'zh_hans'
+    langs: ['en', 'es', 'fr', 'ar', 'sw', 'pt-br', 'ru', 'zh-hans'
     ]
 }
 

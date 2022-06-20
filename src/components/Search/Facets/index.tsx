@@ -5,6 +5,8 @@ import Topics from "@unep/components/Search/Facets/Topics";
 import Tags from "@unep/components/Search/Facets/Tags";
 import Countries from "@unep/components/Search/Facets/Countries";
 import Regions from "@unep/components/Search/Facets/Regions";
+import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
+
 
 const FacetWrapper: FC = () => {
   return (
