@@ -58,7 +58,8 @@ export default function Home(props) {
   //   revalidateOnFocus: false,
   //   revalidateOnMount: false,
   // });
-  const fetcher = async() => axios.post('/api/search',searchParameters)
+
+  const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch',searchParameters)
 
 
   useEffect(() => {

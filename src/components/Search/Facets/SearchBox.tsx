@@ -143,7 +143,7 @@ console.log("unlinked", unLinked)
       </ul>
     ) : (
         <div className="relative">
-          <em className="text-unep-blue">No suggestions</em>
+          <em className="text-unep-blue"></em>
       </div>
     );
   };

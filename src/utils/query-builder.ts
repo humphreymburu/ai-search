@@ -98,13 +98,19 @@ class QueryBuilder {
         },
       },
       sort: [
+
         {
           publication_date: {
             order: "desc"
            }
-        }
-     ],
-     
+        },
+        {
+          _score: {
+            order: "desc"
+          }
+        },
+        
+     ],     
      aggs: {
          publication_date: {
           terms: {
@@ -231,13 +237,19 @@ class QueryBuilder {
           should: this.should,
         }
       },
-/**sort: [
+      sort: [
+        {
+          _score: {
+            order: "desc"
+          }
+        },
         {
           publication_date: {
-         order: "desc"
+            order: "desc"
           }
-        }
-      ],*/ 
+        },
+        
+      ],
     }; 
   } 
 
@@ -295,8 +307,9 @@ class QueryBuilder {
             "tags^10",
             "region^2"
           ],
-        }
-      })  
+        },
+      }
+    )  
 
 
 
@@ -308,6 +321,7 @@ class QueryBuilder {
                 "query": this.payload.keywords,
                 "type": "most_fields",
                 "fuzziness": "AUTO",
+                "analyzer": "standard",
                 "auto_generate_synonyms_phrase_query": true,
                 "fuzzy_transpositions": true,
                 "fields": [
@@ -318,13 +332,15 @@ class QueryBuilder {
                   "region^2",
                   "country^1",
                 ],
-                "boost": 10
+                //"boost": 10
               },
             },
+            
             {
               multi_match: {
                 "query": this.payload.keywords,
                 "type": "cross_fields",
+                "analyzer": "standard",
                 "operator": "OR",
                 "fields": [
                   "body^15",
@@ -335,21 +351,39 @@ class QueryBuilder {
                 ]
               },
             },
+
             {
-              match: {
-                "title": {
-                  "query": this.payload.keywords,
-                }
-              },
-            },
-            {
-              match: {
-                "title": {
-                  "query": this.payload.keywords,
-                  "analyzer": "standard"
-                }
+              "bool": {
+                must: [{
+                  match: {
+                    "title": {
+                      "query": this.payload.keywords,
+                      "operator": "and",
+                      "analyzer": "standard",
+                    }
+                  },
+                }, {
+                    match_phrase: {
+                      "title": {
+                        "query": this.payload.keywords,
+                        "analyzer": "standard",
+                      }
+                    },
+                  },
+                  {
+                    match: {
+                      "title": {
+                        "query": this.payload.keywords,
+                        "minimum_should_match": 3,
+                        "analyzer": "standard",
+                      }
+                    },
+                  }]
               }
             }
+            
+              
+            
           ], 
         }
       })

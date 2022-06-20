@@ -22,6 +22,7 @@ export const searchSlice = createSlice({
   name: 'search',
   initialState: {
     keywords: '',
+    message: '',
     langcode: "en",
     category: [],
     resourceType: [],
@@ -42,7 +43,6 @@ export const searchSlice = createSlice({
     },
     setLangcode: (state, action) => {
       state.langcode = action.payload;
-      console.log("langgcode",state.langcode)
     },
     setPaginationPayload: (state, action) => {
       const pagination = state.pagination;
