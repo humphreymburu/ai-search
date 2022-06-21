@@ -18,6 +18,8 @@ class QueryBuilder {
 
   private aggs: {};
 
+  private filter: any[];
+
   constructor(queryParameters: QueryParameterType) {
     this.payload = queryParameters;
 
@@ -30,6 +32,7 @@ class QueryBuilder {
         }
       }
     ];
+    this.filter= [];
 
     this.must_not = [];
 
@@ -49,6 +52,9 @@ class QueryBuilder {
         .setContentCategory()
         .filterByResourceType()
         .filterByTopics()
+        .filterByTags()
+        .filterByCountries()
+        .filterByRegions()
         .compile();
   }
 
@@ -62,6 +68,9 @@ class QueryBuilder {
         .setContentCategory()
         .filterByResourceType()
         .filterByTopics()
+        .filterByTags()
+        .filterByCountries()
+        .filterByRegions()
         .compileSortedSearch();
   }
 
@@ -73,6 +82,7 @@ class QueryBuilder {
   private resetBuild() {
     this.must = [];
     this.should = [];
+    this.filter = [];
 
     return this;
   }
@@ -87,56 +97,107 @@ class QueryBuilder {
           must_not: this.must_not,
         },
       },
-      // sort: [
-      //   {
-      //     "publication_date": {
-      //       "order": "desc"
-      //     }
-      //   }
-      // ],
-      aggs: {
-        publication_date: {
+      sort: [
+
+        {
+          publication_date: {
+            order: "desc"
+           }
+        },
+        {
+          _score: {
+            order: "desc"
+          }
+        },
+        
+     ],     
+     aggs: {
+         publication_date: {
           terms: {
             field: "publication_date",
             order: {
-              _term: "desc"
+              "_term": "desc"
             }
           }
         },
         topics: {
-          "nested": {
-            "path": "topics"
+          nested: {
+            path: "topics"
           },
           aggs: {
             topics: {
-              "terms": {
-                "field": "topics.name.keyword",
+              terms: {
+                field: "topics.name",
                  size: 50,
               },
             },
           },
         },
+        countries: {
+          nested: {
+            path: "countries"
+          },
+          aggs: {
+            countries: {
+              terms: {
+                field: "countries.name",
+                size: 50,
+              },
+            },
+          },
+        },
         languages: {
-          "terms": {
-            "field": "langcode.keyword",
+          terms: {
+            field: "langcode.keyword",
           },
         },
         type: {
-          "terms": {
-            "field": "type.keyword",
+          terms: {
+            field: "type.keyword",
           },
         },
         regions: {
-          "terms": {"field": "regions.name.keyword"},
+          nested: {
+            path: "regions"
+          },
+          aggs: {
+            regions: {
+              terms: {
+                field: "regions.name",
+                size: 70,
+              },
+            },
+          },
         },
         tags: {
           nested: {
-            "path": "tags"
+            path: "tags"
           },
           aggs: {
             tags: {
               terms: {
-                field: "tags.name.keyword",
+                field: "tags.name",
+                size: 70,
+              },
+            },
+          },
+        },
+       // aggs:{
+         // title: {
+           // terms: {
+            //  field: "title.keyword",
+            //  size: 10
+           // }
+         // }
+       // },
+        main_tag: {
+          nested: {
+            path: "main_tag"
+          },
+          aggs: {
+            main_tag: {
+              terms: {
+                field: "main_tag.name",
                 size: 70,
               },
             },
@@ -145,6 +206,12 @@ class QueryBuilder {
         story_type: {
           terms: {
             field: "story_type.name.keyword",
+            size: 20,
+          },
+        },
+        title: {
+          terms: {
+            field: "title.keyword",
             size: 20,
           },
         },
@@ -165,19 +232,26 @@ class QueryBuilder {
       size: 25,
       query: {
         bool: {
+          filter: this.filter,
           must: this.must,
           should: this.should,
         }
       },
       sort: [
         {
-          "publication_date": {
-            "order": "desc"
+          _score: {
+            order: "desc"
           }
-        }
+        },
+        {
+          publication_date: {
+            order: "desc"
+          }
+        },
+        
       ],
-    };
-  }
+    }; 
+  } 
 
   /**
    * If keywords are provided search in the title and body for relevant content.
@@ -212,19 +286,107 @@ class QueryBuilder {
       //     }
       //   });
       // }
+      //this.filter.push({
+       // match: {
+       //   "tags": this.payload.keywords
+        //}
+      ///}),
+      
+      
       this.must.push({
-        multi_match:{
+        multi_match: {
           "query": this.payload.keywords,
           "type": "most_fields",
-          "fuzziness": "AUTO",
+          "auto_generate_synonyms_phrase_query": true,
+          "fuzzy_transpositions": true,
           "fields": [
             "title",
-            "title.original",
-            "title.shingle",
-            "title.phonetic",
+            "body^15",
+            "topics^5",
+            "country^1",
+            "tags^10",
+            "region^2"
           ],
+        },
+      }
+    )  
+
+
+
+      this.should.push({
+        "bool": {
+          should: [
+            {
+              multi_match: {
+                "query": this.payload.keywords,
+                "type": "most_fields",
+                "fuzziness": "AUTO",
+                "analyzer": "standard",
+                "auto_generate_synonyms_phrase_query": true,
+                "fuzzy_transpositions": true,
+                "fields": [
+                  "title",
+                  "body^15",
+                  "tags^10",
+                  "topics^5",
+                  "region^2",
+                  "country^1",
+                ],
+                //"boost": 10
+              },
+            },
+            
+            {
+              multi_match: {
+                "query": this.payload.keywords,
+                "type": "cross_fields",
+                "analyzer": "standard",
+                "operator": "OR",
+                "fields": [
+                  "body^15",
+                  "tags^10",
+                  "topics^5",
+                  "title",
+                  "country^1",
+                ]
+              },
+            },
+
+            {
+              "bool": {
+                must: [{
+                  match: {
+                    "title": {
+                      "query": this.payload.keywords,
+                      "operator": "and",
+                      "analyzer": "standard",
+                    }
+                  },
+                }, {
+                    match_phrase: {
+                      "title": {
+                        "query": this.payload.keywords,
+                        "analyzer": "standard",
+                      }
+                    },
+                  },
+                  {
+                    match: {
+                      "title": {
+                        "query": this.payload.keywords,
+                        "minimum_should_match": 3,
+                        "analyzer": "standard",
+                      }
+                    },
+                  }]
+              }
+            }
+            
+              
+            
+          ], 
         }
-      });
+      })
     }
 
     return this;
@@ -237,7 +399,7 @@ class QueryBuilder {
    */
   private setLangcode() {
     this.must.push({ match: { status: true } });
-    this.must.push({ match: { langcode: 'en' } });
+    this.must.push({ match: { langcode: this.payload.langcode } });
 
     return this;
   }
@@ -360,6 +522,112 @@ class QueryBuilder {
 
       this.must.push(baseQuery);
       this.should.push(baseQuerySecondaryTopics)
+    }
+
+    return this;
+  }
+
+  private filterByTags() {
+    const selectedTags = this.payload.tags;
+
+    if (selectedTags.length > 0) {
+      const shouldTags = [];
+
+      const shouldSecondaryTags = [];
+
+      for (let i = 0; i < selectedTags.length; i += 1) {
+        // @ts-ignore
+        shouldTags.push({ match: { "tags.name": selectedTags[i] } })
+        // @ts-ignore
+        shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "tags",
+          query: {
+            bool: {
+              should: shouldTags
+            }
+          }
+        }
+      }
+
+      const baseQuerySecondaryTags = {
+        nested: {
+          path: "main_tag",
+          query: {
+            bool: {
+              should: shouldSecondaryTags
+            }
+          }
+        }
+      }
+
+      this.must.push(baseQuery);
+      this.should.push(baseQuerySecondaryTags)
+    }
+
+    return this;
+  }
+
+  private filterByCountries() {
+    const selectedCountries = this.payload.countries;
+
+    if (selectedCountries.length > 0) {
+      const shouldCountries = [];
+
+      //const shouldSecondaryTags = [];
+
+      for (let i = 0; i < selectedCountries.length; i += 1) {
+        // @ts-ignore
+        shouldCountries.push({ match: { "countries.name": selectedCountries[i] } })
+        // @ts-ignore
+       // shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "countries",
+          query: {
+            bool: {
+              should: shouldCountries
+            }
+          }
+        }
+      }
+
+      this.must.push(baseQuery);
+    }
+
+    return this;
+  }
+
+  private filterByRegions() {
+    const selectedRegions = this.payload.regions;
+
+    if (selectedRegions.length > 0) {
+      const shouldRegions = [];
+
+      for (let i = 0; i < selectedRegions.length; i += 1) {
+        // @ts-ignore
+        shouldRegions.push({ match: { "regions.name": selectedRegions[i] } })
+        // @ts-ignore
+        // shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "regions",
+          query: {
+            bool: {
+              should: shouldRegions
+            }
+          }
+        }
+      }
+
+      this.must.push(baseQuery);
     }
 
     return this;

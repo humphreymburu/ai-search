@@ -10,8 +10,21 @@ export const searchResultsSlice = createSlice({
           buckets: []
         }
       },
+      title: {
+          buckets: []
+      },
       tags: {
         tags: {
+          buckets: []
+        }
+      },
+      countries: {
+        countries: {
+          buckets: []
+        }
+      },
+      regions: {
+        regions: {
           buckets: []
         }
       },

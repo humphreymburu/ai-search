@@ -1,11 +1,16 @@
 import {createSlice} from '@reduxjs/toolkit';
+import Regions from '@unep/components/Search/Facets/Regions';
 
 export type SearchSliceState = {
   keywords: string;
   langcode: string;
   category: string[];
   resourceType: string[];
+  countries: string[];
   topics: string[];
+  title: string[];
+  regions: string[];
+  tags: string[];
   pagination: {
     offset: number;
     limit: number;
@@ -17,10 +22,15 @@ export const searchSlice = createSlice({
   name: 'search',
   initialState: {
     keywords: '',
+    message: '',
     langcode: "en",
     category: [],
     resourceType: [],
     topics: [],
+    title: [],
+    tags: [],
+    regions: [],
+    countries: [],
     pagination: {
       offset: 0,
       limit: 25,
@@ -31,9 +41,11 @@ export const searchSlice = createSlice({
     setKeyword: (state, action) => {
       state.keywords = action.payload;
     },
+    setLangcode: (state, action) => {
+      state.langcode = action.payload;
+    },
     setPaginationPayload: (state, action) => {
       const pagination = state.pagination;
-
       const obj = {...pagination, ...action.payload}
       state.pagination = obj;
     },
@@ -78,12 +90,71 @@ export const searchSlice = createSlice({
       state.topics = currentTopics.filter((topic) => {
         return topic !== action.payload
       });
+    },
+    setContentTag: (state, action) => {
+      const { tags: currentTags } = state;
+
+      // Add items to array
+      state.tags = [...currentTags, ...[action.payload]];
+    },
+    unsetContentTag: (state, action) => {
+      const { tags: currentTags } = state;
+
+      // Find the value in the array and remove
+      state.tags = currentTags.filter((tags) => {
+        return tags !== action.payload
+      });
+    },
+    setContentCountry: (state, action) => {
+      const { countries: currentCountries } = state;
+
+      // Add items to array
+      state.countries = [...currentCountries, ...[action.payload]];
+    },
+    unsetContentCountry: (state, action) => {
+      const { countries: currentCountries } = state;
+
+      // Find the value in the array and remove
+      state.countries = currentCountries.filter((countries) => {
+        return countries !== action.payload
+      });
+    },
+    setContentRegion: (state, action) => {
+      const { regions: currentRegions } = state;
+
+      // Add items to array
+      state.regions = [...currentRegions, ...[action.payload]];
+    },
+    unsetContentRegion: (state, action) => {
+      const { regions: currentRegions } = state;
+
+      // Find the value in the array and remove
+      state.regions = currentRegions.filter((regions) => {
+        return regions !== action.payload
+      });
+    },
+
+    setTitle: (state, action) => {
+      const { title: currentTitles } = state;
+
+      // Add items to array
+      state.title = [...currentTitles, ...[action.payload]];
+    },
+    unsetTitle: (state, action) => {
+      const { title: currentTitles } = state;
+
+      // Find the value in the array and remove
+      state.title = currentTitles.filter((titles) => {
+        return titles !== action.payload
+      });
     }
   },
+  
 });
 
 export const {
   setKeyword,
+  setLangcode,
   setPaginationPayload,
   setContentCategory,
   unsetContentCategory,
@@ -91,6 +162,14 @@ export const {
   unsetResourceType,
   setContentTopic,
   unsetContentTopic,
+  setContentTag,
+  unsetContentTag,
+  setContentCountry,
+  unsetContentCountry,
+  setContentRegion,
+  unsetContentRegion,
+  setTitle,
+  unsetTitle
 } = searchSlice.actions;
 
 export default searchSlice.reducer;
