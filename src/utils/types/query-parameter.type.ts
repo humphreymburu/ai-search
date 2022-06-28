@@ -6,6 +6,8 @@ export type QueryParameterType = {
   resourceType: string[]
   topics: string []
   title: string []
+  type: string
+  resources: string[]
   countries: string []
   regions: string []
   tags: string[]

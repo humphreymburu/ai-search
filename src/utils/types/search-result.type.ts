@@ -16,8 +16,10 @@ type Node = {
   resource_type?: ResourceType;
   story_type?: ResourceType;
   type: string;
+  pageSize: number;
   billboard_image?: Image;
   path: string;
+  resource_cover_image?: string
 }
 
 export type Result = {

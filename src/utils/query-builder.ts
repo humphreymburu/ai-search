@@ -55,6 +55,7 @@ class QueryBuilder {
         .filterByTags()
         .filterByCountries()
         .filterByRegions()
+        .setResources()
         .compile();
   }
 
@@ -71,6 +72,7 @@ class QueryBuilder {
         .filterByTags()
         .filterByCountries()
         .filterByRegions()
+        .setResources()
         .compileSortedSearch();
   }
 
@@ -98,28 +100,29 @@ class QueryBuilder {
         },
       },
       sort: [
-
-        {
-          publication_date: {
-            order: "desc"
-           }
-        },
         {
           _score: {
             order: "desc"
           }
         },
-        
+  
+       {
+          publication_date: {
+            order: "desc"
+           }
+        },
+         
+         
      ],     
      aggs: {
-         publication_date: {
+       publication_date: {
           terms: {
             field: "publication_date",
             order: {
               "_term": "desc"
             }
           }
-        },
+        }, 
         topics: {
           nested: {
             path: "topics"
@@ -149,11 +152,6 @@ class QueryBuilder {
         languages: {
           terms: {
             field: "langcode.keyword",
-          },
-        },
-        type: {
-          terms: {
-            field: "type.keyword",
           },
         },
         regions: {
@@ -221,9 +219,21 @@ class QueryBuilder {
             size: 20,
           },
         },
-      }
+        type: {
+         terms: {
+           field: "type.keyword",
+           size: 20,
+         },
+       },
+      
+      },
+
+
+    
+     
     };
   }
+  
 
 
   private compileSortedSearch() {
@@ -238,6 +248,8 @@ class QueryBuilder {
         }
       },
       sort: [
+     
+
         {
           _score: {
             order: "desc"
@@ -247,8 +259,7 @@ class QueryBuilder {
           publication_date: {
             order: "desc"
           }
-        },
-        
+        }
       ],
     }; 
   } 
@@ -300,11 +311,11 @@ class QueryBuilder {
           "auto_generate_synonyms_phrase_query": true,
           "fuzzy_transpositions": true,
           "fields": [
-            "title",
-            "body^15",
-            "topics^5",
+            "title^100",
+            "body^10",
+            "topics^3",
             "country^1",
-            "tags^10",
+            "tags^5",
             "region^2"
           ],
         },
@@ -325,17 +336,16 @@ class QueryBuilder {
                 "auto_generate_synonyms_phrase_query": true,
                 "fuzzy_transpositions": true,
                 "fields": [
-                  "title",
-                  "body^15",
-                  "tags^10",
-                  "topics^5",
-                  "region^2",
+                  "title^100",
+                  "body^10",
+                  "topics^3",
                   "country^1",
+                  "tags^5",
+                  "region^2"
                 ],
                 //"boost": 10
               },
             },
-            
             {
               multi_match: {
                 "query": this.payload.keywords,
@@ -343,15 +353,15 @@ class QueryBuilder {
                 "analyzer": "standard",
                 "operator": "OR",
                 "fields": [
-                  "body^15",
-                  "tags^10",
-                  "topics^5",
-                  "title",
+                  "title^100",
+                  "body^10",
+                  "topics^3",
                   "country^1",
+                  "tags^5",
+                  "region^2"
                 ]
               },
             },
-
             {
               "bool": {
                 must: [{
@@ -381,9 +391,6 @@ class QueryBuilder {
                   }]
               }
             }
-            
-              
-            
           ], 
         }
       })
@@ -477,6 +484,44 @@ class QueryBuilder {
 
     return this;
   }
+
+
+
+/** 
+
+  private setType() {
+    this.should.push({ match: { status: true } });
+    this.should.push({ match: { type: this.payload.type } });
+    return this;
+  }
+*/
+
+
+  private setResources() {
+    const selectedResourceType = this.payload.type;
+
+    if (selectedResourceType) {
+      const should = [];
+
+      
+        // @ts-ignore
+      should.push({ match: { "type.keyword": selectedResourceType } })
+        // @ts-ignore
+      
+      const baseQuery = {
+        bool: {
+          should
+        }
+      }
+
+      this.must.push(baseQuery);
+    }
+
+    return this;
+  }
+
+  
+
 
   /**
    * Filter content by topic

@@ -4,6 +4,7 @@ import Regions from '@unep/components/Search/Facets/Regions';
 export type SearchSliceState = {
   keywords: string;
   langcode: string;
+  type: string;
   category: string[];
   resourceType: string[];
   countries: string[];
@@ -15,14 +16,17 @@ export type SearchSliceState = {
     offset: number;
     limit: number;
     total?: number
-  }
+  },
+  pageSize: number;
 }
 
 export const searchSlice = createSlice({
   name: 'search',
   initialState: {
     keywords: '',
+    pageSize: 3,
     message: '',
+    type: '',
     langcode: "en",
     category: [],
     resourceType: [],
@@ -35,7 +39,7 @@ export const searchSlice = createSlice({
       offset: 0,
       limit: 25,
       total: 0
-    },
+    }
   } as SearchSliceState,
   reducers: {
     setKeyword: (state, action) => {
@@ -62,6 +66,12 @@ export const searchSlice = createSlice({
       state.category = currentCategories.filter((category) => {
         return category !== action.payload
       });
+    },
+    setResources: (state, action) => {
+            // Add items to array
+      state.type= action.payload;
+
+      //console.log("checki", state.type)
     },
     setResourceType: (state, action) => {
       const { resourceType: currentTypes } = state;
@@ -140,6 +150,9 @@ export const searchSlice = createSlice({
       // Add items to array
       state.title = [...currentTitles, ...[action.payload]];
     },
+    setPageSize: (state, action) => {
+      state.pageSize = action.payload + 22;
+    },
     unsetTitle: (state, action) => {
       const { title: currentTitles } = state;
 
@@ -152,12 +165,16 @@ export const searchSlice = createSlice({
   
 });
 
+
+
 export const {
   setKeyword,
   setLangcode,
   setPaginationPayload,
   setContentCategory,
   unsetContentCategory,
+  setResources,
+  setPageSize,
   setResourceType,
   unsetResourceType,
   setContentTopic,
