@@ -4,7 +4,69 @@ stages:
   - build
   - deploy
 
-include:
-  - project: 'unep/infra/deploykit'
-    ref: main
-    file: 'stacks/nextjs/environment/staging/gitlab/deploy.yaml'
+getStagingTemplates:
+  stage: prebuild
+  image:
+    name: amazon/aws-cli
+    entrypoint: [""]
+  only:
+    - develop
+    - dev
+    - staging
+  artifacts:
+    paths:
+    - ./Dockerfile
+    expire_in: 1 week
+  script:
+    - aws s3 cp s3://$AWS_S3_INFRASTRUCTURE_BUCKET/stacks/nextjs/Dockerfile Dockerfile
+
+# deployStaticAssets:
+#   stage: build
+#   image:
+#     name: node:14-alpine
+#     entrypoint: [""]
+#   only:
+#     - develop
+#     - dev
+#     - staging
+#   script:
+#     - npm i
+#     - npm run s3copy
+
+buildStagingImage:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.7.0-debug
+    entrypoint: [""]
+  only:
+    - develop
+    - dev
+    - staging
+  dependencies:
+    - getStagingTemplates
+  before_script:
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - export IMAGE_TAG="$(echo $CI_COMMIT_SHA | head -c 8)"
+  script:
+    - /kaniko/executor --cache --context $CI_PROJECT_DIR --dockerfile $CI_PROJECT_DIR/Dockerfile --destination $CI_REGISTRY_IMAGE:dev-$IMAGE_TAG
+
+deployToStaging:
+  stage: deploy
+  only:
+    - develop
+    - dev
+    - staging
+  environment:
+    name: staging
+    url: $STAGING_URL
+  image:
+    name: alpine/k8s:1.21.2
+    entrypoint: [""]
+  before_script:
+    - export IMAGE_TAG="$(echo $CI_COMMIT_SHA | head -c 8)"
+  script:
+    - export IMAGE_NAME=$CI_REGISTRY_IMAGE:dev-$IMAGE_TAG
+    - aws eks update-kubeconfig --region $AWS_DEFAULT_REGION --name $AWS_K8S_DEV_CLUSTER
+    - kubectl apply -f k8s.yml
+    - kubectl apply -f k8s-ingress.yml
+
