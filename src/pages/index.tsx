@@ -9,13 +9,13 @@ import {useEffect, useState} from "react";
 import {paramUpdater} from "../utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
-import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/search-results.slice";
+import { setAggregationData, setSearchResults, setSearchResources, setResourcesAggregationData } from "@unep/store/slices/Search/search-results.slice";
 import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
-
+import { setResources } from "@unep/store/slices/Search/search-slice";
 
 export const getStaticProps = async({locale}) => ({
   props: {
@@ -51,9 +51,18 @@ export default function Home(props) {
 
    },[dispatch])
 
+  
+
+  useEffect(() => {
+    const setResourceType = () => {
+
+      //dispatch(setResources('resources'));
+    };
+    setResourceType()
+
+  }, [dispatch])
 
 
-  const [records, setRecords] = useState(0);
 
   const {search:searchParameters} = useSelector((state: RootState) => state);
 
@@ -73,6 +82,9 @@ export default function Home(props) {
         dispatch(setSearchResults(data.searchResults.hits.hits));
         dispatch(setAggregationData(data.aggResults.aggregations));
 
+        dispatch(setSearchResources(data.searchResources.hits.hits));
+        dispatch(setResourcesAggregationData(data.aggResources.aggregations));
+
         // Update pagination totals
          //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
         //setTotal(data.searchResults.hits.total.value)
@@ -84,6 +96,29 @@ export default function Home(props) {
 
 
   },[searchParameters] )
+
+
+
+
+  const fetchCount = async () => axios.post('/api/search');
+ 
+  useEffect(() => {
+    async function fetchCountNumber() {
+      axios.get('/api/count', {
+        
+      }).then((res) => {
+        console.log(res);
+      });
+      
+     // setRecords()
+
+        //
+      
+    }
+    fetchCountNumber()
+
+  }, [])
+
 
 
   useEffect(() => {
@@ -117,7 +152,7 @@ export default function Home(props) {
         <div className={'container max-w-7xl mx-auto leading-19'}>{t("Resources")}</div>
         </div>
         <div className="container max-w-7xl flex flex-col md:flex-row mx-auto bg-white font-sans pt-6 mt-8">
-        <div className="flex relative"><PaginationNumber/></div>
+        <div className="flex relative"><PaginationNumber /></div>
         </div>
         <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
           <SearchResults/>

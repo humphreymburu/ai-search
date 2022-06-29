@@ -1,13 +1,29 @@
-import {useSelector} from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {RootState} from "@unep/store/Store";
 import {Result} from "@unep/utils/types/search-result.type";
 import Pagination from "@unep/components/Pagination";
 import SearchBox from "../Facets/SearchBox";
 import Message from "../Results/Message";
+import { useState, useEffect } from "react";
+import {
+  setContentCategory,
+  setResourceType,
+  unsetContentCategory,
+  unsetResourceType
+} from "@unep/store/slices/Search/search-slice";
+import { availableCategories } from "@unep/utils/facets";
+import { AggregationBucket } from "@unep/utils/types/search-result.type";
 
+import _ from 'lodash';
+import {
+  setPageSize,
+} from "@unep/store/slices/Search/search-slice";
 
 function SearchResults () {
-  const {search_results} = useSelector((state: RootState) => state);
+
+  const dispatch = useDispatch();
+
+  const {search, search_results} = useSelector((state: RootState) => state);
 
   const parseImageURL = (node: Result) => {
     let url;
@@ -18,6 +34,17 @@ function SearchResults () {
 
     return url;
   }
+
+  const parseResourceImageURL = (node: Result) => {
+    let url;
+
+    if (node._source.type === 'resource') {
+      url = node._source.resource_cover_image
+    }
+
+    return url;
+  }
+
 
   const parseResultType = (node: Result) => {
     let type;
@@ -45,11 +72,132 @@ function SearchResults () {
     return type;
   }
 
+
+  const resourcesPerPage = 3;
+
+  const [resourcesToShow, setResourcesToShow] = useState([]);
+  const [next, setNext] = useState(3);
+
+  const loopWithSlice = (next, resourcesPerPage) => {
+    const toShow = search_results.resources.slice(
+      resourcesToShow.length,
+      resourcesToShow.length + resourcesPerPage
+    );
+    setResourcesToShow([...resourcesToShow, ...toShow]);
+  };
+
+  useEffect(() => {
+    if (search_results.resources) {
+      setResourcesToShow(search_results.resources.slice(0, resourcesPerPage))
+    }
+  }, [search_results.resources]);
+
+  const handleShowMoreResources = () => {
+    let loadedMore = next + resourcesPerPage;
+    loopWithSlice(next, loadedMore);
+    setNext(next + resourcesPerPage);
+  };
+
+  console.log("resourcetoshow", resourcesToShow.length);
+
+  /**
+   * @todo base categories should not be hardcoded
+   */
+  const buildResourceTypesCollection = (): AggregationBucket[] => {
+    let resourceTypes: AggregationBucket[] = [];
+
+    const selectedCategories = search.category;
+    const { aggregations } = search_results;
+
+    if (selectedCategories.includes('Reports and publications')) {
+      const bucket = aggregations.resource_type;
+
+      resourceTypes = [...resourceTypes, ...bucket.buckets]
+    }
+
+    return resourceTypes;
+  };
+
+  useEffect(() => {
+    buildResourceTypesCollection()
+  }, [search_results]);
+
+
+  const findMoreResources = () => {
+    dispatch(setContentCategory('Reports and publications'))
+  };
+
   return (
-      <div className={'mx-auto w-11/12 md:w-2/3 flex-grow py-6 px-0 md:px-8'}>
+      <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:px-8'}>
       <SearchBox /> 
-      
+
+      <div className="flex flex-row flex-wrap mb-6 border-b">
+
+      {resourcesToShow.length > 0 ? <div className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div>: ''}
+       
+      {resourcesToShow.length > 0 ? resourcesToShow.map((node: Result, key) => {
+
+        return (
+
+  
+          <>
+         
+          <div key={node._id} className={'flex md:flex-col mb-6 pb-6 md:w-1/3'}>
+            <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-xs text-grey-200 pb-3'}>
+
+                  {parseResourceImageURL(node) !== undefined &&
+                    <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                      <img src={parseResourceImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
+                    </div>
+                  }
+                
+              <div className="my-3 uppercase flex md:flex-row">
+                  <div className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}</div>
+                        {parseResultType(node) !== undefined &&
+                          <>
+                            <span className={'mr-2'}>|</span>
+                            <div>
+                              {parseResultType(node)}
+                            </div>
+                          </>
+                        }
+                </div>
+
+                  <div className={'flex flex-col-reverse md:flex-row'}>
+                    <div className={'w-100 md:w-full'}>
+                      <div className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100'}>
+                        <a href={`https://www.unep.org${node._source.path}`}>
+                          {node._source.title}
+                        </a>
+                      </div>
+                      <div dangerouslySetInnerHTML={{ __html: node._source.synopsis }} />
+                    </div>
+                </div>
+              </div>
+            </div>
+            </>
+        )
+      }) : <Message/> }
+
+        {resourcesToShow.length > 0 && resourcesToShow.length < 14  ? <div className="flex w-full">
+          <button type="button" onClick={handleShowMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm px-5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+          More Reports
+          <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
+            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
+          </button></div> : <div className="flex w-full">
+            <button type="button" onClick={findMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm px-5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+              Find More Reports
+              <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
+                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
+            </button></div> }
+
+       
         
+         
+    </div>       
+   
       {search_results.data.length > 0 ? search_results.data.map((node: Result, key) => {
         return (
           <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
@@ -60,6 +208,7 @@ function SearchResults () {
                   <span className={'mr-2'}>|</span>
                   <div>
                     {parseResultType(node)}
+                    {console.log("who", node._source.type)}
                   </div>
                 </>
               }
