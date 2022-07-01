@@ -41,6 +41,12 @@ function Categories() {
       resourceTypes = [...resourceTypes, ...bucket.buckets]
     }
 
+    if (selectedCategories.includes('Event Resources')) {
+      const bucket = aggregations.event_type;
+
+      resourceTypes = [...resourceTypes, ...bucket.buckets]
+    }
+
     return resourceTypes;
   }
 

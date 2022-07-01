@@ -1,10 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
+import StateManager from 'react-select';
 
 export const searchResultsSlice = createSlice({
   name: 'search_results',
   initialState: {
     data: [],
     resources: [],
+    aggs: [],
     aggregations: {
       topics: {
         topics: {
@@ -32,6 +34,9 @@ export const searchResultsSlice = createSlice({
       story_type: {
         buckets: []
       },
+      event_type: {
+        buckets: []
+      },
       resource_type: {
         buckets: []
       },
@@ -47,12 +52,13 @@ export const searchResultsSlice = createSlice({
     setSearchResources: (state, action) => {
       state.resources = action.payload;
     },
-    setResourcesAggregationData: (state, action) => {
-      state.aggregations = action.payload;
-    },
     setAggregationData: (state, action) => {
       state.aggregations = action.payload;
-    }
+    },
+    setResourcesAggregationData: (state, action) => {
+      return state
+    },
+
   },
 });
 

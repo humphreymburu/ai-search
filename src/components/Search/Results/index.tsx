@@ -7,9 +7,9 @@ import Message from "../Results/Message";
 import { useState, useEffect } from "react";
 import {
   setContentCategory,
-  setResourceType,
+  //setResourceType,
   unsetContentCategory,
-  unsetResourceType
+  //unsetResourceType
 } from "@unep/store/slices/Search/search-slice";
 import { availableCategories } from "@unep/utils/facets";
 import { AggregationBucket } from "@unep/utils/types/search-result.type";
@@ -18,6 +18,8 @@ import _ from 'lodash';
 import {
   setPageSize,
 } from "@unep/store/slices/Search/search-slice";
+
+import Spinner from "@unep/components/Spinner/spinner";
 
 function SearchResults () {
 
@@ -65,10 +67,14 @@ function SearchResults () {
       return 'Report';
     }
 
+    if (node._source.type === 'event_item') {
+      return 'Event';
+    }
+
     if (node._source.type === 'report_flagship') {
       return 'Flagship Report';
     }
-
+console.log("node", node)
     return type;
   }
 
@@ -127,11 +133,18 @@ function SearchResults () {
     dispatch(setContentCategory('Reports and publications'))
   };
 
+
   return (
       <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:px-8'}>
       <SearchBox /> 
 
       <div className="flex flex-row flex-wrap mb-6 border-b">
+
+        <div className="flex justify-center w-full">
+          <Spinner />
+        </div>
+      
+
 
       {resourcesToShow.length > 0 ? <div className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div>: ''}
        
@@ -141,6 +154,10 @@ function SearchResults () {
 
   
           <>
+
+           
+         
+         
          
           <div key={node._id} className={'flex md:flex-col mb-6 pb-6 md:w-1/3'}>
             <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-xs text-grey-200 pb-3'}>

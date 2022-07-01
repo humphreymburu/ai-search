@@ -15,6 +15,7 @@ type Node = {
   synopsis: string;
   resource_type?: ResourceType;
   story_type?: ResourceType;
+  event_type?: ResourceType;
   type: string;
   pageSize: number;
   billboard_image?: Image;

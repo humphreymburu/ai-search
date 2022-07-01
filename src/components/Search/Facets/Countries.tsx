@@ -3,6 +3,8 @@ import {RootState} from "@unep/store/Store";
 import {AggregationBucket} from "@unep/utils/types/search-result.type";
 import SelectBox from "@unep/components/Form/SelectBox";
 import React, { useState } from "react"
+import { ValueType } from 'react-select';
+
 
 import {
   setContentCountry,
@@ -55,28 +57,77 @@ function Countries() {
     console.log(e.label)
   }
 
+  type OptionValue = string | number;
+
+  interface Option {
+    label: string,
+    value?: OptionValue
+  }
+
+
+  interface ArrayObjectSelectState {
+    selectedOption: Option | null;
+  }
+  const [setOption, setSelectedOption] = useState(null);
+  
+  
+  const unique = (uniqueOptions) => {
+
+    uniqueOptions.forEach((element) => {
+      if (!uniqueOptions.includes(element)) {
+        uniqueOptions.push(element);
+      }
+    });
+
+    return uniqueOptions
+
+  }
+
+
+  const handleChange = (selectedOption) => {
+    setSelectedOption(selectedOption);
+
+    console.log("ol", selectedOption.value)
+
+    selectedOption = unique(selectedOption)
+
+    const selected = selectedOption.length > 0 ? selectedOption.map(x => x.value) : []
+
+
+    console.log(selected.toString(), "seloo")
+
+    const selectedStrings = selected.toString();
+
+    console.log(selectedStrings.length, "lengthy")
+
+    selectedStrings ? dispatch(setContentCountry(selectedStrings)) : dispatch(unsetContentCountry(selectedStrings))
+
+    console.log(`sel:`, setOption);
+  };
+
   return (
     <div className={'mb-4'}>
       <div className={'font-semibold uppercase text-sm'}>{t('Country')} </div>
         <div className={'pt-2'}>
                   <SelectBox 
                       dark={false}
+                      isClearable={true}
+                      isMulti= {true}
+                      isSearchable={false}
                       options={mapOptions()}
-                      defaultValue={{ label: t('Country'), value: t('Country') }}
+                      backspaceRemovesValue={true}
+                      value={setOption}
+                      defaultValue={{ label: t('Tags'), value: t('Tags') }}
                       checked={search.countries.includes(selected)}
-                      onChange={(e) => {
+             onChange={(e) => {
+                      let option = {};
+                      option = e === null ? 'tags' : e;
+                      //selectedLabelList: e && e.length > 0 ? e.map(x => x.label) : []
+                      console.log("opto", option)
+                      handleChange(option)
+          }}
 
-
-
-handleSelect(e.value)
-
-                        if (e) {
-                          dispatch(setContentCountry(e.label))
-                        } else {
-                          dispatch(unsetContentCountry(e.label))
-                        }
-                       
-                      }}
+                      
                   />
           
                  

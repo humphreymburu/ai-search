@@ -2,10 +2,9 @@ import Head from 'next/head';
 import axios from "axios";
 import {Provider, useDispatch, useSelector} from 'react-redux';
 import { useRouter } from 'next/router';
-
 import FacetWrapper from "../components/Search/Facets";
 import {RootState} from '@unep/store/Store';
-import {useEffect, useState} from "react";
+import { useEffect, useState, CSSProperties } from "react";
 import {paramUpdater} from "../utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
@@ -15,7 +14,9 @@ import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
-import { setResources } from "@unep/store/slices/Search/search-slice";
+import { trackPromise } from 'react-promise-tracker';
+import Spinner  from '@unep/components/Spinner/spinner';
+
 
 export const getStaticProps = async({locale}) => ({
   props: {
@@ -76,7 +77,7 @@ export default function Home(props) {
 
   useEffect(() => {
     async function fetchSearchResults () {
-      const{data} = await fetcher();
+      const { data } = await trackPromise(fetcher());
       console.log("the data", data);
       if (data !== undefined) {
         dispatch(setSearchResults(data.searchResults.hits.hits));
@@ -146,6 +147,7 @@ export default function Home(props) {
   },[searchParameters])
 
 
+
   return (
       <>
         <div className={'py-13 bg-blue-250 text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
@@ -155,6 +157,7 @@ export default function Home(props) {
         <div className="flex relative"><PaginationNumber /></div>
         </div>
         <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
+
           <SearchResults/>
           <FacetWrapper/>
         </div>

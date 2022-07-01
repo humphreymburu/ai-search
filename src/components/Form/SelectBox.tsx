@@ -9,6 +9,10 @@ interface Option {
   value?: OptionValue
 }
 
+interface ArrayObjectSelectState {
+  selectedOption: Option | null;
+}
+
 interface SelectBoxProps {
   className?: string,
   label?: string,
@@ -17,12 +21,27 @@ interface SelectBoxProps {
   onChange?: any,
   //isOptionSelected: boolean,
   dark: Boolean,
-  checked?: Boolean
+  checked?: any,
+  value: any,
+  isSearchable: Boolean,
+  isMulti: boolean,
+  //getOptionLabel: string,
+  //getOptionValue: Option,
+  isClearable: Boolean,
+  backspaceRemovesValue: Boolean
 }
 
+
+
+
 function SelectBox({
-  className, label, options, onChange, checked, defaultValue, dark,
+  className, label, options, onChange, isMulti, checked, isSearchable, value, defaultValue, backspaceRemovesValue,  isClearable,  dark,
 }: SelectBoxProps): ReactElement {
+
+
+
+
+
   return (
       <div className={`w-100 ${label === undefined ? 'pt-1' : 'pt-1'}`}>
         <label>
@@ -35,13 +54,24 @@ function SelectBox({
           )}
 
           <div className="pt-0.5">
-            <Select
+            <Select<Option>
+        
                 className="form-select rounded w-100 text-xs"
-                options={options.sort((a, b) => a.label.localeCompare(b.label))}
+               options={options.sort((a, b) => a.label.localeCompare(b.label))}
                 onChange={onChange}
                 defaultValue={defaultValue}
-                checked={checked}    
+                checked={checked}
+                value={value}
+            isMulti={isMulti}
+            isSearchable={isSearchable}
+                //getOptionLabel={(option: Option) => option.label}
+                //getOptionValue={(option: Option) => option.value}
+               // options={options}
+                isClearable={isClearable}
+            backspaceRemovesValue={backspaceRemovesValue}
+                //onChange={onchange} 
             />
+
           </div>
 
         </label>

@@ -50,12 +50,13 @@ class QueryBuilder {
     return this.searchByKeywords()
         .setLangcode()
         .setContentCategory()
+        //.setReports()
         .filterByResourceType()
         .filterByTopics()
         .filterByTags()
         .filterByCountries()
         .filterByRegions()
-        .setResources()
+        //.setResources()
         .compile();
   }
 
@@ -67,12 +68,13 @@ class QueryBuilder {
         .searchByKeywords()
         .setLangcode()
         .setContentCategory()
+        //.setReports()
         .filterByResourceType()
         .filterByTopics()
         .filterByTags()
         .filterByCountries()
         .filterByRegions()
-        .setResources()
+        //.setResources()
         .compileSortedSearch();
   }
 
@@ -207,6 +209,12 @@ class QueryBuilder {
             size: 20,
           },
         },
+       event_type: {
+         terms: {
+           field: "event_type.name.keyword",
+           size: 20,
+         },
+       },
         title: {
           terms: {
             field: "title.keyword",
@@ -471,6 +479,8 @@ class QueryBuilder {
         should.push({match: {"story_type.name": selectedSubCategories[i]} })
         // @ts-ignore
         should.push({match: {"resource_type.name": selectedSubCategories[i]} })
+
+        //should.push({ match: {"event_type.name": selectedSubCategories[i]} })
       }
 
       const baseQuery = {
@@ -497,29 +507,7 @@ class QueryBuilder {
 */
 
 
-  private setResources() {
-    const selectedResourceType = this.payload.type;
-
-    if (selectedResourceType) {
-      const should = [];
-
-      
-        // @ts-ignore
-      should.push({ match: { "type.keyword": selectedResourceType } })
-        // @ts-ignore
-      
-      const baseQuery = {
-        bool: {
-          should
-        }
-      }
-
-      this.must.push(baseQuery);
-    }
-
-    return this;
-  }
-
+ 
   
 
 

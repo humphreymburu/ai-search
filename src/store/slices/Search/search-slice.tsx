@@ -58,6 +58,7 @@ export const searchSlice = createSlice({
 
       // Add items to array
       state.category = [...currentCategories, ...[action.payload]];
+      console.log("give me categories", state.category)
     },
     unsetContentCategory: (state, action) => {
       const { category: currentCategories } = state;
@@ -103,31 +104,30 @@ export const searchSlice = createSlice({
     },
     setContentTag: (state, action) => {
       const { tags: currentTags } = state;
+      
+      
 
       // Add items to array
-      state.tags = [...currentTags, ...[action.payload]];
+      state.tags = [...[action.payload]];
     },
     unsetContentTag: (state, action) => {
       const { tags: currentTags } = state;
 
       // Find the value in the array and remove
-      state.tags = currentTags.filter((tags) => {
-        return tags !== action.payload
-      });
+      state.tags =  [...action.payload]
+
     },
     setContentCountry: (state, action) => {
       const { countries: currentCountries } = state;
 
       // Add items to array
-      state.countries = [...currentCountries, ...[action.payload]];
+      state.countries = [...[action.payload]];
     },
     unsetContentCountry: (state, action) => {
       const { countries: currentCountries } = state;
 
       // Find the value in the array and remove
-      state.countries = currentCountries.filter((countries) => {
-        return countries !== action.payload
-      });
+      state.countries = [...action.payload]
     },
     setContentRegion: (state, action) => {
       const { regions: currentRegions } = state;
