@@ -4,6 +4,7 @@ import { AggregationBucket } from "@unep/utils/types/search-result.type";
 import SelectBox from "@unep/components/Form/SelectBox";
 import React, { useState } from "react"
 import { useTranslation } from 'next-i18next';
+import Select, { ValueType } from 'react-select';
 
 import {
     setContentRegion,
@@ -43,14 +44,45 @@ function Regions() {
     }
 
     const options = mapOptions();
+    
+    const [setOption, setSelectedOption] = useState<any>([]);
 
 
+    const unique = (uniqueOptions) => {
 
+        uniqueOptions.forEach((element) => {
+            if (!uniqueOptions.includes(element)) {
+                uniqueOptions.push(element);
+            }
+        });
 
-    function handleSelect(e) {
-        setSelected(e.label)
-        console.log(e.label)
+        return uniqueOptions
+
     }
+
+
+
+    const handleChange = (selectedOption) => {
+        setSelectedOption(selectedOption);
+
+        console.log("ol", selectedOption.value)
+
+        selectedOption = unique(selectedOption)
+
+        const selected = selectedOption.length > 0 ? selectedOption.map(x => x.value) : []
+
+
+        console.log(selected.toString(), "seloo")
+
+        const selectedStrings = selected.toString();
+
+        console.log(selectedStrings.length, "lengthy")
+
+        selectedStrings ? dispatch(setContentRegion(selectedStrings)) : dispatch(unsetContentRegion(selectedStrings))
+
+        console.log(`sel:`, setOption);
+    };
+
 
     return (
         <div className={'mb-4'}>
@@ -58,21 +90,21 @@ function Regions() {
             <div className={'pt-2'}>
                 <SelectBox
                     dark={false}
+                    isMulti={true}
+                    backspaceRemovesValue={true}
+                    isClearable={true}
+                    value={setOption || ""}
+                    isSearchable={false}
                     options={mapOptions()}
-                    defaultValue={{ label: t('Region'), value: t('Region') }}
+                    defaultValue={{ label: t('regions'), value: t('regions') }}
+                    //defaultValue={selectedOption}
                     checked={search.regions.includes(selected)}
                     onChange={(e) => {
-
-                        console.log("e", e)
-
-                        handleSelect(e.value)
-
-                        if (e) {
-                            dispatch(setContentRegion(e.label))
-                        } else {
-                            dispatch(unsetContentRegion(e.label))
-                        }
-
+                        let option = {};
+                        option = e === null ? 'regions' : e;
+                        //selectedLabelList: e && e.length > 0 ? e.map(x => x.label) : []
+                        console.log("opto", option)
+                        handleChange(option)
                     }}
                 />
 

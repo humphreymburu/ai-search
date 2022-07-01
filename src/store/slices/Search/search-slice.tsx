@@ -104,9 +104,7 @@ export const searchSlice = createSlice({
     },
     setContentTag: (state, action) => {
       const { tags: currentTags } = state;
-      
-      
-
+    
       // Add items to array
       state.tags = [...[action.payload]];
     },
@@ -114,7 +112,7 @@ export const searchSlice = createSlice({
       const { tags: currentTags } = state;
 
       // Find the value in the array and remove
-      state.tags =  [...action.payload]
+      state.tags =  [...action.payload];
 
     },
     setContentCountry: (state, action) => {
@@ -133,15 +131,13 @@ export const searchSlice = createSlice({
       const { regions: currentRegions } = state;
 
       // Add items to array
-      state.regions = [...currentRegions, ...[action.payload]];
+      state.regions = [...[action.payload]];
     },
     unsetContentRegion: (state, action) => {
       const { regions: currentRegions } = state;
 
       // Find the value in the array and remove
-      state.regions = currentRegions.filter((regions) => {
-        return regions !== action.payload
-      });
+      state.regions = [...action.payload];
     },
 
     setTitle: (state, action) => {

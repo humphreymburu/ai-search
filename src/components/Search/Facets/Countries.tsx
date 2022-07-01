@@ -117,7 +117,7 @@ function Countries() {
                       options={mapOptions()}
                       backspaceRemovesValue={true}
                       value={setOption}
-                      defaultValue={{ label: t('Tags'), value: t('Tags') }}
+                      defaultValue={{ label: t('Countries'), value: t('Countries') }}
                       checked={search.countries.includes(selected)}
              onChange={(e) => {
                       let option = {};
