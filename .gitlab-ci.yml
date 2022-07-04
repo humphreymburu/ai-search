@@ -72,7 +72,7 @@ deployToStaging:
     - export IMAGE_TAG="$(echo $CI_COMMIT_SHA | head -c 8)"
   script:
     - export IMAGE_NAME=$CI_REGISTRY_IMAGE:dev-$IMAGE_TAG
-    - sed -i "s|<APP_IMAGE>|$CI_REGISTRY_IMAGE:$IMAGE_TAG|g" $CI_PROJECT_DIR/k8s/deployment/search-dev.unenvironment.yml
+    - sed -i "s|<APP_IMAGE>|$IMAGE_NAME|g" $CI_PROJECT_DIR/k8s/deployment/search-dev.unenvironment.yml
     - aws eks update-kubeconfig --region $AWS_DEFAULT_REGION --name $AWS_K8S_DEV_CLUSTER
     - kubectl apply -f ./k8s/deployment/search-dev.unenvironment.yml
 
