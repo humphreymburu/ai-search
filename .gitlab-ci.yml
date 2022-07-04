@@ -25,9 +25,9 @@ deployStaticAssets:
  image:
    name: node:14-alpine
    entrypoint: [""]
- artifacts:
-   paths:
-     - ./.next
+# artifacts:
+#   paths:
+#     - ./.next
  only:
    - develop
    - dev
@@ -49,7 +49,7 @@ buildStagingImage:
     - staging
   dependencies:
     - getStagingTemplates
-    - deployStaticAssets
+#    - deployStaticAssets
   before_script:
     - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
     - export IMAGE_TAG="$(echo $CI_COMMIT_SHA | head -c 8)"

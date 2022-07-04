@@ -4,4 +4,5 @@ module.exports = {
   reactStrictMode: true,
   i18n,
   reloadOnPrerender:	false,
+  basePath: '/resources'
 }
