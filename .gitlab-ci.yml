@@ -30,6 +30,7 @@ deployStaticAssets:
    - dev
    - staging
  script:
+   - apk add --no-cache aws-cli
    - npm i
    - npm run s3copy
 
