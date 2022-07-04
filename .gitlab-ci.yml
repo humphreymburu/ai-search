@@ -20,18 +20,18 @@ getStagingTemplates:
   script:
     - aws s3 cp s3://$AWS_S3_INFRASTRUCTURE_BUCKET/stacks/nextjs/Dockerfile Dockerfile
 
-# deployStaticAssets:
-#   stage: build
-#   image:
-#     name: node:14-alpine
-#     entrypoint: [""]
-#   only:
-#     - develop
-#     - dev
-#     - staging
-#   script:
-#     - npm i
-#     - npm run s3copy
+deployStaticAssets:
+ stage: build
+ image:
+   name: node:14-alpine
+   entrypoint: [""]
+ only:
+   - develop
+   - dev
+   - staging
+ script:
+   - npm i
+   - npm run s3copy
 
 buildStagingImage:
   stage: build
