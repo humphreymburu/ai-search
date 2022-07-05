@@ -83,7 +83,7 @@ spec:
       http:
         paths:
         - pathType: Prefix
-          path: /resources
+          path: /v2-resources
           backend:
             service:
               name: unep-headless-v1-service
