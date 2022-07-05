@@ -9,6 +9,8 @@ import {
   setContentCategory,
   //setResourceType,
   unsetContentCategory,
+  setFullFilled,
+  setRejected
   //unsetResourceType
 } from "@unep/store/slices/Search/search-slice";
 import { availableCategories } from "@unep/utils/facets";
@@ -134,6 +136,13 @@ console.log("node", node)
   };
 
 
+useEffect(() => {
+
+  const resultStatus = () => search.status
+
+})
+
+
   return (
       <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:px-8'}>
       <SearchBox /> 
@@ -194,23 +203,27 @@ console.log("node", node)
             </div>
             </>
         )
-      }) : <Message/> }
+      }) : search.status === 'idle' ? '' : <Message /> }
 
-        {resourcesToShow.length > 0 && resourcesToShow.length < 14  ? <div className="flex w-full">
+      
+
+        {resourcesToShow.length < 14 && search.status === 'OK' ? 
+        <div className="flex w-full">
           <button type="button" onClick={handleShowMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm px-5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
           More Reports
           <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
             viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
             <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
-          </button></div> : <div className="flex w-full">
+            </button></div> : search.status === 'OK' ? <div className="flex w-full">
             <button type="button" onClick={findMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm px-5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
               Find More Reports
               <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
                 viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                 <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
-            </button></div> }
+              </button></div>: ''
+          }
 
-       
+        
         
          
     </div>       
@@ -219,13 +232,13 @@ console.log("node", node)
         return (
           <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
             <div className={'flex uppercase text-xs text-grey-200 pb-3'}>
-              <div className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}</div>
+              <div className={'mr-2'}>{(new Date(node._source.type === 'event_item' ? node._source.event_start_date : node._source.publication_date).toDateString())}</div>
               {parseResultType(node) !== undefined &&
                 <>
                   <span className={'mr-2'}>|</span>
                   <div>
                     {parseResultType(node)}
-                    {console.log("who", node._source.type)}
+                    {console.log("who", node._source)}
                   </div>
                 </>
               }
@@ -248,7 +261,7 @@ console.log("node", node)
             </div>
           </div>
         )
-      }): <Message/>}
+      }) : search.status === 'idle' ? '': <Message /> }
 
 
         {search_results.data.length > 0 &&

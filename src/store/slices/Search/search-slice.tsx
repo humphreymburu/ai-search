@@ -1,6 +1,7 @@
 import {createSlice} from '@reduxjs/toolkit';
 import Regions from '@unep/components/Search/Facets/Regions';
 
+
 export type SearchSliceState = {
   keywords: string;
   langcode: string;
@@ -18,6 +19,8 @@ export type SearchSliceState = {
     total?: number
   },
   pageSize: number;
+  status: string;
+  error: any;
 }
 
 export const searchSlice = createSlice({
@@ -39,7 +42,9 @@ export const searchSlice = createSlice({
       offset: 0,
       limit: 25,
       total: 0
-    }
+    },
+    status: 'idle',
+    error: null
   } as SearchSliceState,
   reducers: {
     setKeyword: (state, action) => {
@@ -156,6 +161,13 @@ export const searchSlice = createSlice({
       state.title = currentTitles.filter((titles) => {
         return titles !== action.payload
       });
+    },
+    setFullFilled: (state, action) => {
+      state.status = action.payload
+    },
+    setRejected: (state, action) => {
+      const {error } = action.payload;
+      error ? state.error = error : state.error = null
     }
   },
   
@@ -182,7 +194,9 @@ export const {
   setContentRegion,
   unsetContentRegion,
   setTitle,
-  unsetTitle
+  unsetTitle,
+  setFullFilled,
+  setRejected,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

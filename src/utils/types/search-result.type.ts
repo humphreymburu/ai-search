@@ -12,6 +12,7 @@ type Image = {
 type Node = {
   title: string;
   publication_date: string;
+  event_start_date: string;
   synopsis: string;
   resource_type?: ResourceType;
   story_type?: ResourceType;

@@ -101,30 +101,38 @@ class QueryBuilder {
           must_not: this.must_not,
         },
       },
+     
+      
       sort: [
+       
+       /** {
+          publication_date: {
+            order: "desc"
+          }
+        }, */
         {
           _score: {
             order: "desc"
           }
-        },
-  
-       {
-          publication_date: {
-            order: "desc"
-           }
-        },
-         
-         
+        }   
      ],     
      aggs: {
-       publication_date: {
+       //publication_date: {
+       //   terms: {
+           // field: "publication_date",
+          //  order: {
+          //    "_term": "desc"
+          //  }
+         // }
+        //},
+       _score: {
           terms: {
-            field: "publication_date",
+            field: "_score",
             order: {
               "_term": "desc"
             }
           }
-        }, 
+       },
         topics: {
           nested: {
             path: "topics"
@@ -256,15 +264,13 @@ class QueryBuilder {
         }
       },
       sort: [
-     
-
-        {
-          _score: {
+       /**  {
+          publication_date: {
             order: "desc"
           }
-        },
+        },*/
         {
-          publication_date: {
+          _score: {
             order: "desc"
           }
         }
@@ -479,8 +485,8 @@ class QueryBuilder {
         should.push({match: {"story_type.name": selectedSubCategories[i]} })
         // @ts-ignore
         should.push({match: {"resource_type.name": selectedSubCategories[i]} })
-
-        //should.push({ match: {"event_type.name": selectedSubCategories[i]} })
+        // @ts-ignore
+        should.push({ match: {"event_type.name": selectedSubCategories[i]} })
       }
 
       const baseQuery = {

@@ -9,7 +9,7 @@ import {paramUpdater} from "../utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
 import { setAggregationData, setSearchResults, setSearchResources, setResourcesAggregationData } from "@unep/store/slices/Search/search-results.slice";
-import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
+import { setPaginationPayload, setFullFilled, setRejected } from "@unep/store/slices/Search/search-slice";
 import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
@@ -76,21 +76,40 @@ export default function Home(props) {
 
 
   useEffect(() => {
-    async function fetchSearchResults () {
-      const { data } = await trackPromise(fetcher());
-      console.log("the data", data);
-      if (data !== undefined) {
-        dispatch(setSearchResults(data.searchResults.hits.hits));
-        dispatch(setAggregationData(data.aggResults.aggregations));
 
-        dispatch(setSearchResources(data.searchResources.hits.hits));
-        dispatch(setResourcesAggregationData(data.aggResources.aggregations));
+    async function fetchSearchResults() {
+    
+    //const { data } = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters));
 
-        // Update pagination totals
-         //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
-        //setTotal(data.searchResults.hits.total.value)
-      }
+     try {
+      
+       const response = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters))
+
+          if (response.data !== undefined) {
+            dispatch(setSearchResults(response.data.searchResults.hits.hits));
+            dispatch(setAggregationData(response.data.aggResults.aggregations));
+
+            dispatch(setSearchResources(response.data.searchResources.hits.hits));
+            dispatch(setResourcesAggregationData(response.data.aggResources.aggregations));
+
+            // Update pagination totals
+            //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+            //setTotal(data.searchResults.hits.total.value)
+            dispatch(setFullFilled(response.statusText))
+
+          } else {
+            dispatch(setFullFilled(response.statusText))
+          }
+      
+     } catch(error) {
+
+       dispatch(setFullFilled(error))
+
+     }
+       
     }
+     
+      
 
 
     fetchSearchResults();
@@ -98,6 +117,19 @@ export default function Home(props) {
 
   },[searchParameters] )
 
+
+  useEffect(() => {
+    axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters)
+    .then(res => {
+      console.log("ze data", res.statusText)
+    })
+    .catch(function (error) {
+        console.log(error);
+      });
+   
+
+
+  }, [searchParameters])
 
 
 
