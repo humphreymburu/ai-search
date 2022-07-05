@@ -22,6 +22,10 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: unep-headless-v1-deployment
+  annotations:
+    prometheus.io/path: "/status/format/prometheus"
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "3000"
   labels:
     app: unep-headless-v1
 spec:
