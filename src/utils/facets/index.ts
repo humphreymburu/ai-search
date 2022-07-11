@@ -47,6 +47,7 @@ export const availableCategories = [
   }
 ];
 
+
 export default function ProcessFacets() {
   return {
     topics: processTopics(),

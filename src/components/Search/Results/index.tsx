@@ -1,27 +1,32 @@
 import { useDispatch, useSelector } from "react-redux";
 import {RootState} from "@unep/store/Store";
-import {Result} from "@unep/utils/types/search-result.type";
+import {Result, Node} from "@unep/utils/types/search-result.type";
 import Pagination from "@unep/components/Pagination";
 import SearchBox from "../Facets/SearchBox";
 import Message from "../Results/Message";
 import { useState, useEffect } from "react";
 import {
   setContentCategory,
+  setResourcesContent,
   //setResourceType,
   unsetContentCategory,
   setFullFilled,
-  setRejected
+  setRejected,
+  setResources
   //unsetResourceType
 } from "@unep/store/slices/Search/search-slice";
 import { availableCategories } from "@unep/utils/facets";
 import { AggregationBucket } from "@unep/utils/types/search-result.type";
+import Placeholder from "./Placeholder";
 
-import _ from 'lodash';
+import _, { forEach, forIn } from 'lodash';
 import {
   setPageSize,
 } from "@unep/store/slices/Search/search-slice";
 
 import Spinner from "@unep/components/Spinner/spinner";
+import FooterFacts from "@unep/components/Footer/Facts/FooterFacts";
+import { number } from "prop-types";
 
 function SearchResults () {
 
@@ -32,7 +37,7 @@ function SearchResults () {
   const parseImageURL = (node: Result) => {
     let url;
 
-    if (node._source.type === 'article') {
+    if (node._source.type === 'article' || node._source.type === 'event_item') {
       url = node._source.billboard_image?.url
     }
 
@@ -48,6 +53,10 @@ function SearchResults () {
 
     return url;
   }
+
+
+  const [hideReports, setHideReports] = useState(true)
+
 
 
   const parseResultType = (node: Result) => {
@@ -83,7 +92,7 @@ console.log("node", node)
 
   const resourcesPerPage = 3;
 
-  const [resourcesToShow, setResourcesToShow] = useState([]);
+  const [resourcesToShow, setResourcesToShow] = useState<Result[]>([]);
   const [next, setNext] = useState(3);
 
   const loopWithSlice = (next, resourcesPerPage) => {
@@ -93,11 +102,80 @@ console.log("node", node)
     );
     setResourcesToShow([...resourcesToShow, ...toShow]);
   };
+  
+
+  console.log("givee", search_results.resources)
+  search_results.resources.forEach(element => console.log("matter", element))
+
+  const { resources } = search_results;
+
+  console.log("lec", resources)
+  
+
+  function avgResources() {
+
+    let resourcez: any;
+    
+   resourcez  = search_results.resources;
+console.log("rez", resourcez)
+
+    //const resourceRes = Object.assign({}, search_results.resources);
+
+    let results = resources.map(( res: Result ) => { 
+
+      const obj:any = {
+        label: '',
+        value: ''
+      };
+
+     // obj.label = res._id;
+     // obj.value = res._score;
+
+      return obj;
+    
+      
+    })
+
+ console.log("po", results.includes('inger'))
+
+
+    console.log("log",results)
+
+    //for (let i = 0; i < results.length; i++) {
+      //console.log("til", results[i].value)
+    //}
+
+
+  
+} 
+  
+
+  avgResources()
 
   useEffect(() => {
+
+    const rez: Result[] | any = search_results.resources;
+    
+    const listsRes = ['Newsletter', 'Case study']
+
+
+    const filteredReports = _.filter(rez, function (n) {
+
+      return !n._source.title.includes('Inger Andersen') && !n._source.title.includes('Executive Director') && _.every(listsRes, o => !n._source.resource_type?.name.includes(o));
+    })
+
+
+  
+   
+  console.log("col", filteredReports)
+
     if (search_results.resources) {
-      setResourcesToShow(search_results.resources.slice(0, resourcesPerPage))
+      setResourcesToShow(filteredReports.slice(0, 3))
     }
+    
+
+
+
   }, [search_results.resources]);
 
   const handleShowMoreResources = () => {
@@ -105,6 +183,8 @@ console.log("node", node)
     loopWithSlice(next, loadedMore);
     setNext(next + resourcesPerPage);
   };
+
+
 
   console.log("resourcetoshow", resourcesToShow.length);
 
@@ -114,7 +194,7 @@ console.log("node", node)
   const buildResourceTypesCollection = (): AggregationBucket[] => {
     let resourceTypes: AggregationBucket[] = [];
 
-    const selectedCategories = search.category;
+    const selectedCategories = search.type;
     const { aggregations } = search_results;
 
     if (selectedCategories.includes('Reports and publications')) {
@@ -132,15 +212,9 @@ console.log("node", node)
 
 
   const findMoreResources = () => {
-    dispatch(setContentCategory('Reports and publications'))
+    dispatch(setResources('Reports and publications'))
   };
 
-
-useEffect(() => {
-
-  const resultStatus = () => search.status
-
-})
 
 
   return (
@@ -154,21 +228,15 @@ useEffect(() => {
         </div>
       
 
-
-      {resourcesToShow.length > 0 ? <div className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div>: ''}
+      {resourcesToShow.length > 0 ? <div style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }} className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div>: ''}
        
-      {resourcesToShow.length > 0 ? resourcesToShow.map((node: Result, key) => {
+
+        {resourcesToShow.length > 0 ? resourcesToShow.map((node: Result, key) => {
 
         return (
-
-  
           <>
-
-           
-         
-         
-         
-          <div key={node._id} className={'flex md:flex-col mb-6 pb-6 md:w-1/3'}>
+          <div key={node._id} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'} 
+              style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }}>
             <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-xs text-grey-200 pb-3'}>
 
                   {parseResourceImageURL(node) !== undefined &&
@@ -203,28 +271,20 @@ useEffect(() => {
             </div>
             </>
         )
-      }) : search.status === 'idle' ? '' : <Message /> }
+      }) : '' }
 
-      
-
-        {resourcesToShow.length < 14 && search.status === 'OK' ? 
-        <div className="flex w-full">
-          <button type="button" onClick={handleShowMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm px-5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+     
+        {resourcesToShow.length > 0 ? 
+          <div className="flex w-full" style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }}>
+            <button type="button" onClick={findMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm px-5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
           More Reports
           <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
             viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
             <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
-            </button></div> : search.status === 'OK' ? <div className="flex w-full">
-            <button type="button" onClick={findMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm px-5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-              Find More Reports
-              <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
-                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
-              </button></div>: ''
+            </button></div>: ''
           }
 
-        
-        
+      
          
     </div>       
    
@@ -251,13 +311,19 @@ useEffect(() => {
                     {node._source.title}
                   </a>
                 </div>
-                <div dangerouslySetInnerHTML={{ __html: node._source.synopsis }} />
+                <div dangerouslySetInnerHTML={node._source.type === 'resource' ?  {__html:node._source.body.substring(0, 210) + "..."}  : { __html: node._source.synopsis }} />
               </div>
-              {parseImageURL(node) !== undefined &&
-                <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3'}>
-                  <img src={parseImageURL(node)} alt={node._source.title} className={'h-auto'} />
+
+              {node._source.type === 'resource' ? 
+             
+                <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3 h-28 overflow-hidden'}>
+                  <img src={parseResourceImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
                 </div>
-              }
+                : parseImageURL(node) == '' ? <Placeholder/> : <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3'}>
+              <img src={parseImageURL(node)} alt={node._source.title} className={'h-auto'} />
+            </div>  }
+             
+               
             </div>
           </div>
         )

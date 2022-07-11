@@ -9,11 +9,12 @@ type Image = {
   image_credit: string;
 }
 
-type Node = {
+export type Node = {
   title: string;
   publication_date: string;
   event_start_date: string;
   synopsis: string;
+  body: string;
   resource_type?: ResourceType;
   story_type?: ResourceType;
   event_type?: ResourceType;
@@ -34,4 +35,11 @@ export type Result = {
 export type AggregationBucket = {
   key: string;
   doc_count: number;
+}
+
+export type Resource = {
+  _index: string;
+  _id: string;
+  _score: number;
+  _source: Node;
 }

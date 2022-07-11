@@ -11,6 +11,7 @@ export type SearchSliceState = {
   countries: string[];
   topics: string[];
   title: string[];
+  index: string;
   regions: string[];
   tags: string[];
   pagination: {
@@ -36,6 +37,7 @@ export const searchSlice = createSlice({
     topics: [],
     title: [],
     tags: [],
+    index: '',
     regions: [],
     countries: [],
     pagination: {
@@ -53,6 +55,10 @@ export const searchSlice = createSlice({
     setLangcode: (state, action) => {
       state.langcode = action.payload;
     },
+
+    setResourcesContent: (state, action) => {
+      state.index = action.payload;
+    },
     setPaginationPayload: (state, action) => {
       const pagination = state.pagination;
       const obj = {...pagination, ...action.payload}
@@ -60,10 +66,15 @@ export const searchSlice = createSlice({
     },
     setContentCategory: (state, action) => {
       const { category: currentCategories } = state;
+         
+      // Add items to array
+      state.category = [...currentCategories, ...[action.payload]];
+    },
+    setResources: (state, action) => {
+      const { category: currentCategories } = state;
 
       // Add items to array
       state.category = [...currentCategories, ...[action.payload]];
-      console.log("give me categories", state.category)
     },
     unsetContentCategory: (state, action) => {
       const { category: currentCategories } = state;
@@ -72,12 +83,6 @@ export const searchSlice = createSlice({
       state.category = currentCategories.filter((category) => {
         return category !== action.payload
       });
-    },
-    setResources: (state, action) => {
-            // Add items to array
-      state.type= action.payload;
-
-      //console.log("checki", state.type)
     },
     setResourceType: (state, action) => {
       const { resourceType: currentTypes } = state;
@@ -197,6 +202,7 @@ export const {
   unsetTitle,
   setFullFilled,
   setRejected,
+  setResourcesContent,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

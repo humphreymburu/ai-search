@@ -8,8 +8,8 @@ import { useEffect, useState, CSSProperties } from "react";
 import {paramUpdater} from "../utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
-import { setAggregationData, setSearchResults, setSearchResources, setResourcesAggregationData } from "@unep/store/slices/Search/search-results.slice";
-import { setPaginationPayload, setFullFilled, setRejected } from "@unep/store/slices/Search/search-slice";
+import { setAggregationData, setSearchResults, setSearchResources, setResourcesAggregationData, setSearchResc } from "@unep/store/slices/Search/search-results.slice";
+import { setPaginationPayload, setFullFilled} from "@unep/store/slices/Search/search-slice";
 import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
@@ -40,29 +40,15 @@ export default function Home(props) {
 
 
   useEffect(() => {
-
     const setLang = () => {
       const { locale } = props
         if (locale) {
           dispatch(setLangcode(locale));
         }
     };
-
     setLang()
 
    },[dispatch])
-
-  
-
-  useEffect(() => {
-    const setResourceType = () => {
-
-      //dispatch(setResources('resources'));
-    };
-    setResourceType()
-
-  }, [dispatch])
-
 
 
   const {search:searchParameters} = useSelector((state: RootState) => state);
@@ -72,8 +58,11 @@ export default function Home(props) {
   //   revalidateOnMount: false,
   // });
 
-  const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch',searchParameters)
 
+
+ 
+
+  const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch',searchParameters)
 
   useEffect(() => {
 
@@ -95,10 +84,10 @@ export default function Home(props) {
             // Update pagination totals
             //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
             //setTotal(data.searchResults.hits.total.value)
-            dispatch(setFullFilled(response.statusText))
+            dispatch(setFullFilled(response.statusText));
 
           } else {
-            dispatch(setFullFilled(response.statusText))
+            dispatch(setFullFilled(response.statusText));
           }
       
      } catch(error) {
@@ -116,42 +105,6 @@ export default function Home(props) {
 
 
   },[searchParameters] )
-
-
-  useEffect(() => {
-    axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters)
-    .then(res => {
-      console.log("ze data", res.statusText)
-    })
-    .catch(function (error) {
-        console.log(error);
-      });
-   
-
-
-  }, [searchParameters])
-
-
-
-  const fetchCount = async () => axios.post('/api/search');
- 
-  useEffect(() => {
-    async function fetchCountNumber() {
-      axios.get('/api/count', {
-        
-      }).then((res) => {
-        console.log(res);
-      });
-      
-     // setRecords()
-
-        //
-      
-    }
-    fetchCountNumber()
-
-  }, [])
-
 
 
   useEffect(() => {
@@ -177,7 +130,6 @@ export default function Home(props) {
     const params = paramUpdater(searchParameters);
     router.push(`/?searchParams=${params}`, undefined, { shallow: true })
   },[searchParameters])
-
 
 
   return (

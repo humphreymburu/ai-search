@@ -41,6 +41,8 @@ class QueryBuilder {
     ];
 
     this.aggs = {};
+
+
   }
 
   /**
@@ -50,14 +52,17 @@ class QueryBuilder {
     return this.searchByKeywords()
         .setLangcode()
         .setContentCategory()
+        .setResources()
         //.setReports()
         .filterByResourceType()
         .filterByTopics()
         .filterByTags()
         .filterByCountries()
         .filterByRegions()
+        //.setResourcesContent()
         //.setResources()
         .compile();
+        
   }
 
   /**
@@ -66,6 +71,7 @@ class QueryBuilder {
   public buildForSearch() {
     return this.resetBuild()
         .searchByKeywords()
+        .setResources()
         .setLangcode()
         .setContentCategory()
         //.setReports()
@@ -74,6 +80,7 @@ class QueryBuilder {
         .filterByTags()
         .filterByCountries()
         .filterByRegions()
+     // .setResourcesContent()
         //.setResources()
         .compileSortedSearch();
   }
@@ -110,11 +117,18 @@ class QueryBuilder {
             order: "desc"
           }
         }, */
+
+
         {
           _score: {
             order: "desc"
           }
-        }   
+        },
+        {
+          type: {
+            order: "desc"
+          }
+        }
      ],     
      aggs: {
        //publication_date: {
@@ -124,7 +138,7 @@ class QueryBuilder {
           //    "_term": "desc"
           //  }
          // }
-        //},
+        //},{
        _score: {
           terms: {
             field: "_score",
@@ -241,7 +255,13 @@ class QueryBuilder {
            size: 20,
          },
        },
-      
+       indices: {
+           terms: {
+             field: "_index"
+           }
+        },
+       
+
       },
 
 
@@ -264,13 +284,20 @@ class QueryBuilder {
         }
       },
       sort: [
-       /**  {
-          publication_date: {
+         {
+          _score: {
             order: "desc"
           }
-        },*/
+        },
+
+         {
+         publication_date: {
+           order: "desc"
+         }
+       }, 
+
         {
-          _score: {
+          type: {
             order: "desc"
           }
         }
@@ -319,28 +346,9 @@ class QueryBuilder {
       
       
       this.must.push({
-        multi_match: {
-          "query": this.payload.keywords,
-          "type": "most_fields",
-          "auto_generate_synonyms_phrase_query": true,
-          "fuzzy_transpositions": true,
-          "fields": [
-            "title^100",
-            "body^10",
-            "topics^3",
-            "country^1",
-            "tags^5",
-            "region^2"
-          ],
-        },
-      }
-    )  
 
-
-
-      this.should.push({
         "bool": {
-          should: [
+          must: [
             {
               multi_match: {
                 "query": this.payload.keywords,
@@ -355,7 +363,8 @@ class QueryBuilder {
                   "topics^3",
                   "country^1",
                   "tags^5",
-                  "region^2"
+                  "region^2",
+                  "type"
                 ],
                 //"boost": 10
               },
@@ -372,10 +381,22 @@ class QueryBuilder {
                   "topics^3",
                   "country^1",
                   "tags^5",
-                  "region^2"
+                  "region^2",
+                  "type"
                 ]
               },
             },
+          ]
+        }
+      }
+    )  
+
+
+
+      this.should.push({
+        "bool": {
+          should: [
+          
             {
               "bool": {
                 must: [{
@@ -398,16 +419,21 @@ class QueryBuilder {
                     match: {
                       "title": {
                         "query": this.payload.keywords,
-                        "minimum_should_match": 3,
+                        "minimum_should_match": 2,
                         "analyzer": "standard",
                       }
                     },
-                  }]
+                  }],
               }
             }
-          ], 
+          ],
+           
         }
       })
+
+      
+
+
     }
 
     return this;
@@ -444,15 +470,74 @@ class QueryBuilder {
           return option.name === selectedCategories[i]
         })
 
+
+        
         // get the types
         if (availableCategory) {
           const { types } = availableCategory;
-
+       
           types.forEach((type) => {
+
+            console.log("needs", type)
             // @ts-ignore
             should.push({term: {type} })
           })
         }
+
+
+        console.log(should, "should")
+
+        const baseQuery = {
+          bool: {
+            should
+          }
+        }
+
+      this.must.push(baseQuery)
+      }
+    }
+
+    return this;
+  }
+
+
+
+  /**
+ * Filter content based on a given category.
+ *
+ * A user can select more than one category
+ *
+ * @private
+ */
+  private setResources() {
+
+    const selectedCategories = this.payload.category;
+
+    if (selectedCategories.length > 0) {
+      const should = []
+
+      for (let i = 0; i < selectedCategories.length; i += 1) {
+        // Hunt for the item in the available categories
+        const availableCategory = Find(availableCategories, (option) => {
+          return option.name === selectedCategories[i]
+        })
+
+
+        
+        // get the types
+        if (availableCategory) {
+          const { types } = availableCategory;
+       
+          types.forEach((type) => {
+
+            console.log("needs", type)
+            // @ts-ignore
+            should.push({term: {type} })
+          })
+        }
+
+
+        console.log(should, "should")
 
         const baseQuery = {
           bool: {
@@ -502,19 +587,6 @@ class QueryBuilder {
   }
 
 
-
-/** 
-
-  private setType() {
-    this.should.push({ match: { status: true } });
-    this.should.push({ match: { type: this.payload.type } });
-    return this;
-  }
-*/
-
-
- 
-  
 
 
   /**

@@ -1,8 +1,8 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
-import type { NextApiRequest, NextApiResponse } from 'next'
-import OpensearchClient from "../../services/op/Client";
 import QueryBuilder from "@unep/utils/query-builder";
+import type { NextApiRequest, NextApiResponse } from 'next';
 import EsClient from 'src/services/es/Client';
+import OpensearchClient from "../../services/op/Client";
 
 type Data = {
   name: string
@@ -17,7 +17,6 @@ export default async function handler(
   res: any, //NextApiResponse<Data>
 ) {
   const q = new QueryBuilder(req.body);
-
 
   console.log(process.env.OPENSEARCH_SEARCH_INDEX)
 

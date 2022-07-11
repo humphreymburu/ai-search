@@ -6,7 +6,6 @@ export const searchResultsSlice = createSlice({
   initialState: {
     data: [],
     resources: [],
-    aggs: [],
     aggregations: {
       topics: {
         topics: {
@@ -42,12 +41,19 @@ export const searchResultsSlice = createSlice({
       },
       type: {
         buckets: []
+      },
+
+     resource_docs: {
+        buckets: []
       }
     }
   },
   reducers: {
     setSearchResults: (state, action) => {
       state.data = action.payload;
+    },
+    setSearchResc: (state, action) => {
+      //state.res = action.payload;
     },
     setSearchResources: (state, action) => {
       state.resources = action.payload;
@@ -66,6 +72,7 @@ export const {
   setSearchResults,
   setAggregationData,
   setSearchResources,
+  setSearchResc,
   setResourcesAggregationData
 } = searchResultsSlice.actions;
 
