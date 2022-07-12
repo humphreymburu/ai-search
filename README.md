@@ -10,6 +10,7 @@ Local Setup
 - Clone the repository and install the dependencies using `npm i`
 - Create a `.env.local` file with the following values;
 
+
 ```
 ELASTIC_CLOUD_ID=""
 ELASTIC_CLOUD_PASSWORD=""
