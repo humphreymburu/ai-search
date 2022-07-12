@@ -62,32 +62,33 @@ export default function Home(props) {
 
  
 
-  const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch',searchParameters)
+  const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch',searchParameters, {
+    headers: { "Access-Control-Allow-Origin": "*",
+   }
+  });
 
   useEffect(() => {
 
     async function fetchSearchResults() {
     
-    //const { data } = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters));
 
      try {
       
-       const response = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters))
+       const { data } = await fetcher();
+          if (data !== undefined) {
+            dispatch(setSearchResults(data.searchResults.hits.hits));
+            dispatch(setAggregationData(data.aggResults.aggregations));
 
-          if (response.data !== undefined) {
-            dispatch(setSearchResults(response.data.searchResults.hits.hits));
-            dispatch(setAggregationData(response.data.aggResults.aggregations));
-
-            dispatch(setSearchResources(response.data.searchResources.hits.hits));
-            dispatch(setResourcesAggregationData(response.data.aggResources.aggregations));
+            dispatch(setSearchResources(data.searchResources.hits.hits));
+            dispatch(setResourcesAggregationData(data.aggResources.aggregations));
 
             // Update pagination totals
             //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
             //setTotal(data.searchResults.hits.total.value)
-            dispatch(setFullFilled(response.statusText));
+            dispatch(setFullFilled(data.statusText));
 
           } else {
-            dispatch(setFullFilled(response.statusText));
+            dispatch(setFullFilled(data.statusText));
           }
       
      } catch(error) {
@@ -134,9 +135,7 @@ export default function Home(props) {
 
   return (
       <>
-      <Head>
-        <meta httpEquiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-      </Head>
+
       
       <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
         <div className={'container max-w-7xl mx-auto leading-19 pl-4 md:pl-0'}>{t("Resources")}</div>
