@@ -93,6 +93,8 @@ console.log("node", node)
   const resourcesPerPage = 3;
 
   const [resourcesToShow, setResourcesToShow] = useState<Result[]>([]);
+  const [searchData, setSearchData] = useState<Result[]>([]);
+  
   const [next, setNext] = useState(3);
 
   const loopWithSlice = (next, resourcesPerPage) => {
@@ -103,55 +105,6 @@ console.log("node", node)
     setResourcesToShow([...resourcesToShow, ...toShow]);
   };
   
-
-  console.log("givee", search_results.resources)
-  search_results.resources.forEach(element => console.log("matter", element))
-
-  const { resources } = search_results;
-
-  console.log("lec", resources)
-  
-
-  function avgResources() {
-
-    let resourcez: any;
-    
-   resourcez  = search_results.resources;
-console.log("rez", resourcez)
-
-    //const resourceRes = Object.assign({}, search_results.resources);
-
-    let results = resources.map(( res: Result ) => { 
-
-      const obj:any = {
-        label: '',
-        value: ''
-      };
-
-     // obj.label = res._id;
-     // obj.value = res._score;
-
-      return obj;
-    
-      
-    })
-
- console.log("po", results.includes('inger'))
-
-
-    console.log("log",results)
-
-    //for (let i = 0; i < results.length; i++) {
-      //console.log("til", results[i].value)
-    //}
-
-
-  
-} 
-  
-
-  avgResources()
-
   useEffect(() => {
 
     const rez: Result[] | any = search_results.resources;
@@ -173,9 +126,6 @@ console.log("rez", resourcez)
       setResourcesToShow(filteredReports.slice(0, 3))
     }
     
-
-
-
   }, [search_results.resources]);
 
   const handleShowMoreResources = () => {
@@ -183,10 +133,6 @@ console.log("rez", resourcez)
     loopWithSlice(next, loadedMore);
     setNext(next + resourcesPerPage);
   };
-
-
-
-  console.log("resourcetoshow", resourcesToShow.length);
 
   /**
    * @todo base categories should not be hardcoded
@@ -276,7 +222,7 @@ console.log("rez", resourcez)
      
         {resourcesToShow.length > 0 ? 
           <div className="flex w-full" style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }}>
-            <button type="button" onClick={findMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm px-5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+            <button type="button" onClick={findMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
           More Reports
           <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
             viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -320,7 +266,7 @@ console.log("rez", resourcez)
                   <img src={parseResourceImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
                 </div>
                 : parseImageURL(node) == '' ? <Placeholder/> : <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3'}>
-              <img src={parseImageURL(node)} alt={node._source.title} className={'h-auto'} />
+                  <img src={parseImageURL(node)} alt={node._source.title} className={'h-auto'}/>
             </div>  }
              
                
