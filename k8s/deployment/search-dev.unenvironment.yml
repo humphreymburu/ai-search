@@ -45,6 +45,17 @@ spec:
           - name: http
             containerPort: 3000
           imagePullPolicy: IfNotPresent
+          env:
+            - name: OPENSEARCH_PASSWORD
+              value: <OPENSEARCH_PASSWORD>
+            - name: OPENSEARCH_SERVICE_URL
+              value: <OPENSEARCH_SERVICE_URL>
+            - name: APP_ENV
+              value: production
+            - name: OPENSEARCH_SEARCH_INDEX_RESOURCES
+              value: <OPENSEARCH_SEARCH_INDEX_RESOURCES>
+            - name: OPENSEARCH_SEARCH_INDEX
+              value: <OPENSEARCH_SEARCH_INDEX>
       imagePullSecrets:
         - name: gitlab-registry-credentials
 ---

@@ -73,6 +73,10 @@ deployToStaging:
   script:
     - export IMAGE_NAME=$CI_REGISTRY_IMAGE:dev-$IMAGE_TAG
     - sed -i "s|<APP_IMAGE>|$IMAGE_NAME|g" $CI_PROJECT_DIR/k8s/deployment/search-dev.unenvironment.yml
+    - sed -i "s|<OPENSEARCH_PASSWORD>|$OPENSEARCH_PASSWORD|g" $CI_PROJECT_DIR/k8s/deployment/search-dev.unenvironment.yml
+    - sed -i "s|<OPENSEARCH_SERVICE_URL>|$OPENSEARCH_SERVICE_URL|g" $CI_PROJECT_DIR/k8s/deployment/search-dev.unenvironment.yml
+    - sed -i "s|<OPENSEARCH_SEARCH_INDEX_RESOURCES>|$OPENSEARCH_SEARCH_INDEX_RESOURCES|g" $CI_PROJECT_DIR/k8s/deployment/search-dev.unenvironment.yml
+    - sed -i "s|<OPENSEARCH_SEARCH_INDEX>|$OPENSEARCH_SEARCH_INDEX|g" $CI_PROJECT_DIR/k8s/deployment/search-dev.unenvironment.yml
     - aws eks update-kubeconfig --region $AWS_DEFAULT_REGION --name $AWS_K8S_DEV_CLUSTER
     - kubectl apply -f ./k8s/deployment/search-dev.unenvironment.yml
 
