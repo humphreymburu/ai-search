@@ -2,20 +2,21 @@ import Head from 'next/head';
 import axios from "axios";
 import {Provider, useDispatch, useSelector} from 'react-redux';
 import { useRouter } from 'next/router';
-
 import FacetWrapper from "../components/Search/Facets";
 import {RootState} from '@unep/store/Store';
-import {useEffect, useState} from "react";
+import { useEffect, useState, CSSProperties } from "react";
 import {paramUpdater} from "../utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
-import { setAggregationData, setSearchResults, setSearchResources, setResourcesAggregationData } from "@unep/store/slices/Search/search-results.slice";
-import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
+import { setAggregationData, setSearchResults, setSearchResources, setResourcesAggregationData, setSearchResc } from "@unep/store/slices/Search/search-results.slice";
+import { setPaginationPayload, setFullFilled} from "@unep/store/slices/Search/search-slice";
 import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
-import { setResources } from "@unep/store/slices/Search/search-slice";
+import { trackPromise } from 'react-promise-tracker';
+import Spinner  from '@unep/components/Spinner/spinner';
+
 
 export const getStaticProps = async({locale}) => ({
   props: {
@@ -39,29 +40,15 @@ export default function Home(props) {
 
 
   useEffect(() => {
-
     const setLang = () => {
       const { locale } = props
         if (locale) {
           dispatch(setLangcode(locale));
         }
     };
-
     setLang()
 
    },[dispatch])
-
-  
-
-  useEffect(() => {
-    const setResourceType = () => {
-
-      //dispatch(setResources('resources'));
-    };
-    setResourceType()
-
-  }, [dispatch])
-
 
 
   const {search:searchParameters} = useSelector((state: RootState) => state);
@@ -71,54 +58,53 @@ export default function Home(props) {
   //   revalidateOnMount: false,
   // });
 
+
+
+ 
+
   const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch',searchParameters)
 
-
   useEffect(() => {
-    async function fetchSearchResults () {
-      const{data} = await fetcher();
-      console.log("the data", data);
-      if (data !== undefined) {
-        dispatch(setSearchResults(data.searchResults.hits.hits));
-        dispatch(setAggregationData(data.aggResults.aggregations));
 
-        dispatch(setSearchResources(data.searchResources.hits.hits));
-        dispatch(setResourcesAggregationData(data.aggResources.aggregations));
+    async function fetchSearchResults() {
+    
+    //const { data } = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters));
 
-        // Update pagination totals
-         //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
-        //setTotal(data.searchResults.hits.total.value)
-      }
+     try {
+      
+       const response = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters))
+
+          if (response.data !== undefined) {
+            dispatch(setSearchResults(response.data.searchResults.hits.hits));
+            dispatch(setAggregationData(response.data.aggResults.aggregations));
+
+            dispatch(setSearchResources(response.data.searchResources.hits.hits));
+            dispatch(setResourcesAggregationData(response.data.aggResources.aggregations));
+
+            // Update pagination totals
+            //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+            //setTotal(data.searchResults.hits.total.value)
+            dispatch(setFullFilled(response.statusText));
+
+          } else {
+            dispatch(setFullFilled(response.statusText));
+          }
+      
+     } catch(error) {
+
+       dispatch(setFullFilled(error))
+
+     }
+       
     }
+     
+      
 
 
     fetchSearchResults();
 
 
   },[searchParameters] )
-
-
-
-
-  const fetchCount = async () => axios.post('/api/search');
- 
-  useEffect(() => {
-    async function fetchCountNumber() {
-      axios.get('/api/count', {
-        
-      }).then((res) => {
-        console.log(res);
-      });
-      
-     // setRecords()
-
-        //
-      
-    }
-    fetchCountNumber()
-
-  }, [])
-
 
 
   useEffect(() => {
@@ -149,12 +135,13 @@ export default function Home(props) {
   return (
       <>
         <div className={'py-13 bg-blue-250 text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
-        <div className={'container max-w-7xl mx-auto leading-19'}>{t("Resources")}</div>
+        <div className={'container max-w-7xl mx-auto leading-19 pl-4 md:pl-0'}>{t("Resources")}</div>
         </div>
         <div className="container max-w-7xl flex flex-col md:flex-row mx-auto bg-white font-sans pt-6 mt-8">
-        <div className="flex relative"><PaginationNumber /></div>
+        <div className="mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:px-8"><PaginationNumber /></div>
         </div>
         <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
+
           <SearchResults/>
           <FacetWrapper/>
         </div>

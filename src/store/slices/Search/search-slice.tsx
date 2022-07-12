@@ -1,6 +1,7 @@
 import {createSlice} from '@reduxjs/toolkit';
 import Regions from '@unep/components/Search/Facets/Regions';
 
+
 export type SearchSliceState = {
   keywords: string;
   langcode: string;
@@ -10,6 +11,7 @@ export type SearchSliceState = {
   countries: string[];
   topics: string[];
   title: string[];
+  index: string;
   regions: string[];
   tags: string[];
   pagination: {
@@ -18,6 +20,8 @@ export type SearchSliceState = {
     total?: number
   },
   pageSize: number;
+  status: string;
+  error: any;
 }
 
 export const searchSlice = createSlice({
@@ -33,13 +37,16 @@ export const searchSlice = createSlice({
     topics: [],
     title: [],
     tags: [],
+    index: '',
     regions: [],
     countries: [],
     pagination: {
       offset: 0,
       limit: 25,
       total: 0
-    }
+    },
+    status: 'idle',
+    error: null
   } as SearchSliceState,
   reducers: {
     setKeyword: (state, action) => {
@@ -48,12 +55,22 @@ export const searchSlice = createSlice({
     setLangcode: (state, action) => {
       state.langcode = action.payload;
     },
+
+    setResourcesContent: (state, action) => {
+      state.index = action.payload;
+    },
     setPaginationPayload: (state, action) => {
       const pagination = state.pagination;
       const obj = {...pagination, ...action.payload}
       state.pagination = obj;
     },
     setContentCategory: (state, action) => {
+      const { category: currentCategories } = state;
+         
+      // Add items to array
+      state.category = [...currentCategories, ...[action.payload]];
+    },
+    setResources: (state, action) => {
       const { category: currentCategories } = state;
 
       // Add items to array
@@ -66,12 +83,6 @@ export const searchSlice = createSlice({
       state.category = currentCategories.filter((category) => {
         return category !== action.payload
       });
-    },
-    setResources: (state, action) => {
-            // Add items to array
-      state.type= action.payload;
-
-      //console.log("checki", state.type)
     },
     setResourceType: (state, action) => {
       const { resourceType: currentTypes } = state;
@@ -103,45 +114,40 @@ export const searchSlice = createSlice({
     },
     setContentTag: (state, action) => {
       const { tags: currentTags } = state;
-
+    
       // Add items to array
-      state.tags = [...currentTags, ...[action.payload]];
+      state.tags = [...[action.payload]];
     },
     unsetContentTag: (state, action) => {
       const { tags: currentTags } = state;
 
       // Find the value in the array and remove
-      state.tags = currentTags.filter((tags) => {
-        return tags !== action.payload
-      });
+      state.tags =  [...action.payload];
+
     },
     setContentCountry: (state, action) => {
       const { countries: currentCountries } = state;
 
       // Add items to array
-      state.countries = [...currentCountries, ...[action.payload]];
+      state.countries = [...[action.payload]];
     },
     unsetContentCountry: (state, action) => {
       const { countries: currentCountries } = state;
 
       // Find the value in the array and remove
-      state.countries = currentCountries.filter((countries) => {
-        return countries !== action.payload
-      });
+      state.countries = [...action.payload]
     },
     setContentRegion: (state, action) => {
       const { regions: currentRegions } = state;
 
       // Add items to array
-      state.regions = [...currentRegions, ...[action.payload]];
+      state.regions = [...[action.payload]];
     },
     unsetContentRegion: (state, action) => {
       const { regions: currentRegions } = state;
 
       // Find the value in the array and remove
-      state.regions = currentRegions.filter((regions) => {
-        return regions !== action.payload
-      });
+      state.regions = [...action.payload];
     },
 
     setTitle: (state, action) => {
@@ -160,6 +166,13 @@ export const searchSlice = createSlice({
       state.title = currentTitles.filter((titles) => {
         return titles !== action.payload
       });
+    },
+    setFullFilled: (state, action) => {
+      state.status = action.payload
+    },
+    setRejected: (state, action) => {
+      const {error } = action.payload;
+      error ? state.error = error : state.error = null
     }
   },
   
@@ -186,7 +199,10 @@ export const {
   setContentRegion,
   unsetContentRegion,
   setTitle,
-  unsetTitle
+  unsetTitle,
+  setFullFilled,
+  setRejected,
+  setResourcesContent,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

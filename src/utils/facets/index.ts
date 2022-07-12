@@ -17,7 +17,7 @@ function processRegions(): any[]{
 export const availableCategories = [
   {
     name: 'News and stories',
-    types: ['press_release', 'article'],
+    types: ['article', 'press_release'],
     subtypes: ['Speech','Story', 'Press release', 'Series'],
   },
   {
@@ -27,7 +27,7 @@ export const availableCategories = [
   },
   {
     name: 'Event Resources',
-    types: ['event'],
+    types: ['event_item'],
     subtypes: ['Agenda', 'Report', 'Flagship Report', 'Newsletter']
   },
   {
@@ -46,6 +46,7 @@ export const availableCategories = [
     subtypes: []
   }
 ];
+
 
 export default function ProcessFacets() {
   return {
