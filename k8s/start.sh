@@ -10,6 +10,7 @@ else
     pm2 start npm -- start
 
     service nginx start
+
     # Otherwise start supervisord
     # /usr/bin/supervisord
 fi
