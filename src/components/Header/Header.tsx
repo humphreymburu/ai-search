@@ -4,7 +4,7 @@ import TopBar from "../Nav/TopBar";
 import Logo from "../Nav/TopBar/Logo";
 import MainMenu from "../Header/MainMenu";
 import Mobile from "../Nav/Mobile";
-
+import Head from 'next/head';
 
 interface contextState {
   pageContext: object;
@@ -13,7 +13,6 @@ interface contextState {
 export default function Header() {
   return (
     <>
-
       <div className="bg-white relative hidden md:block">
         <TopBar/>
 
