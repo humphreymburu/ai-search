@@ -1,0 +1,63 @@
+import Head from 'next/head';
+import axios from "axios";
+import {Provider, useDispatch, useSelector} from 'react-redux';
+import { useRouter } from 'next/router';
+
+import FacetWrapper from "@unep/components/Search/Facets";
+import {RootState} from '@unep/store/Store';
+import {useEffect} from "react";
+import {paramUpdater} from "@unep/utils/router";
+import useSWR from "swr";
+import SearchResults from "@unep/components/Search/Results";
+import {setAggregationData, setSearchResults} from "@unep/store/slices/Search/search-results.slice";
+import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
+
+export default function Home() {
+  const router = useRouter();
+  const dispatch = useDispatch();
+
+  const {search:searchParameters} = useSelector((state: RootState) => state);
+
+  // const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {
+  //   revalidateOnFocus: false,
+  //   revalidateOnMount: false,
+  // });
+  const fetcher = async() => axios.post('/api/search',searchParameters)
+
+  useEffect(() => {
+    async function fetchSearchResults () {
+      const{data} = await fetcher();
+      if (data !== undefined) {
+        dispatch(setSearchResults(data.searchResults.hits.hits));
+        dispatch(setAggregationData(data.aggResults.aggregations));
+
+        // Update pagination totals
+        // dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+      }
+      console.log(data)
+    }
+
+    fetchSearchResults();
+  },[searchParameters])
+
+  useEffect(() => {
+    const params = paramUpdater(searchParameters);
+    router.push(`/?searchParams=${params}`, undefined, { shallow: true })
+  },[searchParameters])
+
+  return (
+      <>
+        <div
+            className={'h-40 bg-blue-250 text-white flex justify-start items-center text-5xl font-bold max-w-8xl mx-auto'}
+            style={{lineHeight: 65}}
+        >
+          <div className={'container max-w-7xl mx-auto'}>Resources</div>
+        </div>
+        <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
+          <SearchResults/>
+          <FacetWrapper/>
+        </div>
+      </>
+
+  )
+}
