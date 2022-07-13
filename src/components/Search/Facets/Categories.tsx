@@ -92,7 +92,7 @@ function Categories() {
 
 
         {search.category.length > 0 &&
-          <div className={'mb-4'}>
+          <div className={'mb-4 hidden'}>
             <div className={'font-semibold uppercase text-sm'}>
               Resource Type
             </div>
