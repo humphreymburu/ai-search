@@ -134,6 +134,9 @@ export default function Home(props) {
 
   return (
     <>
+    <Head>
+
+    </Head>
 
       <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
         <div className={'container max-w-7xl mx-auto leading-19 pl-4 md:pl-0'}>{t("Resources")}</div>
