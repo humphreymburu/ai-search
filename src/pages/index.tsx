@@ -62,7 +62,7 @@ export default function Home(props) {
 
 
 
-  const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters)
+  const fetcher = async () => axios.post('/api/search?search_type=dfs_query_then_fetch', searchParameters)
 
   useEffect(() => {
 
@@ -72,7 +72,7 @@ export default function Home(props) {
 
       try {
 
-        const response = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters))
+        const response = await trackPromise(axios.post('/api/search?search_type=dfs_query_then_fetch', searchParameters))
 
         if (response.data !== undefined) {
           dispatch(setSearchResults(response.data.searchResults.hits.hits));
