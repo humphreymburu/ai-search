@@ -7,7 +7,7 @@ function Logo(){
     <div className='flex justify-start items-center'>
 
       <Link href="/">
-        <img src={'https://cdn.unenvironment.org/unep_logo50.svg'} alt="Logo" className="h-10 md:h-16"/>
+        <img src={'https://cdn.unenvironment.org/unep_logo.svg'} alt="Logo" className="h-10 md:h-16"/>
       </Link>
     </div>
   );
