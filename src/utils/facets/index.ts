@@ -20,7 +20,7 @@ export const availableReportTypes = [
   type: 'Reports'
   },
   {
-  name: 'Fact Sheet',
+    name: 'Factsheet',
     type: 'Fact Sheets'
   },
   {
