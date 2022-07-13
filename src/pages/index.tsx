@@ -1,24 +1,24 @@
 import Head from 'next/head';
 import axios from "axios";
-import {Provider, useDispatch, useSelector} from 'react-redux';
+import { Provider, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import FacetWrapper from "../components/Search/Facets";
-import {RootState} from '@unep/store/Store';
+import { RootState } from '@unep/store/Store';
 import { useEffect, useState, CSSProperties } from "react";
-import {paramUpdater} from "../utils/router";
+import { paramUpdater } from "../utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
 import { setAggregationData, setSearchResults, setSearchResources, setResourcesAggregationData, setSearchResc } from "@unep/store/slices/Search/search-results.slice";
-import { setPaginationPayload, setFullFilled} from "@unep/store/slices/Search/search-slice";
+import { setPaginationPayload, setFullFilled } from "@unep/store/slices/Search/search-slice";
 import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
 import { trackPromise } from 'react-promise-tracker';
-import Spinner  from '@unep/components/Spinner/spinner';
+import Spinner from '@unep/components/Spinner/spinner';
 
 
-export const getStaticProps = async({locale}) => ({
+export const getStaticProps = async ({ locale }) => ({
   props: {
     ...await serverSideTranslations(locale, ['common']),
     locale
@@ -28,8 +28,8 @@ export const getStaticProps = async({locale}) => ({
 
 export default function Home(props) {
 
- 
-  const router= useRouter();
+
+  const router = useRouter();
 
   const { t } = useTranslation('common');
 
@@ -42,16 +42,16 @@ export default function Home(props) {
   useEffect(() => {
     const setLang = () => {
       const { locale } = props
-        if (locale) {
-          dispatch(setLangcode(locale));
-        }
+      if (locale) {
+        dispatch(setLangcode(locale));
+      }
     };
     setLang()
 
-   },[dispatch])
+  }, [dispatch])
 
 
-  const {search:searchParameters} = useSelector((state: RootState) => state);
+  const { search: searchParameters } = useSelector((state: RootState) => state);
 
   // const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {
   //   revalidateOnFocus: false,
@@ -60,52 +60,51 @@ export default function Home(props) {
 
 
 
- 
 
-  const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch',searchParameters, {
-    headers: { "Access-Control-Allow-Origin": "*",
-   }
-  });
+
+  const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters)
 
   useEffect(() => {
 
     async function fetchSearchResults() {
-    
 
-     try {
-      
-       const { data } = await fetcher();
-          if (data !== undefined) {
-            dispatch(setSearchResults(data.searchResults.hits.hits));
-            dispatch(setAggregationData(data.aggResults.aggregations));
+      //const { data } = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters));
 
-            dispatch(setSearchResources(data.searchResources.hits.hits));
-            dispatch(setResourcesAggregationData(data.aggResources.aggregations));
+      try {
 
-            // Update pagination totals
-            //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
-            //setTotal(data.searchResults.hits.total.value)
-            dispatch(setFullFilled(data.statusText));
+        const response = await trackPromise(axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters))
 
-          } else {
-            dispatch(setFullFilled(data.statusText));
-          }
-      
-     } catch(error) {
+        if (response.data !== undefined) {
+          dispatch(setSearchResults(response.data.searchResults.hits.hits));
+          dispatch(setAggregationData(response.data.aggResults.aggregations));
 
-       dispatch(setFullFilled(error))
+          dispatch(setSearchResources(response.data.searchResources.hits.hits));
+          dispatch(setResourcesAggregationData(response.data.aggResources.aggregations));
 
-     }
-       
+          // Update pagination totals
+          //dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
+          //setTotal(data.searchResults.hits.total.value)
+          dispatch(setFullFilled(response.statusText));
+
+        } else {
+          dispatch(setFullFilled(response.statusText));
+        }
+
+      } catch (error) {
+
+        dispatch(setFullFilled(error))
+
+      }
+
     }
-     
-      
+
+
 
 
     fetchSearchResults();
 
 
-  },[searchParameters] )
+  }, [searchParameters])
 
 
   useEffect(() => {
@@ -130,25 +129,24 @@ export default function Home(props) {
   useEffect(() => {
     const params = paramUpdater(searchParameters);
     router.push(`/?searchParams=${params}`, undefined, { shallow: true })
-  },[searchParameters])
+  }, [searchParameters])
 
 
   return (
-      <>
+    <>
 
-      
       <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
         <div className={'container max-w-7xl mx-auto leading-19 pl-4 md:pl-0'}>{t("Resources")}</div>
-        </div>
-        <div className="container max-w-7xl flex flex-col md:flex-row mx-auto bg-white font-sans pt-6 mt-8">
+      </div>
+      <div className="container max-w-7xl flex flex-col md:flex-row mx-auto bg-white font-sans pt-6 mt-8">
         <div className="mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:px-8"><PaginationNumber /></div>
-        </div>
-        <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
+      </div>
+      <div className={'container max-w-7xl flex flex-col md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
 
-          <SearchResults/>
-          <FacetWrapper/>
-        </div>
-      </>
+        <SearchResults />
+        <FacetWrapper />
+      </div>
+    </>
 
   )
 }

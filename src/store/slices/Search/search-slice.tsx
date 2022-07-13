@@ -7,7 +7,9 @@ export type SearchSliceState = {
   langcode: string;
   type: string;
   category: string[];
-  resourceType: string[];
+  storyType: String[];
+  reportType: string[];
+  resourceType: string[],
   countries: string[];
   topics: string[];
   title: string[];
@@ -34,6 +36,8 @@ export const searchSlice = createSlice({
     langcode: "en",
     category: [],
     resourceType: [],
+    reportType: [],
+    storyType: [],
     topics: [],
     title: [],
     tags: [],
@@ -70,12 +74,35 @@ export const searchSlice = createSlice({
       // Add items to array
       state.category = [...currentCategories, ...[action.payload]];
     },
-    setResources: (state, action) => {
-      const { category: currentCategories } = state;
+    setReportType: (state, action) => {
+      const { reportType: currentReportTypes } = state;
 
       // Add items to array
-      state.category = [...currentCategories, ...[action.payload]];
+      state.reportType = [...currentReportTypes, ...[action.payload]];
     },
+    unsetReportType: (state, action) => {
+      const { reportType: currentReportTypes } = state;
+
+      // Find the value in the array and remove
+      state.reportType = currentReportTypes.filter((reportType) => {
+        return reportType !== action.payload
+      });
+    },
+    setStoryType: (state, action) => {
+      const { storyType: currentStoryTypes } = state;
+
+      // Add items to array
+      state.storyType = [...currentStoryTypes, ...[action.payload]];
+    },
+    unsetStoryType: (state, action) => {
+      const { storyType: currentStoryTypes } = state;
+
+      // Find the value in the array and remove
+      state.storyType = currentStoryTypes.filter((storyType) => {
+        return storyType !== action.payload
+      });
+    },
+
     unsetContentCategory: (state, action) => {
       const { category: currentCategories } = state;
 
@@ -186,8 +213,11 @@ export const {
   setPaginationPayload,
   setContentCategory,
   unsetContentCategory,
-  setResources,
   setPageSize,
+  setStoryType,
+  unsetStoryType,
+  setReportType,
+  unsetReportType,
   setResourceType,
   unsetResourceType,
   setContentTopic,

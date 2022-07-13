@@ -42,7 +42,7 @@ export const searchResultsSlice = createSlice({
       type: {
         buckets: []
       },
-
+      
      resource_docs: {
         buckets: []
       }
