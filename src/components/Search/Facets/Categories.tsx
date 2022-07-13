@@ -11,6 +11,9 @@ import {availableCategories} from "@unep/utils/facets";
 import {useEffect} from "react";
 import {AggregationBucket} from "@unep/utils/types/search-result.type";
 import { useTranslation } from 'next-i18next';
+import StoryTypes from '@unep/components/Search/Facets/StoryTypes';
+import ReportTypes from '@unep/components/Search/Facets/ReportTypes';
+
 
 function Categories() {
 
@@ -55,11 +58,13 @@ function Categories() {
   }, [search_results])
 
   return (
-      <div className={'mb-4'}>
+      <div className={'mb-0'}>
         <div className={'font-semibold uppercase text-sm'}>
-        {t('Filter by category')} 
+        {t('Filter by Types')} 
         </div>
-        <div className={'pt-2'}>
+        <StoryTypes />
+        <ReportTypes />
+        <div className={'pt-0'}>
           {
           availableCategories.map((option, key) => {
             return (
@@ -81,8 +86,13 @@ function Categories() {
         }
         </div>
 
+      
+
+
+
+
         {search.category.length > 0 &&
-          <div className={'mt-4'}>
+          <div className={'mb-4'}>
             <div className={'font-semibold uppercase text-sm'}>
               Resource Type
             </div>
@@ -100,13 +110,14 @@ function Categories() {
                               dispatch(unsetResourceType(resource.key))
                             }
                           }}
-                          checked={search.resourceType.includes(resource.key)}
+                         // checked={search.resourceType.includes(resource.key)}
                           dark={false}
                       />
                   )
                 })
               }
             </div>
+          
           </div>
         }
       </div>

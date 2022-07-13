@@ -12,7 +12,6 @@ import {
   unsetContentCategory,
   setFullFilled,
   setRejected,
-  setResources
   //unsetResourceType
 } from "@unep/store/slices/Search/search-slice";
 import { availableCategories } from "@unep/utils/facets";
@@ -158,7 +157,7 @@ console.log("node", node)
 
 
   const findMoreResources = () => {
-    dispatch(setResources('Reports and publications'))
+    dispatch(setContentCategory('Reports and publications'))
   };
 
 

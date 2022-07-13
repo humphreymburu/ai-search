@@ -27,7 +27,7 @@ function Topics() {
 
 
   return (
-      <div className={'mb-4'}>
+      <div className={'mb-4 mt-4'}>
         <div className={'font-semibold uppercase text-sm'}>
           {t('Topics')}
         </div>

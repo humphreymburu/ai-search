@@ -53,6 +53,8 @@ class QueryBuilder {
         .setLangcode()
         .setContentCategory()
         .setResources()
+        .setReportType()
+        .setStoryType()
         //.setReports()
         .filterByResourceType()
         .filterByTopics()
@@ -74,6 +76,8 @@ class QueryBuilder {
         .setResources()
         .setLangcode()
         .setContentCategory()
+        .setReportType()
+        .setStoryType()
         //.setReports()
         .filterByResourceType()
         .filterByTopics()
@@ -160,6 +164,34 @@ class QueryBuilder {
             },
           },
         },
+       report_type: {
+         nested: {
+           path: "resource_type"
+         },
+         aggs: {
+           resource_type: {
+             terms: {
+               field: "resource_type.name",
+               size: 50,
+             },
+           },
+         },
+       },
+
+       stories: {
+         nested: {
+           path: "story_type"
+         },
+         aggs: {
+           story_type: {
+             terms: {
+               field: "story_type.name",
+               size: 50,
+             },
+           },
+         },
+       },
+
         countries: {
           nested: {
             path: "countries"
@@ -225,12 +257,18 @@ class QueryBuilder {
             },
           },
         },
-        story_type: {
+       /**  story_type: {
           terms: {
             field: "story_type.name.keyword",
             size: 20,
           },
-        },
+        },*/
+       resource_type: {
+         terms: {
+           field: "resource_type.name.keyword",
+           size: 20,
+         },
+       },
        event_type: {
          terms: {
            field: "event_type.name.keyword",
@@ -240,12 +278,6 @@ class QueryBuilder {
         title: {
           terms: {
             field: "title.keyword",
-            size: 20,
-          },
-        },
-        resource_type: {
-          terms: {
-            field: "resource_type.name.keyword",
             size: 20,
           },
         },
@@ -502,6 +534,8 @@ class QueryBuilder {
 
 
 
+
+
   /**
  * Filter content based on a given category.
  *
@@ -567,7 +601,7 @@ class QueryBuilder {
 
       for (let i = 0; i < selectedSubCategories.length; i += 1) {
         // @ts-ignore
-        should.push({match: {"story_type.name": selectedSubCategories[i]} })
+        //should.push({match: {"story_type.name": selectedSubCategories[i]} })
         // @ts-ignore
         should.push({match: {"resource_type.name": selectedSubCategories[i]} })
         // @ts-ignore
@@ -587,6 +621,83 @@ class QueryBuilder {
   }
 
 
+  private setReportType() {
+    const selectedTypes = this.payload.reportType;
+
+    if (selectedTypes.length > 0) {
+      const shouldTypes = [];
+
+      //const shouldSecondaryTypes = [];
+
+      for (let i = 0; i < selectedTypes.length; i += 1) {
+
+        console.log("selected types", selectedTypes[i])
+        // @ts-ignore
+
+        const selectedType: string = selectedTypes[i];
+// @ts-ignore
+        shouldTypes.push({ match: { "resource_type.name": selectedType } })
+
+        
+        // @ts-ignore
+       // shouldSecondaryTypes.push({ match: { "secondary_t.name": selectedTopics[i] } })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "resource_type",
+          query: {
+            bool: {
+              should: shouldTypes
+            }
+          }
+        }
+      }
+
+  
+
+      this.must.push(baseQuery);
+      //this.should.push(baseQuerySecondaryTopics)
+    }
+
+    return this;
+  }
+
+
+  private setStoryType() {
+    const selectedTypes = this.payload.storyType;
+
+    if (selectedTypes.length > 0) {
+      const should = [];
+
+      //const shouldSecondaryTypes = [];
+
+      for (let i = 0; i < selectedTypes.length; i += 1) {
+
+        console.log("selected types", selectedTypes[i])
+        // @ts-ignore
+        const selectedType: string = selectedTypes[i];
+        // @ts-ignore
+        should.push({ match: { "type": selectedType } })
+        
+
+        // @ts-ignore
+        // shouldSecondaryTypes.push({ match: { "secondary_t.name": selectedTopics[i] } })
+      }
+     // @ts-ignore
+      const baseQuery = {
+        bool: {
+          should
+        }
+      }
+
+
+      this.must.push(baseQuery);
+      //this.should.push(baseQuerySecondaryTopics)
+    }
+
+    return this;
+  }
 
 
   /**
