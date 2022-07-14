@@ -6,7 +6,30 @@
     "dev": "next dev -p 3310",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "s3copy": "aws s3 sync ./.next/ s3://cdn.unenvironment.org/hdls --acl public-read"
+  },
+  "deployment": {
+    "appName": "search",
+    "stack": "nextjs",
+    "ingress_weight": "402",
+    "host": "www.unep.org",
+    "prefix": "/resources",
+    "redis": "true",
+    "s3Bucket": "cdn.unenvironment.org",
+    "staging": {
+        "minInstances": 3,
+        "maxInstances": 5,
+        "port": "80",
+        "branch": "develop"
+    },
+    "prod": {
+        "minInstances": 5,
+        "maxInstances": 15,
+        "port": "80",
+        "branch": "main",
+        "gtm_tag": "GTM-NJMQCNK"
+    }
   },
   "dependencies": {
     "@elastic/elasticsearch": "^7.8.0",
