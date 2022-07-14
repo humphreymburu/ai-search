@@ -23,8 +23,9 @@ export type Node = {
   pageSize: number;
   billboard_image?: Image;
   path: string;
-  resource_cover_image?: string
-  available_translations_links: string
+  resource_cover_image?: string;
+  available_translations_links: string;
+  nid: number;
 }
 
 export type Result = {
