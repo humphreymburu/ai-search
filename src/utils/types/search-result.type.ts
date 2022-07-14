@@ -18,11 +18,13 @@ export type Node = {
   resource_type?: ResourceType;
   story_type?: ResourceType;
   event_type?: ResourceType;
+  postType?: ResourceType;
   type: string;
   pageSize: number;
   billboard_image?: Image;
   path: string;
   resource_cover_image?: string
+  available_translations_links: string
 }
 
 export type Result = {

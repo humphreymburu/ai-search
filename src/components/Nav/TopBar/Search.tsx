@@ -6,6 +6,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@unep/store/Store";
 import { setKeyword, setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 import { debounce } from 'lodash';
+import { useRouter } from 'next/router'
+
+
 
 function Search() {
 
@@ -13,7 +16,8 @@ function Search() {
   const { aggregations } = useSelector((state: RootState) => state.search_results);
 
   const { search } = useSelector((state: RootState) => state);
-
+  
+  
 
   const dispatch = useDispatch();
 

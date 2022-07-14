@@ -6,7 +6,7 @@ import SearchBox from "../Facets/SearchBox";
 import Message from "../Results/Message";
 import { useState, useEffect } from "react";
 import {
-  setContentCategory,
+  setReportType,
   setResourcesContent,
   //setResourceType,
   unsetContentCategory,
@@ -17,6 +17,8 @@ import {
 import { availableCategories } from "@unep/utils/facets";
 import { AggregationBucket } from "@unep/utils/types/search-result.type";
 import Placeholder from "./Placeholder";
+import { useRouter } from 'next/router'
+
 
 import _, { forEach, forIn } from 'lodash';
 import {
@@ -32,6 +34,9 @@ function SearchResults () {
   const dispatch = useDispatch();
 
   const {search, search_results} = useSelector((state: RootState) => state);
+
+  const router = useRouter()
+  console.log(router, "router")
 
   const parseImageURL = (node: Result) => {
     let url;
@@ -157,8 +162,15 @@ console.log("node", node)
 
 
   const findMoreResources = () => {
-    dispatch(setContentCategory('Reports and publications'))
+    dispatch(setReportType('Report'))
   };
+
+
+  const [setlang, setLinkLang] = useState('en')
+  useEffect(() => {
+    const lang = search.langcode;
+    setLinkLang(lang);
+  },[dispatch])
 
 
 
@@ -205,7 +217,7 @@ console.log("node", node)
                   <div className={'flex flex-col-reverse md:flex-row'}>
                     <div className={'w-100 md:w-full'}>
                       <div className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100'}>
-                        <a href={`https://www.unep.org${node._source.path}`}>
+                      <a href={`https://www.unep.org${node._source.path}`}>
                           {node._source.title}
                         </a>
                       </div>

@@ -32,14 +32,9 @@ interface SelectBoxProps {
 }
 
 
-
-
 function SelectBox({
   className, label, options, onChange, isMulti, checked, isSearchable, value, defaultValue, backspaceRemovesValue,  isClearable,  dark,
 }: SelectBoxProps): ReactElement {
-
-
-
 
 
   return (

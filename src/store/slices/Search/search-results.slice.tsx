@@ -30,7 +30,15 @@ export const searchResultsSlice = createSlice({
           buckets: []
         }
       },
+      stories: {
+        story_type: {
+          buckets: []
+        }
+      },
       story_type: {
+        buckets: []
+      },
+      post_type: {
         buckets: []
       },
       event_type: {
