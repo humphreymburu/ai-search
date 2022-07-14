@@ -98,7 +98,7 @@ console.log("node", node)
 
   const [resourcesToShow, setResourcesToShow] = useState<Result[]>([]);
   const [searchData, setSearchData] = useState<Result[]>([]);
-  
+
   const [next, setNext] = useState(3);
 
   const loopWithSlice = (next, resourcesPerPage) => {
@@ -108,11 +108,11 @@ console.log("node", node)
     );
     setResourcesToShow([...resourcesToShow, ...toShow]);
   };
-  
+
   useEffect(() => {
 
     const rez: Result[] | any = search_results.resources;
-    
+
     const listsRes = ['Newsletter', 'Case study']
 
 
@@ -122,14 +122,10 @@ console.log("node", node)
     })
 
 
-  
-   
-  console.log("col", filteredReports)
-
     if (search_results.resources) {
       setResourcesToShow(rez.slice(0, 3))
     }
-    
+
   }, [search_results.resources]);
 
   const handleShowMoreResources = () => {
@@ -176,23 +172,23 @@ console.log("node", node)
 
   return (
       <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:px-8'}>
-      <SearchBox /> 
+      <SearchBox />
 
       <div className="flex flex-row flex-wrap mb-6">
 
         <div className="flex justify-center w-full">
           <Spinner />
         </div>
-      
+
 
         {resourcesToShow.length > 0 && search.keywords.length > 0 ? <div style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }} className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div>: ''}
-       
+
 
         {resourcesToShow.length > 0  && search.keywords.length > 0 ? resourcesToShow.map((node: Result, key) => {
 
         return (
           <>
-          <div key={node._id} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'} 
+          <div key={node._id} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}
               style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }}>
             <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-xs text-grey-200 pb-3'}>
 
@@ -201,7 +197,7 @@ console.log("node", node)
                       <img src={parseResourceImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
                     </div>
                   }
-                
+
               <div className="my-3 uppercase flex md:flex-row">
                   <div className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}</div>
                         {parseResultType(node) !== undefined &&
@@ -217,7 +213,7 @@ console.log("node", node)
                   <div className={'flex flex-col-reverse md:flex-row'}>
                     <div className={'w-100 md:w-full'}>
                       <div className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100'}>
-                      <a href={`https://www.unep.org${node._source.path}`}>
+                        <a href={`https://www.unep.org/node/${node._source.nid}`}>
                           {node._source.title}
                         </a>
                       </div>
@@ -230,8 +226,8 @@ console.log("node", node)
         )
       }) : '' }
 
-     
-        {resourcesToShow.length > 0 && search.keywords.length > 0 ? 
+
+        {resourcesToShow.length > 0 && search.keywords.length > 0 ?
           <div className="flex w-full" style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }}>
             <button type="button" onClick={findMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
           More Reports
@@ -241,10 +237,10 @@ console.log("node", node)
             </button></div>: ''
           }
 
-      
-         
-    </div>       
-   
+
+
+    </div>
+
       {search_results.data.length > 0 ? search_results.data.map((node: Result, key) => {
         return (
           <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
@@ -271,16 +267,16 @@ console.log("node", node)
                 <div dangerouslySetInnerHTML={node._source.type === 'resource' ?  {__html:node._source.body.substring(0, 210) + "..."}  : { __html: node._source.synopsis }} />
               </div>
 
-              {node._source.type === 'resource' ? 
-             
+              {node._source.type === 'resource' ?
+
                 <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3 h-28 overflow-hidden'}>
                   <img src={parseResourceImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
                 </div>
                 : parseImageURL(node) == '' ? <Placeholder/> : <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3'}>
                   <img src={parseImageURL(node)} alt={node._source.title} className={'h-auto'}/>
             </div>  }
-             
-               
+
+
             </div>
           </div>
         )
