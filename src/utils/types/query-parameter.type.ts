@@ -8,6 +8,7 @@ export type QueryParameterType = {
   title: string []
   reportType: string[]
   storyType: string[]
+  postType: string[]
   type: string,
   index: string
   resources: string[]

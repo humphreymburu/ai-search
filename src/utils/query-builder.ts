@@ -55,6 +55,7 @@ class QueryBuilder {
         .setResources()
         .setReportType()
         .setStoryType()
+      .setPostType()
         //.setReports()
         .filterByResourceType()
         .filterByTopics()
@@ -78,6 +79,7 @@ class QueryBuilder {
         .setContentCategory()
         .setReportType()
         .setStoryType()
+        .setPostType()
         //.setReports()
         .filterByResourceType()
         .filterByTopics()
@@ -177,8 +179,7 @@ class QueryBuilder {
            },
          },
        },
-
-       stories: {
+       story_type: {
          nested: {
            path: "story_type"
          },
@@ -186,12 +187,11 @@ class QueryBuilder {
            story_type: {
              terms: {
                field: "story_type.name",
-               size: 50,
+               size: 100,
              },
            },
          },
-       },
-
+       }, 
         countries: {
           nested: {
             path: "countries"
@@ -257,7 +257,7 @@ class QueryBuilder {
             },
           },
         },
-       /**  story_type: {
+      /**   stor_type: {
           terms: {
             field: "story_type.name.keyword",
             size: 20,
@@ -502,8 +502,6 @@ class QueryBuilder {
           return option.name === selectedCategories[i]
         })
 
-
-        
         // get the types
         if (availableCategory) {
           const { types } = availableCategory;
@@ -633,9 +631,8 @@ class QueryBuilder {
 
         console.log("selected types", selectedTypes[i])
         // @ts-ignore
-
         const selectedType: string = selectedTypes[i];
-// @ts-ignore
+        // @ts-ignore
         shouldTypes.push({ match: { "resource_type.name": selectedType } })
 
         
@@ -654,9 +651,50 @@ class QueryBuilder {
         }
       }
 
-  
+      this.must.push(baseQuery);
+      //this.should.push(baseQuerySecondaryTopics)
+    }
+
+    return this;
+
+  }
+
+  private setPostType() {
+    const selectedTypes = this.payload.postType;
+
+    if (selectedTypes.length > 0) {
+      const shouldTypes = [];
+
+      //const shouldSecondaryTypes = [];
+
+      for (let i = 0; i < selectedTypes.length; i += 1) {
+
+        console.log("selected types", selectedTypes[i])
+        // @ts-ignore
+        const selectedType: string = selectedTypes[i];
+        // @ts-ignore
+        shouldTypes.push({ match: { "story_type.name": selectedType } })
+
+        // @ts-ignore
+        // shouldSecondaryTypes.push({ match: { "secondary_t.name": selectedTopics[i] } })
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "story_type",
+          query: {
+            bool: {
+              should: shouldTypes
+            }
+          }
+        }
+      }
+
+
 
       this.must.push(baseQuery);
+
+      console.log("ola", this.must)
       //this.should.push(baseQuerySecondaryTopics)
     }
 
@@ -690,14 +728,14 @@ class QueryBuilder {
           should
         }
       }
-
-
       this.must.push(baseQuery);
       //this.should.push(baseQuerySecondaryTopics)
     }
-
     return this;
   }
+
+
+
 
 
   /**

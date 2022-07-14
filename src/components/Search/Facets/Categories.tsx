@@ -13,6 +13,7 @@ import {AggregationBucket} from "@unep/utils/types/search-result.type";
 import { useTranslation } from 'next-i18next';
 import StoryTypes from '@unep/components/Search/Facets/StoryTypes';
 import ReportTypes from '@unep/components/Search/Facets/ReportTypes';
+import PostTypes from './PostTypes';
 
 
 function Categories() {
@@ -60,10 +61,12 @@ function Categories() {
   return (
       <div className={'mb-0'}>
         <div className={'font-semibold uppercase text-sm'}>
-        {t('Filter by Types')} 
+        {t('Filter by Type')} 
         </div>
-        <StoryTypes />
         <ReportTypes />
+      <StoryTypes />
+        <PostTypes />
+
         <div className={'pt-0'}>
           {
           availableCategories.map((option, key) => {
@@ -85,12 +88,6 @@ function Categories() {
           })
         }
         </div>
-
-      
-
-
-
-
         {search.category.length > 0 &&
           <div className={'mb-4 hidden'}>
             <div className={'font-semibold uppercase text-sm'}>

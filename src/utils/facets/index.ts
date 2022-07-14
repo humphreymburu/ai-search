@@ -15,25 +15,24 @@ function processRegions(): any[]{
 }
 
 export const availableReportTypes = [
-  {
-  name: 'Report',
-  type: 'Reports'
-  },
-  {
-    name: 'Factsheet',
-    type: 'Fact Sheets'
-  },
+
   {
   name: 'Publication',
-    type: 'Publications'
+  type: 'Publications'
   },
+  {
+    name: 'Report',
+    type: 'Report'
+  },
+  /** 
+  {
+    name: 'Factsheet',
+    type: 'Fact Sheet'
+  },
+  */
 ]
 
 export const availableStoryTypes = [
-  {
-    name: 'article',
-    type: 'News and stories'
-  },
   {
     name: 'press_release',
     type: 'Press Release'
@@ -41,9 +40,30 @@ export const availableStoryTypes = [
 ]
 
 
+export const availablePostTypes = [
+  {
+    name: 'Story',
+    type: 'Story'
+  },
+  {
+    name: 'Statements',
+    type: 'Statements'
+  },
+  {
+    name: 'Speech',
+    type: 'Speech'
+  },
+  {
+    name: 'Video',
+    type: 'Video'
+  },
+
+]
+
+
 export const availableCategories = [
   {
-    name: 'Event Resources',
+    name: 'Event',
     types: ['event_item'],
     subtypes: ['Agenda', 'Report', 'Flagship Report', 'Publication']
   }

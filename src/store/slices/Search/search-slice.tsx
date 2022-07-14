@@ -8,6 +8,7 @@ export type SearchSliceState = {
   type: string;
   category: string[];
   storyType: String[];
+  postType: String[];
   reportType: string[];
   resourceType: string[],
   countries: string[];
@@ -38,6 +39,7 @@ export const searchSlice = createSlice({
     resourceType: [],
     reportType: [],
     storyType: [],
+    postType: [],
     topics: [],
     title: [],
     tags: [],
@@ -74,6 +76,14 @@ export const searchSlice = createSlice({
       // Add items to array
       state.category = [...currentCategories, ...[action.payload]];
     },
+    unsetContentCategory: (state, action) => {
+      const { category: currentCategories } = state;
+
+      // Find the value in the array and remove
+      state.category = currentCategories.filter((category) => {
+        return category !== action.payload
+      });
+    },
     setReportType: (state, action) => {
       const { reportType: currentReportTypes } = state;
 
@@ -103,14 +113,22 @@ export const searchSlice = createSlice({
       });
     },
 
-    unsetContentCategory: (state, action) => {
-      const { category: currentCategories } = state;
+    setPostType: (state, action) => {
+      const { postType: currentPostTypes } = state;
+
+      // Add items to array
+      state.postType = [...currentPostTypes, ...[action.payload]];
+    },
+    unsetPostType: (state, action) => {
+      const { postType: currentPostTypes } = state;
 
       // Find the value in the array and remove
-      state.category = currentCategories.filter((category) => {
-        return category !== action.payload
+      state.postType = currentPostTypes.filter((postType) => {
+        return postType !== action.payload
       });
     },
+
+   
     setResourceType: (state, action) => {
       const { resourceType: currentTypes } = state;
 
@@ -226,6 +244,8 @@ export const {
   unsetContentTag,
   setContentCountry,
   unsetContentCountry,
+  setPostType,
+  unsetPostType,
   setContentRegion,
   unsetContentRegion,
   setTitle,
