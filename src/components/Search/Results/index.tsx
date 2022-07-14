@@ -217,7 +217,7 @@ console.log("node", node)
                   <div className={'flex flex-col-reverse md:flex-row'}>
                     <div className={'w-100 md:w-full'}>
                       <div className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100'}>
-                      <a href={`https://www.unep.org${node._source.nid}`}>
+                      <a href={`https://www.unep.org/${node._source.nid}`}>
                           {node._source.title}
                         </a>
                       </div>
