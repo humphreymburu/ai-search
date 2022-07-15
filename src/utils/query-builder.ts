@@ -686,7 +686,8 @@ class QueryBuilder {
             bool: {
               should: shouldTypes
             }
-          }
+          },
+          "ignore_unmapped": true 
         }
       }
 
@@ -733,9 +734,6 @@ class QueryBuilder {
     }
     return this;
   }
-
-
-
 
 
   /**
