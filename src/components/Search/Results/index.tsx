@@ -181,7 +181,7 @@ console.log("node", node)
         </div>
 
 
-        {resourcesToShow.length > 0 && search.keywords.length > 0 ? <div style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }} className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div>: ''}
+        {resourcesToShow.length > 0 && search.keywords.length > 0 ? <div style={{ display: search.reportType[0] === "Report" ? "none" : "block" }} className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div>: ''}
 
 
         {resourcesToShow.length > 0  && search.keywords.length > 0 ? resourcesToShow.map((node: Result, key) => {
@@ -189,7 +189,7 @@ console.log("node", node)
         return (
           <>
           <div key={node._id} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}
-              style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }}>
+              style={{ display: search.reportType[0] === "Report" ? "none" : "block" }}>
             <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-xs text-grey-200 pb-3'}>
 
                   {parseResourceImageURL(node) !== undefined &&
@@ -228,7 +228,7 @@ console.log("node", node)
 
 
         {resourcesToShow.length > 0 && search.keywords.length > 0 ?
-          <div className="flex w-full" style={{ display: search.category[0] === "Reports and publications" ? "none" : "block" }}>
+          <div className="flex w-full" style={{ display: search.reportType[0] === "Report" ? "none" : "block" }}>
             <button type="button" onClick={findMoreResources} className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
           More Reports
           <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
