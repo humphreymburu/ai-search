@@ -1,21 +1,24 @@
 import Head from 'next/head';
 import axios from "axios";
-import { Provider, useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import FacetWrapper from "../components/Search/Facets";
 import { RootState } from '@unep/store/Store';
-import { useEffect, useState, CSSProperties } from "react";
+import { useEffect } from "react";
 import { paramUpdater } from "../utils/router";
-import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
-import { setAggregationData, setSearchResults, setSearchResources, setResourcesAggregationData, setSearchResc } from "@unep/store/slices/Search/search-results.slice";
+import {
+  setAggregationData,
+  setSearchResults,
+  setSearchResources,
+  setResourcesAggregationData
+} from "@unep/store/slices/Search/search-results.slice";
 import { setPaginationPayload, setFullFilled } from "@unep/store/slices/Search/search-slice";
 import { setLangcode } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
 import { trackPromise } from 'react-promise-tracker';
-import Spinner from '@unep/components/Spinner/spinner';
 
 
 export const getStaticProps = async ({ locale }) => ({
@@ -59,7 +62,6 @@ export default function Home(props) {
   // });
 
 
-
   const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters)
 
   useEffect(() => {
@@ -96,12 +98,7 @@ export default function Home(props) {
 
     }
 
-
-
-
     fetchSearchResults();
-
-
   }, [searchParameters])
 
 
@@ -113,29 +110,21 @@ export default function Home(props) {
         // Update pagination totals
         dispatch(setPaginationPayload({ total: data.searchResults.hits.total.value }))
         //setTotal(data.searchResults.hits.total.value)
-
       }
     }
 
-
     fetchSearchResults();
-
-
   }, [dispatch])
 
 
   useEffect(() => {
     const params = paramUpdater(searchParameters);
-    router.push(`/?searchParams=${params}`, undefined, { shallow: true })
+    router.push(`?searchParams=${params}`, undefined, { shallow: true })
   }, [searchParameters])
 
 
   return (
     <>
-    <Head>
-
-    </Head>
-
       <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
         <div className={'container max-w-7xl mx-auto leading-19 pl-4 md:pl-0'}>{t("Resources")}</div>
       </div>
