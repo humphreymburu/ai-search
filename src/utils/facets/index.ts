@@ -18,7 +18,7 @@ export const availableReportTypes = [
 
   {
   name: 'Publication',
-  type: 'Publications'
+  type: 'Publication'
   },
   {
     name: 'Report',
@@ -43,21 +43,29 @@ export const availableStoryTypes = [
 export const availablePostTypes = [
   {
     name: 'Story',
-    type: 'Story'
+    type: 'Story',
+    types: [],
   },
   {
     name: 'Statements',
-    type: 'Statements'
+    type: 'Statements',
+    types: [],
   },
   {
     name: 'Speech',
-    type: 'Speech'
+    type: 'Speech',
+    types: [],
+  },
+  {
+  name: 'Event',
+  type: 'Event',
+  types: ['event_item'],
   },
   {
     name: 'Video',
-    type: 'Video'
-  },
-
+    type: 'Video',
+    types: [],
+  }
 ]
 
 

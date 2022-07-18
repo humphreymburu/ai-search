@@ -2,6 +2,8 @@ import CheckBox from "@unep/components/Form/Checkbox";
 import { useDispatch, useSelector } from "react-redux";
 import {
     setPostType,
+    setContentCategory,
+    unsetContentCategory,
     unsetPostType,
 } from "@unep/store/slices/Search/search-slice";
 import { RootState } from "@unep/store/Store";
@@ -21,29 +23,33 @@ function PostTypes() {
     const { search } = useSelector((state: RootState) => state);
 
 
-    // Get the topics from the aggregations
-
-
-
     return (
         <div className={'mb-0'}>
-            
             <div className={'pt-0'}>
                 {
                     availablePostTypes.map((option, key) => {
                         return (
-
                             <CheckBox
                                 key={key}
                                 label={t(option.type)}
                                 onChange={(e) => {
-                                    if (e.target.checked) {
-                                        dispatch(setPostType(option.name))
-                                    } else {
-                                        dispatch(unsetPostType(option.name))
+                                    switch (option.type) {
+                                        case 'Event':
+                                            if (e.target.checked) {
+                                                dispatch(setContentCategory(option.name))
+                                            } else {
+                                                dispatch(unsetContentCategory(option.name))
+                                            }
+                                            break;
+                                        default:
+                                            if (e.target.checked) {
+                                                dispatch(setPostType(option.name))
+                                            } else {
+                                                dispatch(unsetPostType(option.name))
+                                            }
                                     }
                                 }}
-                                checked={search.postType.includes(option.name)}
+                                checked={search.category.includes(option.name) || search.postType.includes(option.name) }
                                 dark={false}
                             />
                         )
@@ -51,8 +57,6 @@ function PostTypes() {
                 }
 
             </div>
-
-
         </div>
     )
 }

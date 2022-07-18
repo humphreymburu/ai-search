@@ -127,8 +127,6 @@ export const searchSlice = createSlice({
         return postType !== action.payload
       });
     },
-
-   
     setResourceType: (state, action) => {
       const { resourceType: currentTypes } = state;
 
@@ -222,7 +220,6 @@ export const searchSlice = createSlice({
   },
   
 });
-
 
 
 export const {

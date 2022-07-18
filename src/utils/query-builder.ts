@@ -5,7 +5,7 @@
 import {find as Find} from 'lodash';
 
 import {QueryParameterType} from "./types/query-parameter.type";
-import {availableCategories} from "@unep/utils/facets";
+import {availableCategories, availablePostTypes} from "@unep/utils/facets";
 
 class QueryBuilder {
   private payload: QueryParameterType;
@@ -55,7 +55,7 @@ class QueryBuilder {
         .setResources()
         .setReportType()
         .setStoryType()
-      .setPostType()
+        .setPostType()
         //.setReports()
         .filterByResourceType()
         .filterByTopics()
@@ -498,24 +498,19 @@ class QueryBuilder {
 
       for (let i = 0; i < selectedCategories.length; i += 1) {
         // Hunt for the item in the available categories
-        const availableCategory = Find(availableCategories, (option) => {
+        const availablePostEvent = Find(availablePostTypes, (option) => {
           return option.name === selectedCategories[i]
         })
-
+        
         // get the types
-        if (availableCategory) {
-          const { types } = availableCategory;
-       
-          types.forEach((type) => {
+        if (availablePostEvent) {
+          const { types } = availablePostEvent;
 
-            console.log("needs", type)
+          types.forEach((type) => {
             // @ts-ignore
-            should.push({term: {type} })
+            should.push({ term: { type } })
           })
         }
-
-
-        console.log(should, "should")
 
         const baseQuery = {
           bool: {
@@ -523,7 +518,7 @@ class QueryBuilder {
           }
         }
 
-      this.must.push(baseQuery)
+        this.must.push(baseQuery)
       }
     }
 
@@ -531,8 +526,7 @@ class QueryBuilder {
   }
 
 
-
-
+ 
 
   /**
  * Filter content based on a given category.
@@ -567,9 +561,6 @@ class QueryBuilder {
             should.push({term: {type} })
           })
         }
-
-
-        console.log(should, "should")
 
         const baseQuery = {
           bool: {
@@ -617,7 +608,6 @@ class QueryBuilder {
 
     return this;
   }
-
 
   private setReportType() {
     const selectedTypes = this.payload.reportType;
@@ -734,7 +724,6 @@ class QueryBuilder {
     }
     return this;
   }
-
 
   /**
    * Filter content by topic
