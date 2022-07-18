@@ -117,9 +117,15 @@ export default function Home(props) {
   }, [dispatch])
 
 
+  /**
+   * Handle URL parameters.
+   *
+   * Should be triggered only once
+   */
   useEffect(() => {
+    console.log('Hiya')
     const params = paramUpdater(searchParameters);
-    router.push(`?searchParams=${params}`, undefined, { shallow: true })
+    router.push(`/resources?searchParams=${params}`, undefined, { shallow: true })
   }, [searchParameters])
 
 

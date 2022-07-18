@@ -42,7 +42,7 @@ export default function Home() {
 
   useEffect(() => {
     const params = paramUpdater(searchParameters);
-    router.push(`/?searchParams=${params}`, undefined, { shallow: true })
+    router.push(`/resources?searchParams=${params}`, undefined, { shallow: true })
   },[searchParameters])
 
   return (
