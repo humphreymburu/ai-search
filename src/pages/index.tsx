@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import axios from "axios";
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
