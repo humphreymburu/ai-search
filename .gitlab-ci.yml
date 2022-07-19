@@ -1,11 +1,8 @@
+
 stages:
-  - test
   - prebuild
   - build
   - deploy
-
-include:
-  - template: Code-Quality.gitlab-ci.yml
 
 getStagingTemplates:
   stage: prebuild
