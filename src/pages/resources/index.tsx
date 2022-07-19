@@ -1,11 +1,11 @@
 import Head from 'next/head';
 import axios from "axios";
-import {Provider, useDispatch, useSelector} from 'react-redux';
-import { useRouter } from 'next/router';
+import {useDispatch, useSelector, batch} from 'react-redux';
+import {useRouter} from 'next/router';
 
 import FacetWrapper from "@unep/components/Search/Facets";
 import {RootState} from '@unep/store/Store';
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {paramUpdater} from "@unep/utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";

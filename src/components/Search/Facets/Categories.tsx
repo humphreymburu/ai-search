@@ -64,59 +64,13 @@ function Categories() {
         {t('Filter by Type')} 
         </div>
         <ReportTypes />
-      <StoryTypes />
+        <StoryTypes />
         <PostTypes />
 
         <div className={'pt-0'}>
-          {
-          availableCategories.map((option, key) => {
-            return (
-                <CheckBox
-                    key={key}
-                    label={t(option.name)}
-                    onChange={(e) => {
-                      if(e.target.checked) {
-                        dispatch(setContentCategory(option.name))
-                      } else {
-                        dispatch(unsetContentCategory(option.name))
-                      }
-                    }}
-                    checked={search.category.includes(option.name)}
-                    dark={false}
-                />
-            )
-          })
-        }
+
         </div>
-        {search.category.length > 0 &&
-          <div className={'mb-4 hidden'}>
-            <div className={'font-semibold uppercase text-sm'}>
-              Resource Type
-            </div>
-            <div>
-              {
-                buildResourceTypesCollection().map((resource, key) => {
-                  return (
-                      <CheckBox
-                          key={key}
-                          label={resource.key}
-                          onChange={(e) => {
-                            if(e.target.checked) {
-                              dispatch(setResourceType(resource.key))
-                            } else {
-                              dispatch(unsetResourceType(resource.key))
-                            }
-                          }}
-                         // checked={search.resourceType.includes(resource.key)}
-                          dark={false}
-                      />
-                  )
-                })
-              }
-            </div>
-          
-          </div>
-        }
+        
       </div>
   )
 }

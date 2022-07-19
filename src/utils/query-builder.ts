@@ -5,7 +5,7 @@
 import {find as Find} from 'lodash';
 
 import {QueryParameterType} from "./types/query-parameter.type";
-import {availableCategories} from "@unep/utils/facets";
+import {availableCategories, availablePostTypes} from "@unep/utils/facets";
 
 class QueryBuilder {
   private payload: QueryParameterType;
@@ -51,21 +51,10 @@ class QueryBuilder {
   public build() {
     return this.searchByKeywords()
         .setLangcode()
-        .setContentCategory()
-        .setResources()
-        .setReportType()
-        .setStoryType()
-      .setPostType()
-        //.setReports()
-        .filterByResourceType()
-        .filterByTopics()
-        .filterByTags()
-        .filterByCountries()
-        .filterByRegions()
-        //.setResourcesContent()
-        //.setResources()
+        // .setStoryType()
+        // .filterByResourceType()
         .compile();
-        
+
   }
 
   /**
@@ -74,20 +63,9 @@ class QueryBuilder {
   public buildForSearch() {
     return this.resetBuild()
         .searchByKeywords()
-        .setResources()
         .setLangcode()
-        .setContentCategory()
-        .setReportType()
-        .setStoryType()
-        .setPostType()
-        //.setReports()
-        .filterByResourceType()
-        .filterByTopics()
-        .filterByTags()
-        .filterByCountries()
-        .filterByRegions()
-     // .setResourcesContent()
-        //.setResources()
+        // .setStoryType()
+        // .filterByResourceType()
         .compileSortedSearch();
   }
 
@@ -114,10 +92,10 @@ class QueryBuilder {
           must_not: this.must_not,
         },
       },
-     
-      
+
+
       sort: [
-       
+
        /** {
           publication_date: {
             order: "desc"
@@ -135,7 +113,7 @@ class QueryBuilder {
             order: "desc"
           }
         }
-     ],     
+     ],
      aggs: {
        //publication_date: {
        //   terms: {
@@ -191,7 +169,7 @@ class QueryBuilder {
              },
            },
          },
-       }, 
+       },
         countries: {
           nested: {
             path: "countries"
@@ -292,16 +270,16 @@ class QueryBuilder {
              field: "_index"
            }
         },
-       
+
 
       },
 
 
-    
-     
+
+
     };
   }
-  
+
 
 
   private compileSortedSearch() {
@@ -326,7 +304,7 @@ class QueryBuilder {
          publication_date: {
            order: "desc"
          }
-       }, 
+       },
 
         {
           type: {
@@ -334,8 +312,8 @@ class QueryBuilder {
           }
         }
       ],
-    }; 
-  } 
+    };
+  }
 
   /**
    * If keywords are provided search in the title and body for relevant content.
@@ -344,41 +322,7 @@ class QueryBuilder {
    */
   private searchByKeywords() {
     if (this.payload.keywords !== "") {
-      console.log(this.payload.keywords);
-      const firstChar = this.payload.keywords?.charAt(0);
-      const lastChar = this.payload.keywords?.split('').pop();
-
-      // if((firstChar === lastChar) && firstChar === '"' && lastChar === '"') {
-      //   this.must.push({
-      //     multi_match:{
-      //       "query": this.payload.keywords,
-      //       "type": "phrase",
-      //       "fields": [
-      //           "title",
-      //           "title.original",
-      //           "title.shingle",
-      //           "title.phonetic",
-      //       ],
-      //     }
-      //   });
-      // } else {
-      //   this.must.push({
-      //     multi_match:{
-      //       "query": this.payload.keywords,
-      //       "type": "phrase",
-      //       "fields": ["title^3","body"]
-      //     }
-      //   });
-      // }
-      //this.filter.push({
-       // match: {
-       //   "tags": this.payload.keywords
-        //}
-      ///}),
-      
-      
       this.must.push({
-
         "bool": {
           must: [
             {
@@ -398,7 +342,6 @@ class QueryBuilder {
                   "region^2",
                   "type"
                 ],
-                //"boost": 10
               },
             },
             {
@@ -421,14 +364,14 @@ class QueryBuilder {
           ]
         }
       }
-    )  
+    )
 
 
 
       this.should.push({
         "bool": {
           should: [
-          
+
             {
               "bool": {
                 must: [{
@@ -459,13 +402,9 @@ class QueryBuilder {
               }
             }
           ],
-           
+
         }
       })
-
-      
-
-
     }
 
     return this;
@@ -479,107 +418,6 @@ class QueryBuilder {
   private setLangcode() {
     this.must.push({ match: { status: true } });
     this.must.push({ match: { langcode: this.payload.langcode } });
-
-    return this;
-  }
-
-  /**
-   * Filter content based on a given category.
-   *
-   * A user can select more than one category
-   *
-   * @private
-   */
-  private setContentCategory() {
-    const selectedCategories = this.payload.category;
-
-    if (selectedCategories.length > 0) {
-      const should = []
-
-      for (let i = 0; i < selectedCategories.length; i += 1) {
-        // Hunt for the item in the available categories
-        const availableCategory = Find(availableCategories, (option) => {
-          return option.name === selectedCategories[i]
-        })
-
-        // get the types
-        if (availableCategory) {
-          const { types } = availableCategory;
-       
-          types.forEach((type) => {
-
-            console.log("needs", type)
-            // @ts-ignore
-            should.push({term: {type} })
-          })
-        }
-
-
-        console.log(should, "should")
-
-        const baseQuery = {
-          bool: {
-            should
-          }
-        }
-
-      this.must.push(baseQuery)
-      }
-    }
-
-    return this;
-  }
-
-
-
-
-
-  /**
- * Filter content based on a given category.
- *
- * A user can select more than one category
- *
- * @private
- */
-  private setResources() {
-
-    const selectedCategories = this.payload.category;
-
-    if (selectedCategories.length > 0) {
-      const should = []
-
-      for (let i = 0; i < selectedCategories.length; i += 1) {
-        // Hunt for the item in the available categories
-        const availableCategory = Find(availableCategories, (option) => {
-          return option.name === selectedCategories[i]
-        })
-
-
-        
-        // get the types
-        if (availableCategory) {
-          const { types } = availableCategory;
-       
-          types.forEach((type) => {
-
-            console.log("needs", type)
-            // @ts-ignore
-            should.push({term: {type} })
-          })
-        }
-
-
-        console.log(should, "should")
-
-        const baseQuery = {
-          bool: {
-            should
-          }
-        }
-
-      this.must.push(baseQuery)
-      }
-    }
 
     return this;
   }
@@ -619,90 +457,6 @@ class QueryBuilder {
   }
 
 
-  private setReportType() {
-    const selectedTypes = this.payload.reportType;
-
-    if (selectedTypes.length > 0) {
-      const shouldTypes = [];
-
-      //const shouldSecondaryTypes = [];
-
-      for (let i = 0; i < selectedTypes.length; i += 1) {
-
-        console.log("selected types", selectedTypes[i])
-        // @ts-ignore
-        const selectedType: string = selectedTypes[i];
-        // @ts-ignore
-        shouldTypes.push({ match: { "resource_type.name": selectedType } })
-
-        
-        // @ts-ignore
-       // shouldSecondaryTypes.push({ match: { "secondary_t.name": selectedTopics[i] } })
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "resource_type",
-          query: {
-            bool: {
-              should: shouldTypes
-            }
-          }
-        }
-      }
-
-      this.must.push(baseQuery);
-      //this.should.push(baseQuerySecondaryTopics)
-    }
-
-    return this;
-
-  }
-
-  private setPostType() {
-    const selectedTypes = this.payload.postType;
-
-    if (selectedTypes.length > 0) {
-      const shouldTypes = [];
-
-      //const shouldSecondaryTypes = [];
-
-      for (let i = 0; i < selectedTypes.length; i += 1) {
-
-        console.log("selected types", selectedTypes[i])
-        // @ts-ignore
-        const selectedType: string = selectedTypes[i];
-        // @ts-ignore
-        shouldTypes.push({ match: { "story_type.name": selectedType } })
-
-        // @ts-ignore
-        // shouldSecondaryTypes.push({ match: { "secondary_t.name": selectedTopics[i] } })
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "story_type",
-          query: {
-            bool: {
-              should: shouldTypes
-            }
-          },
-          "ignore_unmapped": true 
-        }
-      }
-
-
-
-      this.must.push(baseQuery);
-
-      console.log("ola", this.must)
-      //this.should.push(baseQuerySecondaryTopics)
-    }
-
-    return this;
-  }
-
-
   private setStoryType() {
     const selectedTypes = this.payload.storyType;
 
@@ -718,7 +472,7 @@ class QueryBuilder {
         const selectedType: string = selectedTypes[i];
         // @ts-ignore
         should.push({ match: { "type": selectedType } })
-        
+
 
         // @ts-ignore
         // shouldSecondaryTypes.push({ match: { "secondary_t.name": selectedTopics[i] } })
@@ -732,162 +486,6 @@ class QueryBuilder {
       this.must.push(baseQuery);
       //this.should.push(baseQuerySecondaryTopics)
     }
-    return this;
-  }
-
-
-  /**
-   * Filter content by topic
-   *
-   * @private
-   */
-  private filterByTopics() {
-    const selectedTopics = this.payload.topics;
-
-    if (selectedTopics.length > 0) {
-      const shouldTopics = [];
-
-      const shouldSecondaryTopics = [];
-
-      for (let i = 0; i < selectedTopics.length; i += 1) {
-        // @ts-ignore
-        shouldTopics.push({match: {"topics.name": selectedTopics[i]} })
-        // @ts-ignore
-        shouldSecondaryTopics.push({match: {"secondary_topics.name": selectedTopics[i]} })
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "topics",
-          query: {
-            bool: {
-              should: shouldTopics
-            }
-          }
-        }
-      }
-
-      const baseQuerySecondaryTopics = {
-        nested: {
-          path: "secondary_topics",
-          query: {
-            bool: {
-              should: shouldSecondaryTopics
-            }
-          }
-        }
-      }
-
-      this.must.push(baseQuery);
-      this.should.push(baseQuerySecondaryTopics)
-    }
-
-    return this;
-  }
-
-  private filterByTags() {
-    const selectedTags = this.payload.tags;
-
-    if (selectedTags.length > 0) {
-      const shouldTags = [];
-
-      const shouldSecondaryTags = [];
-
-      for (let i = 0; i < selectedTags.length; i += 1) {
-        // @ts-ignore
-        shouldTags.push({ match: { "tags.name": selectedTags[i] } })
-        // @ts-ignore
-        shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "tags",
-          query: {
-            bool: {
-              should: shouldTags
-            }
-          }
-        }
-      }
-
-      const baseQuerySecondaryTags = {
-        nested: {
-          path: "main_tag",
-          query: {
-            bool: {
-              should: shouldSecondaryTags
-            }
-          }
-        }
-      }
-
-      this.must.push(baseQuery);
-      this.should.push(baseQuerySecondaryTags)
-    }
-
-    return this;
-  }
-
-  private filterByCountries() {
-    const selectedCountries = this.payload.countries;
-
-    if (selectedCountries.length > 0) {
-      const shouldCountries = [];
-
-      //const shouldSecondaryTags = [];
-
-      for (let i = 0; i < selectedCountries.length; i += 1) {
-        // @ts-ignore
-        shouldCountries.push({ match: { "countries.name": selectedCountries[i] } })
-        // @ts-ignore
-       // shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "countries",
-          query: {
-            bool: {
-              should: shouldCountries
-            }
-          }
-        }
-      }
-
-      this.must.push(baseQuery);
-    }
-
-    return this;
-  }
-
-  private filterByRegions() {
-    const selectedRegions = this.payload.regions;
-
-    if (selectedRegions.length > 0) {
-      const shouldRegions = [];
-
-      for (let i = 0; i < selectedRegions.length; i += 1) {
-        // @ts-ignore
-        shouldRegions.push({ match: { "regions.name": selectedRegions[i] } })
-        // @ts-ignore
-        // shouldSecondaryTags.push({ match: { "main_tag.name": selectedTags[i] } })
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "regions",
-          query: {
-            bool: {
-              should: shouldRegions
-            }
-          }
-        }
-      }
-
-      this.must.push(baseQuery);
-    }
-
     return this;
   }
 }
