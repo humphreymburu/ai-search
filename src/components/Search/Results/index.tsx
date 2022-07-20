@@ -26,7 +26,7 @@ function SearchResults() {
     const parseImageURL = (node: Result) => {
         let url;
 
-        if (node._source.type === 'article' || node._source.type === 'event_item') {
+        if (['press_release','article', 'event_item'].includes(node._source.type)) {
             url = node._source.billboard_image?.url
         }
 

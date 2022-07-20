@@ -44,9 +44,7 @@ export default function Resources(props) {
 
     const {search: searchParameters} = useSelector((state: RootState) => state);
 
-
-    const apiPrefix = props.environment === 'development' ? '/' : '/resources/'
-    const fetcher = async () => axios.post(`${apiPrefix}api/search/?search_type=dfs_query_then_fetch`, searchParameters);
+    const fetcher = async () => axios.post(`/api/search/?search_type=dfs_query_then_fetch`, searchParameters);
 
     const { data } = useSWR(['/api/search', searchParameters], fetcher, {});
 
@@ -94,7 +92,7 @@ export default function Resources(props) {
     useEffect(() => {
         const params = paramUpdater(searchParameters);
         router.push(`/resources?searchParams=${params}`, undefined, {shallow: true})
-    }, [data])
+    }, [searchParameters])
 
 
     return (
