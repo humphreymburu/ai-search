@@ -18,7 +18,6 @@ import {
 import {setLangcode} from "@unep/store/slices/Search/search-slice";
 import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 import {useTranslation} from "next-i18next";
-import {trackPromise} from "react-promise-tracker";
 import PaginationNumber from "@unep/components/Pagination/PaginationNumber";
 
 export const getStaticProps = async ({locale}) => ({
@@ -49,15 +48,9 @@ export default function Resources(props) {
     const apiPrefix = props.environment === 'development' ? '/' : '/resources/'
     const fetcher = async () => axios.post(`${apiPrefix}api/search/?search_type=dfs_query_then_fetch`, searchParameters);
 
-    const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {
-        // revalidateOnFocus: false,
-        // revalidateOnMount: false,
-    });
+    const { data } = useSWR(['/api/search', searchParameters], fetcher, {});
 
     useEffect(() => {
-        console.log(data);
-        console.log(error);
-
         async function fetchSearchResults() {
             try {
                 if (data) {
