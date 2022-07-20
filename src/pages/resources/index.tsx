@@ -24,7 +24,8 @@ import PaginationNumber from "@unep/components/Pagination/PaginationNumber";
 export const getStaticProps = async ({locale}) => ({
     props: {
         ...await serverSideTranslations(locale, ['common']),
-        locale
+        locale,
+        environment: process.env.NODE_ENV
     }
 })
 
@@ -45,11 +46,12 @@ export default function Resources(props) {
     const {search: searchParameters} = useSelector((state: RootState) => state);
 
 
-    const fetcher = async () => axios.post('/api/search/?search_type=dfs_query_then_fetch', searchParameters);
+    const apiPrefix = props.environment === 'development' ? '/' : '/resources/'
+    const fetcher = async () => axios.post(`${apiPrefix}api/search/?search_type=dfs_query_then_fetch`, searchParameters);
 
     const { data, error } = useSWR(['/api/search', searchParameters], fetcher, {
-      // revalidateOnFocus: false,
-      // revalidateOnMount: false,
+        // revalidateOnFocus: false,
+        // revalidateOnMount: false,
     });
 
     useEffect(() => {
