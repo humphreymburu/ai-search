@@ -100,3 +100,10 @@ spec:
               name: unep-headless-v1-service
               port:
                 number: 80
+        - pathType: Prefix
+            path: /api
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
