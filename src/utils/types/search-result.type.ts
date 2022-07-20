@@ -24,6 +24,7 @@ export type Node = {
   billboard_image?: Image;
   path: string;
   resource_cover_image?: string;
+  promo_image?: string;
   available_translations_links: string;
   nid: number;
 }
