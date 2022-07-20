@@ -6,56 +6,32 @@ import SearchBox from "../Facets/SearchBox";
 import Message from "../Results/Message";
 import {useState, useEffect} from "react";
 import {AggregationBucket} from "@unep/utils/types/search-result.type";
-import ResourcePlaceholder from "./ResourcePlaceholder";
-import StoryPlaceholder from "./StoryPlaceholder";
-import {useRouter} from 'next/router'
-import {forEach, forIn, filter as Filter, every as Every} from 'lodash';
-import Spinner from "@unep/components/Spinner/spinner";
+import ImagePlaceholder from "./ImagePlaceholder";
+import {filter as Filter, every as Every} from 'lodash';
 
+/**
+ * Get the correct image url depending on the node type.
+ *
+ * @param node
+ */
+const parseImageURL = (node: Result) => {
+    let url;
 
+    if (['press_release','article', 'event_item'].includes(node._source.type)) {
+        url = node._source.billboard_image?.url
+    } else if (node._source.type === 'resource') {
+        url = node._source.resource_cover_image
+    }
+
+    return url;
+}
 
 function SearchResults() {
-
     const dispatch = useDispatch();
 
     const {search, search_results} = useSelector((state: RootState) => state);
 
-    const router = useRouter()
-    console.log(router, "router")
-
-    const parseImageURL = (node: Result) => {
-        let url;
-
-        if (['press_release','article', 'event_item'].includes(node._source.type)) {
-            url = node._source.billboard_image?.url
-        }
-
-        return url;
-    }
-
-    const parseResourceImageURL = (node: Result) => {
-        let url;
-
-        if (node._source.type === 'resource') {
-            url = node._source.resource_cover_image
-        }
-
-        return url;
-    }
-
-    const parsePromoImageURL = (node: Result) => {
-        let url;
-
-        if (node._source.type === 'resource') {
-            url = node._source.promo_image
-        }
-
-        return url;
-    }
-
-
     const [hideReports, setHideReports] = useState(true)
-
 
     const parseResultType = (node: Result) => {
         let type;
@@ -173,12 +149,12 @@ function SearchResults() {
                             <div key={node._id} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
                                 <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-xs text-grey-200 pb-3'}>
 
-                                    {parseResourceImageURL(node) == undefined || parseResourceImageURL(node) == null ?
+                                    {parseImageURL(node) === undefined ?
                                         <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                            <ResourcePlaceholder alt={node._source.title} />
+                                            <ImagePlaceholder alt={node._source.title} contentType={node._source.type} />
                                         </div> :
                                         <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                            <img src={parseResourceImageURL(node) || parsePromoImageURL(node)} alt={node._source.title} />
+                                            <img src={parseImageURL(node)} alt={node._source.title} />
                                         </div>
                                     }
                                     <div className="my-3 uppercase flex md:flex-row">
@@ -198,7 +174,7 @@ function SearchResults() {
                                         <div className={'w-100 md:w-full'}>
                                             <div
                                                 className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100'}>
-                                                <a href={`https://www.unep.org/${node._source.nid}`}>
+                                                <a href={`https://www.unep.org/node/${node._source.nid}`}>
                                                     {node._source.title}
                                                 </a>
                                             </div>
@@ -258,34 +234,17 @@ function SearchResults() {
                                     dangerouslySetInnerHTML={node._source.type === 'resource' ? {__html: node._source.body.substring(0, 210) + "..."} : {__html: node._source.synopsis}}/>
                             </div>
 
-                            {node._source.type === 'resource' ?
+                            <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3 h-28 overflow-hidden'}>
 
-                                <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3 h-28 overflow-hidden'}>
-
-                                    {parseResourceImageURL(node) == undefined || parseResourceImageURL(node) == null ?
-                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                            <ResourcePlaceholder alt={node._source.title} />
-                                        </div> :
-                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                            <img src={parseResourceImageURL(node) || parsePromoImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
-                                        </div>
-                                    }
-                                </div>
-                                :
-
-                                <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3 h-28 overflow-hidden'}>
-                                    {parseImageURL(node) == undefined || parseImageURL(node) == null ?
-                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                            <StoryPlaceholder alt={node._source.title} /></div> :
-                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                            <img src={parseImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
-                                        </div>}
-
-
-                                </div>
-                            }
-
-
+                                {parseImageURL(node) === undefined ?
+                                    <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                                        <ImagePlaceholder alt={node._source.title} contentType={node._source.type} />
+                                    </div> :
+                                    <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                                        <img src={parseImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
+                                    </div>
+                                }
+                            </div>
                         </div>
                     </div>
                 )
