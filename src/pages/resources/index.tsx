@@ -46,7 +46,10 @@ export default function Resources(props) {
 
     const fetcher = async () => axios.post(`/api/search/?search_type=dfs_query_then_fetch`, searchParameters);
 
-    const { data } = useSWR(['/api/search', searchParameters], fetcher, {});
+    const { data } = useSWR(['/api/search', searchParameters], fetcher, {
+        revalidateOnFocus: false,
+        revalidateOnMount: false
+    });
 
     useEffect(() => {
         async function fetchSearchResults() {
