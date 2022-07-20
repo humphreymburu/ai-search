@@ -6,10 +6,13 @@ import SearchBox from "../Facets/SearchBox";
 import Message from "../Results/Message";
 import {useState, useEffect} from "react";
 import {AggregationBucket} from "@unep/utils/types/search-result.type";
-import Placeholder from "./Placeholder";
+import ResourcePlaceholder from "./ResourcePlaceholder";
+import StoryPlaceholder from "./StoryPlaceholder";
 import {useRouter} from 'next/router'
 import {forEach, forIn, filter as Filter, every as Every} from 'lodash';
 import Spinner from "@unep/components/Spinner/spinner";
+
+
 
 function SearchResults() {
 
@@ -35,6 +38,16 @@ function SearchResults() {
 
         if (node._source.type === 'resource') {
             url = node._source.resource_cover_image
+        }
+
+        return url;
+    }
+
+    const parsePromoImageURL = (node: Result) => {
+        let url;
+
+        if (node._source.type === 'resource') {
+            url = node._source.promo_image
         }
 
         return url;
@@ -160,13 +173,14 @@ function SearchResults() {
                             <div key={node._id} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
                                 <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-xs text-grey-200 pb-3'}>
 
-                                    {parseResourceImageURL(node) !== undefined &&
+                                    {parseResourceImageURL(node) == undefined || parseResourceImageURL(node) == null ?
                                         <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                            <img src={parseResourceImageURL(node)} alt={node._source.title}
-                                                 className={'object-center w-full'}/>
+                                            <ResourcePlaceholder alt={node._source.title} />
+                                        </div> :
+                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                                            <img src={parseResourceImageURL(node) || parsePromoImageURL(node)} alt={node._source.title} />
                                         </div>
                                     }
-
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div
                                             className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}</div>
@@ -247,13 +261,29 @@ function SearchResults() {
                             {node._source.type === 'resource' ?
 
                                 <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3 h-28 overflow-hidden'}>
-                                    <img src={parseResourceImageURL(node)} alt={node._source.title}
-                                         className={'object-center w-full'}/>
+
+                                    {parseResourceImageURL(node) == undefined || parseResourceImageURL(node) == null ?
+                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                                            <ResourcePlaceholder alt={node._source.title} />
+                                        </div> :
+                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                                            <img src={parseResourceImageURL(node) || parsePromoImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
+                                        </div>
+                                    }
                                 </div>
-                                : parseImageURL(node) == '' ? <Placeholder/> :
-                                    <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3'}>
-                                        <img src={parseImageURL(node)} alt={node._source.title} className={'h-auto'}/>
-                                    </div>}
+                                :
+
+                                <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3 h-28 overflow-hidden'}>
+                                    {parseImageURL(node) == undefined || parseImageURL(node) == null ?
+                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                                            <StoryPlaceholder alt={node._source.title} /></div> :
+                                        <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                                            <img src={parseImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
+                                        </div>}
+
+
+                                </div>
+                            }
 
 
                         </div>
