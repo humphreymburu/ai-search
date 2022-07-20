@@ -10,8 +10,6 @@ import {paramUpdater} from "@unep/utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
 import {
-    setAggregationData,
-    setResourcesAggregationData,
     setSearchResources,
     setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
@@ -44,9 +42,9 @@ export default function Resources(props) {
 
     const {search: searchParameters} = useSelector((state: RootState) => state);
 
-    const fetcher = async () => axios.post(`/api/search/?search_type=dfs_query_then_fetch`, searchParameters);
+    const fetcher = async (url, parameters) => axios.post(url, parameters);
 
-    const { data } = useSWR(['/api/search', searchParameters], fetcher, {
+    const { data } = useSWR(['/api/search/?search_type=dfs_query_then_fetch', searchParameters], fetcher, {
         revalidateOnFocus: false,
         revalidateOnMount: false
     });

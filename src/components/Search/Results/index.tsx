@@ -226,7 +226,7 @@ function SearchResults() {
                             <div className={'w-100 md:w-9/12'}>
                                 <div
                                     className={'text-lg md:text-2xl font-bold leading-snug md:leading-8 pr-0 md:pr-6 pb-3 md:pb-0 text-blue-100'}>
-                                    <a href={`https://www.unep.org/${node._source.nid}`}>
+                                    <a href={`https://www.unep.org/node/${node._source.nid}`}>
                                         {node._source.title}
                                     </a>
                                 </div>
