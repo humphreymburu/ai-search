@@ -57,7 +57,7 @@ export default function Pagination() {
   return (
     <div className={'flex'}>
       <div
-        className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex flex-row text-sm uppercase items-center cursor-pointer justify-center'}
+        className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex px-2 text-sm uppercase items-center cursor-pointer'}
         onClick={() => {
 
 
@@ -78,7 +78,7 @@ export default function Pagination() {
       </div>
 
       <div
-        className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex flex-row text-sm uppercase items-center cursor-pointer justify-center'}
+        className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex flex-row-reverse px-2 text-sm uppercase items-center cursor-pointer'}
 
         onClick={() => {
 
