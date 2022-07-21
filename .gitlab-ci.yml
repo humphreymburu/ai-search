@@ -6,8 +6,8 @@ stages:
 
 include:
   - template: Code-Quality.gitlab-ci.yml
-  rules:
-    - if: $CI_COMMIT_BRANCH != "develop"
+#  rules:
+#    - if: $CI_COMMIT_BRANCH != "develop"
 
 getStagingTemplates:
   stage: prebuild
