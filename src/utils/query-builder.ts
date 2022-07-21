@@ -2,10 +2,7 @@
  * Unep speficic query builder for ES.
  *
  */
-import {find as Find} from 'lodash';
-
 import {QueryParameterType} from "./types/query-parameter.type";
-import {availableCategories, availablePostTypes} from "@unep/utils/facets";
 
 class QueryBuilder {
   private payload: QueryParameterType;
@@ -49,12 +46,9 @@ class QueryBuilder {
    * Build an elastic search query
    */
   public build() {
-    return this.searchByKeywords()
-        .setLangcode()
-        // .setStoryType()
-        // .filterByResourceType()
-        .compile();
+    const query = this.searchByKeywords();
 
+    return query.compile();
   }
 
   /**

@@ -1,4 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit';
+import {QueryFilter} from "@unep/utils/types/query-parameter.type";
 
 export type SearchSliceState = {
   keywords: string;
@@ -12,6 +13,7 @@ export type SearchSliceState = {
   index: string;
   regions: string[];
   tags: string[];
+  filter: QueryFilter,
   pagination: {
     offset: number;
     limit: number;
@@ -34,6 +36,9 @@ export const searchSlice = createSlice({
     index: '',
     regions: [],
     countries: [],
+    filter: {
+      name: 'All'
+    },
     pagination: {
       offset: 0,
       limit: 25,
