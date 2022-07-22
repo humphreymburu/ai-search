@@ -5,7 +5,7 @@ import {useRouter} from 'next/router';
 
 import FacetWrapper from "@unep/components/Search/Facets";
 import {RootState} from '@unep/store/Store';
-import {useEffect, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
 import {paramUpdater} from "@unep/utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
@@ -40,34 +40,30 @@ export default function Resources(props) {
     //     locale ? dispatch(setLangcode(locale)) : dispatch(setLangcode('en'));
     // }, [props])
 
-    const {keywords, filter, pagination} = useSelector((state: RootState) => state.search);
-    console.log(keywords)
+    const {keywords, filter, pagination, langcode} = useSelector((state: RootState) => state.search);
+
+    const queryParameters = useMemo(() => ({keywords, filter, pagination, langcode}),[keywords])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
-    const { data } = useSWR(['/api/search/?search_type=dfs_query_then_fetch', {keywords, filter, pagination}], fetcher, {
+    const { data } = useSWR(['/api/search/?search_type=dfs_query_then_fetch', queryParameters], fetcher, {
         revalidateOnFocus: false,
         revalidateOnMount: false
     });
 
     useEffect(() => {
-        async function fetchSearchResults() {
-            try {
-                if (data) {
-                    const {searchResults, searchResources} = data.data;
+        try {
+            if (data) {
+                const {searchResults, searchResources} = data.data;
 
-                    batch(() => {
-                        dispatch(setSearchResults(searchResults.hits.hits));
-                        dispatch(setSearchResources(searchResources.hits.hits));
-                    });
-                }
-            } catch (error) {
-
+                batch(() => {
+                    dispatch(setSearchResults(searchResults.hits.hits));
+                    dispatch(setSearchResources(searchResources.hits.hits));
+                });
             }
+        } catch (error) {
 
         }
-
-        fetchSearchResults();
     }, [data])
 
 
@@ -91,10 +87,10 @@ export default function Resources(props) {
      *
      * Should be triggered only once
      */
-    useEffect(() => {
-        const params = paramUpdater({keywords, filter, pagination});
-        router.push(`/resources?searchParams=${params}`, undefined, {shallow: true})
-    }, [keywords])
+    // useEffect(() => {
+    //     const params = paramUpdater({keywords, filter, pagination, langcode});
+    //     router.push(`/resources?searchParams=${params}`, undefined, {shallow: true})
+    // }, [keywords])
 
 
     return (

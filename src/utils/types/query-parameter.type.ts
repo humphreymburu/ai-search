@@ -9,7 +9,6 @@ export type QueryParameterType = {
   langcode: string
   offset: number
   category: string[]
-  title: string []
   type: string,
   index: string
   resources: string[]
