@@ -10,6 +10,8 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
+  console.log(req.body)
+
   /**
    * Get keyword
    *
