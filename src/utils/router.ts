@@ -16,7 +16,7 @@ import {SearchSliceState} from "@unep/store/slices/Search/search-slice";
 /**
  * Takes in state values and returns a url encoded json object.
  */
-function paramUpdater(state: SearchSliceState): string{
+function paramUpdater(state: Partial<SearchSliceState>): string{
   console.log(state);
   return JSON.stringify(state);
 }

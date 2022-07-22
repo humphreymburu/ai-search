@@ -7,12 +7,8 @@ export type SearchSliceState = {
   type: string;
   story_type: string;
   resource_type: string;
-  countries: string[];
-  topics: string[];
   title: string[];
   index: string;
-  regions: string[];
-  tags: string[];
   filter: QueryFilter,
   pagination: {
     offset: number;
@@ -25,17 +21,13 @@ export const searchSlice = createSlice({
   name: 'search',
   initialState: {
     keywords: '',
-    message: '',
     type: '',
     langcode: "en",
     resource_type: '',
     story_type: '',
-    topics: [],
     title: [],
     tags: [],
     index: '',
-    regions: [],
-    countries: [],
     filter: {
       name: 'All'
     },
@@ -91,10 +83,6 @@ export const {
   setKeyword,
   setLangcode,
   setPaginationPayload,
-  setStoryType,
-  setResourceType,
-  setTitle,
-  unsetTitle,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

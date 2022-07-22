@@ -34,17 +34,18 @@ export default function Resources(props) {
 
     const dispatch = useDispatch();
 
-    useEffect(() => {
-        const {locale} = props
+    // useEffect(() => {
+    //     const {locale} = props
+    //
+    //     locale ? dispatch(setLangcode(locale)) : dispatch(setLangcode('en'));
+    // }, [props])
 
-        locale ? dispatch(setLangcode(locale)) : dispatch(setLangcode('en'));
-    }, [props])
-
-    const {search: searchParameters} = useSelector((state: RootState) => state);
+    const {keywords, filter, pagination} = useSelector((state: RootState) => state.search);
+    console.log(keywords)
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
-    const { data } = useSWR(['/api/search/?search_type=dfs_query_then_fetch', searchParameters], fetcher, {
+    const { data } = useSWR(['/api/search/?search_type=dfs_query_then_fetch', {keywords, filter, pagination}], fetcher, {
         revalidateOnFocus: false,
         revalidateOnMount: false
     });
@@ -91,9 +92,9 @@ export default function Resources(props) {
      * Should be triggered only once
      */
     useEffect(() => {
-        const params = paramUpdater(searchParameters);
+        const params = paramUpdater({keywords, filter, pagination});
         router.push(`/resources?searchParams=${params}`, undefined, {shallow: true})
-    }, [searchParameters])
+    }, [keywords])
 
 
     return (
