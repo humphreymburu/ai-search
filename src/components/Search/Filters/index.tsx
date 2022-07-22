@@ -1,10 +1,6 @@
 import type { FC } from "react";
 import {QueryFilter} from "@unep/utils/types/query-parameter.type";
-
-type IFacetProps = {
-    singleFilter: QueryFilter,
-    onClick?: () => void
-}
+import Filter from "@unep/components/Search/Filters/Filter";
 
 const filters: QueryFilter[] = [
     {
@@ -17,22 +13,12 @@ const filters: QueryFilter[] = [
     }
 ]
 
-const Facet = ({singleFilter, onClick}: IFacetProps) => (
-    <div
-        onClick={() => {
-            //dispatch something
-        }}
-    >
-        {singleFilter.name}
-    </div>
-)
-
-const FacetWrapper: FC = () => {
+const FiltersWrapper: FC = () => {
   return (
       <div className={'mx-auto w-11/12 md:w-80 mt-4 bg-grey-100 px-5 py-3'}>
           {
               filters.map((singleFilter, key) => (
-                  <Facet
+                  <Filter
                       singleFilter={singleFilter}
                       key={key}
                   />
@@ -42,4 +28,4 @@ const FacetWrapper: FC = () => {
   )
 }
 
-export default FacetWrapper;
+export default FiltersWrapper;

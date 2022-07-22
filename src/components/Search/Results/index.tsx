@@ -2,12 +2,12 @@ import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "@unep/store/Store";
 import {Result} from "@unep/utils/types/search-result.type";
 import Pagination from "@unep/components/Pagination";
-import SearchBox from "../Facets/SearchBox";
 import Message from "../Results/Message";
 import {useState, useEffect} from "react";
 import {AggregationBucket} from "@unep/utils/types/search-result.type";
 import ImagePlaceholder from "./ImagePlaceholder";
 import {filter as Filter, every as Every} from 'lodash';
+import SearchBox from "@unep/components/Search/Filters/SearchBox";
 
 /**
  * Get the correct image url depending on the node type.

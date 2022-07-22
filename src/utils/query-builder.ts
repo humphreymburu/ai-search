@@ -18,6 +18,7 @@ class QueryBuilder {
   constructor(queryParameters: QueryParameterType) {
     this.payload = queryParameters;
 
+    // Helps avoid immediately created articles without an nid from drupal
     this.must = [
       {
         range: {
@@ -27,6 +28,7 @@ class QueryBuilder {
         }
       }
     ];
+
     this.filter= [];
 
     this.must_not = [];
@@ -91,10 +93,8 @@ class QueryBuilder {
     };
   }
 
-
-
   private compileSortedSearch() {
-    const q = {
+    return {
       from: this.payload.pagination.offset * 25 || 0,
       size: 25,
       query: {
@@ -105,22 +105,18 @@ class QueryBuilder {
         }
       },
       sort: [
-         {
+        {
           _score: {
             order: "desc"
           }
         },
-         {
-         publication_date: {
-           order: "desc"
-         }
-       }
+        {
+          publication_date: {
+            order: "desc"
+          }
+        }
       ],
     };
-
-    console.log(JSON.stringify(q))
-
-    return q;
   }
 
   /**
