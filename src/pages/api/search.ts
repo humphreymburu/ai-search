@@ -10,8 +10,6 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
-  console.log(req.body)
-
   /**
    * Get keyword
    *
@@ -32,7 +30,6 @@ export default async function handler(
     body: q.buildForSearch(),
   });
 
-  // console.log(JSON.stringify(searchResults.body))
   res.status(200).json({
     searchResults: searchResults.body,
     searchResources: searchResources.body

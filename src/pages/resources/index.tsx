@@ -3,9 +3,8 @@ import axios from "axios";
 import {useDispatch, useSelector, batch} from 'react-redux';
 import {useRouter} from 'next/router';
 
-import FacetWrapper from "@unep/components/Search/Facets";
 import {RootState} from '@unep/store/Store';
-import {useEffect, useMemo, useState} from "react";
+import {useEffect, useMemo} from "react";
 import {paramUpdater} from "@unep/utils/router";
 import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
@@ -13,10 +12,10 @@ import {
     setSearchResources,
     setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
-import {setLangcode} from "@unep/store/slices/Search/search-slice";
 import {serverSideTranslations} from "next-i18next/serverSideTranslations";
 import {useTranslation} from "next-i18next";
 import PaginationNumber from "@unep/components/Pagination/PaginationNumber";
+import FiltersWrapper from "@unep/components/Search/Filters";
 
 export const getStaticProps = async ({locale}) => ({
     props: {
@@ -87,10 +86,10 @@ export default function Resources(props) {
      *
      * Should be triggered only once
      */
-    // useEffect(() => {
-    //     const params = paramUpdater({keywords, filter, pagination, langcode});
-    //     router.push(`/resources?searchParams=${params}`, undefined, {shallow: true})
-    // }, [keywords])
+    useEffect(() => {
+        const params = paramUpdater({keywords, filter, pagination, langcode});
+        router.push(`/resources?searchParams=${params}`, undefined, {shallow: true})
+    }, [keywords])
 
 
     return (
@@ -109,7 +108,7 @@ export default function Resources(props) {
                 className={'container max-w-7xl flex flex-col-reverse md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
 
                 <SearchResults/>
-                <FacetWrapper/>
+                <FiltersWrapper/>
             </div>
         </>
 
