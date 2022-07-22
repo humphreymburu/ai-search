@@ -135,7 +135,7 @@ function SearchResults() {
 
 
     return (
-        <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:px-8'}>
+        <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:pr-8 md:pl-12'}>
             <SearchBox/>
 
             <div className="flex flex-row flex-wrap mb-6">
@@ -147,7 +147,7 @@ function SearchResults() {
                     return (
                         <>
                             <div key={node._id} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
-                                <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-xs text-grey-200 pb-3'}>
+                                <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
 
                                     {parseImageURL(node) === undefined ?
                                         <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
@@ -173,7 +173,7 @@ function SearchResults() {
                                     <div className={'flex flex-col-reverse md:flex-row'}>
                                         <div className={'w-100 md:w-full'}>
                                             <div
-                                                className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100'}>
+                                                className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
                                                 <a href={`https://www.unep.org/node/${node._source.nid}`}>
                                                     {node._source.title}
                                                 </a>
@@ -209,7 +209,7 @@ function SearchResults() {
             {search_results.data.length > 0 ? search_results.data.map((node: Result, key) => {
                 return (
                     <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
-                        <div className={'flex uppercase text-xs text-grey-200 pb-3'}>
+                        <div className={'flex uppercase text-sm text-grey-200 pb-3'}>
                             <div
                                 className={'mr-2'}>{(new Date(node._source.type === 'event_item' ? node._source.event_start_date : node._source.publication_date).toDateString())}</div>
                             {parseResultType(node) !== undefined &&
@@ -225,7 +225,7 @@ function SearchResults() {
                         <div className={'flex flex-col-reverse md:flex-row'}>
                             <div className={'w-100 md:w-9/12'}>
                                 <div
-                                    className={'text-lg md:text-2xl font-bold leading-snug md:leading-8 pr-0 md:pr-6 pb-3 md:pb-0 text-blue-100'}>
+                                    className={'text-lg md:text-2xl font-bold leading-snug md:leading-8 pr-0 md:pr-6 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
                                     <a href={`https://www.unep.org/node/${node._source.nid}`}>
                                         {node._source.title}
                                     </a>
