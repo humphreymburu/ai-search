@@ -8,7 +8,7 @@ function PaginationNumber() {
 
 
    return (
-     <p className="leading-8	text-base">Showing {data.length} of 25</p>
+     <p className="leading-8 text-base">Showing {data.length} of 25</p>
   )
 }
 
