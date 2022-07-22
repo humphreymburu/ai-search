@@ -1,16 +1,22 @@
 import {QueryFilter} from "@unep/utils/types/query-parameter.type";
+import {useDispatch} from "react-redux";
+import {setFilters} from "@unep/store/slices/Search/search-slice";
 
 type FilterProps = {
     singleFilter: QueryFilter,
-    onClick?: () => void
 }
 
-export default function Filter({singleFilter, onClick}: FilterProps) {
+export default function Filter({singleFilter}: FilterProps) {
+    const dispatch = useDispatch();
+
+    const updateFilters = () => {
+        dispatch(setFilters(singleFilter))
+    }
+
     return (
         <div
-            onClick={() => {
-                //dispatch something
-            }}
+            onClick={updateFilters}
+            className={'cursor-pointer'}
         >
             {singleFilter.name}
         </div>
