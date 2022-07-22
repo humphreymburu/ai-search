@@ -16,8 +16,8 @@ function Search() {
   const { aggregations } = useSelector((state: RootState) => state.search_results);
 
   const { search } = useSelector((state: RootState) => state);
-  
-  
+
+
 
   const dispatch = useDispatch();
 
@@ -38,15 +38,15 @@ function Search() {
 
 
   //const ref = useRef(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-
-  useLayoutEffect(() => {
-    //object can be null
-    if (inputRef.current !== null) {
-      //inputRef.current.focus();
-    }
-  });
+  // const inputRef = useRef<HTMLInputElement>(null);
+  //
+  //
+  // useLayoutEffect(() => {
+  //   //object can be null
+  //   if (inputRef.current !== null) {
+  //     //inputRef.current.focus();
+  //   }
+  // });
 
   const { t } = useTranslation();
 
@@ -62,7 +62,6 @@ function Search() {
         <input
           placeholder={t('Search...')}
           type="text"
-          ref={inputRef}
 
           onFocus={(ref) => {
             ref.currentTarget.className

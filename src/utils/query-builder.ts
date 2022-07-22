@@ -13,8 +13,6 @@ class QueryBuilder {
 
   private should: any[];
 
-  private aggs: {};
-
   private filter: any[];
 
   constructor(queryParameters: QueryParameterType) {
@@ -37,8 +35,6 @@ class QueryBuilder {
 
     ];
 
-    this.aggs = {};
-
 
   }
 
@@ -46,9 +42,10 @@ class QueryBuilder {
    * Build an elastic search query
    */
   public build() {
-    const query = this.searchByKeywords();
+    const query = this.searchByKeywords()
+        .compile();
 
-    return query.compile();
+    return query;
   }
 
   /**
@@ -413,73 +410,6 @@ class QueryBuilder {
     this.must.push({ match: { status: true } });
     this.must.push({ match: { langcode: this.payload.langcode } });
 
-    return this;
-  }
-
-  /**
-   * A resource type is best understood as a subcategory.
-   *
-   * More than one subcategory can be selected.
-   *
-   * @private
-   */
-  private filterByResourceType() {
-    const selectedSubCategories = this.payload.resourceType;
-
-    if (selectedSubCategories.length > 0) {
-      const should = [];
-
-      for (let i = 0; i < selectedSubCategories.length; i += 1) {
-        // @ts-ignore
-        //should.push({match: {"story_type.name": selectedSubCategories[i]} })
-        // @ts-ignore
-        should.push({match: {"resource_type.name": selectedSubCategories[i]} })
-        // @ts-ignore
-        should.push({ match: {"event_type.name": selectedSubCategories[i]} })
-      }
-
-      const baseQuery = {
-        bool: {
-          should
-        }
-      }
-
-      this.must.push(baseQuery);
-    }
-
-    return this;
-  }
-
-
-  private setStoryType() {
-    const selectedTypes = this.payload.storyType;
-
-    if (selectedTypes.length > 0) {
-      const should = [];
-
-      //const shouldSecondaryTypes = [];
-
-      for (let i = 0; i < selectedTypes.length; i += 1) {
-
-        console.log("selected types", selectedTypes[i])
-        // @ts-ignore
-        const selectedType: string = selectedTypes[i];
-        // @ts-ignore
-        should.push({ match: { "type": selectedType } })
-
-
-        // @ts-ignore
-        // shouldSecondaryTypes.push({ match: { "secondary_t.name": selectedTopics[i] } })
-      }
-     // @ts-ignore
-      const baseQuery = {
-        bool: {
-          should
-        }
-      }
-      this.must.push(baseQuery);
-      //this.should.push(baseQuerySecondaryTopics)
-    }
     return this;
   }
 }
