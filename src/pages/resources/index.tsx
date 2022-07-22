@@ -89,7 +89,7 @@ export default function Resources(props) {
     useEffect(() => {
         const params = paramUpdater({keywords, filter, pagination, langcode});
         router.push(`/resources?searchParams=${params}`, undefined, {shallow: true})
-    }, [keywords])
+    }, [keywords, filter])
 
 
     return (
