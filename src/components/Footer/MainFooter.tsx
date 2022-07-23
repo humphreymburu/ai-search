@@ -2,7 +2,7 @@ import React from "react";
 import Unep from './Unep'
 import Emblem from './Emblem'
 import InfoBox from './InfoBox'
-import {FaFacebookSquare, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo} from 'react-icons/fa';
+import {FaFacebook, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo} from 'react-icons/fa';
 import {useTranslation} from 'react-i18next';
 import Link from 'next/link'
 
@@ -172,13 +172,13 @@ const MainFooter = () => {
               <div className="flex flex-row flex-nowrap justify-start md:mb-6 mb:h-28 lg:mb-6 lg:h-28">
                 <div className="md:col-span-2 col-span-12 lg:col-span-2 text-center pr-20"><Unep/></div>
                 <div className="md:col-span-4 col-span-12 lg:col-span-4 text-center lg:pt-7 md:pt-7 px-14">
-                  <a className="px-4 py-4 text-white border border-solid border-white uppercase text-xs tracking-wide font-semibold hover:text-opacity-50" href="https://unep.org/subscribe" target="_blank" rel="noopener noreferrer">{t('Subscribe to the UNEP newsletter')}</a>
+                  <a className="px-4 py-4 text-white border border-solid border-white uppercase text-sm tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40" href="https://unep.org/subscribe" target="_blank" rel="noopener noreferrer">{t('Subscribe to the UNEP newsletter')}</a>
                 </div>
               </div>
 
-              <div className="col-span-12 grid grid-cols-12 lg:mt-0 md:mt-0 gap-2 mt-2">
+              <div className="lg:mt-0 md:mt-0 gap-2 mt-2">
                 <ul
-                  className="divide-x divide-white divide-opacity-40 md:col-span-8 col-span-12 lg:text-base md:text-base lg:col-span-8 lg:text-left md:text-left text-center mt-12 mb-12 mb:mt-auto mb:mb-auto lg:mt-auto lg:mb-auto">
+                  className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:col-span-8 lg:text-left md:text-left text-center mt-12 mb-12 mb:mt-auto mb:mb-auto lg:mt-auto lg:mb-auto">
                   <li className="inline-block leading-3 pl-0">
                     <a href="#" className="mr-2.5 text-white text-opacity-50">
                       © UNEP
@@ -195,31 +195,41 @@ const MainFooter = () => {
                     </a>
                   </li>
                   <li className="inline-block leading-3">
-                                                                 <a href="https://unep.org/about-un-environment/why-does-un-environment-matter/un-environment-project-concern"
+                     <a href="https://unep.org/about-un-environment/why-does-un-environment-matter/un-environment-project-concern"
                        className="mx-2.5 text-white text-opacity-50">
-                      {t('Report a project concern')}
+                      {t('Report project concern')}
+                    </a>
+                  </li>
+                  <li className="inline-block leading-3">
+                    <a href="https://www.unep.org/about-un-environment-programme/policies-and-strategies/reporting-potential-scam" className="mx-2.5 text-white text-opacity-50">
+                      {t('Report Scam')}
+                    </a>
+                  </li>
+                  <li className="inline-block leading-3">
+                    <a href="https://www.unep.org/about-un-environment-programme/policies-and-strategies/reporting-potential-scam" className="mx-2.5 text-white text-opacity-50">
+                      {t('Contact Us')}
                     </a>
                   </li>
                 </ul>
 
                 <ul
-                  className="col-span-12 md:col-span-3 md:text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center">
-                  <li className="inline-block pr-2.5 font- text-white"><a href="https://www.facebook.com/unep"
+                  className="md:text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center pt-4 pr-8">
+                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://www.facebook.com/unep"
                                                                           target="_blank"
-                                                                          rel="noreferrer"><i><FaFacebookSquare/></i></a>
+                                                                          rel="noreferrer"><i><FaFacebook/></i></a>
                   </li>
-                  <li className="inline-block pr-2.5 text-white"><a href="https://twitter.com/UNEP" target="_blank"
+                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://twitter.com/UNEP" target="_blank"
                                                                     rel="noreferrer"><i><FaTwitter/></i></a></li>
-                  <li className="inline-block pr-2.5 text-white"><a href="https://www.linkedin.com/company/unep/"
+                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://www.linkedin.com/company/unep/"
                                                                     target="_blank" rel="noreferrer"><i><FaLinkedinIn/></i></a>
                   </li>
-                  <li className="inline-block pr-2.5 text-white"><a href="https://www.instagram.com/unep/"
+                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://www.instagram.com/unep/"
                                                                     target="_blank"
                                                                     rel="noreferrer"><i><FaInstagram/></i></a></li>
-                  <li className="inline-block pr-2.5 text-white"><a
-                    href="https://www.youtube.com/unenvironmentprogramme" target="_blank"
+                  <li className="inline-block pr-3 text-white"><a
+                    className="hover:opacity-50" href="https://www.youtube.com/unenvironmentprogramme" target="_blank"
                     rel="noreferrer"><i><FaYoutube/></i></a></li>
-                  <li className="inline-block pr-2.5 text-white"><a href="https://www.weibo.com/unepandyou?is_hot=1"
+                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://www.weibo.com/unepandyou?is_hot=1"
                                                                     target="_blank"
                                                                     rel="noreferrer"><i><FaWeibo/></i></a></li>
                 </ul>
