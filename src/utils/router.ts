@@ -13,10 +13,12 @@
 import {RootState} from "@unep/store/Store";
 import {SearchSliceState} from "@unep/store/slices/Search/search-slice";
 
+
+
 /**
  * Takes in state values and returns a url encoded json object.
  */
-function paramUpdater(state: Partial<SearchSliceState>): string{
+function paramUpdater(state: Pick<SearchSliceState, "keywords" | "pagination" | "filter" | "langcode" | "offset">): string{
   console.log(state);
   return JSON.stringify(state);
 }

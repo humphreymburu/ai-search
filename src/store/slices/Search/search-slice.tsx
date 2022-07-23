@@ -1,10 +1,11 @@
-import {createSlice} from '@reduxjs/toolkit';
-import {QueryFilter} from "@unep/utils/types/query-parameter.type";
+import { createSlice } from '@reduxjs/toolkit';
+import { QueryFilter } from "@unep/utils/types/query-parameter.type";
 
 export type SearchSliceState = {
     keywords: string;
     langcode: string;
     type: string;
+    offset: number;
     story_type: string;
     resource_type: string;
     title: string[];
@@ -22,6 +23,7 @@ export const searchSlice = createSlice({
     initialState: {
         keywords: '',
         type: '',
+        offset: 0,
         langcode: "en",
         resource_type: '',
         story_type: '',
@@ -44,15 +46,15 @@ export const searchSlice = createSlice({
         setLangcode: (state, action) => {
             state.langcode = action.payload;
         },
-
         setResourcesContent: (state, action) => {
             state.index = action.payload;
         },
+        setOffset: (state, action) => {
+            state.offset = action.payload;
+        },
         setPaginationPayload: (state, action) => {
             const pagination = state.pagination;
-
-            const obj = {...pagination, ...action.payload}
-
+            const obj = { ...pagination, ...action.payload }
             state.pagination = obj;
         },
         setStoryType: (state, action) => {
@@ -72,7 +74,8 @@ export const {
     setKeyword,
     setLangcode,
     setPaginationPayload,
-    setFilters
+    setFilters,
+    setOffset,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;
