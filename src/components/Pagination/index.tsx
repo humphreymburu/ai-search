@@ -1,11 +1,9 @@
 import React from 'react';
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector, batch } from 'react-redux';
 import { RootState } from "@unep/store/Store";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
-import axios from "axios";
 import { useState } from "react";
 import { useTranslation } from 'next-i18next';
-
 
 /**
  * Pagination component.
@@ -18,54 +16,42 @@ export default function Pagination() {
 
   const { t } = useTranslation();
 
-  const { data, aggregations } = useSelector((state: RootState) => state.search_results);
-
   const { search } = useSelector((state: RootState) => state);
-
-  console.log("data", data)
-  // Get the topics from the aggregations
-  //const { topics } = data;
-  const { topics } = aggregations;
-
-  console.log("aggregations", topics.topics.buckets)
 
   const dispatch = useDispatch();
 
   const { search: searchParameters } = useSelector((state: RootState) => state);
 
-  const fetcher = async () => axios.post('/api/search', searchParameters)
-
   const offset = searchParameters.pagination.offset;
-
-  //console.log(offset);
-
-
-  console.log("total pages", searchParameters.pagination.total);
 
   const totalPages = () => {
     const total = searchParameters.pagination.total
 
     if (total) {
-      console.log(Math.ceil(total / 25))
       return Math.ceil(total / 25);
     }
-
-
     return 1;
   }
+
+
+  const handleNext = (offset) => {
+    dispatch(setPaginationPayload({ offset: offset }));
+  }
+
+  const handlePrev = (offset) => {
+    dispatch(setPaginationPayload({ offset: offset }));
+  }
+
 
   return (
     <div className={'flex'}>
       <div
         className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex px-2 text-sm uppercase items-center cursor-pointer'}
         onClick={() => {
-
-
           const total = totalPages();
-
           const newOffset = offset - 1;
-
-          dispatch(setPaginationPayload({ offset: (newOffset > 0) ? newOffset : 0 }))
+          const prev = (newOffset > 0) ? newOffset : 0;
+          handlePrev(prev);
         }}
       >
         {t('Previous')}
@@ -83,12 +69,9 @@ export default function Pagination() {
         onClick={() => {
 
           const total = totalPages();
-
           const newOffset = offset + 1;
-
           const offSetValue = (newOffset < (total - 1)) ? newOffset : total - 1;
-
-          dispatch(setPaginationPayload({ offset: offSetValue }))
+          handleNext(offSetValue);
         }}
       >
         {t('Next')}
