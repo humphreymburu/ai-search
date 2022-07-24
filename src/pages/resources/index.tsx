@@ -2,53 +2,91 @@ import Head from 'next/head';
 import axios from "axios";
 import {useDispatch, useSelector, batch} from 'react-redux';
 import {useRouter} from 'next/router';
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
+import {useTranslation} from "next-i18next";
+import useSWR from "swr";
 
 import {RootState} from '@unep/store/Store';
-import {useEffect, useMemo} from "react";
+import React, {useEffect, useMemo} from "react";
 import {paramUpdater} from "@unep/utils/router";
-import useSWR from "swr";
 import SearchResults from "@unep/components/Search/Results";
 import {
     setSearchResources,
     setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
-import {serverSideTranslations} from "next-i18next/serverSideTranslations";
-import {useTranslation} from "next-i18next";
 import PaginationNumber from "@unep/components/Pagination/PaginationNumber";
 import FiltersWrapper from "@unep/components/Search/Filters";
 
-export const getStaticProps = async ({locale}) => ({
-    props: {
-        ...await serverSideTranslations(locale, ['common']),
-        locale,
-        environment: process.env.NODE_ENV
+export const getStaticProps = async ({locale}) => {
+    const baseURL = process.env.BASE_URL || "https://www.unep.org"
+
+    const originalPayload = {
+        keywords: "",
+        langcode: "en",
+        pagination: {
+            offset: 0
+        }
     }
-})
+
+    let response = {};
+
+    try {
+        const axiosResponse = await axios.post(`${baseURL}/api/search`, originalPayload)
+
+        const {searchResults, searchResources} = axiosResponse.data
+
+        response = {
+            searchResults,
+            searchResources
+        }
+    } catch (e) {
+        // send data to sentry
+    }
 
 
-export default function Resources(props) {
+    return {
+        props: {
+            ...await serverSideTranslations(locale, ['common']),
+            locale,
+            environment: process.env.NODE_ENV,
+            fallback: response
+        }
+    }
+}
+
+
+function Resources({fallback}) {
     const router = useRouter();
 
     const {t} = useTranslation('common');
 
     const dispatch = useDispatch();
 
-    // useEffect(() => {
-    //     const {locale} = props
-    //
-    //     locale ? dispatch(setLangcode(locale)) : dispatch(setLangcode('en'));
-    // }, [props])
-
     const {keywords, filter, pagination, langcode} = useSelector((state: RootState) => state.search);
+    const {data:searchResultsData} = useSelector((state: RootState) => state.search_results);
 
-    const queryParameters = useMemo(() => ({keywords, filter, pagination, langcode}),[keywords])
+    const queryParameters = useMemo(() => ({keywords, filter, pagination, langcode}), [keywords])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
-    const { data } = useSWR(['/api/search/?search_type=dfs_query_then_fetch', queryParameters], fetcher, {
+    const {data} = useSWR(['/api/search', queryParameters], fetcher, {
         revalidateOnFocus: false,
         revalidateOnMount: false
     });
+
+    /**
+     * Duplicates code from the swr callback to update the state.
+     *
+     * @todo extract this to a separate method.
+     */
+    useEffect(() => {
+        if (searchResultsData.length === 0) {
+            batch(() => {
+                dispatch(setSearchResults(fallback.searchResults.hits.hits));
+                dispatch(setSearchResources(fallback.searchResources.hits.hits));
+            });
+        }
+    }, [fallback])
 
     useEffect(() => {
         try {
@@ -64,21 +102,6 @@ export default function Resources(props) {
 
         }
     }, [data])
-
-
-    // useEffect(() => {
-    //     async function fetchSearchResults() {
-    //         const {data} = await fetcher();
-    //         if (data !== undefined) {
-    //
-    //             // Update pagination totals
-    //             dispatch(setPaginationPayload({total: data.searchResults.hits.total.value}))
-    //             //setTotal(data.searchResults.hits.total.value)
-    //         }
-    //     }
-    //
-    //     fetchSearchResults();
-    // }, [data])
 
 
     /**
@@ -113,3 +136,5 @@ export default function Resources(props) {
 
     )
 }
+
+export default Resources;
