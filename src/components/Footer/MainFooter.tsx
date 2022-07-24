@@ -14,244 +14,699 @@ const MainFooter = () => {
   return (
     <div className="w-full bg-unep-blue">
       <div className="footer container mt-12 lg:max-w-{1400px} px-5 mx-auto pt-8 pb-3">
-
         <div className="page_container p-0 m-0">
-          <div className="flex flex-row flex-nowrap justify-between mb-12 lg:mt-12 md:mt-12 lg:mb-20	md:mb-20">
-            <div className="w-1/4">
-                <div>
-                  <span className="block text-left">
-                     <h2 className="text-white leading-10 text-lg font-bold uppercase">{t('Governance & Leadership')}</h2>
-                     <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                        <li><a href="https://unep.org/people/inger-andersen" target="_blank" rel="noopener noreferrer">{t('Executive Director')}</a></li>
-                        <li><a href="https://www.unep.org/people/sonja-leighton-kone" target="_blank" rel="noopener noreferrer">{t('Acting Deputy Executive Director')}</a></li>
-                        <li><a href="https://www.unep.org/people/leadership" target="_blank" rel="noopener noreferrer">{t('Senior Management Team')}</a></li>
-                        <li><a href="https://www.unep.org/cpr" target="_blank" rel="noopener noreferrer">{t('Committee of Permanent Representatives')}</a></li>                                        
-                        <li><a href="https://www.unep.org/environmentassembly/about-united-nations-environment-assembly" target="_blank" rel="noopener noreferrer">{t('Environment Assembly - UNEA')}</a></li>
-                     </ul>
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-left">
-                     <h2 className="text-white leading-10 text-lg font-bold uppercase">{t('Funding & Partners')}</h2>
-                     <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                                                                  <li><a href="https://unep.org/about-un-environment/funding-and-partnerships" target="_blank"
-                               rel="noopener noreferrer">{t('Overview')}</a></li>
-                               <li><a href="https://www.unep.org/civil-society-engagement" target="_blank"
-                               rel="noopener noreferrer">{t('Civil Society')}</a></li>
-                                                                  <li><a href="https://www.unep.org/about-un-environment/funding-and-partnerships/partnering-member-states" target="_blank"
-                               rel="noopener noreferrer">{t('Member States')}</a></li>
-                                                                  <li><a href="https://www.unep.org/about-un-environment/private-sector-engagement" target="_blank"
-                               rel="noopener noreferrer">{t('Private Sector')}</a></li>
-                                                                  <li><a href="https://unep.org/about-un-environment-programme/funding-and-partnerships/environment-fund" target="_blank"
-                               rel="noopener noreferrer">{t('Environment Fund')}</a></li>
-                                                                  <li><a href="https://unep.org/gef/" target="_blank"
-                               rel="noopener noreferrer">{t('Global Environment Facility')}</a></li>
-                                                                  <li><a href="https://unep.org/about-un-environment/funding-and-partnerships/green-climate-fund" target="_blank"
-                               rel="noopener noreferrer">{t('Green Climate Fund')}</a></li>
-                               <li><a href="https://unepdtu.org/" target="_blank"
-                               rel="noopener noreferrer">{t('UNEP Copenhagen Climate Centre (UNEP-CCC)')}</a></li>
-                               <li><a href="https://www.unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/global-resource-information" target="_blank"
-                               rel="noopener noreferrer">{t('UNEP GRID Offices')}</a></li>
-                     </ul>
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-left">
-                     <h2 className="text-white leading-10 text-lg font-bold uppercase">Structure</h2>
-                     <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                                                                  <li><a href="https://www.unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
-                               target="_blank" rel="noopener noreferrer">{t('Division')}</a></li>
-                                                                  <li><a href="https://www.unep.org/about-un-environment/evaluation"
-                               target="_blank" rel="noopener noreferrer">{t('Evaluation Office')}</a></li>
-                                                                  <li><a href="https://www.unep.org/about-un-environment/why-does-un-environment-matter/secretariats-and-conventions"
-                               target="_blank" rel="noopener noreferrer">{t('Secretariats and Conventions')}</a></li>                                                                
-                     </ul>
-                  </span>
-                </div>
-
-            </div>
-
-            <div className="w-1/4">
+          <div className="flex flex-col md:flex-row flex-nowrap justify-between mb-12 lg:mt-12 md:mt-12 lg:mb-20	md:mb-20">
+            <div className="w-full md:w-1/3 md:px-7">
               <div>
                 <span className="block text-left">
-                   <h2 className="text-white leading-10 text-lg font-bold uppercase">{t('Key Documents')}</h2>
-                   <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                      <li><a href="https://www.unep.org/annualreport/" target="_blank" rel="noopener noreferrer">{t('Annual Report')}</a></li>      
-                      <li><a href="https://www.unep.org/resources/policy-and-strategy/people-and-planet-unep-strategy-2022-2025" target="_blank" rel="noopener noreferrer">{t('Medium Term Strategy')}</a></li>
-                      <li><a href="https://www.unep.org/resources/policy-and-strategy/pow-2022-2023" target="_blank" rel="noopener noreferrer">{t('Programme of Work')}</a></li>
-                      <li><a href="https://www.unep.org/resources?f%5B0%5D=category%3A454&f%5B1%5D=type%3A408" target="_blank" rel="noopener noreferrer">{t('Speeches')}</a></li>
-                   </ul>
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    {t("Governance & Leadership")}
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://unep.org/people/inger-andersen"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Executive Director")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/people/sonja-leighton-kone"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Acting Deputy Executive Director")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/people/leadership"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Senior Management Team")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/cpr"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Committee of Permanent Representatives")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/environmentassembly/about-united-nations-environment-assembly"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Environment Assembly - UNEA")}
+                      </a>
+                    </li>
+                  </ul>
                 </span>
               </div>
               <div>
                 <span className="block text-left">
-                   <h2 className="text-white leading-10 text-lg font-bold uppercase">Resources</h2>
-                   <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                      <li><a href="https://www.unep.org/covid-19" target="_blank" rel="noopener noreferrer">COVID-19</a></li>
-                      <li><a href="https://www.unep.org/about-un-environment/why-does-un-environment-matter/environmental-social-and-economic" target="_blank" rel="noopener noreferrer">Environment and Social Safeguards</a></li>
-                      <li><a href="https://wedocs.unep.org/handle/20.500.11822/1" target="_blank" rel="noopener noreferrer">Knowledge Repository</a></li>
-                      <li><a href="https://www.unep.org/about-un-environment/policies-and-strategies" target="_blank" rel="noopener noreferrer">Policies & Strategies</a></li>
-                      <li><a href="http://open.unep.org/" target="_blank" rel="noopener noreferrer">Projects - Open Data Portal</a></li>
-                      <li><a href="https://www.unep.org/about-un-environment/sustainability" target="_blank" rel="noopener noreferrer">Sustainability at UNEP</a></li>
-                      <li><a href="https://www.unep.org/explore-topics/sustainable-development-goals" target="_blank" rel="noopener noreferrer">Sustainable Development Goals</a></li>
-                      <li><a href="https://wesr.unep.org/">World Environment Situation Room</a></li>
-                   </ul>
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    {t("Funding & Partners")}
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://unep.org/about-un-environment/funding-and-partnerships"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Overview")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/civil-society-engagement"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Civil Society")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment/funding-and-partnerships/partnering-member-states"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Member States")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment/private-sector-engagement"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Private Sector")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/about-un-environment-programme/funding-and-partnerships/environment-fund"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Environment Fund")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/gef/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Global Environment Facility")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/about-un-environment/funding-and-partnerships/green-climate-fund"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Green Climate Fund")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unepdtu.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("UNEP Copenhagen Climate Centre (UNEP-CCC)")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/global-resource-information"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("UNEP GRID Offices")}
+                      </a>
+                    </li>
+                  </ul>
                 </span>
               </div>
               <div>
                 <span className="block text-left">
-                   <h2 className="text-white leading-10 text-lg font-bold uppercase">{t('Regional Presence')}</h2>
-                   <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                                                                <li><a href="https://unep.org/regions/africa" target="_blank" rel="noopener noreferrer">{t('Africa')}</a></li>
-                                                                <li><a href="https://unep.org/regions/asia-and-pacific" target="_blank"
-                             rel="noopener noreferrer">{t('Asia and the Pacific')}</a></li>
-                                                                <li><a href="https://unep.org/regions/europe" target="_blank" rel="noopener noreferrer">{t('Europe')}</a></li>
-                                                                <li><a href="https://unep.org/regions/latin-america-and-caribbean" target="_blank"
-                             rel="noopener noreferrer">{t('Latin America and the Caribbean')}</a></li>
-                                                                <li><a href="https://unep.org/regions/north-america" target="_blank" rel="noopener noreferrer">{t('North America')}</a></li>
-                                                                <li><a href="https://unep.org/regions/west-asia" target="_blank" rel="noopener noreferrer">{t('West Asia')}</a></li>
-                   </ul>
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    Structure
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Division")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment/evaluation"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Evaluation Office")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment/why-does-un-environment-matter/secretariats-and-conventions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Secretariats and Conventions")}
+                      </a>
+                    </li>
+                  </ul>
                 </span>
               </div>
-
             </div>
 
-            <div className="w-1/4">
-                <div>
-                  <span className="block text-left">
-                     <h2 className="text-white leading-10 text-lg font-bold uppercase">{t('Advocacy')}</h2>
-                     <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                        <li><a href="https://www.unep.org/beatpollution/" target="_blank"
-                               rel="noopener noreferrer">{t('Beat Pollution')}</a></li>
-                        <li><a href="https://breathelife2030.org/" target="_blank"
-                               rel="noopener noreferrer">{t('Breathe Life')}</a></li>
-                        <li><a href="https://www.unep.org/championsofearth" target="_blank"
-                               rel="noopener noreferrer">{t('Champions of the Earth')}</a></li>
-                        <li><a href="https://www.cleanseas.org/"
-                               target="_blank" rel="noopener noreferrer">{t('Clean Seas')}</a></li>
-                        <li><a href="https://www.glowing.org/" target="_blank"
-                               rel="noopener noreferrer">{t('Glowing Glowing Gone')}</a></li>
-                        <li><a href="https://www.unep.org/people/unenvironment-voices#ambassadors"
-                               target="_blank" rel="noopener noreferrer">{t('Goodwill Ambassadors')}</a></li>
-                        <li><a href="https://www.decadeonrestoration.org/" target="_blank"
-                               rel="noopener noreferrer">{t('UN Decade of Ecosystem Restoration')}</a></li>
-                        <li><a href="https://www.unep.org/unep-50" target="_blank" rel="noopener noreferrer">{t('UNEP at 50')}</a></li>               
-                        <li><a href="https://www.worldenvironmentday.global/" target="_blank"
-                               rel="noopener noreferrer">{t('World Environment Day')}</a></li>
-                         <li><a href="https://www.unep.org/youngchampions/" target="_blank"
-                               rel="noopener noreferrer">{t('Young Champions of the Earth')}</a></li>
-                     </ul>
-                  </span>
-                </div>
-                <div>          
-                  <span className="block text-left">
-                     <h2 className="text-white leading-10 text-lg font-bold uppercase">{t('Media')}</h2>
-                     <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                        <li><a href="https://unep.org/media-centre" target="_blank" rel="noopener noreferrer">{t('Media Centre')}</a></li>
-                        <li><a href="https://www.unep.org/social-media" target="_blank" rel="noopener noreferrer">{t('Social Media')}</a></li>
-                        <li><a href="https://unep.org/news-and-stories" target="_blank" rel="noopener noreferrer">{t('News, Stories & Speeches')}</a></li>
-                     </ul>
-                  </span>
+            <div className="w-full md:w-1/3 md:px-7">
+              <div>
+                <span className="block text-left">
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    {t("Key Documents")}
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://www.unep.org/annualreport/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Annual Report")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/resources/policy-and-strategy/people-and-planet-unep-strategy-2022-2025"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Medium Term Strategy")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/resources/policy-and-strategy/pow-2022-2023"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Programme of Work")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/resources?f%5B0%5D=category%3A454&f%5B1%5D=type%3A408"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Speeches")}
+                      </a>
+                    </li>
+                  </ul>
+                </span>
               </div>
-                <div>
-                  <span className="block text-left">
-                     <h2 className="text-white leading-10 text-lg font-bold uppercase">{t('Work with us')}</h2>
-                     <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                        <li><a href="https://www.unep.org/calls-for-proposals" target="_blank" rel="noopener noreferrer">{t('Calls for Proposals')}</a></li>
-                        <li><a href="https://unep.org/cpr" target="_blank" rel="noopener noreferrer">{t('Current Opportunities')}</a></li>
-                     </ul>
-                  </span>
-                </div>
-
+              <div>
+                <span className="block text-left">
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    Resources
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://www.unep.org/covid-19"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        COVID-19
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment/why-does-un-environment-matter/environmental-social-and-economic"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Environment and Social Safeguards
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://wedocs.unep.org/handle/20.500.11822/1"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Knowledge Repository
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment/policies-and-strategies"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Policies & Strategies
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="http://open.unep.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Projects - Open Data Portal
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/about-un-environment/sustainability"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Sustainability at UNEP
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/explore-topics/sustainable-development-goals"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Sustainable Development Goals
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://wesr.unep.org/">
+                        World Environment Situation Room
+                      </a>
+                    </li>
+                  </ul>
+                </span>
+              </div>
+              <div>
+                <span className="block text-left">
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    {t("Regional Presence")}
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://unep.org/regions/africa"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Africa")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/regions/asia-and-pacific"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Asia and the Pacific")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/regions/europe"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Europe")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/regions/latin-america-and-caribbean"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Latin America and the Caribbean")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/regions/north-america"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("North America")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/regions/west-asia"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("West Asia")}
+                      </a>
+                    </li>
+                  </ul>
+                </span>
+              </div>
             </div>
-        
+
+            <div className="w-full md:w-1/3 md:px-7">
+              <div>
+                <span className="block text-left">
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    {t("Advocacy")}
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://www.unep.org/beatpollution/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Beat Pollution")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://breathelife2030.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Breathe Life")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/championsofearth"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Champions of the Earth")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.cleanseas.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Clean Seas")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.glowing.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Glowing Glowing Gone")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/people/unenvironment-voices#ambassadors"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Goodwill Ambassadors")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.decadeonrestoration.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("UN Decade of Ecosystem Restoration")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/unep-50"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("UNEP at 50")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.worldenvironmentday.global/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("World Environment Day")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/youngchampions/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Young Champions of the Earth")}
+                      </a>
+                    </li>
+                  </ul>
+                </span>
+              </div>
+              <div>
+                <span className="block text-left">
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    {t("Media")}
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://unep.org/media-centre"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Media Centre")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.unep.org/social-media"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Social Media")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/news-and-stories"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("News, Stories & Speeches")}
+                      </a>
+                    </li>
+                  </ul>
+                </span>
+              </div>
+              <div>
+                <span className="block text-left">
+                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                    {t("Work with us")}
+                  </h2>
+                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li>
+                      <a
+                        href="https://www.unep.org/calls-for-proposals"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Calls for Proposals")}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://unep.org/cpr"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Current Opportunities")}
+                      </a>
+                    </li>
+                  </ul>
+                </span>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-wrap md:flex md:flex-nowrap lg:flex-nowrap lg:flex">
-            <div className="lg:w-4/6 lg:mr-2">
-              <div className="flex flex-row flex-nowrap justify-start md:mb-6 mb:h-28 lg:mb-6 lg:h-28">
-                <div className="md:col-span-2 col-span-12 lg:col-span-2 text-center pr-20"><Unep/></div>
-                <div className="md:col-span-4 col-span-12 lg:col-span-4 text-center lg:pt-7 md:pt-7 px-14">
-                  <a className="px-4 py-4 text-white border border-solid border-white uppercase text-sm tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40" href="https://unep.org/subscribe" target="_blank" rel="noopener noreferrer">{t('Subscribe to the UNEP newsletter')}</a>
+            <div className="md:w-1/2 lg:w-4/6 lg:mr-2">
+              <div className="flex flex-row flex-nowrap justify-start md:mb-6 mb:h-28 lg:mb-6 lg:h-28 items-center my-4 lg:max-w-logoFooter">
+                <div className="w-1/2 md:w-1/3 lg:w-1/2">
+                  <Unep />
+                </div>
+                <div className="w-1/2 md:w-2/3 lg:w-1/2">
+                  <a
+                    className="px-4 py-4 text-white border border-solid border-white uppercase text-sm tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40 block md:mr-7"
+                    href="https://unep.org/subscribe"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("Subscribe to the UNEP newsletter")}
+                  </a>
                 </div>
               </div>
 
               <div className="lg:mt-0 md:mt-0 gap-2 mt-2">
-                <ul
-                  className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:col-span-8 lg:text-left md:text-left text-center mt-12 mb-12 mb:mt-auto mb:mb-auto lg:mt-auto lg:mb-auto">
-                  <li className="inline-block leading-3 pl-0">
+                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base  lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto">
+                  <li className="inline-block leading-3">
                     <a href="#" className="mr-2.5 text-white text-opacity-50">
                       © UNEP
                     </a>
                   </li>
                   <li className="inline-block leading-3">
-                    <a href="https://www.unep.org/node/18424/" className="mx-2.5 text-white text-opacity-50">
-                      {t('Terms of Use')}
+                    <a
+                      href="https://www.unep.org/node/18424/"
+                      className="mx-2.5 text-white text-opacity-50"
+                    >
+                      {t("Terms of Use")}
                     </a>
                   </li>
                   <li className="inline-block leading-3">
-                    <a href="https://www.unep.org/node/28178/" className="mx-2.5 text-white text-opacity-50">
-                      {t('Privacy')}
+                    <a
+                      href="https://www.unep.org/node/28178/"
+                      className="mx-2.5 text-white text-opacity-50"
+                    >
+                      {t("Privacy")}
                     </a>
                   </li>
                   <li className="inline-block leading-3">
-                     <a href="https://unep.org/about-un-environment/why-does-un-environment-matter/un-environment-project-concern"
-                       className="mx-2.5 text-white text-opacity-50">
-                      {t('Report project concern')}
+                    <a
+                      href="https://unep.org/about-un-environment/why-does-un-environment-matter/un-environment-project-concern"
+                      className="mx-2.5 text-white text-opacity-50"
+                    >
+                      {t("Report project concern")}
                     </a>
                   </li>
                   <li className="inline-block leading-3">
-                    <a href="https://www.unep.org/about-un-environment-programme/policies-and-strategies/reporting-potential-scam" className="mx-2.5 text-white text-opacity-50">
-                      {t('Report Scam')}
+                    <a
+                      href="https://www.unep.org/about-un-environment-programme/policies-and-strategies/reporting-potential-scam"
+                      className="mx-2.5 text-white text-opacity-50"
+                    >
+                      {t("Report Scam")}
                     </a>
                   </li>
                   <li className="inline-block leading-3">
-                    <a href="https://www.unep.org/about-un-environment-programme/policies-and-strategies/reporting-potential-scam" className="mx-2.5 text-white text-opacity-50">
-                      {t('Contact Us')}
+                    <a
+                      href="https://www.unep.org/about-un-environment-programme/policies-and-strategies/reporting-potential-scam"
+                      className="mx-2.5 text-white text-opacity-50"
+                    >
+                      {t("Contact Us")}
                     </a>
                   </li>
                 </ul>
 
-                <ul
-                  className="md:text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center pt-4 pr-8">
-                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://www.facebook.com/unep"
-                                                                          target="_blank"
-                                                                          rel="noreferrer"><i><FaFacebook/></i></a>
+                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center pt-4 md:pr-8 mx-auto">
+                  <li className="inline-block text-white">
+                    <a
+                      className="hover:opacity-50 px-10"
+                      href="https://www.facebook.com/unep"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <i>
+                        <FaFacebook />
+                      </i>
+                    </a>
                   </li>
-                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://twitter.com/UNEP" target="_blank"
-                                                                    rel="noreferrer"><i><FaTwitter/></i></a></li>
-                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://www.linkedin.com/company/unep/"
-                                                                    target="_blank" rel="noreferrer"><i><FaLinkedinIn/></i></a>
+                  <li className="inline-block text-white">
+                    <a
+                      className="hover:opacity-50 px-10"
+                      href="https://twitter.com/UNEP"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <i>
+                        <FaTwitter />
+                      </i>
+                    </a>
                   </li>
-                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://www.instagram.com/unep/"
-                                                                    target="_blank"
-                                                                    rel="noreferrer"><i><FaInstagram/></i></a></li>
-                  <li className="inline-block pr-3 text-white"><a
-                    className="hover:opacity-50" href="https://www.youtube.com/unenvironmentprogramme" target="_blank"
-                    rel="noreferrer"><i><FaYoutube/></i></a></li>
-                  <li className="inline-block pr-3 text-white"><a className="hover:opacity-50" href="https://www.weibo.com/unepandyou?is_hot=1"
-                                                                    target="_blank"
-                                                                    rel="noreferrer"><i><FaWeibo/></i></a></li>
+                  <li className="inline-block text-white">
+                    <a
+                      className="hover:opacity-50 px-10"
+                      href="https://www.linkedin.com/company/unep/"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <i>
+                        <FaLinkedinIn />
+                      </i>
+                    </a>
+                  </li>
+                  <li className="inline-block text-white">
+                    <a
+                      className="hover:opacity-50 px-10"
+                      href="https://www.instagram.com/unep/"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <i>
+                        <FaInstagram />
+                      </i>
+                    </a>
+                  </li>
+                  <li className="inline-block text-white">
+                    <a
+                      className="hover:opacity-50 px-10"
+                      href="https://www.youtube.com/unenvironmentprogramme"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <i>
+                        <FaYoutube />
+                      </i>
+                    </a>
+                  </li>
+                  <li className="inline-block text-white">
+                    <a
+                      className="hover:opacity-50 px-10"
+                      href="https://www.weibo.com/unepandyou?is_hot=1"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <i>
+                        <FaWeibo />
+                      </i>
+                    </a>
+                  </li>
                 </ul>
               </div>
-
             </div>
 
-
-            <div className="w-full mx-0 md:w-2/5 lg:w-2/5 lg:mr-0 md:mr-0 order-first md:order-last lg:order-last">
-              <div
-                className="w-full lg:mt-7.5 md:mt-7.5 md:h-45 lg:h-45 h-36 flex flex-row text-center border-white border-solid border-4">
-                <InfoBox/>
+            <div className="w-full mx-0 md:w-1/2 lg:w-2/5 lg:mr-0 md:mr-0 order-first md:order-last lg:order-last">
+              <div className="w-full lg:mt-7.5 md:mt-7.5 md:h-52 lg:h-45 h-36 flex flex-row text-center border-white border-solid border-4">
+                <InfoBox />
               </div>
             </div>
-
           </div>
         </div>
       </div>
-
-
     </div>
-  )
+  );
 }
 
 export default MainFooter;

@@ -40,7 +40,7 @@
     "@opensearch-project/opensearch": "^1.1.0",
     "@reduxjs/toolkit": "^1.5.1",
     "@tailwindcss/forms": "^0.3.3",
-    "axios": "^0.21.1",
+    "axios": "^0.21.4",
     "i18next-browser-languagedetector": "^6.1.4",
     "lodash": "^4.17.21",
     "next": "^12.2.2",
