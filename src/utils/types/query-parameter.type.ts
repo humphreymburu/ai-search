@@ -12,7 +12,7 @@ export type QueryParameterType = {
   type: string,
   index: string
   resources: string[]
-  filter?: QueryFilter;
+  filter: QueryFilter;
   pagination: {
     offset,
     limit

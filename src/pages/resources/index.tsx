@@ -15,6 +15,7 @@ import {
     setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/components/Search/Filters";
+import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 
 export const getStaticProps = async ({locale}) => {
     const baseURL = process.env.BASE_URL || "https://www.unep.org"
@@ -57,14 +58,14 @@ export const getStaticProps = async ({locale}) => {
 function Resources({fallback}) {
     const router = useRouter();
 
-    const {t} = useTranslation('common');
+    const { t } = useTranslation('common');
 
     const dispatch = useDispatch();
 
     const {keywords, filter, pagination, langcode, offset} = useSelector((state: RootState) => state.search);
     const {data:searchResultsData} = useSelector((state: RootState) => state.search_results);
 
-    const queryParameters = useMemo(() => ({keywords, filter, pagination, langcode}), [keywords])
+    const queryParameters = useMemo(() => ({keywords, filter, langcode, offset}), [keywords,offset,filter])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
@@ -90,11 +91,12 @@ function Resources({fallback}) {
     useEffect(() => {
         try {
             if (data) {
-                const {searchResults, searchResources} = data.data;
+                const { searchResults, searchResources } = data.data;
 
                 batch(() => {
                     dispatch(setSearchResults(searchResults.hits.hits));
                     dispatch(setSearchResources(searchResources.hits.hits));
+                    dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
             }
         } catch (error) {
@@ -102,15 +104,15 @@ function Resources({fallback}) {
         }
     }, [data])
 
-
     /**
      * Handle URL parameters.
      *
      * Should be triggered only once
      */
     useEffect(() => {
-        const params = paramUpdater({keywords, filter, pagination, langcode, offset});
-        router.push(`/resources?searchParams=${params}`, undefined, {shallow: true})
+        const params = paramUpdater({ keywords, filter, pagination, langcode, offset });
+
+        router.push(`/resources?searchParams=${params}`, undefined, { shallow: true })
     }, [keywords, filter])
 
 
