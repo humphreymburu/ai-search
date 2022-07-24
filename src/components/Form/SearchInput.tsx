@@ -1,13 +1,4 @@
 import React, { ReactElement } from 'react';
-import Select from 'react-select';
-import PropTypes from 'prop-types';
-
-type OptionValue = string | number;
-
-interface Option {
-    label: string,
-    value?: OptionValue
-}
 
 interface SelectBoxProps {
     className?: string,
@@ -15,11 +6,8 @@ interface SelectBoxProps {
     type?: string,
     placeholder?: string,
     value: any,
-    //options: Option[],
     onChange?: any,
-    //isOptionSelected: boolean,
     dark: Boolean,
-    //checked?: Boolean
 }
 
 function SearchInput({
@@ -38,10 +26,10 @@ function SearchInput({
 
                 <div className="pt-0 pb-6">
                     <input
-                        className="w-full bg-white rounded border 
-                        border-gray-300 focus:border-indigo-500 focus:bg-white focus:ring-2 
-                        focus:ring-indigo-200 text-xl outline-none text-gray-700 py-3 px-3 
-                        leading-8 transition-colors duration-200 ease-in-out w-100"
+                        className={`w-full bg-white rounded border
+                        border-gray-300 focus:border-indigo-500 focus:bg-white focus:ring-2
+                        focus:ring-indigo-200 text-xl outline-none text-gray-700 py-3 px-3
+                        leading-8 transition-colors duration-200 ease-in-out w-100 ${className}`}
                         onChange={onChange}
                         placeholder={placeholder}
                         value={value}

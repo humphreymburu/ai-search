@@ -10,6 +10,12 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
+  const bodyBuffer = new Buffer(JSON.stringify(req.body));
+
+  const bodyBase64 = bodyBuffer.toString('base64')
+
+  // @todo hook this up with redis
+
   /**
    * Get keyword
    *
@@ -30,9 +36,15 @@ export default async function handler(
     body: q.buildForSearch(),
   });
 
-  // console.log(JSON.stringify(searchResults.body))
+  const searchForPeople = await OpensearchClient().search({
+    index: 'persons',
+    body: q.searchForPeople(),
+    search_type: "dfs_query_then_fetch"
+  });
+
   res.status(200).json({
     searchResults: searchResults.body,
-    searchResources: searchResources.body
+    searchResources: searchResources.body,
+    people: searchForPeople.body
   })
 }
