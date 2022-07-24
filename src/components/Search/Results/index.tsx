@@ -6,7 +6,6 @@ import Message from "../Results/Message";
 import {useState, useEffect} from "react";
 import {AggregationBucket} from "@unep/utils/types/search-result.type";
 import ImagePlaceholder from "./ImagePlaceholder";
-import {filter as Filter, every as Every} from 'lodash';
 import SearchBox from "@unep/components/Search/Filters/SearchBox";
 
 /**
@@ -26,48 +25,45 @@ const parseImageURL = (node: Result) => {
     return url;
 }
 
+const parseContentType = (node: Result) => {
+    let type;
+
+    if (node._source.resource_type !== undefined) {
+        type = node._source.resource_type.name
+    }
+
+    if (node._source.story_type !== undefined) {
+        type = node._source.story_type.name
+    }
+
+    if (node._source.type === 'press_release') {
+        return 'Press Release';
+    }
+
+    if (node._source.type === 'resource') {
+        return 'Report';
+    }
+
+    if (node._source.type === 'event_item') {
+        return 'Event';
+    }
+
+    if (node._source.type === 'report_flagship') {
+        return 'Flagship Report';
+    }
+
+    return type;
+}
+
 function SearchResults() {
     const dispatch = useDispatch();
 
     const {search, search_results} = useSelector((state: RootState) => state);
 
-    const [hideReports, setHideReports] = useState(true)
-
-    const parseResultType = (node: Result) => {
-        let type;
-
-        if (node._source.resource_type !== undefined) {
-            type = node._source.resource_type.name
-        }
-
-        if (node._source.story_type !== undefined) {
-            type = node._source.story_type.name
-        }
-
-        if (node._source.type === 'press_release') {
-            return 'Press Release';
-        }
-
-        if (node._source.type === 'resource') {
-            return 'Report';
-        }
-
-        if (node._source.type === 'event_item') {
-            return 'Event';
-        }
-
-        if (node._source.type === 'report_flagship') {
-            return 'Flagship Report';
-        }
-
-        return type;
-    }
-
 
     const resourcesPerPage = 3;
 
     const [resourcesToShow, setResourcesToShow] = useState<Result[]>([]);
-    const [searchData, setSearchData] = useState<Result[]>([]);
 
     const [next, setNext] = useState(3);
 
@@ -82,15 +78,6 @@ function SearchResults() {
     useEffect(() => {
 
         const rez: Result[] | any = search_results.resources;
-
-        const listsRes = ['Newsletter', 'Case study']
-
-
-        const filteredReports = Filter(rez, function (n) {
-
-            return !n._source.title.includes('Inger Andersen') && !n._source.title.includes('Executive Director') && Every(listsRes, o => !n._source.resource_type?.name.includes(o));
-        })
-
 
         if (search_results.resources) {
             setResourcesToShow(rez.slice(0, 3))
@@ -160,11 +147,11 @@ function SearchResults() {
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div
                                             className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}</div>
-                                        {parseResultType(node) !== undefined &&
+                                        {parseContentType(node) !== undefined &&
                                             <>
                                                 <span className={'mr-2'}>|</span>
                                                 <div>
-                                                    {parseResultType(node)}
+                                                    {parseContentType(node)}
                                                 </div>
                                             </>
                                         }
@@ -212,11 +199,11 @@ function SearchResults() {
                         <div className={'flex uppercase text-sm text-grey-200 pb-3'}>
                             <div
                                 className={'mr-2'}>{(new Date(node._source.type === 'event_item' ? node._source.event_start_date : node._source.publication_date).toDateString())}</div>
-                            {parseResultType(node) !== undefined &&
+                            {parseContentType(node) !== undefined &&
                                 <>
                                     <span className={'mr-2'}>|</span>
                                     <div>
-                                        {parseResultType(node)}
+                                        {parseContentType(node)}
                                     </div>
                                 </>
                             }

@@ -93,7 +93,7 @@ class QueryBuilder {
 
     private compileSortedSearch() {
         return {
-            from: this.payload.pagination.offset * 25 || 0,
+            from: this.payload.offset * 25 || 0,
             size: 25,
             query: {
                 bool: {

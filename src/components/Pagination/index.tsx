@@ -1,8 +1,7 @@
 import React from 'react';
 import { useDispatch, useSelector, batch } from 'react-redux';
 import { RootState } from "@unep/store/Store";
-import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
-import { useState } from "react";
+import {setOffset, setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 
 /**
@@ -13,33 +12,29 @@ import { useTranslation } from 'next-i18next';
  * @constructor
  */
 export default function Pagination() {
-
   const { t } = useTranslation();
-
-  const { search } = useSelector((state: RootState) => state);
 
   const dispatch = useDispatch();
 
-  const { search: searchParameters } = useSelector((state: RootState) => state);
-
-  const offset = searchParameters.pagination.offset;
+  const { offset, pagination } = useSelector((state: RootState) => state.search);
 
   const totalPages = () => {
-    const total = searchParameters.pagination.total
+    const total = pagination.total
 
     if (total) {
       return Math.ceil(total / 25);
     }
+
     return 1;
   }
 
 
-  const handleNext = (offset) => {
-    dispatch(setPaginationPayload({ offset: offset }));
+  const handleNext = () => {
+    dispatch(setOffset(offset + 1));
   }
 
-  const handlePrev = (offset) => {
-    dispatch(setPaginationPayload({ offset: offset }));
+  const handlePrev = () => {
+    dispatch(setOffset(offset - 1));
   }
 
 
@@ -47,12 +42,7 @@ export default function Pagination() {
     <div className={'flex'}>
       <div
         className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex px-2 text-sm uppercase items-center cursor-pointer'}
-        onClick={() => {
-          const total = totalPages();
-          const newOffset = offset - 1;
-          const prev = (newOffset > 0) ? newOffset : 0;
-          handlePrev(prev);
-        }}
+        onClick={handlePrev}
       >
         {t('Previous')}
       </div>
@@ -65,14 +55,7 @@ export default function Pagination() {
 
       <div
         className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex flex-row-reverse px-2 text-sm uppercase items-center cursor-pointer'}
-
-        onClick={() => {
-
-          const total = totalPages();
-          const newOffset = offset + 1;
-          const offSetValue = (newOffset < (total - 1)) ? newOffset : total - 1;
-          handleNext(offSetValue);
-        }}
+        onClick={handleNext}
       >
         {t('Next')}
       </div>
