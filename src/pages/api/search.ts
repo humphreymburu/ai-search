@@ -10,6 +10,12 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
+  const bodyBuffer = new Buffer(JSON.stringify(req.body));
+
+  const bodyBase64 = bodyBuffer.toString('base64')
+
+  // @todo hook this up with redis
+
   /**
    * Get keyword
    *
