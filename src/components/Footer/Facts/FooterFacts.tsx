@@ -3,6 +3,7 @@ import facts from "./facts.json";
 
 
 export default function FooterFacts() {
+  
   let cleanBody;
 
   const [index, setIndex] = useState(0)

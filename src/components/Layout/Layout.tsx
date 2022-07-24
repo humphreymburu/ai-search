@@ -14,7 +14,7 @@ import { RootState } from '@unep/store/Store';
 function Layout({ children }) {
     return (
         <>
-            <div className="w-full font-sans text-gray-900">
+            <div className="w-full font-sans text-gray-900 relative">
                 <Header/>
 
                 <main className="w-full pt-14 md:pt-0 lg:max-w-{1400px} container py-0 mx-0 md:mx-auto" >

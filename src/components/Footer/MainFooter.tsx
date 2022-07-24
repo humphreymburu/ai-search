@@ -6,8 +6,6 @@ import {FaFacebook, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo} fr
 import {useTranslation} from 'react-i18next';
 import Link from 'next/link'
 
-
-
 const MainFooter = () => {
   const {t} = useTranslation();
 

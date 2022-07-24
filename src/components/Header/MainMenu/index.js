@@ -31,7 +31,7 @@ function MainMenu() {
         toggleMenuType('');
       }}
     >
-      <div className="flex flex-row items-center">
+      <div className="flex flex-row items-center relative">
         <nav className='h-auto'>
           <ul className='flex items-start m-0 p-0 h-full'>
             <li>
