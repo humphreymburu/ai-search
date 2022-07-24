@@ -31,7 +31,7 @@ function MainMenu() {
         toggleMenuType('');
       }}
     >
-      <div className="flex flex-row">
+      <div className="flex flex-row items-center relative">
         <nav className='h-auto'>
           <ul className='flex items-start m-0 p-0 h-full'>
             <li>
@@ -40,7 +40,7 @@ function MainMenu() {
                   toggleMenuDisplay(true);
                   toggleMenuType('About')
                 }}
-                className={`block h-30 leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'About') ? 'border-unep-blue border-b-4 bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-4lg font-normal	py-2 px-4`}
+                className={`block lg:h-30 lg:leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'About') ? 'border-unep-blue border-b-4 bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-2lg lg:text-4lg font-normal	py-2 px-4`}
                 href='#'>{t('Who we are')} <FontAwesomeIcon
                 icon={`${(menuDisplay && menuType === 'About') ? 'chevron-up' : 'chevron-down'}`}
                 className='text-base font-black'/></a>
@@ -69,7 +69,7 @@ function MainMenu() {
                 toggleMenuDisplay(true);
                 toggleMenuType('Region')
               }}
-              className={`block h-30 leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'Region') ? 'border-unep-blue border-b-4 bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-4lg font-normal py-2 px-4`}
+              className={`block lg:h-30 lg:leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'Region') ? 'border-unep-blue border-b-4 bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-2lg lg:text-4lg font-normal py-2 px-4`}
               href='#'>{t('Where we work')} <FontAwesomeIcon
               icon={`${(menuDisplay && menuType === 'Region') ? 'chevron-up' : 'chevron-down'}`}
               className='text-base font-black'/></a>
@@ -94,7 +94,7 @@ function MainMenu() {
                 toggleMenuDisplay(true);
                 toggleMenuType('Topics')
               }}
-              className={`block h-30 leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'Topics') ? 'border-unep-blue border-b-4 bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-4lg font-normal py-2 px-4`}
+              className={`block lg:h-30 lg:leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'Topics') ? 'border-unep-blue border-b-4 bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-2lg lg:text-4lg font-normal py-2 px-4`}
               href='#'>{t('What we do')} <FontAwesomeIcon
               icon={`${(menuDisplay && menuType === 'Topics') ? 'chevron-up' : 'chevron-down'}`}
               className='text-base font-black'/></a>
@@ -131,7 +131,7 @@ function MainMenu() {
               }
             </li>
             <li><a
-              className='block h-30 leading-20 hover:bg-menu-pink hover:bg-opacity-25 text-menu-gray text-4lg font-normal py-2 px-4'
+              className='block lg:h-30 lg:leading-20 hover:bg-menu-pink hover:bg-opacity-25 text-menu-gray text-2lg lg:text-4lg font-normal py-2 px-4'
               href='#'>{t('Science & Data')}</a></li>
           </ul>
         </nav>

@@ -150,6 +150,7 @@ module.exports = {
         '9': 9,
       },
       maxWidth: {
+        'logoFooter': '29rem',
         '9xl': '87.5rem',
         '8xl': '77.5rem',
         'half': '50%',

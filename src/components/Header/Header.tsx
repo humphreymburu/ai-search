@@ -15,7 +15,6 @@ export default function Header() {
     <>
       <div className="bg-white relative hidden md:block">
         <TopBar/>
-
         <div className='container lg:max-w-{1400px} mx-auto flex items-center justify-between h-full relative'>
           <div className="Logo overflow-hidden px-4"><Logo /></div>
           <div className="MainNav float-right w-auto"><MainMenu /></div>

@@ -3,6 +3,7 @@ import facts from "./facts.json";
 
 
 export default function FooterFacts() {
+  
   let cleanBody;
 
   const [index, setIndex] = useState(0)
@@ -40,7 +41,7 @@ export default function FooterFacts() {
             <h1
               className="text-left mb-2.5 mt-3.5 text-lg font-bold lg:text-2xl md:text-2xl lg:mt-2.5 md:lt-2.5  lg:mb-3.9 md:mb-3.9 factbox_text">{fact.title}</h1>
             <div
-              className="clear-both float-left leading-4	w-3/5	text-3sm md:w-full lg:w-full text-lg font-normal lg:font-light md:font-light md:text-base lg:text-base	factbox_text text-left">
+              className="clear-both float-left leading-4	w-3/5	text-3sm lg:w-full lg:w-full text-lg font-normal lg:font-light md:font-light md:text-base lg:text-base	factbox_text text-left ">
               {cleanBody}
             </div>
           </div>
