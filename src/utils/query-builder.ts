@@ -2,7 +2,7 @@
  * Unep speficic query builder for ES.
  *
  */
-import {QueryParameterType} from "./types/query-parameter.type";
+import { QueryFilter, QueryParameterType } from "./types/query-parameter.type";
 
 class QueryBuilder {
     private payload: QueryParameterType;
@@ -43,6 +43,7 @@ class QueryBuilder {
      */
     public build() {
         return this.searchByKeywords()
+        .processFilters()
             .compile();
     }
 
@@ -52,6 +53,7 @@ class QueryBuilder {
     public buildForSearch() {
         return this.resetBuild()
             .searchByKeywords()
+            .processFilters()
             .setLangcode()
             // .setStoryType()
             // .filterByResourceType()
@@ -226,7 +228,66 @@ class QueryBuilder {
      * Process all filters and adjust the query accordingly
      */
     private processFilters() {
+        let selectedFilter: QueryFilter = this.payload.filter
 
+        const should = [];
+
+        if (selectedFilter) {
+            switch (selectedFilter.field_name) {
+                case 'resource_type':
+                    // @ts-ignore
+                    should.push({match: {"resource_type.name": selectedFilter.value}});
+
+                    const baseResource = {
+                        nested: {
+                            path: "resource_type",
+                            query: {
+                                bool: {
+                                    should
+                                }
+                            }
+                        }
+                    }
+
+                    this.must.push(baseResource);
+
+                    break;
+                case 'type':
+                    // @ts-ignore
+                    should.push({match: {"type": selectedFilter.value}})
+
+                    const baseType = {
+                        bool: {
+                            should
+                        }
+                    }
+                    this.must.push(baseType);
+
+                    break;
+                case 'story_type':
+
+                    // @ts-ignore
+                    should.push({match: {"story_type.name": selectedFilter.value}})
+
+                    const baseStory = {
+                        nested: {
+                            path: "story_type",
+                            query: {
+                                bool: {
+                                    should
+                                }
+                            },
+                            "ignore_unmapped": true
+                        }
+                    }
+                    this.must.push(baseStory);
+                    break;
+                default:
+                    this.must.push({match: {status: true}});
+            }
+        }
+
+        return this;
     }
 }
 

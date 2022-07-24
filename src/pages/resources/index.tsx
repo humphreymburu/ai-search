@@ -14,7 +14,6 @@ import {
     setSearchResources,
     setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
-import PaginationNumber from "@unep/components/Pagination/PaginationNumber";
 import FiltersWrapper from "@unep/components/Search/Filters";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 
@@ -66,7 +65,7 @@ function Resources({fallback}) {
     const {keywords, filter, pagination, langcode, offset} = useSelector((state: RootState) => state.search);
     const {data:searchResultsData} = useSelector((state: RootState) => state.search_results);
 
-    const queryParameters = useMemo(() => ({keywords, filter, langcode, offset}), [keywords,offset])
+    const queryParameters = useMemo(() => ({keywords, filter, langcode, offset}), [keywords,offset,filter])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 

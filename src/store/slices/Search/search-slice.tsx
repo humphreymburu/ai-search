@@ -65,7 +65,7 @@ export const searchSlice = createSlice({
         },
         setFilters: (state, action) => {
             state.filter = action.payload;
-        },
+        }
     },
 
 });
