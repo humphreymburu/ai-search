@@ -289,6 +289,30 @@ class QueryBuilder {
 
         return this;
     }
+
+    /**
+     * Search for people. We only try to match stuff on the name field.
+     *
+     * @todo this is a hack to get past an mvp release. Integrate with the keyword search
+     */
+    public searchForPeople() {
+        return {
+            from: 0,
+            size: 1,
+            query: {
+                bool: {
+                    must: [
+                        {
+                            match_phrase: {
+                                "name": this.payload.keywords,
+                                // "analyzer": "simple",
+                            }
+                        }
+                    ]
+                }
+            }
+        };
+    }
 }
 
 export default QueryBuilder;

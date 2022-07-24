@@ -30,8 +30,15 @@ export default async function handler(
     body: q.buildForSearch(),
   });
 
+  const searchForPeople = await OpensearchClient().search({
+    index: 'persons',
+    body: q.searchForPeople(),
+    search_type: "dfs_query_then_fetch"
+  });
+
   res.status(200).json({
     searchResults: searchResults.body,
-    searchResources: searchResources.body
+    searchResources: searchResources.body,
+    people: searchForPeople.body
   })
 }

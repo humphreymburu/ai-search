@@ -11,6 +11,7 @@ import React, {useEffect, useMemo} from "react";
 import {paramUpdater} from "@unep/utils/router";
 import SearchResults from "@unep/components/Search/Results";
 import {
+    setPeopleResults,
     setSearchResources,
     setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
@@ -33,11 +34,12 @@ export const getStaticProps = async ({locale}) => {
     try {
         const axiosResponse = await axios.post(`${baseURL}/api/search`, originalPayload)
 
-        const {searchResults, searchResources} = axiosResponse.data
+        const {searchResults, searchResources, people} = axiosResponse.data
 
         response = {
             searchResults,
-            searchResources
+            searchResources,
+            people
         }
     } catch (e) {
         // send data to sentry
@@ -74,6 +76,8 @@ function Resources({fallback}) {
         revalidateOnMount: false
     });
 
+    console.log(data?.data)
+
     /**
      * Duplicates code from the swr callback to update the state.
      *
@@ -84,6 +88,7 @@ function Resources({fallback}) {
             batch(() => {
                 dispatch(setSearchResults(fallback.searchResults.hits.hits));
                 dispatch(setSearchResources(fallback.searchResources.hits.hits));
+                dispatch(setPeopleResults(fallback.people.hits.hits));
             });
         }
     }, [fallback])
@@ -91,11 +96,12 @@ function Resources({fallback}) {
     useEffect(() => {
         try {
             if (data) {
-                const { searchResults, searchResources } = data.data;
+                const { searchResults, searchResources, people } = data.data;
 
                 batch(() => {
                     dispatch(setSearchResults(searchResults.hits.hits));
                     dispatch(setSearchResources(searchResources.hits.hits));
+                    dispatch(setPeopleResults(people.hits.hits));
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
             }
