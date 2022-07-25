@@ -83,13 +83,13 @@ function Resources({fallback}) {
      */
     useEffect(() => {
         try {
-            if (searchResultsData.length === 0) {
-                batch(() => {
-                    dispatch(setSearchResults(fallback.searchResults?.hits.hits));
-                    dispatch(setSearchResources(fallback.searchResources?.hits.hits));
-                    dispatch(setPeopleResults(fallback.people?.hits.hits));
-                });
-            }
+            // if (searchResultsData.length === 0) {
+            //     batch(() => {
+            //         dispatch(setSearchResults(fallback.searchResults?.hits.hits));
+            //         dispatch(setSearchResources(fallback.searchResources?.hits.hits));
+            //         dispatch(setPeopleResults(fallback.people?.hits.hits));
+            //     });
+            // }
         } catch (e) {
 
         }
