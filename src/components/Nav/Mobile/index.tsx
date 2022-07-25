@@ -28,7 +28,7 @@ function MobileMenu() {
   const [innerMenuType, setInnerMenuType] = useState('landing');
 
   return (
-    <header className="w-full bg-white fixed h-14 md:hidden z-10">
+    <header className="w-full bg-white fixed h-14 md:hidden z-10 shadow-md">
       <div className='flex items-center justify-between h-14 mx-auto z-0'>
         <div className={'w-1/2 pl-2 py-3 md: pl-0'}>
           <Logo/>
