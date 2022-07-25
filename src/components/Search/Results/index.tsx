@@ -159,7 +159,7 @@ function SearchResults() {
                                         }
                                     </div>
 
-                                    <div className={'flex flex-col-reverse md:flex-row'}>
+                                    <div className={'flex md:flex-row'}>
                                         <div className={'w-100 md:w-full'}>
                                             <div
                                                 className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
@@ -211,8 +211,8 @@ function SearchResults() {
                             }
                         </div>
 
-                        <div className={'flex flex-col-reverse md:flex-row'}>
-                            <div className={'w-100 md:w-9/12'}>
+                        <div className={'flex'}>
+                            <div className={'w-9/12 pr-6'}>
                                 <div
                                     className={'text-lg md:text-2xl font-bold leading-snug md:leading-8 pr-0 md:pr-6 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
                                     <a href={`https://www.unep.org/node/${node._source.nid}`}>
@@ -223,10 +223,10 @@ function SearchResults() {
                                     dangerouslySetInnerHTML={node._source.type === 'resource' ? {__html: node._source.body.substring(0, 210) + "..."} : {__html: node._source.synopsis}}/>
                             </div>
 
-                            <div className={'w-100 md:w-3/12 pb-3 md:py-0 md:ml-3 h-28 overflow-hidden'}>
+                            <div className={'w-3/12 pb-3 md:py-0 md:ml-6 h-28 overflow-hidden'}>
 
                                 {parseImageURL(node) === undefined ?
-                                    <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
+                                    <div className={'w-100 pb-3 md:w-1/3 md:py-0 h-40 overflow-hidden'}>
                                         <ImagePlaceholder alt={node._source.title} contentType={node._source.type} />
                                     </div> :
                                     <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>

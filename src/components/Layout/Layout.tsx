@@ -17,7 +17,7 @@ function Layout({ children }) {
             <div className="w-full font-sans text-gray-900 relative">
                 <Header/>
 
-                <main className="w-full pt-14 md:pt-0 lg:max-w-{1400px} container py-0 mx-0 md:mx-auto" >
+                <main className="w-full pt-14 md:pt-0 max-w-full lg:max-w-{1400px} xl:max-w-{1400px} container py-0 mx-0 md:mx-auto" >
                     {children}
                 </main>
 
