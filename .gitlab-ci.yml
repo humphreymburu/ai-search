@@ -26,7 +26,7 @@ getStagingTemplates:
     - aws s3 cp s3://$AWS_S3_INFRASTRUCTURE_BUCKET/stacks/nextjs/Dockerfile Dockerfile
 
 deployStaticAssets:
- stage: build
+ stage: prebuild
  image:
    name: node:14-alpine
    entrypoint: [""]
