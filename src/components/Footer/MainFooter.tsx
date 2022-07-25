@@ -11,10 +11,10 @@ const MainFooter = () => {
 
   return (
     <div className="w-full bg-unep-blue">
-      <div className="footer container mt-12 lg:max-w-{1400px} px-5 mx-auto pt-8 pb-3">
-        <div className="page_container p-0 m-0">
+      <div className="footer container mt-12 lg:max-w-{1400px} mx-auto pt-8 pb-3">
+        <div className="page_container px-4 lg:p-0 xl:p-0 m-0">
           <div className="flex flex-col md:flex-row flex-nowrap justify-between mb-12 lg:mt-12 md:mt-12 lg:mb-20	md:mb-20">
-            <div className="w-full md:w-1/3 md:px-7">
+            <div className="w-full md:w-1/3">
               <div>
                 <span className="block text-left">
                   <h2 className="text-white leading-10 text-lg font-bold uppercase">
@@ -553,13 +553,13 @@ const MainFooter = () => {
 
           <div className="flex flex-wrap md:flex md:flex-nowrap lg:flex-nowrap lg:flex">
             <div className="md:w-1/2 lg:w-4/6 lg:mr-2">
-              <div className="flex flex-row flex-nowrap justify-start md:mb-6 mb:h-28 lg:mb-6 lg:h-28 items-center my-4 lg:max-w-logoFooter">
-                <div className="w-1/2 md:w-1/3 lg:w-1/2">
+              <div className="block lg:flex lg:flex-row lg:flex-nowrap lg:justify-start xl:flex xl:flex-row xl:flex-nowrap xl:justify-start md:mb-6 lg:mb-6 items-center my-4 lg:max-w-logoFooter overflow-hidden">
+                <div className="w-auto md:w-1/3 lg:w-1/3 lg:pr-4">
                   <Unep />
                 </div>
-                <div className="w-1/2 md:w-2/3 lg:w-1/2">
+                <div className="w-auto md:w-2/3 lg:w-2/3">
                   <a
-                    className="px-4 py-4 text-white border border-solid border-white uppercase text-sm tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40 block md:mr-7"
+                    className="px-4 py-4 text-white border border-solid border-white uppercase text-sm text-center tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40 w-3/4 mx-auto block lg:inline-block xl:inline-block md:mr-7"
                     href="https://unep.org/subscribe"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -618,7 +618,7 @@ const MainFooter = () => {
                   </li>
                 </ul>
 
-                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center pt-4 md:pr-8 mx-auto">
+                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center md:pr-8 mx-auto">
                   <li className="inline-block text-white">
                     <a
                       className="hover:opacity-50 px-10"
