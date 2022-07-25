@@ -19,45 +19,16 @@ import FiltersWrapper from "@unep/components/Search/Filters";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 
 export const getStaticProps = async ({locale}) => {
-    const baseURL = process.env.BASE_URL || "https://www.unep.org"
-
-    const originalPayload = {
-        keywords: "",
-        langcode: "en",
-        pagination: {
-            offset: 0
-        }
-    }
-
-    let response = {};
-
-    try {
-        const axiosResponse = await axios.post(`${baseURL}/api/search`, originalPayload)
-
-        const {searchResults, searchResources, people} = axiosResponse.data
-
-        response = {
-            searchResults,
-            searchResources,
-            people
-        }
-    } catch (e) {
-        // send data to sentry
-    }
-
-
     return {
         props: {
             ...await serverSideTranslations(locale, ['common']),
             locale,
             environment: process.env.NODE_ENV,
-            fallback: response
         }
     }
 }
 
-
-function Resources({fallback}) {
+function Resources() {
     const router = useRouter();
 
     const { t } = useTranslation('common');
@@ -73,28 +44,8 @@ function Resources({fallback}) {
 
     const {data} = useSWR(['/api/search', queryParameters], fetcher, {
         revalidateOnFocus: false,
-        revalidateOnMount: false
+        revalidateOnMount: true
     });
-
-    /**
-     * Duplicates code from the swr callback to update the state.
-     *
-     * @todo extract this to a separate method.
-     */
-    useEffect(() => {
-        try {
-            // if (searchResultsData.length === 0) {
-            //     batch(() => {
-            //         dispatch(setSearchResults(fallback.searchResults?.hits.hits));
-            //         dispatch(setSearchResources(fallback.searchResources?.hits.hits));
-            //         dispatch(setPeopleResults(fallback.people?.hits.hits));
-            //     });
-            // }
-        } catch (e) {
-
-        }
-
-    }, [fallback])
 
     useEffect(() => {
         try {
