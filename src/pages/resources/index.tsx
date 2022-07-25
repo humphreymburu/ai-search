@@ -76,21 +76,24 @@ function Resources({fallback}) {
         revalidateOnMount: false
     });
 
-    console.log(data?.data)
-
     /**
      * Duplicates code from the swr callback to update the state.
      *
      * @todo extract this to a separate method.
      */
     useEffect(() => {
-        if (searchResultsData.length === 0) {
-            batch(() => {
-                dispatch(setSearchResults(fallback.searchResults.hits.hits));
-                dispatch(setSearchResources(fallback.searchResources.hits.hits));
-                dispatch(setPeopleResults(fallback.people.hits.hits));
-            });
+        try {
+            if (searchResultsData.length === 0) {
+                batch(() => {
+                    dispatch(setSearchResults(fallback.searchResults?.hits.hits));
+                    dispatch(setSearchResources(fallback.searchResources?.hits.hits));
+                    dispatch(setPeopleResults(fallback.people?.hits.hits));
+                });
+            }
+        } catch (e) {
+
         }
+
     }, [fallback])
 
     useEffect(() => {
@@ -99,9 +102,9 @@ function Resources({fallback}) {
                 const { searchResults, searchResources, people } = data.data;
 
                 batch(() => {
-                    dispatch(setSearchResults(searchResults.hits.hits));
-                    dispatch(setSearchResources(searchResources.hits.hits));
-                    dispatch(setPeopleResults(people.hits.hits));
+                    dispatch(setSearchResults(searchResults?.hits.hits));
+                    dispatch(setSearchResources(searchResources?.hits.hits));
+                    dispatch(setPeopleResults(people?.hits.hits));
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
             }
