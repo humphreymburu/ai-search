@@ -24,7 +24,7 @@ const parseImageURL = (node: Result) => {
         url = node._source.resource_cover_image
     }
 
-    return url
+    return url;
 }
 
 function SearchResults() {
