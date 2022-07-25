@@ -24,7 +24,7 @@ const parseImageURL = (node: Result) => {
         url = node._source.resource_cover_image
     }
 
-    return url;
+    return url.replace("//staging.unenvironment.xyz/s3/files/", "//cdn.unenvironment.org/").replace("//default/s3/files/", "//cdn.unenvironment.org/");
 }
 
 function SearchResults() {
