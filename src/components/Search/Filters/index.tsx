@@ -1,6 +1,8 @@
 import type { FC } from "react";
 import {QueryFilter} from "@unep/utils/types/query-parameter.type";
 import Filter from "@unep/components/Search/Filters/Filter";
+import Link from 'next/link'
+
 
 const filters: QueryFilter[] = [
     {
@@ -8,22 +10,22 @@ const filters: QueryFilter[] = [
         field_name: ''
     },
     {
-        name: 'Publication',
+        name: 'Publications',
         field_name: 'resource_type',
         value: 'Publication'
     },
     {
-        name: 'Report',
+        name: 'Reports',
         field_name: 'resource_type',
         value: 'Report'
     },
     {
-        name: 'Press Release',
+        name: 'Press Releases',
         field_name: 'type',
         value: 'press_release'
     },
     {
-        name: 'Story',
+        name: 'Stories',
         field_name: 'story_type',
         value: 'Story'
     },
@@ -33,17 +35,17 @@ const filters: QueryFilter[] = [
         value: 'Statements'
     },
     {
-        name: 'Speech',
+        name: 'Speeches',
         field_name: 'story_type',
         value: 'Speech'
     },
     {
-        name: 'Event',
+        name: 'Events',
         field_name: 'type',
         value: 'event_item'
     },
     {
-        name: 'Video',
+        name: 'Videos',
         field_name: 'story_type',
         value: 'Video'
     }
@@ -63,6 +65,11 @@ const FiltersWrapper: FC = () => {
                   />
               ))
           }
+          <div className={'font-semibold uppercase text-sm my-4'}>
+              <Link href="https://www.unep.org/data-resources">
+                  <a>VIEW DATA RESOURCES</a>
+              </Link>
+          </div>
       </div>
   )
 }
