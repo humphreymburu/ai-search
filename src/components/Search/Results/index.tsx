@@ -197,47 +197,89 @@ function SearchResults() {
 
             {search_results.data.length > 0 ? search_results.data.map((node: Result, key) => {
                 return (
-                    <div key={node._id} className={'flex flex-col border-b mb-6 pb-6'}>
-                        <div className={'flex uppercase text-sm text-grey-200 pb-3'}>
-                            <div
-                                className={'mr-2'}>{(new Date(node._source.type === 'event_item' ? node._source.event_start_date : node._source.publication_date).toDateString())}</div>
-                            {parseResultType(node) !== undefined &&
-                                <>
-                                    <span className={'mr-2'}>|</span>
-                                    <div>
-                                        {parseResultType(node)}
-                                    </div>
-                                </>
-                            }
-                        </div>
-
-                        <div className={'flex'}>
-                            <div className={'w-9/12 pr-6'}>
-                                <div
-                                    className={'text-lg md:text-2xl font-bold leading-snug md:leading-8 pr-0 md:pr-6 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
-                                    <a href={`https://www.unep.org/node/${node._source.nid}`}>
-                                        {node._source.title}
-                                    </a>
-                                </div>
-                            
-                                <div
-                                    dangerouslySetInnerHTML={node._source.type === 'resource' && 'flagship_report' ? {__html: node._source.body?.substring(0, 210) + "..."} : {__html: node._source.synopsis}}/>
-                            </div>
-
-                            <div className={'w-3/12 pb-3 md:py-0 md:ml-6 h-28 overflow-hidden'}>
-
-                                {parseImageURL(node) === undefined ?
-                                    <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                        <ImagePlaceholder alt={node._source.title} contentType={node._source.type} />
-                                    </div> :
-                                    <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                        <img src={parseImageURL(node)} alt={node._source.title} className={'object-center w-full'} />
-                                    </div>
-                                }
-                            </div>
-                        </div>
+                  <div
+                    key={node._id}
+                    className={"flex flex-col border-b mb-6 pb-6"}
+                  >
+                    <div
+                      className={"flex uppercase text-sm text-grey-200 pb-3"}
+                    >
+                      <div className={"mr-2"}>
+                        {new Date(
+                          node._source.type === "event_item"
+                            ? node._source.event_start_date
+                            : node._source.publication_date
+                        ).toDateString()}
+                      </div>
+                      {parseResultType(node) !== undefined && (
+                        <>
+                          <span className={"mr-2"}>|</span>
+                          <div>{parseResultType(node)}</div>
+                        </>
+                      )}
                     </div>
-                )
+
+                    <div className={"flex flex-col-reverse md:flex-row"}>
+                      <div className={"w-full md:w-9/12 pr-6"}>
+                        <div
+                          className={
+                            "text-lg md:text-2xl font-bold leading-snug md:leading-8 pr-0 md:pr-6 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75"
+                          }
+                        >
+                          <a
+                            href={`https://www.unep.org/node/${node._source.nid}`}
+                          >
+                            {node._source.title}
+                          </a>
+                        </div>
+
+                        <div
+                          dangerouslySetInnerHTML={
+                            node._source.type === "resource" &&
+                            "flagship_report"
+                              ? {
+                                  __html:
+                                    node._source.body?.substring(0, 210) +
+                                    "...",
+                                }
+                              : { __html: node._source.synopsis }
+                          }
+                        />
+                      </div>
+
+                      <div
+                        className={
+                          "w-full md:w-3/12 pb-3 md:py-0 md:ml-6 h-40 md:h-32 overflow-hidden"
+                        }
+                      >
+                        {parseImageURL(node) === undefined ? (
+                          <div
+                            className={
+                              "w-100 pb-3 md:py-0 h-40 overflow-hidden"
+                            }
+                          >
+                            <ImagePlaceholder
+                              alt={node._source.title}
+                              contentType={node._source.type}
+                            />
+                          </div>
+                        ) : (
+                          <div
+                            className={
+                              "w-100 pb-3 md:py-0 h-40 overflow-hidden"
+                            }
+                          >
+                            <img
+                              src={parseImageURL(node)}
+                              alt={node._source.title}
+                              className={"object-center w-full"}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
             }) : search_results.data.length > 0  ? '' : <Message/>
             }
 
