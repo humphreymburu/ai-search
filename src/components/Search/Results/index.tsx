@@ -99,12 +99,6 @@ function SearchResults() {
 
     }, [search_results.resources]);
 
-    const handleShowMoreResources = () => {
-        let loadedMore = next + resourcesPerPage;
-        loopWithSlice(next, loadedMore);
-        setNext(next + resourcesPerPage);
-    };
-
     /**
      * @todo base categories should not be hardcoded
      */
@@ -112,13 +106,6 @@ function SearchResults() {
         let resourceTypes: AggregationBucket[] = [];
 
         const selectedCategories = search.type;
-        const {aggregations} = search_results;
-
-        if (selectedCategories.includes('Reports and publications')) {
-            const bucket = aggregations.resource_type;
-
-            resourceTypes = [...resourceTypes, ...bucket.buckets]
-        }
 
         return resourceTypes;
     };
@@ -127,14 +114,6 @@ function SearchResults() {
         buildResourceTypesCollection()
     }, [search_results]);
 
-
-    const [setlang, setLinkLang] = useState('en')
-    useEffect(() => {
-        const lang = search.langcode;
-        setLinkLang(lang);
-    }, [dispatch])
-   
-   
     const findReports = () => {
         const reportFilter = {
             name: 'Report',
