@@ -45,6 +45,7 @@ class QueryBuilder {
         return this.searchByKeywords()
         .processFilters()
             .compile();
+           
     }
 
     /**
@@ -85,7 +86,7 @@ class QueryBuilder {
             },
             sort: [
                 {
-                    _score: {
+                    publication_date: {
                         order: "desc"
                     }
                 }
@@ -114,7 +115,12 @@ class QueryBuilder {
                     publication_date: {
                         order: "desc"
                     }
-                }
+                },
+                {
+                    _index: {
+                        order: "desc"
+                    }
+                } 
             ],
         };
     }
@@ -234,33 +240,31 @@ class QueryBuilder {
 
         if (selectedFilter) {
             switch (selectedFilter.field_name) {
-                case 'resource_type':
-                    // @ts-ignore
-                    should.push({match: {"resource_type.name": selectedFilter.value}});
-
-                    const baseResource = {
-                        nested: {
-                            path: "resource_type",
-                            query: {
-                                bool: {
-                                    should
-                                }
-                            }
-                        }
-                    }
-
-                    this.must.push(baseResource);
-
-                    break;
                 case 'type':
-                    // @ts-ignore
-                    should.push({match: {"type": selectedFilter.value}})
+                 
+                    should.push(  
+                        {
+                             // @ts-ignore
+                            match: {"type": selectedFilter.value},
+                        },
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.multi_value[0] },
+
+                        },
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.multi_value[1] },
+                        },
+
+                    )
 
                     const baseType = {
                         bool: {
-                            should
+                            should                
                         }
                     }
+                    
                     this.must.push(baseType);
 
                     break;

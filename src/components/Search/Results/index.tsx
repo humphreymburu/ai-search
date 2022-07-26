@@ -128,14 +128,14 @@ function SearchResults() {
             <SearchBox/>
 
             <div className="flex flex-row flex-wrap mb-6">
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ? <div style={{ display: search.filter.value === 'Report' ? "none" : "block" }} className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div> : ''}
+                {resourcesToShow.length > 0 && search.keywords.length > 0 ? <div style={{ display: search.filter.name === 'Publications' ? "none" : "block" }} className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div> : ''}
 
 
                 {resourcesToShow.length > 0 && search.keywords.length > 0 ? resourcesToShow.map((node: Result, key) => {
 
                     return (
                         <>
-                            <div key={node._id} style={{ display: search.filter.value === 'Report' ? "none" : "block" }} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
+                            <div key={node._id} style={{ display: search.filter.name === 'Publications' ? "none" : "block" }} className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
                                 <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
 
                                     {parseImageURL(node) === undefined ?
@@ -219,8 +219,9 @@ function SearchResults() {
                                         {node._source.title}
                                     </a>
                                 </div>
+                            
                                 <div
-                                    dangerouslySetInnerHTML={node._source.type === 'resource' ? {__html: node._source.body.substring(0, 210) + "..."} : {__html: node._source.synopsis}}/>
+                                    dangerouslySetInnerHTML={node._source.type === 'resource' && 'flagship_report' ? {__html: node._source.body?.substring(0, 210) + "..."} : {__html: node._source.synopsis}}/>
                             </div>
 
                             <div className={'w-3/12 pb-3 md:py-0 md:ml-6 h-28 overflow-hidden'}>
