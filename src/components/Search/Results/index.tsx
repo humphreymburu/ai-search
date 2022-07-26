@@ -128,7 +128,7 @@ function SearchResults() {
             <SearchBox/>
 
             <div className="flex flex-row flex-wrap mb-6">
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ? <div style={{ display: search.filter.name === 'Publications' ? "none" : "block" }} className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div> : ''}
+                {resourcesToShow.length > 0 && search.keywords.length > 0 ? <div  className="flex w-full"><h1 className="font-semibold uppercase text-sm">Reports and Publications</h1></div> : ''}
 
 
                 {resourcesToShow.length > 0 && search.keywords.length > 0 ? resourcesToShow.map((node: Result, key) => {
@@ -178,7 +178,7 @@ function SearchResults() {
 
 
                 {resourcesToShow.length > 0 && search.keywords.length > 0 ?
-                    <div className="flex w-full" style={{ display: search.filter.value === 'Report' ? "none" : "block" }}>
+                    <div className="flex w-full" style={{ display: search.filter.name === 'Publications' ? "none" : "block" }}>
                         <button type="button" onClick={findReports}
                             className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
                             More Reports
