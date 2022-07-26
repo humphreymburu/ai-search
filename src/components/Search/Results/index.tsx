@@ -143,7 +143,7 @@ function SearchResults() {
                                             <ImagePlaceholder alt={node._source.title} contentType={node._source.type} />
                                         </div> :
                                         <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
-                                            <img src={parseImageURL(node)} alt={node._source.title} />
+                                            <img src={parseImageURL(node)} alt={node._source.title} className={'object-cover object-center w-full'} />
                                         </div>
                                     }
                                     <div className="my-3 uppercase flex md:flex-row">
@@ -226,7 +226,7 @@ function SearchResults() {
                             <div className={'w-3/12 pb-3 md:py-0 md:ml-6 h-28 overflow-hidden'}>
 
                                 {parseImageURL(node) === undefined ?
-                                    <div className={'w-100 pb-3 md:w-1/3 md:py-0 h-40 overflow-hidden'}>
+                                    <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
                                         <ImagePlaceholder alt={node._source.title} contentType={node._source.type} />
                                     </div> :
                                     <div className={'w-100 pb-3 md:py-0 h-40 overflow-hidden'}>
