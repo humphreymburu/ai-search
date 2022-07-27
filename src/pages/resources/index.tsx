@@ -90,8 +90,8 @@ function Resources() {
                 <div className="mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:px-8"><PaginationNumber /></div>
             </div>
             <div
-                className={'container max-w-{1400px} flex flex-col-reverse md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}>
-
+                className={'container max-w-{1400px} flex flex-col-reverse md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}
+            >
                 <SearchResults />
                 <FiltersWrapper />
             </div>
