@@ -200,7 +200,7 @@ class QueryBuilder {
                                         match: {
                                             "title": {
                                                 "query": this.payload.keywords,
-                                                "minimum_should_match": 3,
+                                                "minimum_should_match": 2,
                                                 "analyzer": "standard",
                                             }
                                         },
@@ -266,7 +266,27 @@ class QueryBuilder {
                     this.must.push(baseType);
 
                     break;
-                case 'story_type':
+                
+                    case 'category_type':
+                    
+                    should.push(
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.value },
+                        }
+                    )
+
+                    const baseCategoryType = {
+                        bool: {
+                            should
+                        }
+                    }
+
+                    this.must.push(baseCategoryType);
+
+                    break
+
+                    case 'story_type':
 
                     // @ts-ignore
                     should.push({match: {"story_type.name": selectedFilter.value}})

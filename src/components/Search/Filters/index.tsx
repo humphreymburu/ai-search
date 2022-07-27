@@ -17,10 +17,9 @@ const filters: QueryFilter[] = [
     },
     {
         name: 'Press Releases',
-        field_name: 'type',
+        field_name: 'category_type',
         value: 'press_release',
         multi_value: ['']
-
     },
     {
         name: 'Stories',
@@ -39,8 +38,9 @@ const filters: QueryFilter[] = [
     },
     {
         name: 'Events',
-        field_name: 'type',
-        value: 'event_item'
+        field_name: 'category_type',
+        value: 'event_item',
+        multi_value: ['']
     },
     {
         name: 'Videos',
