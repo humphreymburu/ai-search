@@ -32,23 +32,21 @@ function UnepImage({imageUrl,nodeType, alt, width, height}: UnepImageProps) {
     return (
         <>
             {imageUrl === '' &&
-                <Image
+                <img
                     src={getPlaceholders(nodeType)}
                     alt={alt}
                     width={width ? width : "350px"}
                     height={height ? height : "300px"}
-                    layout="responsive"
                     className='w-full object-cover'
                 />
             }
 
             {imageUrl !== '' &&
-                <Image
+                <img
                     src={hasError ? getPlaceholders(nodeType) : imageUrl }
                     alt={alt}
                     width={width ? width : "350px"}
                     height={height ? height : "300px"}
-                    layout="responsive"
                     className='w-full object-cover'
                     onError={() => setImageError(true)}
                 />
