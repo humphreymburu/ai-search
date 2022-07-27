@@ -11,18 +11,16 @@ const filters: QueryFilter[] = [
     },
     {
         name: 'Publications',
-        field_name: 'resource_type',
-        value: 'Publication'
-    },
-    {
-        name: 'Reports',
-        field_name: 'resource_type',
-        value: 'Report'
+        field_name: 'type',
+        value: '',
+        multi_value: ['resource', 'report_flagship']
     },
     {
         name: 'Press Releases',
         field_name: 'type',
-        value: 'press_release'
+        value: 'press_release',
+        multi_value: ['']
+
     },
     {
         name: 'Stories',
