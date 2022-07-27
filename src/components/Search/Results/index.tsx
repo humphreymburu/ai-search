@@ -255,7 +255,7 @@ function SearchResults() {
                         {parseImageURL(node) === undefined ? (
                           <div
                             className={
-                              "w-100 pb-3 md:py-0 h-40 overflow-hidden"
+                              "w-100 pb-3 md:py-0 h-40 overflow-hidden mb-4 md:mb-0"
                             }
                           >
                             <ImagePlaceholder
