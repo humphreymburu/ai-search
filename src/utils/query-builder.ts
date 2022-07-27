@@ -139,10 +139,8 @@ class QueryBuilder {
                                 multi_match: {
                                     "query": this.payload.keywords,
                                     "type": "most_fields",
-                                    "fuzziness": "AUTO",
                                     "analyzer": "standard",
                                     "auto_generate_synonyms_phrase_query": true,
-                                    "fuzzy_transpositions": true,
                                     "fields": [
                                         "title^100",
                                         "body^10",
@@ -202,7 +200,7 @@ class QueryBuilder {
                                         match: {
                                             "title": {
                                                 "query": this.payload.keywords,
-                                                "minimum_should_match": 2,
+                                                "minimum_should_match": 3,
                                                 "analyzer": "standard",
                                             }
                                         },
