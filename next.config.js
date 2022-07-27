@@ -7,4 +7,7 @@ module.exports = {
   i18n,
   reloadOnPrerender:	false,
   assetPrefix: isProd ? 'https://cdn.unenvironment.org' : '',
+  images: {
+    domains: ['cdn.unenvironment.org', 'default', 'staging.unenvironment.xyz'],
+  },
 }
