@@ -8,6 +8,6 @@ module.exports = {
   reloadOnPrerender:	false,
   assetPrefix: isProd ? 'https://cdn.unenvironment.org' : '',
   images: {
-    domains: ['cdn.unenvironment.org', 'default', 'staging.unenvironment.xyz'],
+    domains: ['cdn.unenvironment.org', 'default', 'staging.unenvironment.xyz','assets.unenvironment.org'],
   },
 }
