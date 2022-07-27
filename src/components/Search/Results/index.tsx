@@ -19,7 +19,7 @@ const parseImageURL = (node: Result) => {
     let url;
 
     if (['press_release','article', 'event_item'].includes(node._source.type)) {
-        url = node._source.billboard_image?.url
+        url = node._source.billboard_image?.url.replace("//staging.unenvironment.xyz/s3/files/", "//cdn.unenvironment.org/").replace("//default/s3/files/", "//cdn.unenvironment.org/");
     } else if (node._source.type === 'resource') {
         url = node._source.resource_cover_image
     }
