@@ -42,9 +42,16 @@ export default async function handler(
     search_type: "dfs_query_then_fetch"
   });
 
+
+  const searchSpeeches = await OpensearchClient().search({
+    index: process.env.OPENSEARCH_SEARCH_INDEX as string,
+    body: q.searchSpeeches()
+  });
+
   res.status(200).json({
     searchResults: searchResults.body,
     searchResources: searchResources.body,
-    people: searchForPeople.body
+    people: searchForPeople.body,
+    speeches: searchSpeeches.body
   })
 }

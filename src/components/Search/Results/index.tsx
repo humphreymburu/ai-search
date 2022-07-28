@@ -1,12 +1,12 @@
-import {useDispatch, useSelector} from "react-redux";
-import {RootState} from "@unep/store/Store";
-import {Result} from "@unep/utils/types/search-result.type";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@unep/store/Store";
+import { Result } from "@unep/utils/types/search-result.type";
 import Pagination from "@unep/components/Pagination";
 import Message from "../Results/Message";
-import {useState, useEffect} from "react";
-import {AggregationBucket} from "@unep/utils/types/search-result.type";
+import { useState, useEffect } from "react";
+import { AggregationBucket } from "@unep/utils/types/search-result.type";
 import SearchBox from "@unep/components/Search/Filters/SearchBox";
-import {setFilters} from "@unep/store/slices/Search/search-slice";
+import { setFilters } from "@unep/store/slices/Search/search-slice";
 import UnepImage from "@unep/components/Images/UnepImage";
 
 /**
@@ -21,6 +21,8 @@ const parseImageURL = (node: Result) => {
         url = node._source.billboard_image?.url ? node._source.billboard_image?.url : '';
     } else if (['resource'].includes(node._source.type)) {
         url = node._source?.resource_cover_image ? node._source?.resource_cover_image : ''
+    } else if (['people'].includes(node._source.type)) {
+        url = node._source?.profile_picture?.url ? node._source?.profile_picture?.url : ''
     }
 
     return url;
@@ -49,6 +51,10 @@ const parseContentType = (node: Result) => {
         return 'Event';
     }
 
+    if (node._source.type === 'people') {
+        return 'People';
+    }
+
     if (node._source.type === 'report_flagship') {
         return 'Flagship Report';
     }
@@ -59,7 +65,9 @@ const parseContentType = (node: Result) => {
 function SearchResults() {
     const dispatch = useDispatch();
 
-    const {search, search_results} = useSelector((state: RootState) => state);
+    const { search, search_results } = useSelector((state: RootState) => state);
+
+    const test = search_results.speeches;
 
     const [resourcesToShow, setResourcesToShow] = useState<Result[]>([]);
 
@@ -96,24 +104,31 @@ function SearchResults() {
         dispatch(setFilters(reportFilter))
     }
 
+    const findSpeeches = () => {
+        const reportFilter = {
+            name: 'Speeches',
+            field_name: 'story_type',
+            value: 'Speech'
+        }
+        dispatch(setFilters(reportFilter))
+    }
+
     return (
         <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:pr-8 md:pl-12'}>
-            <SearchBox/>
-
+            <SearchBox />
             <div className="flex flex-row flex-wrap mb-6">
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ?
-                    <div style={{display: search.filter.name === 'Publications' ? "none" : "block"}}
-                         className="flex w-full"><h1 className="font-semibold uppercase text-sm">Publications</h1>
+                {search_results.people.length > 0 ?
+                    <div style={{ display: search.filter.name === 'Speeches' || search_results.people.length < 0 ? "none" : "block" }}
+                        className="flex w-full"><h1 className="font-semibold uppercase text-sm">People and Speeches</h1>
                     </div> : ''}
 
-
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ? resourcesToShow.map((node: Result, key) => {
-
+                {search_results.people.length > 0 ? search_results.people.map((node: Result, key) => {
                     return (
                         <>
                             <div key={node._id}
-                                 style={{display: search.filter.name === 'Publications' ? "none" : "block"}}
-                                 className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
+                                style={{ display: search.filter.name === 'Speeches' ? "none" : "block" }}
+                                className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
+
                                 <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
                                     <UnepImage
                                         imageUrl={`${parseImageURL(node)}`}
@@ -122,7 +137,61 @@ function SearchResults() {
                                     />
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div
-                                            className={'mr-2'}>{(new Date(node._source.publication_date).toDateString())}</div>
+                                            className={'mr-2'}> {
+                                                (new Date(node._source.type === "people" ? node._source.publication_date : node._source.publication_date).toDateString())}
+                                        </div>
+                                        {parseContentType(node) !== undefined &&
+                                            <>
+                                                <span className={'mr-2'}>|</span>
+                                                <div>
+                                                    {parseContentType(node)}
+                                                </div>
+                                            </>
+                                        }
+                                    </div>
+
+                                    <div className={'flex md:flex-row'}>
+                                        <div className={'w-100 md:w-full'}>
+                                            <div
+                                                className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
+                                                <a href={`https://www.unep.org/node/${node._source.nid}`}>
+                                                    {node._source.name}
+                                                </a>
+                                            </div>
+                                            <div className="hidden" dangerouslySetInnerHTML={{ __html: node._source.biography }} />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </>
+                    )
+                }) : ''}
+
+                {search_results.people.length > 0 ? search_results.speeches.slice(0, 2).map((node: Result, key) => {
+
+                    <div style={{ display: search.filter.name === 'Speeches' ? "none" : "block" }}
+                        className="flex w-full"><h1 className="font-semibold uppercase text-sm">Publications</h1>
+                    </div>
+
+                    return (
+                        <>
+                            <div key={node._id!}
+                                style={{ display: search.filter.name === 'Speeches' ? "none" : "block" }}
+                                className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
+
+                                <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
+
+                                    <UnepImage
+                                        imageUrl={`${parseImageURL(node)}`}
+                                        nodeType={node._source.type}
+                                        alt={node._source.title}
+                                    />
+
+                                    <div className="my-3 uppercase flex md:flex-row">
+                                        <div
+                                            className={'mr-2'}>
+                                            {(new Date(node._source.publication_date).toDateString())}
+                                        </div>
                                         {parseContentType(node) !== undefined &&
                                             <>
                                                 <span className={'mr-2'}>|</span>
@@ -141,7 +210,79 @@ function SearchResults() {
                                                     {node._source.title}
                                                 </a>
                                             </div>
-                                            <div dangerouslySetInnerHTML={{__html: node._source.synopsis}}/>
+                                            <div className="hidden" dangerouslySetInnerHTML={{ __html: node._source.body }} />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+                        </>
+                    )
+
+                }) : ''
+                }
+                {search_results.people.length > 0 ?
+                    <div className="flex w-full"
+                        style={{ display: search.filter.name === 'Speeches' || search_results.people.length < 0 ? "none" : "block" }}>
+                        <button type="button" onClick={findSpeeches}
+                            className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                            More Speeches
+                            <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
+                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fillRule="evenodd"
+                                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                                    clipRule="evenodd"></path>
+                            </svg>
+                        </button>
+                    </div> : ''
+                }
+            </div>
+            <div className="flex flex-row flex-wrap mb-6">
+                {resourcesToShow.length > 0 && search.keywords.length > 0 ?
+                    <div style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}
+                        className="flex w-full"><h1 className="font-semibold uppercase text-sm">Publications</h1>
+                    </div> : ''}
+
+                {resourcesToShow.length > 0 && search.keywords.length > 0 ? resourcesToShow.map((node: Result, key) => {
+
+                    return (
+                        <>
+                            <div key={node._id}
+                                style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}
+
+                                className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
+                                <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
+                                    <UnepImage
+                                        imageUrl={`${parseImageURL(node)}`}
+                                        nodeType={node._source.type}
+                                        alt={node._source.title}
+                                    />
+                                    <div className="my-3 uppercase flex md:flex-row">
+                                        <div className={'mr-2'}>{
+                                            (new Date(node._source.publication_date).toDateString())}
+                                        </div>
+                                        {parseContentType(node) !== undefined &&
+                                            <>
+                                                <span className={'mr-2'}>|</span>
+                                                <div>
+                                                    {parseContentType(node)}
+                                                </div>
+                                            </>
+                                        }
+                                    </div>
+
+                                    <div className={'flex md:flex-row'}>
+                                        <div className={'w-100 md:w-full'}>
+                                            <div
+                                                className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
+                                                <a href={`https://www.unep.org/node/${node._source.nid}`}>
+                                                    {node._source.title}
+                                                </a>
+                                            </div>
+                                            <div dangerouslySetInnerHTML={{ __html: node._source.synopsis }} />
                                         </div>
                                     </div>
                                 </div>
@@ -150,26 +291,23 @@ function SearchResults() {
                     )
                 }) : ''}
 
-
                 {resourcesToShow.length > 0 && search.keywords.length > 0 ?
                     <div className="flex w-full"
-                         style={{display: search.filter.name === 'Publications' ? "none" : "block"}}>
+                        style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}>
                         <button type="button" onClick={findReports}
-                                className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                            className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
                             More Reports
                             <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor"
-                                 viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                                 <path fillRule="evenodd"
-                                      d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                                      clipRule="evenodd"></path>
+                                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                                    clipRule="evenodd"></path>
                             </svg>
                         </button>
                     </div> : ''
                 }
 
-
             </div>
-
             {search_results.data.length > 0 ? search_results.data.map((node: Result, key) => {
                 return (
                     <div
@@ -211,13 +349,13 @@ function SearchResults() {
                                 <div
                                     dangerouslySetInnerHTML={
                                         node._source.type === "resource" &&
-                                        "flagship_report"
+                                            "flagship_report"
                                             ? {
                                                 __html:
                                                     node._source.body?.substring(0, 210) +
                                                     "...",
                                             }
-                                            : {__html: node._source.synopsis}
+                                            : { __html: node._source.synopsis }
                                     }
                                 />
                             </div>
@@ -236,11 +374,10 @@ function SearchResults() {
                         </div>
                     </div>
                 );
-            }) : search_results.data.length > 0 ? '' : <Message/>
+            }) : search_results.data.length > 0 ? '' : <Message />
             }
-
             {search_results.data.length > 0 &&
-                <Pagination/>
+                <Pagination />
             }
         </div>
     )
