@@ -241,12 +241,12 @@ function SearchResults() {
                 }
             </div>
             <div className="flex flex-row flex-wrap mb-6">
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ?
+                {search_results.resources.length > 0 && search.keywords.length > 0 ?
                     <div style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}
                         className="flex w-full"><h1 className="font-semibold uppercase text-sm">Publications</h1>
                     </div> : ''}
 
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ? resourcesToShow.map((node: Result, key) => {
+                {search_results.resources.length > 0 && search.keywords.length > 0 ? search_results.resources.slice(0,3).map((node: Result, key) => {
 
                     return (
                         <>
@@ -291,7 +291,7 @@ function SearchResults() {
                     )
                 }) : ''}
 
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ?
+                {search_results.resources.length > 0 && search.keywords.length > 0 ?
                     <div className="flex w-full"
                         style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}>
                         <button type="button" onClick={findReports}
