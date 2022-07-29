@@ -29,11 +29,13 @@ export default async function handler(
   const searchResults = await OpensearchClient().search({
     index: process.env.OPENSEARCH_SEARCH_INDEX as string,
     body: q.buildForSearch(),
+    search_type: "dfs_query_then_fetch"
   });
 
   const searchResources = await OpensearchClient().search({
     index: process.env.OPENSEARCH_SEARCH_INDEX_RESOURCES as string,
     body: q.buildForSearch(),
+    search_type: "dfs_query_then_fetch"
   });
 
   const searchForPeople = await OpensearchClient().search({
