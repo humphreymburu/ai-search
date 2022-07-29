@@ -13,7 +13,8 @@ import SearchResults from "@unep/components/Search/Results";
 import {
     setPeopleResults,
     setSearchResources,
-    setSearchResults
+    setSearchResults,
+    setSpeeches
 } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/components/Search/Filters";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
@@ -51,12 +52,13 @@ function Resources() {
     useEffect(() => {
         try {
             if (data) {
-                const { searchResults, searchResources, people } = data.data;
+                const { searchResults, searchResources, people, speeches } = data.data;
 
                 batch(() => {
                     dispatch(setSearchResults(searchResults?.hits.hits));
                     dispatch(setSearchResources(searchResources?.hits.hits));
                     dispatch(setPeopleResults(people?.hits.hits));
+                    dispatch(setSpeeches(speeches?.hits.hits));
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
             }
@@ -101,3 +103,5 @@ function Resources() {
 }
 
 export default Resources;
+
+

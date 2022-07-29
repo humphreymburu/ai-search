@@ -5,7 +5,8 @@ export const searchResultsSlice = createSlice({
     initialState: {
         data: [],
         resources: [],
-        people: []
+        people: [],
+        speeches: [],
     },
     reducers: {
         setSearchResults: (state, action) => {
@@ -16,6 +17,9 @@ export const searchResultsSlice = createSlice({
         },
         setPeopleResults: (state, action) => {
             state.people = action.payload;
+        },
+        setSpeeches: (state, action) => {
+            state.speeches = action.payload;
         }
     },
 });
@@ -23,7 +27,8 @@ export const searchResultsSlice = createSlice({
 export const {
     setSearchResults,
     setSearchResources,
-    setPeopleResults
+    setPeopleResults,
+    setSpeeches,
 } = searchResultsSlice.actions;
 
 export default searchResultsSlice.reducer;

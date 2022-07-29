@@ -11,10 +11,12 @@ type Image = {
 
 export type Node = {
   title: string;
+  name: string;
   publication_date: string;
   event_start_date: string;
   synopsis: string;
   body: string;
+  biography: string;
   resource_type?: ResourceType;
   story_type?: ResourceType;
   event_type?: ResourceType;
@@ -22,6 +24,7 @@ export type Node = {
   type: string;
   pageSize: number;
   billboard_image?: Image;
+  profile_picture?: Image;
   path: string;
   resource_cover_image?: string;
   promo_image?: string;

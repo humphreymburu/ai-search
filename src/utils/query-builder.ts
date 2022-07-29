@@ -329,11 +329,81 @@ class QueryBuilder {
                                 "name": this.payload.keywords,
                                 // "analyzer": "simple",
                             }
+                        },
+                        {
+                            match: {
+                                "name": {
+                                    "query": this.payload.keywords,
+                                    "operator": "and",
+                                    "boost": 2.0
+                                }
+                            }
+                        },
+                        {
+                            match: {
+                                "name": {
+                                    "query": this.payload.keywords,
+                                    "operator": "or",
+                                    "boost": 1.8
+                                }
+                            }
                         }
                     ]
                 }
             }
         };
+    }
+
+    public searchSpeeches() {
+        return {
+            query: {
+                bool: {
+                    must: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "most_fields",
+                                "analyzer": "standard",
+                                "auto_generate_synonyms_phrase_query": true,
+                                "fields": [
+                                    "title^10",
+                                    "body^100"
+                                ],
+                            },
+                        },
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "cross_fields",
+                                "analyzer": "standard",
+                                "operator": "OR",
+                                "fields": [
+                                    "title^10",
+                                    "body^100",
+                                ]
+                            },
+                        },
+                        {
+                            nested: {
+                                path: "story_type",
+                                query: {
+                                    match: { "story_type.name": "Speech" } 
+                                },
+                                "ignore_unmapped": true
+                            }
+                        }
+                    ]
+                }    
+            },
+            sort: [
+                {
+                    publication_date: {
+                        order: "desc"
+                    }
+                }
+            ],
+        };
+
     }
 }
 
