@@ -73,7 +73,7 @@ function Resources() {
      * Should be triggered only once
      */
     useEffect(() => {
-        const params = paramUpdater({ keywords, filter, pagination, langcode, offset });
+        const params = paramUpdater({ keywords, filter, langcode, offset });
 
         router.push(`/resources?searchParams=${params}`, undefined, { shallow: true })
     }, [keywords, filter])
