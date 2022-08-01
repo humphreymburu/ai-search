@@ -133,79 +133,43 @@ class QueryBuilder {
     private searchByKeywords() {
         if (this.payload.keywords !== "") {
             this.must.push({
-                    "bool": {
-                        must: [
-                            {
-                                multi_match: {
-                                    "query": this.payload.keywords,
-                                    "type": "most_fields",
-                                    "analyzer": "standard",
-                                    "auto_generate_synonyms_phrase_query": true,
-                                    "fields": [
-                                        "title^100",
-                                        "body^10",
-                                        "topics^3",
-                                        "country^1",
-                                        "tags^5",
-                                        "region^2",
-                                        "type"
-                                    ],
-                                },
+                "bool": {
+                    should: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "cross_fields",
+                                "analyzer": "standard",
+                                "operator": "and",
+                                "auto_generate_synonyms_phrase_query": true,
+                                "fields": [
+                                    "title^50",
+                                    "body^15",
+                                ],
                             },
-                            {
-                                multi_match: {
+                        },
+
+                        {
+                            match_phrase: {
+                                "title": {
                                     "query": this.payload.keywords,
-                                    "type": "cross_fields",
                                     "analyzer": "standard",
-                                    "operator": "OR",
-                                    "fields": [
-                                        "title^100",
-                                        "body^10",
-                                        "topics^3",
-                                        "country^1",
-                                        "tags^5",
-                                        "region^2",
-                                        "type"
-                                    ]
-                                },
-                            },
-                        ]
-                    }
+                                }
+                            }
+                        }
+                    ]
                 }
+            }
             )
 
             this.should.push({
                 "bool": {
                     should: [
                         {
-                            "bool": {
-                                must: [
-                                    {
-                                        match: {
-                                            "title": {
-                                                "query": this.payload.keywords,
-                                                "operator": "and",
-                                                "analyzer": "standard",
-                                            }
-                                        },
-                                    }, {
-                                        match_phrase: {
-                                            "title": {
-                                                "query": this.payload.keywords,
-                                                "analyzer": "standard",
-                                            }
-                                        },
-                                    },
-                                    {
-                                        match: {
-                                            "title": {
-                                                "query": this.payload.keywords,
-                                                "minimum_should_match": 2,
-                                                "analyzer": "standard",
-                                            }
-                                        },
-                                    }
-                                ],
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "phrase",
+                                "fields": ["title^50", "body^15"]
                             }
                         }
                     ],
