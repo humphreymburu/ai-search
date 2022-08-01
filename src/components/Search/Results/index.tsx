@@ -130,11 +130,13 @@ function SearchResults() {
                                 className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
 
                                 <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
+                                      <div className="w-full  md:h-40 overflow-hidden">
                                     <UnepImage
                                         imageUrl={`${parseImageURL(node)}`}
                                         nodeType={node._source.type}
                                         alt={node._source.title}
-                                    />
+                                        style={{ height: search_results.people.length > 0 ? '205px': '' }}
+                                        /></div>
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div
                                             className={'mr-2'}> {
@@ -181,11 +183,15 @@ function SearchResults() {
 
                                 <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
 
+                                    
+                                    <div className="w-full  md:h-40 overflow-hidden">
                                     <UnepImage
                                         imageUrl={`${parseImageURL(node)}`}
                                         nodeType={node._source.type}
                                         alt={node._source.title}
-                                    />
+                                        style={{ height: search_results.speeches.length > 0 ? '205px' : '' }}
+
+                                        /></div>
 
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div
@@ -241,12 +247,12 @@ function SearchResults() {
                 }
             </div>
             <div className="flex flex-row flex-wrap mb-6">
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ?
+                {search_results.resources.length > 0 && search.keywords.length > 0 ?
                     <div style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}
                         className="flex w-full"><h1 className="font-semibold uppercase text-sm">Publications</h1>
                     </div> : ''}
 
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ? resourcesToShow.map((node: Result, key) => {
+                {search_results.resources.length > 0 && search.keywords.length > 0 ? search_results.resources.slice(0,3).map((node: Result, key) => {
 
                     return (
                         <>
@@ -291,7 +297,7 @@ function SearchResults() {
                     )
                 }) : ''}
 
-                {resourcesToShow.length > 0 && search.keywords.length > 0 ?
+                {search_results.resources.length > 0 && search.keywords.length > 0 ?
                     <div className="flex w-full"
                         style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}>
                         <button type="button" onClick={findReports}

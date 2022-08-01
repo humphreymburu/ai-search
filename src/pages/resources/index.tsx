@@ -18,7 +18,7 @@ import {
 } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/components/Search/Filters";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
-import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
+
 
 export const getStaticProps = async ({locale}) => {
     return {
@@ -86,11 +86,9 @@ function Resources() {
             </Head>
 
             <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
-                <div className={'container sub-container mx-auto leading-19 pl-4'}>{t("Resources")}</div>
+                <div className={'container sub-container mx-auto leading-19'}>{t("Resources")}</div>
             </div>
-            <div className="container sub-container mx-auto bg-white font-sans pt-2 mt-8">
-                <div className="mx-auto w-11/12 md:w-full flex-grow py-0 px-0 md:px-0"><PaginationNumber /></div>
-            </div>
+            
             <div
                 className={'container sub-container flex flex-col-reverse md:flex-row-reverse mx-auto bg-white font-sans min-h-screen'}
             >

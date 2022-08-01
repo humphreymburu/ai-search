@@ -7,11 +7,12 @@ type UnepImageProps = {
     alt: string;
     width?: string;
     height?: string;
+    style?: React.CSSProperties;
 }
 
 const getPlaceholders = (contentType: string) => {
-    if (['resource','report_flagship'].includes(contentType)) {
-        return 'https://cdn.unenvironment.org/default_images/resources/placeholder.jpg'
+    if (['resource', 'report_flagship'].includes(contentType)) {
+        return 'https://cdn.unenvironment.org/default_images/resources/placeholder_unep.jpg'
     }
 
     const sourceImage = Math.floor(Math.random() * 8)
@@ -19,7 +20,7 @@ const getPlaceholders = (contentType: string) => {
     return `https://cdn.unenvironment.org/default_images/stories/${sourceImage}.jpg`
 }
 
-function UnepImage({imageUrl,nodeType, alt, width, height}: UnepImageProps) {
+function UnepImage({imageUrl,nodeType, alt, width, height, style}: UnepImageProps) {
     const [hasError, setImageError] = useState<boolean>(false);
 
     useEffect(() => {
@@ -49,6 +50,7 @@ function UnepImage({imageUrl,nodeType, alt, width, height}: UnepImageProps) {
                     height={height ? height : "300px"}
                     className='w-full object-cover'
                     onError={() => setImageError(true)}
+                    style={style}
                 />
             }
         </>
