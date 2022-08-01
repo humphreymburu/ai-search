@@ -11,8 +11,8 @@ type UnepImageProps = {
 }
 
 const getPlaceholders = (contentType: string) => {
-    if (['resource','report_flagship'].includes(contentType)) {
-        return 'https://cdn.unenvironment.org/default_images/resources/placeholder.jpg'
+    if (['resource', 'report_flagship'].includes(contentType)) {
+        return 'https://cdn.unenvironment.org/default_images/resources/placeholder_unep.jpg'
     }
 
     const sourceImage = Math.floor(Math.random() * 8)
