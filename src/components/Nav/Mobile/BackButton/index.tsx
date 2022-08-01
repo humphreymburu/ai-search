@@ -13,7 +13,7 @@ function BackButton({setInnerMenuType}) {
             <a onClick={() => {
             setInnerMenuType('landing')
             }}
-            className="px-1.5 py-1.5 block" href="#"><FontAwesomeIcon icon='chevron-left' className="text-lg"/>&nbsp;&nbsp;Back</a>
+            className="px-1.5 py-1.5 block text-sm" href="#"><FontAwesomeIcon icon='chevron-left' className="text-base"/>&nbsp;&nbsp;Back</a>
         </li>            
     )
 }

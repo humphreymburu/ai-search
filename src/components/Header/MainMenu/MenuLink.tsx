@@ -12,7 +12,7 @@ function MenuLink({liststyles, name, to, styles}: menuState): JSX.Element {
     return(
         <li className={`mb-1 mr-3 ${liststyles}`}>
             <a
-              className={`py-1 px-2 hover:bg-blue-700 hover:bg-opacity-25 text-lg block ${styles}`}
+              className={`py-1 px-2 hover:bg-blue-700 hover:bg-opacity-25 text-lg font-normal block ${styles}`}
               href={to}
             >
               {name}

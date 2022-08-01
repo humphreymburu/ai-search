@@ -2,3 +2,46 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html{
+    -webkit-font-smoothing: antialiased
+}
+
+.cols-4{
+    columns: 4;
+}
+
+.container{
+    max-width: 1400px;
+}
+
+.sub-container{
+    max-width: 1240px;
+}
+
+.w-73{
+    width: 73%;
+}
+
+.unep-dark-blue{
+    background-color: #48a6ea;
+}
+
+.unep-light-blue{
+    background-color: #5aafed;
+}
+
+.smaller-text{
+    font-size: 15px;
+    padding: 5px 10px;
+    line-height: 1.4em;
+}
+
+.mobile-focus-link{
+    font-weight: 600;
+}
+
+.mobile-focus-list{
+    width: 100%;
+    border: none;
+}
