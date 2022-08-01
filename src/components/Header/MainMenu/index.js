@@ -132,7 +132,7 @@ function MainMenu() {
             </li>
             <li><a
               className='block lg:h-30 lg:leading-20 hover:bg-menu-pink hover:bg-opacity-25 text-menu-gray text-2lg lg:text-4lg font-normal py-2 px-4'
-              href='#'>{t('Science & Data')}</a></li>
+              href='/ publications-data'>{t('Publications & Data')}</a></li>
           </ul>
         </nav>
         <div className="goals_wheel"><SDGLogo/></div>

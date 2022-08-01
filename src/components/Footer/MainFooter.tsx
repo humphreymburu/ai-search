@@ -16,12 +16,12 @@ const MainFooter = () => {
           <div className="flex flex-col md:flex-row flex-nowrap justify-between mb-12 lg:mt-12 md:mt-12 lg:mb-20	md:mb-20">
             <div className="w-full md:w-1/3">
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Governance & Leadership")}
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/people/inger-andersen"
                         target="_blank"
@@ -30,7 +30,7 @@ const MainFooter = () => {
                         {t("Executive Director")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/people/sonja-leighton-kone"
                         target="_blank"
@@ -39,7 +39,7 @@ const MainFooter = () => {
                         {t("Acting Deputy Executive Director")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/people/leadership"
                         target="_blank"
@@ -48,7 +48,7 @@ const MainFooter = () => {
                         {t("Senior Management Team")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/cpr"
                         target="_blank"
@@ -57,7 +57,7 @@ const MainFooter = () => {
                         {t("Committee of Permanent Representatives")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/environmentassembly/about-united-nations-environment-assembly"
                         target="_blank"
@@ -70,12 +70,12 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Funding & Partners")}
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/about-un-environment/funding-and-partnerships"
                         target="_blank"
@@ -84,7 +84,7 @@ const MainFooter = () => {
                         {t("Overview")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/civil-society-engagement"
                         target="_blank"
@@ -93,7 +93,7 @@ const MainFooter = () => {
                         {t("Civil Society")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment/funding-and-partnerships/partnering-member-states"
                         target="_blank"
@@ -102,7 +102,7 @@ const MainFooter = () => {
                         {t("Member States")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment/private-sector-engagement"
                         target="_blank"
@@ -111,7 +111,7 @@ const MainFooter = () => {
                         {t("Private Sector")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/about-un-environment-programme/funding-and-partnerships/environment-fund"
                         target="_blank"
@@ -120,7 +120,7 @@ const MainFooter = () => {
                         {t("Environment Fund")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/gef/"
                         target="_blank"
@@ -129,7 +129,7 @@ const MainFooter = () => {
                         {t("Global Environment Facility")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/about-un-environment/funding-and-partnerships/green-climate-fund"
                         target="_blank"
@@ -138,7 +138,7 @@ const MainFooter = () => {
                         {t("Green Climate Fund")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unepdtu.org/"
                         target="_blank"
@@ -147,7 +147,7 @@ const MainFooter = () => {
                         {t("UNEP Copenhagen Climate Centre (UNEP-CCC)")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/global-resource-information"
                         target="_blank"
@@ -160,12 +160,12 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     Structure
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment-programme/why-does-un-environment-programme-matter/divisions"
                         target="_blank"
@@ -174,7 +174,7 @@ const MainFooter = () => {
                         {t("Division")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment/evaluation"
                         target="_blank"
@@ -183,7 +183,7 @@ const MainFooter = () => {
                         {t("Evaluation Office")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment/why-does-un-environment-matter/secretariats-and-conventions"
                         target="_blank"
@@ -199,12 +199,12 @@ const MainFooter = () => {
 
             <div className="w-full md:w-1/3 md:px-7">
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Key Documents")}
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/annualreport/"
                         target="_blank"
@@ -213,7 +213,7 @@ const MainFooter = () => {
                         {t("Annual Report")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/resources/policy-and-strategy/people-and-planet-unep-strategy-2022-2025"
                         target="_blank"
@@ -222,7 +222,7 @@ const MainFooter = () => {
                         {t("Medium Term Strategy")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/resources/policy-and-strategy/pow-2022-2023"
                         target="_blank"
@@ -231,7 +231,7 @@ const MainFooter = () => {
                         {t("Programme of Work")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/resources?f%5B0%5D=category%3A454&f%5B1%5D=type%3A408"
                         target="_blank"
@@ -244,12 +244,12 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     Resources
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/covid-19"
                         target="_blank"
@@ -258,7 +258,7 @@ const MainFooter = () => {
                         COVID-19
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment/why-does-un-environment-matter/environmental-social-and-economic"
                         target="_blank"
@@ -267,7 +267,7 @@ const MainFooter = () => {
                         Environment and Social Safeguards
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://wedocs.unep.org/handle/20.500.11822/1"
                         target="_blank"
@@ -276,7 +276,7 @@ const MainFooter = () => {
                         Knowledge Repository
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment/policies-and-strategies"
                         target="_blank"
@@ -285,7 +285,7 @@ const MainFooter = () => {
                         Policies & Strategies
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="http://open.unep.org/"
                         target="_blank"
@@ -294,7 +294,7 @@ const MainFooter = () => {
                         Projects - Open Data Portal
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/about-un-environment/sustainability"
                         target="_blank"
@@ -303,7 +303,7 @@ const MainFooter = () => {
                         Sustainability at UNEP
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/explore-topics/sustainable-development-goals"
                         target="_blank"
@@ -312,7 +312,7 @@ const MainFooter = () => {
                         Sustainable Development Goals
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a href="https://wesr.unep.org/">
                         World Environment Situation Room
                       </a>
@@ -321,12 +321,12 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Regional Presence")}
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/regions/africa"
                         target="_blank"
@@ -335,7 +335,7 @@ const MainFooter = () => {
                         {t("Africa")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/regions/asia-and-pacific"
                         target="_blank"
@@ -344,7 +344,7 @@ const MainFooter = () => {
                         {t("Asia and the Pacific")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/regions/europe"
                         target="_blank"
@@ -353,7 +353,7 @@ const MainFooter = () => {
                         {t("Europe")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/regions/latin-america-and-caribbean"
                         target="_blank"
@@ -362,7 +362,7 @@ const MainFooter = () => {
                         {t("Latin America and the Caribbean")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/regions/north-america"
                         target="_blank"
@@ -371,7 +371,7 @@ const MainFooter = () => {
                         {t("North America")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/regions/west-asia"
                         target="_blank"
@@ -387,12 +387,12 @@ const MainFooter = () => {
 
             <div className="w-full md:w-1/3 md:px-7">
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Advocacy")}
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/beatpollution/"
                         target="_blank"
@@ -401,7 +401,7 @@ const MainFooter = () => {
                         {t("Beat Pollution")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://breathelife2030.org/"
                         target="_blank"
@@ -410,7 +410,7 @@ const MainFooter = () => {
                         {t("Breathe Life")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/championsofearth"
                         target="_blank"
@@ -419,7 +419,7 @@ const MainFooter = () => {
                         {t("Champions of the Earth")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.cleanseas.org/"
                         target="_blank"
@@ -428,7 +428,7 @@ const MainFooter = () => {
                         {t("Clean Seas")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.glowing.org/"
                         target="_blank"
@@ -437,7 +437,7 @@ const MainFooter = () => {
                         {t("Glowing Glowing Gone")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/people/unenvironment-voices#ambassadors"
                         target="_blank"
@@ -446,7 +446,7 @@ const MainFooter = () => {
                         {t("Goodwill Ambassadors")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.decadeonrestoration.org/"
                         target="_blank"
@@ -455,7 +455,7 @@ const MainFooter = () => {
                         {t("UN Decade of Ecosystem Restoration")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/unep-50"
                         target="_blank"
@@ -464,7 +464,7 @@ const MainFooter = () => {
                         {t("UNEP at 50")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.worldenvironmentday.global/"
                         target="_blank"
@@ -473,7 +473,7 @@ const MainFooter = () => {
                         {t("World Environment Day")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/youngchampions/"
                         target="_blank"
@@ -486,12 +486,12 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Media")}
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/media-centre"
                         target="_blank"
@@ -500,7 +500,7 @@ const MainFooter = () => {
                         {t("Media Centre")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/social-media"
                         target="_blank"
@@ -509,7 +509,7 @@ const MainFooter = () => {
                         {t("Social Media")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/news-and-stories"
                         target="_blank"
@@ -522,12 +522,12 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left">
-                  <h2 className="text-white leading-10 text-lg font-bold uppercase">
+                <span className="block text-left mb-12">
+                  <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Work with us")}
                   </h2>
-                  <ul className="text-white list-none my-5 sm:list-none md:list-none lg:list-none xl:list-none">
-                    <li>
+                  <ul className="text-white list-none mt-2 sm:list-none md:list-none lg:list-none xl:list-none">
+                    <li className="text-lg">
                       <a
                         href="https://www.unep.org/calls-for-proposals"
                         target="_blank"
@@ -536,7 +536,7 @@ const MainFooter = () => {
                         {t("Calls for Proposals")}
                       </a>
                     </li>
-                    <li>
+                    <li className="text-lg">
                       <a
                         href="https://unep.org/cpr"
                         target="_blank"
@@ -570,7 +570,7 @@ const MainFooter = () => {
               </div>
 
               <div className="lg:mt-0 md:mt-0 gap-2 mt-2">
-                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base  lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto">
+                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto">
                   <li className="inline-block leading-3">
                     <a href="#" className="mr-2.5 text-white text-opacity-50">
                       © UNEP
