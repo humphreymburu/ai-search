@@ -23,7 +23,7 @@ function TopBar() {
         <div className="w-full flex justify-end lg:mr-1.4 md:mr-1.4 lg:p-0	md:p-0">
           <div className="text-white text-sm h-full">
             <ul className='flex items-center m-0 p-0 h-full'>
-              <TopbarLink liststyles='' name={t('News & Stories')} to='/news-and-stories' />
+              <TopbarLink liststyles='' name={t('News, Stories & Speeches')} to='/news-and-stories' />
               <TopbarLink liststyles='' name={t('Events')} to='/events' />
               <TopbarLink liststyles='' name={t('Get Involved')} to='/get-involved' />
               <li className='px-1 relative leading-10 z-0'>
