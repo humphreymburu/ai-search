@@ -569,17 +569,17 @@ const MainFooter = () => {
                 </div>
               </div>
 
-              <div className="lg:mt-0 md:mt-0 gap-2 mt-2">
-                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto">
+              <div className="lg:mt-0 md:mt-0 gap-2 mt-2 overflow-hidden">
+                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto max-w-max inline-block">
                   <li className="inline-block leading-3">
-                    <a href="#" className="mr-2.5 text-white text-opacity-50">
+                    <a href="#" className="pr-2.5 text-white text-opacity-50 text-truexs leading-3">
                       © UNEP
                     </a>
                   </li>
                   <li className="inline-block leading-3">
                     <a
                       href="https://www.unep.org/node/18424/"
-                      className="mx-2.5 text-white text-opacity-50"
+                      className="px-2.5 text-white text-opacity-50 text-truexs leading-3"
                     >
                       {t("Terms of Use")}
                     </a>
@@ -587,7 +587,7 @@ const MainFooter = () => {
                   <li className="inline-block leading-3">
                     <a
                       href="https://www.unep.org/node/28178/"
-                      className="mx-2.5 text-white text-opacity-50"
+                      className="px-2.5 text-white text-opacity-50 text-truexs leading-3"
                     >
                       {t("Privacy")}
                     </a>
@@ -595,7 +595,7 @@ const MainFooter = () => {
                   <li className="inline-block leading-3">
                     <a
                       href="https://unep.org/about-un-environment/why-does-un-environment-matter/un-environment-project-concern"
-                      className="mx-2.5 text-white text-opacity-50"
+                      className="px-2.5 text-white text-opacity-50 text-truexs leading-3"
                     >
                       {t("Report project concern")}
                     </a>
@@ -603,7 +603,7 @@ const MainFooter = () => {
                   <li className="inline-block leading-3">
                     <a
                       href="https://www.unep.org/about-un-environment-programme/policies-and-strategies/reporting-potential-scam"
-                      className="mx-2.5 text-white text-opacity-50"
+                      className="px-2.5 text-white text-opacity-50 text-truexs leading-3"
                     >
                       {t("Report Scam")}
                     </a>
@@ -611,84 +611,84 @@ const MainFooter = () => {
                   <li className="inline-block leading-3">
                     <a
                       href="https://www.unep.org/about-un-environment-programme/policies-and-strategies/reporting-potential-scam"
-                      className="mx-2.5 text-white text-opacity-50"
+                      className="px-2.5 text-white text-opacity-50 text-truexs leading-3"
                     >
                       {t("Contact Us")}
                     </a>
                   </li>
                 </ul>
 
-                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center md:pr-8 mx-auto">
+                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center md:pr-8 max-w-max float-right">
                   <li className="inline-block text-white">
                     <a
-                      className="hover:opacity-50 px-10"
+                      className="hover:opacity-50 px-3 block"
                       href="https://www.facebook.com/unep"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <i>
+                     
                         <FaFacebook />
-                      </i>
+                     
                     </a>
                   </li>
                   <li className="inline-block text-white">
                     <a
-                      className="hover:opacity-50 px-10"
+                      className="hover:opacity-50 px-3 block"
                       href="https://twitter.com/UNEP"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <i>
+                     
                         <FaTwitter />
-                      </i>
+                     
                     </a>
                   </li>
                   <li className="inline-block text-white">
                     <a
-                      className="hover:opacity-50 px-10"
+                      className="hover:opacity-50 px-3 block"
                       href="https://www.linkedin.com/company/unep/"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <i>
+                     
                         <FaLinkedinIn />
-                      </i>
+                     
                     </a>
                   </li>
                   <li className="inline-block text-white">
                     <a
-                      className="hover:opacity-50 px-10"
+                      className="hover:opacity-50 px-3 block"
                       href="https://www.instagram.com/unep/"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <i>
+                     
                         <FaInstagram />
-                      </i>
+                     
                     </a>
                   </li>
                   <li className="inline-block text-white">
                     <a
-                      className="hover:opacity-50 px-10"
+                      className="hover:opacity-50 px-3 block"
                       href="https://www.youtube.com/unenvironmentprogramme"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <i>
+                     
                         <FaYoutube />
-                      </i>
+                     
                     </a>
                   </li>
                   <li className="inline-block text-white">
                     <a
-                      className="hover:opacity-50 px-10"
+                      className="hover:opacity-50 px-3 block"
                       href="https://www.weibo.com/unepandyou?is_hot=1"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <i>
+                     
                         <FaWeibo />
-                      </i>
+                     
                     </a>
                   </li>
                 </ul>
