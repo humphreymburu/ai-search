@@ -55,9 +55,11 @@ function MainMenu() {
                     <MenuLink name={t('Funding and Partnerships')} to='/about-un-environment/funding-and-partnerships'/>
                     <MenuLink name={t('Policies and strategies')} to='/about-un-environment/policies-and-strategies'/>
                     <MenuLink liststyles='' name={t('Evaluation Office')} to='/about-un-environment/evaluation' styles=''/>
-                    <MenuLink liststyles='' name={t('Civil Society Engagement')} to='/civil-society-engagement'/>
-                    <MenuLink liststyles='' name={t('Private Sector Engagement')} to='/about-un-environment/private-sector-engagement'/>
-                    <MenuLink name={t('Faith for Earth Engagement')} to='/about-un-environment/faith-earth-initiative'/>
+                    {/* <MenuLink liststyles='' name={t('Civil Society Engagement')} to='/civil-society-engagement'/> */}
+                    {/* <MenuLink liststyles='' name={t('Private Sector Engagement')} to='/about-un-environment/private-sector-engagement'/> */}
+                    {/* <MenuLink name={t('Faith for Earth Engagement')} to='/about-un-environment/faith-earth-initiative'/> */}
+                    <MenuLink name={t('Secretariats and Conventions')} to='/about-un-environment/why-does-un-environment-matter/secretariats-and-conventions'/>
+                    <MenuLink name={t('Contact Us')} to='/who-we-are/contact-us'/>
                   </ul>
                 </div>
               </div>

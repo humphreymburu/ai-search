@@ -34,7 +34,7 @@ function MobileMenuLanding({setInnerMenuType}){
                         className="block p-3 text-white" href="#">What we do <FontAwesomeIcon icon='chevron-right' className="text-white text-xl float-right font-bold"/>
                         </a>
                     </li>
-                    <li className="border border-white my-3"><a className="block p-3 text-white" href="#">Science & Data</a></li>
+                    <li className="border border-white my-3"><a className="block p-3 text-white" href="/publications-data">Publications & Data</a></li>
                 </ul>
                 <ul className="m-0 p-0">
                     <li className="bg-white border-white my-3">
@@ -49,9 +49,9 @@ function MobileMenuLanding({setInnerMenuType}){
             </div>
             <div className="p-0 my-0 mt-0 mb-8">
                 <ul className="m-0 p-0 flex justify-between flex-wrap">
-                    <GeneralMenuLinks liststyles='' name='News & Stories' to='' styles=''/>
-                    <GeneralMenuLinks liststyles='' name='Events' to='' styles=''/>
-                    <GeneralMenuLinks liststyles='' name='Get Involved' to='' styles=''/>
+                    <GeneralMenuLinks liststyles='' name='News, Stories & Speeches' to='/news-and-stories' styles=''/>
+                    <GeneralMenuLinks liststyles='' name='Events' to='/events' styles=''/>
+                    <GeneralMenuLinks liststyles='' name='Get Involved' to='/get-involved' styles=''/>
                     <li className="text-sm text-white my-2 w-2/5 inline-block">
                         <a onClick={()=>{
                         setInnerMenuType('languages')

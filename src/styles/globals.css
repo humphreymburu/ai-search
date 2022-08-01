@@ -36,3 +36,12 @@ html{
     padding: 5px 10px;
     line-height: 1.4em;
 }
+
+.mobile-focus-link{
+    font-weight: 600;
+}
+
+.mobile-focus-list{
+    width: 100%;
+    border: none;
+}
