@@ -2,7 +2,7 @@ import type { FC } from "react";
 import {QueryFilter} from "@unep/utils/types/query-parameter.type";
 import Filter from "@unep/components/Search/Filters/Filter";
 import Link from 'next/link'
-
+import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
 
 const filters: QueryFilter[] = [
     {
@@ -52,6 +52,10 @@ const filters: QueryFilter[] = [
 const FiltersWrapper: FC = () => {
   return (
       <div className={'mx-auto w-11/12 md:w-80 mt-4 bg-grey-100 px-5 py-3'}>
+          <div className="w-full block pt-4 pb-6">
+                <PaginationNumber />
+            </div>
+            
           <div className={'font-semibold uppercase text-sm mb-4'}>
               Filter by Type
           </div>
@@ -63,9 +67,10 @@ const FiltersWrapper: FC = () => {
                   />
               ))
           }
+
           <div className={'font-semibold uppercase text-sm my-4'}>
               <Link href="https://www.unep.org/data-resources">
-                  <a>VIEW DATA RESOURCES</a>
+                  <a className="hover:text-unep-blue">VIEW DATA RESOURCES</a>
               </Link>
           </div>
       </div>
