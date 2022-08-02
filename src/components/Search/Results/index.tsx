@@ -180,19 +180,14 @@ function SearchResults() {
                             <div key={node._id!}
                                 style={{ display: search.filter.name === 'Speeches' ? "none" : "block" }}
                                 className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
-
                                 <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
-
-                                    
                                     <div className="w-full  md:h-40 overflow-hidden">
                                     <UnepImage
                                         imageUrl={`${parseImageURL(node)}`}
                                         nodeType={node._source.type}
                                         alt={node._source.title}
                                         style={{ height: search_results.speeches.length > 0 ? '205px' : '' }}
-
                                         /></div>
-
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div
                                             className={'mr-2'}>
@@ -221,10 +216,6 @@ function SearchResults() {
                                     </div>
                                 </div>
                             </div>
-
-
-
-
                         </>
                     )
 
@@ -265,6 +256,7 @@ function SearchResults() {
                                         imageUrl={`${parseImageURL(node)}`}
                                         nodeType={node._source.type}
                                         alt={node._source.title}
+                                        style={{ height: search_results.resources.length > 0 ? '205px' : '' }}
                                     />
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div className={'mr-2'}>{

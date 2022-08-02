@@ -46,7 +46,7 @@ export default function Pagination() {
   return (
     <div className={'flex'}>
       <div
-        className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex px-2 text-sm uppercase justify-center items-center cursor-pointer'}
+        className={'w-1/2 md:w-2/12 border-2 h-8 hover:text-unep-blue border-blue-100 flex px-2 text-sm uppercase justify-center items-center cursor-pointer'}
         onClick={() => {
           const total = totalPages();
           const newOffset = offset - 1;
@@ -64,7 +64,7 @@ export default function Pagination() {
       </div>
 
       <div
-        className={'w-1/2 md:w-2/12 border-2 h-8 border-blue-100 flex flex-row-reverse justify-center px-2 text-sm uppercase items-center cursor-pointer'}
+        className={'w-1/2 md:w-2/12 border-2 h-8 hover:text-unep-blue border-blue-100 flex flex-row-reverse justify-center px-2 text-sm uppercase items-center cursor-pointer'}
 
         onClick={() => {
 

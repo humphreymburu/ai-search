@@ -39,6 +39,7 @@ function UnepImage({imageUrl,nodeType, alt, width, height, style}: UnepImageProp
                     width={width ? width : "350px"}
                     height={height ? height : "300px"}
                     className='w-full object-cover'
+                    style={style}
                 />
             }
 
