@@ -96,7 +96,7 @@ spec:
       http:
         paths:
         - pathType: Prefix
-          path: /resources
+          path: /beta/resources
           backend:
             service:
               name: unep-headless-v1-service
