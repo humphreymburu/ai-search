@@ -77,7 +77,7 @@ function Resources() {
     useEffect(() => {
         const params = paramUpdater({ keywords, filter, langcode, offset });
 
-        router.push(`/resources?searchParams=${params}`, undefined, { shallow: true })
+        router.push(`/beta/resources?searchParams=${params}`, undefined, { shallow: true })
     }, [keywords, filter])
 
 
