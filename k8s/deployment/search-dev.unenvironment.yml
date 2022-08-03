@@ -1,0 +1,111 @@
+apiVersion: "autoscaling.k8s.io/v1"
+kind: VerticalPodAutoscaler
+metadata:
+  name: unep-headless-v1-vpa
+spec:
+  targetRef:
+    apiVersion: "apps/v1"
+    kind: Deployment
+    name: unep-headless-v1-deployment
+  resourcePolicy:
+    containerPolicies:
+      - containerName: '*'
+        minAllowed:
+          cpu: 50m
+          memory: 50Mi
+        maxAllowed:
+          cpu: 1
+          memory: 512Mi
+        controlledResources: ["cpu", "memory"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unep-headless-v1-deployment
+  annotations:
+    prometheus.io/path: "/status/format/prometheus"
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "3000"
+  labels:
+    app: unep-headless-v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: unep-headless-v1
+  template:
+    metadata:
+      labels:
+        app: unep-headless-v1
+    spec:
+      containers:
+        - name: unep-headless-v1-container
+          image: <APP_IMAGE>
+          ports:
+          - name: http
+            containerPort: 3000
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: OPENSEARCH_PASSWORD
+              value: <OPENSEARCH_PASSWORD>
+            - name: OPENSEARCH_SERVICE_URL
+              value: <OPENSEARCH_SERVICE_URL>
+            - name: APP_ENV
+              value: production
+            - name: BASE_URL
+              value: https://staging.unenvironment.xyz
+            - name: OPENSEARCH_SEARCH_INDEX_RESOURCES
+              value: <OPENSEARCH_SEARCH_INDEX_RESOURCES>
+            - name: OPENSEARCH_SEARCH_INDEX
+              value: <OPENSEARCH_SEARCH_INDEX>
+      imagePullSecrets:
+        - name: gitlab-registry-credentials
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unep-headless-v1-service
+  labels:
+    app: unep-headless-v1
+spec:
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  selector:
+    app: unep-headless-v1
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: unep-headless-v1-ingress
+  annotations:
+    alb.ingress.kubernetes.io/group.name: dev
+    alb.ingress.kubernetes.io/target-type: instance
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    kubernetes.io/ingress.class: "alb"
+    alb.ingress.kubernetes.io/group.order: "881"
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+spec:
+  tls:
+    - hosts:
+        - staging.unenvironment.xyz
+  rules:
+    - host: staging.unenvironment.xyz
+      http:
+        paths:
+        - pathType: Prefix
+          path: /beta/resources
+          backend:
+            service:
+              name: unep-headless-v1-service
+              port:
+                number: 80
+        - pathType: Prefix
+          path: /api
+          backend:
+            service:
+              name: unep-headless-v1-service
+              port:
+                number: 80

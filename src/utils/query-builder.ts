@@ -2,368 +2,373 @@
  * Unep speficic query builder for ES.
  *
  */
-import {find as Find} from 'lodash';
-
-import {QueryParameterType} from "./types/query-parameter.type";
-import {availableCategories} from "@unep/utils/facets";
+import { QueryFilter, QueryParameterType } from "./types/query-parameter.type";
 
 class QueryBuilder {
-  private payload: QueryParameterType;
+    private payload: QueryParameterType;
 
-  private must: any[];
+    private must: any[];
 
-  private must_not: any[];
+    private must_not: any[];
 
-  private should: any[];
+    private should: any[];
 
-  private aggs: {};
+    private filter: any[];
 
-  constructor(queryParameters: QueryParameterType) {
-    this.payload = queryParameters;
+    constructor(queryParameters: QueryParameterType) {
+        this.payload = queryParameters;
 
-    this.must = [
-      {
-        range: {
-          "nid" : {
-            "gt" : 0,
-          }
-        }
-      }
-    ];
-
-    this.must_not = [];
-
-    this.should = [
-
-    ];
-
-    this.aggs = {};
-  }
-
-  /**
-   * Build an elastic search query
-   */
-  public build() {
-    return this.searchByKeywords()
-        .setLangcode()
-        .setContentCategory()
-        .filterByResourceType()
-        .filterByTopics()
-        .compile();
-  }
-
-  /**
-   * Hack for building search.
-   */
-  public buildForSearch() {
-    return this.resetBuild()
-        .searchByKeywords()
-        .setLangcode()
-        .setContentCategory()
-        .filterByResourceType()
-        .filterByTopics()
-        .compileSortedSearch();
-  }
-
-  /**
-   * Reset the parameters for the ES query.
-   *
-   * @private
-   */
-  private resetBuild() {
-    this.must = [];
-    this.should = [];
-
-    return this;
-  }
-
-  private compile(){
-    return {
-      from: this.payload.offset || 0,
-      query: {
-        bool: {
-          must: this.must,
-          should: this.should,
-          must_not: this.must_not,
-        },
-      },
-      // sort: [
-      //   {
-      //     "publication_date": {
-      //       "order": "desc"
-      //     }
-      //   }
-      // ],
-      aggs: {
-        publication_date: {
-          terms: {
-            field: "publication_date",
-            order: {
-              _term: "desc"
+        // Helps avoid immediately created articles without an nid from drupal
+        this.must = [
+            {
+                range: {
+                    "nid": {
+                        "gt": 0,
+                    }
+                }
             }
-          }
-        },
-        topics: {
-          "nested": {
-            "path": "topics"
-          },
-          aggs: {
-            topics: {
-              "terms": {
-                "field": "topics.name.keyword",
-                 size: 50,
-              },
+        ];
+
+        this.filter = [];
+
+        this.must_not = [];
+
+        this.should = [];
+
+
+    }
+
+    /**
+     * Build an elastic search query
+     */
+    public build() {
+        return this.searchByKeywords()
+        .processFilters()
+            .compile();
+           
+    }
+
+    /**
+     * Hack for building search.
+     */
+    public buildForSearch() {
+        return this.resetBuild()
+            .searchByKeywords()
+            .processFilters()
+            .setLangcode()
+            // .setStoryType()
+            // .filterByResourceType()
+            .compileSortedSearch();
+    }
+
+    /**
+     * Reset the parameters for the ES query.
+     *
+     * @private
+     */
+    private resetBuild() {
+        this.must = [];
+        this.should = [];
+        this.filter = [];
+
+        return this;
+    }
+
+    private compile() {
+        return {
+            from: this.payload.offset || 0,
+            query: {
+                bool: {
+                    must: this.must,
+                    should: this.should,
+                    must_not: this.must_not,
+                },
             },
-          },
-        },
-        languages: {
-          "terms": {
-            "field": "langcode.keyword",
-          },
-        },
-        type: {
-          "terms": {
-            "field": "type.keyword",
-          },
-        },
-        regions: {
-          "terms": {"field": "regions.name.keyword"},
-        },
-        tags: {
-          nested: {
-            "path": "tags"
-          },
-          aggs: {
-            tags: {
-              terms: {
-                field: "tags.name.keyword",
-                size: 70,
-              },
+            sort: [
+                {
+                    publication_date: {
+                        order: "desc"
+                    }
+                }
+            ],
+        };
+    }
+
+    private compileSortedSearch() {
+        return {
+            from: this.payload.offset * 25 || 0,
+            size: 25,
+            query: {
+                bool: {
+                    filter: this.filter,
+                    must: this.must,
+                    should: this.should,
+                }
             },
-          },
-        },
-        story_type: {
-          terms: {
-            field: "story_type.name.keyword",
-            size: 20,
-          },
-        },
-        resource_type: {
-          terms: {
-            field: "resource_type.name.keyword",
-            size: 20,
-          },
-        },
-      }
-    };
-  }
-
-
-  private compileSortedSearch() {
-    return {
-      from: this.payload.pagination.offset * 25 || 0,
-      size: 25,
-      query: {
-        bool: {
-          must: this.must,
-          should: this.should,
-        }
-      },
-      sort: [
-        {
-          "publication_date": {
-            "order": "desc"
-          }
-        }
-      ],
-    };
-  }
-
-  /**
-   * If keywords are provided search in the title and body for relevant content.
-   *
-   * @private
-   */
-  private searchByKeywords() {
-    if (this.payload.keywords !== "") {
-      console.log(this.payload.keywords);
-      const firstChar = this.payload.keywords?.charAt(0);
-      const lastChar = this.payload.keywords?.split('').pop();
-
-      // if((firstChar === lastChar) && firstChar === '"' && lastChar === '"') {
-      //   this.must.push({
-      //     multi_match:{
-      //       "query": this.payload.keywords,
-      //       "type": "phrase",
-      //       "fields": [
-      //           "title",
-      //           "title.original",
-      //           "title.shingle",
-      //           "title.phonetic",
-      //       ],
-      //     }
-      //   });
-      // } else {
-      //   this.must.push({
-      //     multi_match:{
-      //       "query": this.payload.keywords,
-      //       "type": "phrase",
-      //       "fields": ["title^3","body"]
-      //     }
-      //   });
-      // }
-      this.must.push({
-        multi_match:{
-          "query": this.payload.keywords,
-          "type": "most_fields",
-          "fuzziness": "AUTO",
-          "fields": [
-            "title",
-            "title.original",
-            "title.shingle",
-            "title.phonetic",
-          ],
-        }
-      });
+            sort: [
+                {
+                    _score: {
+                        order: "desc"
+                    }
+                },
+                {
+                    publication_date: {
+                        order: "desc"
+                    }
+                },
+                {
+                    _index: {
+                        order: "desc"
+                    }
+                } 
+            ],
+        };
     }
 
-    return this;
-  }
+    /**
+     * If keywords are provided search in the title and body for relevant content.
+     *
+     * @private
+     */
+    private searchByKeywords() {
+        if (this.payload.keywords !== "") {
+            this.must.push({
+                "bool": {
+                    should: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "cross_fields",
+                                "analyzer": "standard",
+                                "operator": "and",
+                                "auto_generate_synonyms_phrase_query": true,
+                                "fields": [
+                                    "title^50",
+                                    "body^15",
+                                ],
+                            },
+                        },
 
-  /**
-   * All searches are run within the context of a specific language.
-   *
-   * @private
-   */
-  private setLangcode() {
-    this.must.push({ match: { status: true } });
-    this.must.push({ match: { langcode: 'en' } });
-
-    return this;
-  }
-
-  /**
-   * Filter content based on a given category.
-   *
-   * A user can select more than one category
-   *
-   * @private
-   */
-  private setContentCategory() {
-    const selectedCategories = this.payload.category;
-
-    if (selectedCategories.length > 0) {
-      const should = []
-
-      for (let i = 0; i < selectedCategories.length; i += 1) {
-        // Hunt for the item in the available categories
-        const availableCategory = Find(availableCategories, (option) => {
-          return option.name === selectedCategories[i]
-        })
-
-        // get the types
-        if (availableCategory) {
-          const { types } = availableCategory;
-
-          types.forEach((type) => {
-            // @ts-ignore
-            should.push({term: {type} })
-          })
-        }
-
-        const baseQuery = {
-          bool: {
-            should
-          }
-        }
-
-      this.must.push(baseQuery)
-      }
-    }
-
-    return this;
-  }
-
-  /**
-   * A resource type is best understood as a subcategory.
-   *
-   * More than one subcategory can be selected.
-   *
-   * @private
-   */
-  private filterByResourceType() {
-    const selectedSubCategories = this.payload.resourceType;
-
-    if (selectedSubCategories.length > 0) {
-      const should = [];
-
-      for (let i = 0; i < selectedSubCategories.length; i += 1) {
-        // @ts-ignore
-        should.push({match: {"story_type.name": selectedSubCategories[i]} })
-        // @ts-ignore
-        should.push({match: {"resource_type.name": selectedSubCategories[i]} })
-      }
-
-      const baseQuery = {
-        bool: {
-          should
-        }
-      }
-
-      this.must.push(baseQuery);
-    }
-
-    return this;
-  }
-
-  /**
-   * Filter content by topic
-   *
-   * @private
-   */
-  private filterByTopics() {
-    const selectedTopics = this.payload.topics;
-
-    if (selectedTopics.length > 0) {
-      const shouldTopics = [];
-
-      const shouldSecondaryTopics = [];
-
-      for (let i = 0; i < selectedTopics.length; i += 1) {
-        // @ts-ignore
-        shouldTopics.push({match: {"topics.name": selectedTopics[i]} })
-        // @ts-ignore
-        shouldSecondaryTopics.push({match: {"secondary_topics.name": selectedTopics[i]} })
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "topics",
-          query: {
-            bool: {
-              should: shouldTopics
+                        {
+                            match_phrase: {
+                                "title": {
+                                    "query": this.payload.keywords,
+                                    "analyzer": "standard",
+                                }
+                            }
+                        }
+                    ]
+                }
             }
-          }
-        }
-      }
+            )
 
-      const baseQuerySecondaryTopics = {
-        nested: {
-          path: "secondary_topics",
-          query: {
-            bool: {
-              should: shouldSecondaryTopics
-            }
-          }
+            this.should.push({
+                "bool": {
+                    should: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "phrase",
+                                "fields": ["title^50", "body^15"]
+                            }
+                        }
+                    ],
+                }
+            })
         }
-      }
 
-      this.must.push(baseQuery);
-      this.should.push(baseQuerySecondaryTopics)
+        return this;
     }
 
-    return this;
-  }
+    /**
+     * All searches are run within the context of a specific language.
+     *
+     * @private
+     */
+    private setLangcode() {
+        this.must.push({match: {status: true}});
+        this.must.push({match: {langcode: this.payload.langcode}});
+
+        return this;
+    }
+
+    /**
+     * Process all filters and adjust the query accordingly
+     */
+    private processFilters() {
+        let selectedFilter: QueryFilter = this.payload.filter
+
+        const should = [];
+
+        if (selectedFilter) {
+            switch (selectedFilter.field_name) {
+                case 'type':
+                 
+                    should.push(  
+                        {
+                             // @ts-ignore
+                            match: {"type": selectedFilter.value},
+                        },
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.multi_value[0] },
+
+                        },
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.multi_value[1] },
+                        },
+
+                    )
+
+                    const baseType = {
+                        bool: {
+                            should                
+                        }
+                    }
+                    
+                    this.must.push(baseType);
+
+                    break;
+                
+                    case 'category_type':
+                    
+                    should.push(
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.value },
+                        }
+                    )
+
+                    const baseCategoryType = {
+                        bool: {
+                            should
+                        }
+                    }
+
+                    this.must.push(baseCategoryType);
+
+                    break
+
+                    case 'story_type':
+
+                    // @ts-ignore
+                    should.push({match: {"story_type.name": selectedFilter.value}})
+
+                    const baseStory = {
+                        nested: {
+                            path: "story_type",
+                            query: {
+                                bool: {
+                                    should
+                                }
+                            },
+                            "ignore_unmapped": true
+                        }
+                    }
+                    this.must.push(baseStory);
+                    break;
+                default:
+                    this.must.push({match: {status: true}});
+            }
+        }
+
+        return this;
+    }
+
+    /**
+     * Search for people. We only try to match stuff on the name field.
+     *
+     * @todo this is a hack to get past an mvp release. Integrate with the keyword search
+     */
+    public searchForPeople() {
+        return {
+            from: 0,
+            size: 1,
+            query: {
+                bool: {
+                    must: [
+                        {
+                            match_phrase: {
+                                "name": this.payload.keywords,
+                                // "analyzer": "simple",
+                            }
+                        },
+                        {
+                            match: {
+                                "name": {
+                                    "query": this.payload.keywords,
+                                    "operator": "and",
+                                    "boost": 2.0
+                                }
+                            }
+                        },
+                        {
+                            match: {
+                                "name": {
+                                    "query": this.payload.keywords,
+                                    "operator": "or",
+                                    "boost": 1.8
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        };
+    }
+
+    public searchSpeeches() {
+        return {
+            query: {
+                bool: {
+                    must: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "most_fields",
+                                "analyzer": "standard",
+                                "auto_generate_synonyms_phrase_query": true,
+                                "fields": [
+                                    "title^10",
+                                    "body^100"
+                                ],
+                            },
+                        },
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "cross_fields",
+                                "analyzer": "standard",
+                                "operator": "OR",
+                                "fields": [
+                                    "title^10",
+                                    "body^100",
+                                ]
+                            },
+                        },
+                        {
+                            nested: {
+                                path: "story_type",
+                                query: {
+                                    match: { "story_type.name": "Speech" } 
+                                },
+                                "ignore_unmapped": true
+                            }
+                        }
+                    ]
+                }    
+            },
+            sort: [
+                {
+                    publication_date: {
+                        order: "desc"
+                    }
+                }
+            ],
+        };
+
+    }
 }
 
 export default QueryBuilder;

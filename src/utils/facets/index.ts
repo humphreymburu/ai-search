@@ -14,38 +14,69 @@ function processRegions(): any[]{
   return []
 }
 
+export const availableReportTypes = [
+
+  {
+  name: 'Publication',
+  type: 'Publication'
+  },
+  {
+    name: 'Report',
+    type: 'Report'
+  },
+  /** 
+  {
+    name: 'Factsheet',
+    type: 'Fact Sheet'
+  },
+  */
+]
+
+export const availableStoryTypes = [
+  {
+    name: 'press_release',
+    type: 'Press Release'
+  }
+]
+
+
+export const availablePostTypes = [
+  {
+    name: 'Story',
+    type: 'Story',
+    types: [],
+  },
+  {
+    name: 'Statements',
+    type: 'Statements',
+    types: [],
+  },
+  {
+    name: 'Speech',
+    type: 'Speech',
+    types: [],
+  },
+  {
+  name: 'Event',
+  type: 'Event',
+  types: ['event_item'],
+  },
+  {
+    name: 'Video',
+    type: 'Video',
+    types: [],
+  }
+]
+
+
 export const availableCategories = [
   {
-    name: 'News and stories',
-    types: ['press_release', 'article'],
-    subtypes: ['Speech','Story', 'Press release', 'Series'],
-  },
-  {
-    name: 'Reports and publications',
-    types: ['resource', 'report_flagship'],
-    subtypes: []
-  },
-  {
-    name: 'Event Resources',
-    types: ['event'],
-    subtypes: ['Agenda', 'Report', 'Flagship Report', 'Newsletter']
-  },
-  {
-    name: 'Multimedia',
-    types: ['article'],
-    subtypes: ['video']
-  },
-  {
-    name: 'Technical Highlights',
-    types: ['resource'],
-    subtypes: []
-  },
-  {
-    name: 'Evaluations',
-    types: ['resource'],
-    subtypes: []
+    name: 'Event',
+    types: ['event_item'],
+    subtypes: ['Agenda', 'Report', 'Flagship Report', 'Publication']
   }
 ];
+
 
 export default function ProcessFacets() {
   return {

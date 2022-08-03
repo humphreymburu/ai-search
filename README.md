@@ -6,7 +6,7 @@ Credentials for Elastic search are as shared for the other projects.
 
 Local Setup
 ---
-- You will need Node 12+
+- You will need Node 16+
 - Clone the repository and install the dependencies using `npm i`
 - Create a `.env.local` file with the following values;
 

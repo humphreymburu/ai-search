@@ -1,0 +1,45 @@
+import React, {useState} from "react";
+import PropTypes from "prop-types";
+import {library} from '@fortawesome/fontawesome-svg-core'
+import {faChevronUp, faChevronDown, faSearch} from '@fortawesome/free-solid-svg-icons'
+
+library.add(faChevronUp, faChevronDown, faSearch);
+import TopbarLink from "./TopbarLink";
+import Search from "./Search";
+import LanguageSwitcher from "../LanguageSwitcher";
+import { useTranslation } from 'next-i18next';
+
+function TopBar() {
+  const [menuStatus, toggleMenuStatus] = useState(false)
+
+  const {t} = useTranslation();
+
+  return (
+    <div className="bg-darkgray relative h-10 z-20">
+      <div className="container lg:max-w-{1400px} mx-auto flex items-center justify-between h-full">
+        <div className="block lg:min-w-23 lg:max-w-half md:min-w-23 md:max-w-half">
+        </div>
+
+        <div className="w-full flex justify-end lg:mr-1.4 md:mr-1.4 lg:p-0	md:p-0">
+          <div className="text-white text-sm h-full">
+            <ul className='flex items-center m-0 p-0 h-full'>
+              <TopbarLink liststyles='' name={t('News, Stories & Speeches')} to='/news-and-stories' />
+              <TopbarLink liststyles='' name={t('Events')} to='/events' />
+              <TopbarLink liststyles='' name={t('Get Involved')} to='/get-involved' />
+              <li className='px-1 relative leading-10 z-0'>
+                <LanguageSwitcher menuStatus={menuStatus} toggleMenuStatus={toggleMenuStatus}/>
+              </li>
+            </ul>
+          </div>
+          <Search/>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+TopBar.propTypes = {
+  //pageContext: PropTypes.object,
+}
+
+export default TopBar;
