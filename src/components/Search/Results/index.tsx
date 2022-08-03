@@ -97,9 +97,10 @@ function SearchResults() {
 
     const findReports = () => {
         const reportFilter = {
-            name: 'Report',
-            field_name: 'resource_type',
-            value: 'Report'
+            name: 'Publications',
+            field_name: 'type',
+            value: '',
+            multi_value: ['resource', 'report_flagship']
         }
         dispatch(setFilters(reportFilter))
     }
