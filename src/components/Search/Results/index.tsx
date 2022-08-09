@@ -44,7 +44,7 @@ const parseContentType = (node: Result) => {
     }
 
     if (node._source.type === 'resource') {
-        return 'Report';
+        return node._source.resource_type?.name
     }
 
     if (node._source.type === 'event_item') {
