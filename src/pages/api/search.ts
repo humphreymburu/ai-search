@@ -34,7 +34,7 @@ export default async function handler(
 
   const searchResources = await OpensearchClient().search({
     index: process.env.OPENSEARCH_SEARCH_INDEX_RESOURCES as string,
-    body: q.buildForSearch(),
+    body: q.searchReports(),
     search_type: "dfs_query_then_fetch"
   });
 

@@ -369,6 +369,66 @@ class QueryBuilder {
         };
 
     }
+
+    public searchReports() {
+        return {
+            query: {
+                bool: {
+                    must: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "cross_fields",
+                                "analyzer": "standard",
+                                "operator": "and",
+                                "auto_generate_synonyms_phrase_query": true,
+                                "fields": [
+                                    "title^50",
+                                    "body^15",
+                                ],
+                            },
+                        },
+                        {
+                            match_phrase: {
+                                "title": {
+                                    "query": this.payload.keywords,
+                                    "analyzer": "standard",
+                                }
+                            }
+                        },
+                    ],
+                    should: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "phrase",
+                                "fields": ["title^50", "body^15"]
+                            }
+                        },
+                        {
+                            match: { type: "report_flagship" }
+                        },
+                        {
+                            match: { type: "resource" }
+                        }
+                    ]
+                }
+            },
+            sort: [
+                {
+                    publication_date: {
+                        order: "desc"
+                    }
+                },
+                {
+                    _score: {
+                        order: "desc"
+                    }
+                },
+            ],
+        };
+
+    }
 }
 
 export default QueryBuilder;

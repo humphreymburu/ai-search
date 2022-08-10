@@ -44,7 +44,7 @@ const parseContentType = (node: Result) => {
     }
 
     if (node._source.type === 'resource') {
-        return 'Report';
+        return node._source.resource_type?.name
     }
 
     if (node._source.type === 'event_item') {
@@ -66,8 +66,6 @@ function SearchResults() {
     const dispatch = useDispatch();
 
     const { search, search_results } = useSelector((state: RootState) => state);
-
-    const test = search_results.speeches;
 
     const [resourcesToShow, setResourcesToShow] = useState<Result[]>([]);
 
@@ -97,9 +95,10 @@ function SearchResults() {
 
     const findReports = () => {
         const reportFilter = {
-            name: 'Report',
-            field_name: 'resource_type',
-            value: 'Report'
+            name: 'Publications',
+            field_name: 'type',
+            value: '',
+            multi_value: ['resource', 'report_flagship']
         }
         dispatch(setFilters(reportFilter))
     }
@@ -112,6 +111,12 @@ function SearchResults() {
         }
         dispatch(setFilters(reportFilter))
     }
+
+    const options: any = {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+    };
 
     return (
         <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:pr-8 md:pl-12'}>
@@ -140,7 +145,7 @@ function SearchResults() {
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div
                                             className={'mr-2'}> {
-                                                (new Date(node._source.type === "people" ? node._source.publication_date : node._source.publication_date).toDateString())}
+                                                (new Date(node._source.type === "people" ? node._source.publication_date : node._source.publication_date).toLocaleDateString('en-GB', options))}
                                         </div>
                                         {parseContentType(node) !== undefined &&
                                             <>
@@ -191,7 +196,7 @@ function SearchResults() {
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div
                                             className={'mr-2'}>
-                                            {(new Date(node._source.publication_date).toDateString())}
+                                            {(new Date(node._source.publication_date).toLocaleDateString('en-GB', options))}
                                         </div>
                                         {parseContentType(node) !== undefined &&
                                             <>
@@ -260,7 +265,7 @@ function SearchResults() {
                                     />
                                     <div className="my-3 uppercase flex md:flex-row">
                                         <div className={'mr-2'}>{
-                                            (new Date(node._source.publication_date).toDateString())}
+                                            (new Date(node._source.publication_date).toLocaleDateString('en-GB', options))}
                                         </div>
                                         {parseContentType(node) !== undefined &&
                                             <>
@@ -320,7 +325,7 @@ function SearchResults() {
                                     node._source.type === "event_item"
                                         ? node._source.event_start_date
                                         : node._source.publication_date
-                                ).toDateString()}
+                                ).toLocaleDateString('en-GB', options)}
                             </div>
                             {parseContentType(node) !== undefined && (
                                 <>
