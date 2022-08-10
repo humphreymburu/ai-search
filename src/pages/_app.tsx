@@ -16,6 +16,7 @@ config.autoAddCss = false;
 function MyApp({Component, pageProps}: AppProps) {
     return (
         <>
+            <Script id="google-optimize" src={'https://www.googleoptimize.com/optimize.js?id=OPT-N2XPZHC'}/>
             <Script id="google-tag-manager" strategy="afterInteractive">
                 {`
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
