@@ -86,6 +86,7 @@ function Resources() {
             <Head>
                 <title>Resources</title>
                 <link rel="shortcut icon" href="https://www.unep.org/themes/custom/UNEP_3Spot/favicon.ico"/>
+                <link rel="canonical" href="https://www.unep.org/resources"/>
             </Head>
 
             <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
