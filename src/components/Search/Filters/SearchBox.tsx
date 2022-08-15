@@ -7,8 +7,6 @@ import {setKeyword} from "@unep/store/slices/Search/search-slice";
 
 import {useTranslation} from 'next-i18next';
 
-import SearchInputSort from "@unep/components/Form/SearchInputSort";
-
 import Dropdown from "@unep/components/Form/DropDown";
 
 
