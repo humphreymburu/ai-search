@@ -6,7 +6,6 @@ import Message from "../Results/Message";
 import { useState, useEffect } from "react";
 import { AggregationBucket } from "@unep/utils/types/search-result.type";
 import SearchBox from "@unep/components/Search/Filters/SearchBox";
-import SearchBox2 from "@unep/components/Search/Filters/SearchBox2";
 import { setFilters } from "@unep/store/slices/Search/search-slice";
 import UnepImage from "@unep/components/Images/UnepImage";
 import SortBox from "@unep/components/Search/Filters/SortBy";
