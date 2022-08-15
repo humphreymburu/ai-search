@@ -2,6 +2,7 @@
  * Unep speficic query builder for ES.
  *
  */
+import { sortBy } from "lodash";
 import { QueryFilter, QueryParameterType } from "./types/query-parameter.type";
 
 class QueryBuilder {
@@ -14,6 +15,8 @@ class QueryBuilder {
     private should: any[];
 
     private filter: any[];
+
+    private sort: any[];
 
     constructor(queryParameters: QueryParameterType) {
         this.payload = queryParameters;
@@ -36,6 +39,9 @@ class QueryBuilder {
         this.should = [];
 
 
+        this.sort = [];
+
+
     }
 
     /**
@@ -56,9 +62,10 @@ class QueryBuilder {
             .searchByKeywords()
             .processFilters()
             .setLangcode()
-            // .setStoryType()
-            // .filterByResourceType()
+            .setContentSort()
             .compileSortedSearch();
+            
+           
     }
 
     /**
@@ -70,6 +77,7 @@ class QueryBuilder {
         this.must = [];
         this.should = [];
         this.filter = [];
+        this.sort = [];
 
         return this;
     }
@@ -105,23 +113,20 @@ class QueryBuilder {
                     should: this.should,
                 }
             },
-            sort: [
-                {
-                    _score: {
-                        order: "desc"
-                    }
-                },
-                {
-                    publication_date: {
-                        order: "desc"
-                    }
-                },
+           
+           sort: this.sort
+
+           //sort: this.setContentSort(),
+           
+           /**sort: [
+                
+
                 {
                     _index: {
                         order: "desc"
                     }
                 } 
-            ],
+            ]*/
         };
     }
 
@@ -190,6 +195,66 @@ class QueryBuilder {
         this.must.push({match: {langcode: this.payload.langcode}});
 
         return this;
+    }
+
+    /**
+        * Sort
+        *
+        * @private
+        */
+    private setContentSort() {
+        
+
+        let selectedSort = this.payload.sort;
+
+        console.log("olla", selectedSort);
+
+        const sortType = [];
+
+        if(selectedSort !== ''){
+            
+            switch(selectedSort) {
+                case 'date':
+                    sortType.push(
+                        {
+                            // @ts-ignore
+                            "publication_date": { order: "desc"}
+                        }
+                    )
+
+
+                    this.sort = sortType;
+                    console.log("testt", this.sort)
+                    break;
+                case 'relevance':
+                    sortType.push(
+                        {
+                            // @ts-ignore
+                            "_score": { order: "desc"}
+                        } 
+                    )
+                    this.sort = sortType;
+                    break;
+                default:
+                    sortType.push(
+                        {
+                            // @ts-ignore
+                            "publication_date": { order: "desc" }
+                        },
+                        {
+                            // @ts-ignore
+                            "_score": { order: "desc" }
+                        } 
+                    )
+                    this.sort = sortType;
+            }
+        }
+
+
+        console.log("toll", this)
+
+        return this;
+
     }
 
     /**

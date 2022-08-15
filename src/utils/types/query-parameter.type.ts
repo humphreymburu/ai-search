@@ -11,6 +11,7 @@ export type QueryParameterType = {
   offset: number
   category: string[]
   type: string,
+  sort: string,
   index: string
   resources: string[]
   filter: QueryFilter;
