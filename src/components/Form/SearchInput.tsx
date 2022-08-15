@@ -8,10 +8,18 @@ interface SelectBoxProps {
     value: any,
     onChange?: any,
     dark: Boolean,
+    ref?: any
+    onClick?: any
+}
+type OptionValue = string | number;
+
+interface Option {
+    label: string,
+    value?: OptionValue
 }
 
 function SearchInput({
-    className, label, onChange, type, placeholder, value, dark
+    className, label, onChange, type, onClick, placeholder, value, dark
 }: SelectBoxProps): ReactElement {
     return (
         <div className={`w-100 ${label === undefined ? 'pt-0' : 'pt-0'}`}>
@@ -24,16 +32,17 @@ function SearchInput({
                     </div>
                 )}
 
-                <div className="pt-0 pb-6">
+                <div className="pt-0 pb-2">
                     <input
                         className={`w-full bg-white rounded border
-                        border-gray-300 focus:border-indigo-500 focus:bg-white focus:ring-2
+                        border-gray-300 focus:border-unep-blue focus:bg-white focus:ring-2
                         focus:ring-indigo-200 text-xl outline-none text-gray-700 py-3 px-3
                         leading-8 transition-colors duration-200 ease-in-out w-100 ${className}`}
                         onChange={onChange}
                         placeholder={placeholder}
                         value={value}
                         type={type}
+                        onClick={onClick}
                     />
                 </div>
 

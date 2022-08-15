@@ -5,6 +5,7 @@ export type SearchSliceState = {
     keywords: string;
     langcode: string;
     type: string;
+    sort: string;
     offset: number;
     story_type: string;
     resource_type: string;
@@ -25,6 +26,7 @@ export const searchSlice = createSlice({
         type: '',
         offset: 0,
         langcode: "en",
+        sort: 'date',
         resource_type: '',
         story_type: '',
         title: [],
@@ -65,6 +67,12 @@ export const searchSlice = createSlice({
         },
         setFilters: (state, action) => {
             state.filter = action.payload;
+        },
+        setContentSort: (state, action) => {
+            state.sort = action.payload;
+        },
+        unsetContentSort: (state, action) => {
+            state.sort = '';
         }
     },
 
@@ -73,6 +81,8 @@ export const searchSlice = createSlice({
 export const {
     setKeyword,
     setLangcode,
+    setContentSort,
+    unsetContentSort,
     setPaginationPayload,
     setFilters,
     setOffset,
