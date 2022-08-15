@@ -250,11 +250,7 @@ class QueryBuilder {
             }
         }
 
-
-        console.log("toll", this)
-
         return this;
-
     }
 
     /**

@@ -23,7 +23,7 @@ function SortBox() {
         },
         {
             "value": "relevance",
-            "label": "Relevance"
+            "label": "Best Match"
         }
     ]
 
