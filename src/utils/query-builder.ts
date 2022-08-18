@@ -2,7 +2,6 @@
  * Unep speficic query builder for ES.
  *
  */
-import { sortBy } from "lodash";
 import { QueryFilter, QueryParameterType } from "./types/query-parameter.type";
 
 class QueryBuilder {
@@ -116,17 +115,6 @@ class QueryBuilder {
            
            sort: this.sort
 
-           //sort: this.setContentSort(),
-           
-           /**sort: [
-                
-
-                {
-                    _index: {
-                        order: "desc"
-                    }
-                } 
-            ]*/
         };
     }
 
@@ -147,13 +135,46 @@ class QueryBuilder {
                                 "analyzer": "standard",
                                 "operator": "and",
                                 "auto_generate_synonyms_phrase_query": true,
+                                "minimum_should_match": 3,
                                 "fields": [
-                                    "title^50",
-                                    "body^15",
+                                    "title^55",
+                                    "body^10",
+                                ],
+                            },
+
+                        },
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "most_fields",
+                                "analyzer": "standard",
+                                "operator": "and", //all terms must be present or match
+                               // "fuzziness": "AUTO",
+                                "auto_generate_synonyms_phrase_query": true,
+                                "minimum_should_match": 3,
+                                "fields": [
+                                    "title^55",
+                                    "body^10",
                                 ],
                             },
                         },
-
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "most_fields",
+                                "analyzer": "standard",
+                                "operator": "OR", // atleast one term should match
+                                "fuzziness": "3",
+                                "prefix_length": 2,
+                                "max_expansions": 3,
+                                "auto_generate_synonyms_phrase_query": true,
+                                "minimum_should_match": 3,
+                                "fields": [
+                                    "title^55",
+                                    "body^10",
+                                ],
+                            },
+                        },
                         {
                             match_phrase: {
                                 "title": {
@@ -169,14 +190,15 @@ class QueryBuilder {
 
             this.should.push({
                 "bool": {
-                    should: [
+                    should: [          
                         {
                             multi_match: {
                                 "query": this.payload.keywords,
                                 "type": "phrase",
                                 "fields": ["title^50", "body^15"]
                             }
-                        }
+                        },
+                        
                     ],
                 }
             })
@@ -204,10 +226,7 @@ class QueryBuilder {
         */
     private setContentSort() {
         
-
         let selectedSort = this.payload.sort;
-
-        console.log("olla", selectedSort);
 
         const sortType = [];
 
@@ -215,17 +234,18 @@ class QueryBuilder {
             
             switch(selectedSort) {
                 case 'date':
-                    sortType.push(
+                    
+                sortType.push(
                         {
                             // @ts-ignore
                             "publication_date": { order: "desc"}
                         }
                     )
 
-
                     this.sort = sortType;
-                    console.log("testt", this.sort)
+
                     break;
+                    
                 case 'relevance':
                     sortType.push(
                         {
@@ -234,7 +254,9 @@ class QueryBuilder {
                         } 
                     )
                     this.sort = sortType;
+
                     break;
+
                 default:
                     sortType.push(
                         {
@@ -350,26 +372,14 @@ class QueryBuilder {
                 bool: {
                     must: [
                         {
-                            match_phrase: {
-                                "name": this.payload.keywords,
-                                // "analyzer": "simple",
-                            }
-                        },
-                        {
                             match: {
                                 "name": {
                                     "query": this.payload.keywords,
                                     "operator": "and",
-                                    "boost": 2.0
-                                }
-                            }
-                        },
-                        {
-                            match: {
-                                "name": {
-                                    "query": this.payload.keywords,
-                                    "operator": "or",
-                                    "boost": 1.8
+                                    "fuzziness": "AUTO",
+                                    "analyzer": "standard",
+                                    "boost": 2.,
+                                    "fuzzy_transpositions": true
                                 }
                             }
                         }
@@ -388,26 +398,16 @@ class QueryBuilder {
                             multi_match: {
                                 "query": this.payload.keywords,
                                 "type": "most_fields",
+                                "fuzziness": "AUTO",
+                                "fuzzy_transpositions": true,
                                 "analyzer": "standard",
                                 "auto_generate_synonyms_phrase_query": true,
                                 "fields": [
-                                    "title^10",
-                                    "body^100"
+                                    "title^55",
+                                    "body^10"
                                 ],
                             },
-                        },
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "cross_fields",
-                                "analyzer": "standard",
-                                "operator": "OR",
-                                "fields": [
-                                    "title^10",
-                                    "body^100",
-                                ]
-                            },
-                        },
+                        },                       
                         {
                             nested: {
                                 path: "story_type",
