@@ -255,7 +255,7 @@ function SearchResults() {
                     return (
                         <>
                             <div key={node._id}
-                                style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}
+                                style={{ display: search.filter.name  !== 'All' || search_results.people.length > 0 ? "none" : "block" }}
 
                                 className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}>
                                 <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
@@ -298,7 +298,7 @@ function SearchResults() {
 
                 {search_results.resources.length > 0 && search.keywords.length > 0 ?
                     <div className="flex w-full"
-                        style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}>
+                        style={{ display: search.filter.name !== 'All' || search_results.people.length > 0 ? "none" : "block" }}>
                         <button type="button" onClick={findReports}
                             className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
                             More Reports
