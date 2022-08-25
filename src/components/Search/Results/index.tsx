@@ -246,7 +246,7 @@ function SearchResults() {
             </div>
             <div className="flex flex-row flex-wrap mb-6">
                 {search_results.resources.length > 0 && search.keywords.length > 0 ?
-                    <div style={{ display: search.filter.name === 'Publications' || search_results.people.length > 0 ? "none" : "block" }}
+                    <div style={{ display: search.filter.name !== 'All' || search_results.people.length > 0 ? "none" : "block" }}
                         className="flex w-full"><h1 className="font-semibold uppercase text-sm">Publications</h1>
                     </div> : ''}
 
