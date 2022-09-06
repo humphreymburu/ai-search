@@ -38,7 +38,7 @@ function Resources() {
     const dispatch = useDispatch();
 
     const {keywords, filter, pagination, langcode, sort} = useSelector((state: RootState) => state.search);
-    
+
     const {data:searchResultsData} = useSelector((state: RootState) => state.search_results);
 
     const { offset, limit, total } = pagination;
