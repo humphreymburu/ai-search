@@ -37,12 +37,13 @@ function Resources() {
 
     const dispatch = useDispatch();
 
-    const {keywords, filter, pagination, langcode} = useSelector((state: RootState) => state.search);
+    const {keywords, filter, pagination, langcode, sort} = useSelector((state: RootState) => state.search);
+
     const {data:searchResultsData} = useSelector((state: RootState) => state.search_results);
 
     const { offset, limit, total } = pagination;
 
-    const queryParameters = useMemo(() => ({ keywords, filter, langcode, offset, limit, total }), [keywords, filter, offset, limit, total])
+    const queryParameters = useMemo(() => ({ keywords, filter, langcode, offset, limit, total, sort }), [keywords, filter, offset, limit, total, sort])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 

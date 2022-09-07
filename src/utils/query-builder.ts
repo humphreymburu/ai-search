@@ -15,6 +15,8 @@ class QueryBuilder {
 
     private filter: any[];
 
+    private sort: any[];
+
     constructor(queryParameters: QueryParameterType) {
         this.payload = queryParameters;
 
@@ -34,6 +36,9 @@ class QueryBuilder {
         this.must_not = [];
 
         this.should = [];
+
+
+        this.sort = [];
 
 
     }
@@ -56,9 +61,10 @@ class QueryBuilder {
             .searchByKeywords()
             .processFilters()
             .setLangcode()
-            // .setStoryType()
-            // .filterByResourceType()
+            .setContentSort()
             .compileSortedSearch();
+            
+           
     }
 
     /**
@@ -70,6 +76,7 @@ class QueryBuilder {
         this.must = [];
         this.should = [];
         this.filter = [];
+        this.sort = [];
 
         return this;
     }
@@ -105,23 +112,9 @@ class QueryBuilder {
                     should: this.should,
                 }
             },
-            sort: [
-                {
-                    _score: {
-                        order: "desc"
-                    }
-                },
-                {
-                    publication_date: {
-                        order: "desc"
-                    }
-                },
-                {
-                    _index: {
-                        order: "desc"
-                    }
-                } 
-            ],
+           
+           sort: this.sort
+
         };
     }
 
@@ -142,13 +135,46 @@ class QueryBuilder {
                                 "analyzer": "standard",
                                 "operator": "and",
                                 "auto_generate_synonyms_phrase_query": true,
+                                "minimum_should_match": 3,
                                 "fields": [
-                                    "title^50",
-                                    "body^15",
+                                    "title^55",
+                                    "body^10",
+                                ],
+                            },
+
+                        },
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "most_fields",
+                                "analyzer": "standard",
+                                "operator": "and", //all terms must be present or match
+                               // "fuzziness": "AUTO",
+                                "auto_generate_synonyms_phrase_query": true,
+                                "minimum_should_match": 3,
+                                "fields": [
+                                    "title^55",
+                                    "body^10",
                                 ],
                             },
                         },
-
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "type": "most_fields",
+                                "analyzer": "standard",
+                                "operator": "OR", // atleast one term should match
+                                "fuzziness": "3",
+                                "prefix_length": 2,
+                                "max_expansions": 3,
+                                "auto_generate_synonyms_phrase_query": true,
+                                "minimum_should_match": 3,
+                                "fields": [
+                                    "title^55",
+                                    "body^10",
+                                ],
+                            },
+                        },
                         {
                             match_phrase: {
                                 "title": {
@@ -164,14 +190,15 @@ class QueryBuilder {
 
             this.should.push({
                 "bool": {
-                    should: [
+                    should: [          
                         {
                             multi_match: {
                                 "query": this.payload.keywords,
                                 "type": "phrase",
                                 "fields": ["title^50", "body^15"]
                             }
-                        }
+                        },
+                        
                     ],
                 }
             })
@@ -188,6 +215,62 @@ class QueryBuilder {
     private setLangcode() {
         this.must.push({match: {status: true}});
         this.must.push({match: {langcode: this.payload.langcode}});
+
+        return this;
+    }
+
+    /**
+        * Sort
+        *
+        * @private
+        */
+    private setContentSort() {
+        
+        let selectedSort = this.payload.sort;
+
+        const sortType = [];
+
+        if(selectedSort !== ''){
+            
+            switch(selectedSort) {
+                case 'date':
+                    
+                sortType.push(
+                        {
+                            // @ts-ignore
+                            "publication_date": { order: "desc"}
+                        }
+                    )
+
+                    this.sort = sortType;
+
+                    break;
+                    
+                case 'relevance':
+                    sortType.push(
+                        {
+                            // @ts-ignore
+                            "_score": { order: "desc"}
+                        } 
+                    )
+                    this.sort = sortType;
+
+                    break;
+
+                default:
+                    sortType.push(
+                        {
+                            // @ts-ignore
+                            "publication_date": { order: "desc" }
+                        },
+                        {
+                            // @ts-ignore
+                            "_score": { order: "desc" }
+                        } 
+                    )
+                    this.sort = sortType;
+            }
+        }
 
         return this;
     }
@@ -289,26 +372,14 @@ class QueryBuilder {
                 bool: {
                     must: [
                         {
-                            match_phrase: {
-                                "name": this.payload.keywords,
-                                // "analyzer": "simple",
-                            }
-                        },
-                        {
                             match: {
                                 "name": {
                                     "query": this.payload.keywords,
                                     "operator": "and",
-                                    "boost": 2.0
-                                }
-                            }
-                        },
-                        {
-                            match: {
-                                "name": {
-                                    "query": this.payload.keywords,
-                                    "operator": "or",
-                                    "boost": 1.8
+                                    "fuzziness": "AUTO",
+                                    "analyzer": "standard",
+                                    "boost": 2.,
+                                    "fuzzy_transpositions": true
                                 }
                             }
                         }
@@ -327,26 +398,16 @@ class QueryBuilder {
                             multi_match: {
                                 "query": this.payload.keywords,
                                 "type": "most_fields",
+                                "fuzziness": "AUTO",
+                                "fuzzy_transpositions": true,
                                 "analyzer": "standard",
                                 "auto_generate_synonyms_phrase_query": true,
                                 "fields": [
-                                    "title^10",
-                                    "body^100"
+                                    "title^55",
+                                    "body^10"
                                 ],
                             },
-                        },
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "cross_fields",
-                                "analyzer": "standard",
-                                "operator": "OR",
-                                "fields": [
-                                    "title^10",
-                                    "body^100",
-                                ]
-                            },
-                        },
+                        },                       
                         {
                             nested: {
                                 path: "story_type",

@@ -1,4 +1,4 @@
-import {useState, useEffect} from "react";
+import { useState, useEffect, useRef } from "react";
 import {useDispatch} from "react-redux";
 
 import SearchInput from "@unep/components/Form/SearchInput";
@@ -25,7 +25,7 @@ function SearchBox () {
     }, [keywordQuery]);
 
     return (
-        <div className={'w-full mb-4'}>
+        <div className={'w-full mb-0'}>
             <SearchInput
                 type={'search'}
                 placeholder={t('Search ...')}
@@ -35,7 +35,7 @@ function SearchBox () {
                 onChange={(e) => {
                     setKeywordQuery(e.target.value)
                 }}
-            />
+            />    
         </div>
     )
 }
