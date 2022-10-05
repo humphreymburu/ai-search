@@ -5,11 +5,17 @@ import InfoBox from './InfoBox'
 import {FaFacebookSquare, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo} from 'react-icons/fa';
 import {useTranslation} from 'react-i18next';
 import Link from 'next/link'
+import { useRouter } from 'next/router';
 
 
 
 const MainFooter = () => {
+
   const {t} = useTranslation();
+  
+  const router = useRouter();
+
+  const { locale } = router;
 
   return (
     <div className="w-full bg-unep-blue">

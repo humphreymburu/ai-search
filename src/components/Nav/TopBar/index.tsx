@@ -8,14 +8,20 @@ import TopbarLink from "./TopbarLink";
 import Search from "./Search";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
+
 
 function TopBar() {
   const [menuStatus, toggleMenuStatus] = useState(false)
 
   const {t} = useTranslation();
 
+  const router = useRouter();
+
+  const { locale } = router;
+
   return (
-    <div className="bg-darkgray relative h-10 z-20">
+    <div className="bg-darkgray relative h-10 z-20" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <div className="container lg:max-w-{1400px} mx-auto flex items-center justify-between h-full">
         <div className="block lg:min-w-23 lg:max-w-half md:min-w-23 md:max-w-half">
         </div>

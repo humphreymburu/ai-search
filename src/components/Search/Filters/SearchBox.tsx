@@ -7,10 +7,17 @@ import {setKeyword} from "@unep/store/slices/Search/search-slice";
 
 import {useTranslation} from 'next-i18next';
 
+import { useRouter } from 'next/router';
+
+
 function SearchBox () {
     const dispatch = useDispatch();
 
     const {t} = useTranslation();
+
+    const router = useRouter();
+
+    const { locale } = router;
 
     const [keywordQuery, setKeywordQuery] = useState('');
 
@@ -25,7 +32,7 @@ function SearchBox () {
     }, [keywordQuery]);
 
     return (
-        <div className={'w-full mb-0'}>
+        <div className={'w-full mb-0'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
             <SearchInput
                 type={'search'}
                 placeholder={t('Search ...')}

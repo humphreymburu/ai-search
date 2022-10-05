@@ -95,17 +95,66 @@ spec:
     - host: www.unep.org
       http:
         paths:
-        - pathType: Prefix
-          path: /beta/resources
-          backend:
-            service:
-              name: unep-headless-v1-service
-              port:
-                number: 80
-        - pathType: Prefix
-          path: /api
-          backend:
-            service:
-              name: unep-headless-v1-service
-              port:
-                number: 80
+          - pathType: Prefix
+            path: /resources
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /fr/resources
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /ru/resources
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /zh-hans/resources
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /pt-br/resources
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /es/resources
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /ar/resources
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /sw/resources
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /api
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80

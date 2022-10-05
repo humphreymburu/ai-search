@@ -9,8 +9,15 @@ import OutsideClickHandler from 'react-outside-click-handler';
 import {useTranslation} from 'react-i18next';
 
 import MenuLink from "./MenuLink";
+import { useRouter } from 'next/router';
+
 
 function MainMenu() {
+
+  const router = useRouter();
+
+  const { locale } = router;
+
   const {t} = useTranslation();
 
   const [menuDisplay, toggleMenuDisplay] = useState(false)
@@ -31,7 +38,8 @@ function MainMenu() {
         toggleMenuType('');
       }}
     >
-      <div className="flex flex-row items-center">
+      
+      <div className={"flex w-full " + (locale == 'ar' ? 'flex-row-reverse' : 'flex-row')}>
         <nav className='h-auto'>
           <ul className='flex items-start m-0 p-0 h-full'>
             <li>
@@ -48,18 +56,18 @@ function MainMenu() {
               <div className={`block absolute w-100 mx-auto mt-1 bg-unep-blue z-50 left-0 right-0`}>
                 <div className='container bg-unep-blue my-4 mx-auto py-5'>
                   <ul className='text-white sub-container mx-auto cols-4'>
-                    <MenuLink name={t('About Us')} to='/about-un-environment'/>
-                    <MenuLink name={t('Structure & Leadership')} to='/about-un-environment/why-does-un-environment-programme-matter/structure-and-leadership'/>
-                    <MenuLink name={t('Committee of Permanent representatives')} to='/cpr'/>
-                    <MenuLink name={t('UN Environment Assembly')} to='/environmentassembly/about-united-nations-environment-assembly'/>
-                    <MenuLink name={t('Funding and Partnerships')} to='/about-un-environment/funding-and-partnerships'/>
-                    <MenuLink name={t('Policies and strategies')} to='/about-un-environment/policies-and-strategies'/>
+                      <MenuLink liststyles='' name={t('About Us')} to='/about-un-environment' styles=''/>
+                      <MenuLink liststyles=''  name={t('Structure & Leadership')} to='/about-un-environment/why-does-un-environment-programme-matter/structure-and-leadership' styles=''/>
+                      <MenuLink liststyles=''  name={t('Committee of Permanent representatives')} to='/cpr' styles='' />
+                      <MenuLink liststyles='' name={t('UN Environment Assembly')} to='/environmentassembly/about-united-nations-environment-assembly' styles=''/>
+                      <MenuLink liststyles=''  name={t('Funding and Partnerships')} to='/about-un-environment/funding-and-partnerships' styles='' />
+                      <MenuLink liststyles='' name={t('Policies and strategies')} to='/about-un-environment/policies-and-strategies' styles='' />
                     <MenuLink liststyles='' name={t('Evaluation Office')} to='/about-un-environment/evaluation' styles=''/>
                     {/* <MenuLink liststyles='' name={t('Civil Society Engagement')} to='/civil-society-engagement'/> */}
                     {/* <MenuLink liststyles='' name={t('Private Sector Engagement')} to='/about-un-environment/private-sector-engagement'/> */}
                     {/* <MenuLink name={t('Faith for Earth Engagement')} to='/about-un-environment/faith-earth-initiative'/> */}
-                    <MenuLink name={t('Secretariats and Conventions')} to='/about-un-environment/why-does-un-environment-matter/secretariats-and-conventions'/>
-                    <MenuLink name={t('Contact Us')} to='/who-we-are/contact-us'/>
+                      <MenuLink liststyles='' styles='' name={t('Secretariats and Conventions')} to='/about-un-environment/why-does-un-environment-matter/secretariats-and-conventions'/>
+                      <MenuLink liststyles='' styles='' name={t('Contact Us')} to='/who-we-are/contact-us'/>
                   </ul>
                 </div>
               </div>

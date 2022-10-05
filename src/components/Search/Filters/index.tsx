@@ -5,6 +5,9 @@ import Link from 'next/link'
 import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
 import {useSelector} from "react-redux";
 import {RootState} from "@unep/store/Store";
+import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
+
 
 const filters: QueryFilter[] = [
     {
@@ -15,7 +18,12 @@ const filters: QueryFilter[] = [
         name: 'Publications',
         field_name: 'type',
         value: '',
-        multi_value: ['resource', 'report_flagship']
+        multi_value: ['resource', 'report_flagship', 'technical_highlight']
+    },
+    {
+        name: 'Speeches',
+        field_name: 'story_type',
+        value: 'Speech'
     },
     {
         name: 'Press Releases',
@@ -34,11 +42,6 @@ const filters: QueryFilter[] = [
         value: 'Statements'
     },
     {
-        name: 'Speeches',
-        field_name: 'story_type',
-        value: 'Speech'
-    },
-    {
         name: 'Events',
         field_name: 'category_type',
         value: 'event_item',
@@ -48,16 +51,27 @@ const filters: QueryFilter[] = [
         name: 'Videos',
         field_name: 'story_type',
         value: 'Video'
-    }
+    },
+    {
+        name: 'Technical Highlights',
+        field_name: 'category_type',
+        value: 'technical_highlight',
+        multi_value: ['']
+    },
 ]
 
 const FiltersWrapper: FC = () => {
+
+    const { t } = useTranslation();
+    const router = useRouter();
+    const { locale } = router;
+
     const {search} = useSelector((state: RootState) => state);
 
     const {filter: currentFilter} = search;
 
     return (
-        <div className={'mx-auto w-11/12 md:w-80 mt-4 bg-grey-100 px-5 py-3'}>
+        <div className={'mx-auto w-11/12 md:w-80 mt-4 bg-grey-100 px-5 py-3'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
             <div className="w-full block pt-4 pb-6">
                 <PaginationNumber/>
             </div>
@@ -77,7 +91,7 @@ const FiltersWrapper: FC = () => {
 
             <div className={'font-semibold uppercase text-sm my-4'}>
                 <Link href="https://www.unep.org/data-resources">
-                    <a className="hover:text-unep-blue">VIEW DATA RESOURCES</a>
+                    <a className="hover:text-unep-blue">{t("VIEW DATA RESOURCES")}</a>
                 </Link>
             </div>
         </div>
