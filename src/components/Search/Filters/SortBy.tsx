@@ -7,10 +7,16 @@ import {
     unsetContentSort,
 } from "@unep/store/slices/Search/search-slice";
 
+import { useRouter } from 'next/router';
+
 
 function SortBox() {
 
     const { t } = useTranslation();
+   
+    const router = useRouter();
+
+    const { locale } = router;
 
     const dispatch = useDispatch();
 
@@ -51,9 +57,9 @@ function SortBox() {
     };
 
     return (
-        <div className="container flex flex-wrap justify-end  align-center lg:space-x-2 space-x-0 items-center mx-auto mb-4">
-            <div className={'font-medium text-sm'}>Sort by:</div>
-            <div className={'lg:w-1/6 w-full'}>
+        <div className={"container flex flex-wrap   align-center lg:space-x-2 space-x-0 items-center mx-auto mb-4 " + (locale == 'ar' ? 'flex-row-reverse justify-start' : 'flex-row justify-end')}>
+            <div className={"font-medium text-sm  " + (locale == 'ar' ? 'ml-2' : 'mr-0') }>Sort by:</div>
+            <div className={"lg:w-1/6 w-full"} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
                 <SelectBox
                     dark={false}
                     defaultValue={mapOptions[0]}
@@ -79,6 +85,7 @@ function SortBox() {
             </div>
         </div>
     )
-}
+} 
+
 
 export default SortBox;

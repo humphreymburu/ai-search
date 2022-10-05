@@ -4,7 +4,10 @@ const isProd = process.env.NODE_ENV === 'production'
 
 module.exports = {
   reactStrictMode: true,
-  i18n,
+  i18n: {
+    locales: ['en', 'fr', 'es', 'ar', 'sw', 'zh-hans', 'ru', 'pt-br'],
+    defaultLocale: 'en'
+  },
   reloadOnPrerender:	false,
   assetPrefix: isProd ? 'https://cdn.unenvironment.org' : '',
   images: {

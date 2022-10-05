@@ -10,7 +10,7 @@ function PaginationNumber() {
   const { search } = useSelector((state: RootState) => state);
 
    return (
-     <p className="leading-8 text-base">Showing {data.length} of {search.pagination.total!} records</p>
+     <p className="leading-8 text-base">Showing {data.length} of {search.pagination.total!.toLocaleString("en-US")} records</p>
   )
 }
 

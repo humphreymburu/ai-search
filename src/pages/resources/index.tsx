@@ -17,10 +17,12 @@ import {
     setSpeeches
 } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/components/Search/Filters";
-import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
+import { setPaginationPayload, setLangcode } from "@unep/store/slices/Search/search-slice";
+
 
 
 export const getStaticProps = async ({locale}) => {
+    
     return {
         props: {
             ...await serverSideTranslations(locale, ['common']),
@@ -30,8 +32,11 @@ export const getStaticProps = async ({locale}) => {
     }
 }
 
-function Resources() {
+function Resources(props) {
+
     const router = useRouter();
+
+    const { locale } = router;
 
     const { t } = useTranslation('common');
 
@@ -43,7 +48,7 @@ function Resources() {
 
     const { offset, limit, total } = pagination;
 
-    const queryParameters = useMemo(() => ({ keywords, filter, langcode, offset, limit, total, sort }), [keywords, filter, offset, limit, total, sort])
+    const queryParameters = useMemo(() => ({ keywords, filter, langcode, offset, limit, total, sort }), [keywords, filter, langcode, offset, limit, total, sort])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
@@ -70,6 +75,8 @@ function Resources() {
         }
     }, [data])
 
+
+
     /**
      * Handle URL parameters.
      *
@@ -78,7 +85,7 @@ function Resources() {
     useEffect(() => {
         const params = paramUpdater({ keywords, filter, langcode, offset });
 
-        router.push(`/beta/resources?searchParams=${params}`, undefined, { shallow: true })
+        router.push(`/resources?searchParams=${params}`, undefined, { shallow: true })
     }, [keywords, filter])
 
 
@@ -90,7 +97,7 @@ function Resources() {
                 <link rel="canonical" href="https://www.unep.org/resources"/>
             </Head>
 
-            <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'}>
+            <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
                 <div className={'container sub-container mx-auto leading-19 pl-4 sm:pl-0'}>{t("Resources")}</div>
             </div>
 
@@ -106,5 +113,7 @@ function Resources() {
 }
 
 export default Resources;
+
+
 
 

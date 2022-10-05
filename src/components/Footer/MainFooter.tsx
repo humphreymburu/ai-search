@@ -5,9 +5,14 @@ import InfoBox from './InfoBox'
 import {FaFacebook, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo} from 'react-icons/fa';
 import {useTranslation} from 'react-i18next';
 import Link from 'next/link'
+import { useRouter } from 'next/router';
+
 
 const MainFooter = () => {
   const {t} = useTranslation();
+  const router = useRouter();
+
+  const { locale } = router;
 
   return (
     <div className="w-full bg-unep-blue">
@@ -16,7 +21,7 @@ const MainFooter = () => {
           <div className="flex flex-col md:flex-row flex-nowrap justify-between mb-12 lg:mt-12 md:mt-12 lg:mb-20	md:mb-20">
             <div className="w-full md:w-1/3">
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Governance & Leadership")}
                   </h2>
@@ -70,7 +75,7 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Funding & Partners")}
                   </h2>
@@ -160,7 +165,7 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     Structure
                   </h2>
@@ -199,7 +204,7 @@ const MainFooter = () => {
 
             <div className="w-full md:w-1/3 md:px-7">
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Key Documents")}
                   </h2>
@@ -244,7 +249,7 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     Resources
                   </h2>
@@ -321,7 +326,7 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Regional Presence")}
                   </h2>
@@ -387,7 +392,7 @@ const MainFooter = () => {
 
             <div className="w-full md:w-1/3 md:px-7">
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Advocacy")}
                   </h2>
@@ -486,7 +491,7 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Media")}
                   </h2>
@@ -522,7 +527,7 @@ const MainFooter = () => {
                 </span>
               </div>
               <div>
-                <span className="block text-left mb-12">
+                <span className={"block mb-12 " + (locale == 'ar' ? 'text-right' : 'text-left')}>
                   <h2 className="text-white leading-10 text-xl font-bold uppercase">
                     {t("Work with us")}
                   </h2>
@@ -551,7 +556,7 @@ const MainFooter = () => {
             </div>
           </div>
 
-          <div className="flex flex-wrap md:flex md:flex-nowrap lg:flex-nowrap lg:flex">
+          <div className="flex flex-wrap md:flex md:flex-nowrap lg:flex-nowrap lg:flex" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
             <div className="md:w-1/2 lg:w-4/6 lg:mr-2">
               <div className="block lg:flex lg:flex-row lg:flex-nowrap lg:justify-start xl:flex xl:flex-row xl:flex-nowrap xl:justify-start md:mb-6 lg:mb-6 items-center my-4 lg:max-w-logoFooter overflow-hidden">
                 <div className="w-auto md:w-1/3 lg:w-1/3 lg:pr-4">
@@ -569,7 +574,7 @@ const MainFooter = () => {
                 </div>
               </div>
 
-              <div className="lg:mt-0 md:mt-0 gap-2 mt-2 overflow-hidden">
+              <div className="lg:mt-0 md:mt-0 gap-2 mt-2 overflow-hidden flex">
                 <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto max-w-max inline-block">
                   <li className="inline-block leading-3">
                     <a href="#" className="pr-2.5 text-white text-opacity-50 text-truexs leading-3">

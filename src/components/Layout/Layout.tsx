@@ -8,10 +8,26 @@ import { Provider, useDispatch } from 'react-redux';
 import axios from "axios";
 
 import { RootState } from '@unep/store/Store';
+import { useRouter } from 'next/router';
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { setPaginationPayload, setLangcode } from "@unep/store/slices/Search/search-slice";
+
 
 //import  i18n  from "../../../next-i18next.config";
 
 function Layout({ children }) {
+
+    const router = useRouter();
+    const { locale } = router;
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        if (locale) {
+            dispatch(setLangcode(locale))
+        }
+    }, [locale]);
+
+
     return (
         <>
             <div className="w-full font-sans text-gray-900 relative">
@@ -41,3 +57,4 @@ Layout.propTypes = {
 
 
 export default Layout
+

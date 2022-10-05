@@ -12,7 +12,7 @@ if (typeof window !== "undefined") {
       const pathname = parsedURL.pathname;
       const parsedPathname = pathname.split('/')
 
-      switch (parsedPathname[1]) {
+      switch (parsedPathname[0]) {
         case 'fr':
           language = 'fr';
           break;
@@ -23,10 +23,10 @@ if (typeof window !== "undefined") {
           language = 'ru';
           break;
         case 'pt-br':
-          language = 'pt-br';
+          language = 'pt-BR';
           break;
         case 'zh-hans':
-          language = 'zh-hans';
+          language = 'zh-Hans';
           break;
         case 'es':
           language = 'es';
@@ -44,8 +44,6 @@ if (typeof window !== "undefined") {
       console.log(e)
     }
 }
-
-
 
 
 const LanguageContext = React.createContext(language);

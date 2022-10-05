@@ -30,6 +30,7 @@ export type Node = {
   promo_image?: string;
   available_translations_links: string;
   nid: number;
+  include_profile?: boolean;
 }
 
 export type Result = {

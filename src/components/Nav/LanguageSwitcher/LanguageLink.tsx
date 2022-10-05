@@ -1,19 +1,19 @@
 import React from 'react';
-import PropTypes from "prop-types";
+import Link from 'next/link'
 
-function LanguageLink({name, to, styles}) {
-    return(
-    <li>
-        <a className={`px-5 pt-1 block mx-auto hover:bg-darkgray 
-        ${styles}`} href={to}>{name}</a>
-    </li>
+type LinkProps = {
+    name: string;
+    href: string;
+};
+
+function LanguageLink({href, name}:LinkProps) {
+    return (
+        <li>
+            <Link href={href} locale={false}>
+                <a className={`px-5 pt-1 block mx-auto hover:bg-darkgray`}>{name}</a>
+            </Link>
+        </li>
     )
 }
-
-LanguageLink.propTypes = {
-    name: PropTypes.string.isRequired,
-    to: PropTypes.string,
-    styles: PropTypes.string,
-  };
 
 export default LanguageLink;

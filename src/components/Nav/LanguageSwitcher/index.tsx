@@ -1,30 +1,26 @@
-import React, { useEffect } from "react";
-import {library} from '@fortawesome/fontawesome-svg-core'
-import {faChevronUp, faChevronDown, faSearch} from '@fortawesome/free-solid-svg-icons'
-
-library.add(faChevronUp, faChevronDown, faSearch);
+import React from "react";
+import {library} from '@fortawesome/fontawesome-svg-core';
+import {faChevronUp, faChevronDown, faSearch} from '@fortawesome/free-solid-svg-icons';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import LanguageLink from "./LanguageLink";
 import OutsideClickHandler from 'react-outside-click-handler';
 import PropTypes from "prop-types";
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
-import useLangContext  from '../../context/LanguageList.context'
+import useLangContext  from '../../context/LanguageList.context';
+
+library.add(faChevronUp, faChevronDown, faSearch);
+
 
 function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
-  
-  //const {available_translations, available_translations_links} = pageContext.node;
 
-  //console.log("available translation",available_translations, available_translations_links)
-  
   const router = useRouter();
-  const { locale } = router;
+
+  const { pathname, locale } = router;
+
   const { t } = useTranslation();
 
-
   const langs = useLangContext();
-
-
 
   /**
    * This can be found in a utility somewhere in the web.
@@ -42,7 +38,7 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
         languageName = 'English';
         break;
       case 'ar':
-        languageName = 'Arabic'
+        languageName = 'العربية'
         break;
       case 'es':
         languageName = 'Español';
@@ -60,26 +56,12 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
         languageName = 'Русский';
         break;
       case 'zh-hans':
-        languageName = 'Chinese';
+        languageName = '简体中文';
         break;
     }
 
     return languageName;
   }
-
-
-  //const mapLanguagePaths = (lang) => {
-    //if (available_translations_links === null || available_translations_links === undefined) {
-     // return '/';
-   // }
-
-   // return available_translations_links[lang];
-  //}
-
-
-  //const { visibileLanguages} = useLangContext();
-
-  //console.log(visibleLanguages);
 
   return (
     <OutsideClickHandler
@@ -91,7 +73,7 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
         <a onClick={() => {
           toggleMenuStatus(true)
         }}
-           className='hover:bg-unep-gray active:bg-gray-600 px-2 py-3' href='#'>Languages <FontAwesomeIcon
+           className='hover:bg-unep-gray active:bg-gray-600 px-2 py-3' href='#'>Languages<FontAwesomeIcon
           icon={`${menuStatus ? 'chevron-up' : 'chevron-down'}`} className='ml-1 text-sm font-black'/></a>
         <ul
           className={`bg-unep-gray text-white max-w-lg w-auto absolute left-0 p-0 m-0 z-30 
@@ -100,11 +82,9 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
           {langs.langs.map((language, key) => {
             return <LanguageLink
               name={t(parseLanguageAbbreviations(language))}
-              to={router.locale=language}
-              styles=''
+              href={language === 'en' ? `${pathname}` : `/${language.replace(`/${locale}`,'')}${pathname}`}
               key={key}
-            />
-
+           />
           })}
         </ul>
       </div>

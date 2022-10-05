@@ -48,9 +48,9 @@ class QueryBuilder {
      */
     public build() {
         return this.searchByKeywords()
-        .processFilters()
+            .processFilters()
             .compile();
-           
+
     }
 
     /**
@@ -63,8 +63,6 @@ class QueryBuilder {
             .setLangcode()
             .setContentSort()
             .compileSortedSearch();
-            
-           
     }
 
     /**
@@ -112,8 +110,8 @@ class QueryBuilder {
                     should: this.should,
                 }
             },
-           
-           sort: this.sort
+
+            sort: this.sort
 
         };
     }
@@ -135,53 +133,14 @@ class QueryBuilder {
                                 "analyzer": "standard",
                                 "operator": "and",
                                 "auto_generate_synonyms_phrase_query": true,
-                                "minimum_should_match": 3,
+                                "minimum_should_match": "75%",
+                                "slop": 100,
                                 "fields": [
                                     "title^55",
                                     "body^10",
+                                    "speech_details.person_name"
                                 ],
-                            },
-
-                        },
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "most_fields",
-                                "analyzer": "standard",
-                                "operator": "and", //all terms must be present or match
-                               // "fuzziness": "AUTO",
-                                "auto_generate_synonyms_phrase_query": true,
-                                "minimum_should_match": 3,
-                                "fields": [
-                                    "title^55",
-                                    "body^10",
-                                ],
-                            },
-                        },
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "most_fields",
-                                "analyzer": "standard",
-                                "operator": "OR", // atleast one term should match
-                                "fuzziness": "3",
-                                "prefix_length": 2,
-                                "max_expansions": 3,
-                                "auto_generate_synonyms_phrase_query": true,
-                                "minimum_should_match": 3,
-                                "fields": [
-                                    "title^55",
-                                    "body^10",
-                                ],
-                            },
-                        },
-                        {
-                            match_phrase: {
-                                "title": {
-                                    "query": this.payload.keywords,
-                                    "analyzer": "standard",
-                                }
-                            }
+                            },                        
                         }
                     ]
                 }
@@ -190,15 +149,39 @@ class QueryBuilder {
 
             this.should.push({
                 "bool": {
-                    should: [          
+                    must: [
                         {
                             multi_match: {
                                 "query": this.payload.keywords,
                                 "type": "phrase",
-                                "fields": ["title^50", "body^15"]
+                                "slop": 100,
+                                "analyzer": "standard",
+                                "zero_terms_query": "none",
+                                "fields": ["title^55", "body^15"],
+                                "auto_generate_synonyms_phrase_query": true,
+                                "minimum_should_match": "75%",
+                            }
+                        }
+                    ],
+
+                    should: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "fields": ["title", "body", "speech_details.person_name"],
+                                "operator": "and",
+                                "fuzziness": 3,
+                                "prefix_length": 2,
+                                "max_expansions": 3,
+                                "minimum_should_match": "75%",
                             }
                         },
-                        
+                        {
+                            simple_query_string: {
+                                "fields": ["title^55", "body^15"],
+                                "query": this.payload.keywords
+                            }
+                        }
                     ],
                 }
             })
@@ -213,8 +196,8 @@ class QueryBuilder {
      * @private
      */
     private setLangcode() {
-        this.must.push({match: {status: true}});
-        this.must.push({match: {langcode: this.payload.langcode}});
+        this.must.push({ match: { status: true } });
+        this.must.push({ match: { langcode: this.payload.langcode } });
 
         return this;
     }
@@ -225,33 +208,34 @@ class QueryBuilder {
         * @private
         */
     private setContentSort() {
-        
+
         let selectedSort = this.payload.sort;
 
-        const sortType = [];
+        const sortType: string[] | any = [];
 
-        if(selectedSort !== ''){
-            
-            switch(selectedSort) {
+
+        if (selectedSort !== '') {
+
+            switch (selectedSort) {
                 case 'date':
-                    
-                sortType.push(
+
+                    sortType.push(
                         {
                             // @ts-ignore
-                            "publication_date": { order: "desc"}
+                            "publication_date": { order: "desc" }
                         }
                     )
 
                     this.sort = sortType;
 
                     break;
-                    
+
                 case 'relevance':
                     sortType.push(
                         {
                             // @ts-ignore
-                            "_score": { order: "desc"}
-                        } 
+                            "_score": { order: "desc" }
+                        }
                     )
                     this.sort = sortType;
 
@@ -266,12 +250,13 @@ class QueryBuilder {
                         {
                             // @ts-ignore
                             "_score": { order: "desc" }
-                        } 
+                        }
                     )
+
+                    console.log(sortType)
                     this.sort = sortType;
             }
         }
-
         return this;
     }
 
@@ -281,16 +266,16 @@ class QueryBuilder {
     private processFilters() {
         let selectedFilter: QueryFilter = this.payload.filter
 
-        const should = [];
+        const should: string[] | any = [];
+
 
         if (selectedFilter) {
             switch (selectedFilter.field_name) {
                 case 'type':
-                 
-                    should.push(  
+
+                    should.push(
                         {
-                             // @ts-ignore
-                            match: {"type": selectedFilter.value},
+                            match: { "type": selectedFilter.value },
                         },
                         {
                             // @ts-ignore
@@ -300,22 +285,21 @@ class QueryBuilder {
                         {
                             // @ts-ignore
                             match: { "type": selectedFilter.multi_value[1] },
-                        },
-
+                        }
                     )
 
                     const baseType = {
                         bool: {
-                            should                
+                            should
                         }
                     }
-                    
+
                     this.must.push(baseType);
 
                     break;
-                
-                    case 'category_type':
-                    
+
+                case 'category_type':
+
                     should.push(
                         {
                             // @ts-ignore
@@ -333,10 +317,10 @@ class QueryBuilder {
 
                     break
 
-                    case 'story_type':
+                case 'story_type':
 
                     // @ts-ignore
-                    should.push({match: {"story_type.name": selectedFilter.value}})
+                    should.push({ match: { "story_type.name": selectedFilter.value } })
 
                     const baseStory = {
                         nested: {
@@ -351,8 +335,9 @@ class QueryBuilder {
                     }
                     this.must.push(baseStory);
                     break;
+                
                 default:
-                    this.must.push({match: {status: true}});
+                    this.must.push({ match: { status: true } });
             }
         }
 
@@ -366,27 +351,44 @@ class QueryBuilder {
      */
     public searchForPeople() {
         return {
-            from: 0,
-            size: 1,
             query: {
                 bool: {
                     must: [
                         {
-                            match: {
-                                "name": {
-                                    "query": this.payload.keywords,
-                                    "operator": "and",
-                                    "fuzziness": "AUTO",
-                                    "analyzer": "standard",
-                                    "boost": 2.,
-                                    "fuzzy_transpositions": true
-                                }
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "fields": ["name"],
+                                "operator": "and",
+                                "fuzziness": 3,
+                                "fuzzy_transpositions": false,
+                                "prefix_length": 2,
+                                "max_expansions": 3
+                            }
+                        },
+                        {
+                            match: { langcode: this.payload.langcode }
+                        },
+                        {
+                            match: { 'include_profile': "true" }
+                        }
+                    ],
+                    should: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "fields": ["name"],
+                                "operator": "or",
+                                "fuzzy_transpositions": false,
+                                "fuzziness": 3,
+                                "prefix_length": 2,
+                                "max_expansions": 3
                             }
                         }
                     ]
+
                 }
             }
-        };
+        }
     }
 
     public searchSpeeches() {
@@ -397,28 +399,30 @@ class QueryBuilder {
                         {
                             multi_match: {
                                 "query": this.payload.keywords,
-                                "type": "most_fields",
-                                "fuzziness": "AUTO",
-                                "fuzzy_transpositions": true,
+                                "type": "cross_fields",
                                 "analyzer": "standard",
                                 "auto_generate_synonyms_phrase_query": true,
                                 "fields": [
                                     "title^55",
-                                    "body^10"
+                                    "body^10",
+                                    "speech_details.person_name"
                                 ],
                             },
-                        },                       
+                        },
                         {
                             nested: {
                                 path: "story_type",
                                 query: {
-                                    match: { "story_type.name": "Speech" } 
+                                    match: { "story_type.name": "Speech" }
                                 },
                                 "ignore_unmapped": true
                             }
-                        }
+                        },
+                        {
+                            match: { langcode: this.payload.langcode }
+                        },
                     ]
-                }    
+                }
             },
             sort: [
                 {
@@ -457,6 +461,9 @@ class QueryBuilder {
                                 }
                             }
                         },
+                        {
+                            match: { langcode: this.payload.langcode }
+                        },
                     ],
                     should: [
                         {
@@ -471,8 +478,19 @@ class QueryBuilder {
                         },
                         {
                             match: { type: "resource" }
+                        },
+                    ],
+                    must_not: [
+                        {
+                            wildcard: {
+                                "title": {
+                                    "value": "CPR*",
+                                    "boost": 1.0,
+                                    "rewrite": "constant_score"
+                                }
+                            }
                         }
-                    ]
+                    ],
                 }
             },
             sort: [
