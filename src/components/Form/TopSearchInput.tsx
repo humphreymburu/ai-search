@@ -26,7 +26,7 @@ function TopSearchInput({
         <div>
                     <input
                 className={`bg-darkgray shadow border-transparent focus:border-transparent focus:ring-0
-          appearance-none w-24.5 py-1.6 px-3 leading-tight h-full flex items-center italic ${className}`}
+          appearance-none w-28 py-1.6 px-3 leading-tight h-full flex items-center italic ${className}`}
                         onChange={onChange}
                         placeholder={placeholder}
                         value={value}

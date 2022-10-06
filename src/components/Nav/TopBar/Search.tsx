@@ -37,7 +37,7 @@ function Search() {
           <TopSearchInput
               type={'search'}
               placeholder={t('Search ...')}
-              className={'h-me'}
+              className={'w-28 h-me'}
               dark={false}
               value={keywordQuery}
               onChange={(e) => {
@@ -48,7 +48,7 @@ function Search() {
                   = "text-white	delay-0.1 bg-darkgray border-transparent leading-tight focus:border-transparent focus:ring-0 ring-offset-transparent ring-white	 inline-block shadow outline-0 appearance-none w-32	py-2 px-3 leading-tight  h-full flex items-center px-2 py-1.6 italic";
               }}
               onBlur={(ref) => {
-                ref.currentTarget.className = "text-white	border-transparent focus:border-transparent focus:ring-0 bg-darkgray  outline-0 inline-blockshadow border-transparent appearance-none w-24.5 py-1.6 px-3 leading-tight italic";
+                ref.currentTarget.className = "text-white	border-transparent focus:border-transparent focus:ring-0 bg-darkgray  outline-0 inline-blockshadow border-transparent appearance-none w-28 py-1.6 px-3 leading-tight italic";
               }}
           />
       </form>
