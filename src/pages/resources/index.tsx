@@ -17,26 +17,39 @@ import {
     setSpeeches
 } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/components/Search/Filters";
-import { setPaginationPayload, setLangcode } from "@unep/store/slices/Search/search-slice";
+import {setPaginationPayload, setLangcode, setKeyword} from "@unep/store/slices/Search/search-slice";
 
 
 
-export const getStaticProps = async ({locale}) => {
-    
+// export const getStaticProps = async ({locale}) => {
+//     return {
+//         props: {
+//             ...await serverSideTranslations(locale, ['common']),
+//             locale,
+//             environment: process.env.NODE_ENV,
+//         }
+//     }
+// }
+
+export async function getServerSideProps(context) {
+    const keywords = context.params
+
     return {
         props: {
-            ...await serverSideTranslations(locale, ['common']),
-            locale,
+            ...await serverSideTranslations(context.locale, ['common']),
+            ...{
+                locale: context.locale,
             environment: process.env.NODE_ENV,
+            keywords: null
+            }
         }
     }
 }
 
 function Resources(props) {
-
     const router = useRouter();
 
-    const { locale } = router;
+    const { locale, query } = router;
 
     const { t } = useTranslation('common');
 
@@ -85,8 +98,8 @@ function Resources(props) {
     useEffect(() => {
         const params = paramUpdater({ keywords, filter, langcode, offset });
 
-        router.push(`/resources?searchParams=${params}`, undefined, { shallow: true })
-    }, [keywords, filter])
+        // router.push(`/resources?searchParams=${params}`, undefined, { shallow: true })
+    }, [filter])
 
 
     return (

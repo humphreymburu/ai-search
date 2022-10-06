@@ -17,11 +17,12 @@ function SearchBox () {
 
     const router = useRouter();
 
-    const { locale } = router;
+    const { locale, query } = router;
 
-    const [keywordQuery, setKeywordQuery] = useState('');
+    const [keywordQuery, setKeywordQuery] = useState(query.keywords);
 
     useEffect(() => {
+        console.log(query)
         const timeout = setTimeout(() => {
             dispatch(setKeyword(keywordQuery))
         }, 300);
@@ -42,7 +43,7 @@ function SearchBox () {
                 onChange={(e) => {
                     setKeywordQuery(e.target.value)
                 }}
-            />    
+            />
         </div>
     )
 }
