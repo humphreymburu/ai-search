@@ -95,56 +95,56 @@ spec:
     - host: staging.unenvironment.xyz
       http:
         paths:
-          - pathType: Prefix
+          - pathType: Exact
             path: /resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
-          - pathType: Prefix
+          - pathType: Exact
             path: /fr/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
-          - pathType: Prefix
+          - pathType: Exact
             path: /ru/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
-          - pathType: Prefix
+          - pathType: Exact
             path: /zh-hans/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
-          - pathType: Prefix
+          - pathType: Exact
             path: /pt-br/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
-          - pathType: Prefix
+          - pathType: Exact
             path: /es/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
-          - pathType: Prefix
+          - pathType: Exact
             path: /ar/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
-          - pathType: Prefix
+          - pathType: Exact
             path: /sw/resources
             backend:
               service:
