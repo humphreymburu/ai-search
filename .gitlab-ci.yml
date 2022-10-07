@@ -29,7 +29,7 @@ getDockerTemplates:
 deployStaticAssets:
  stage: prebuild
  image:
-   name: node:14-alpine
+   name: node:16-alpine
    entrypoint: [""]
  cache:
    key: ${CI_COMMIT_REF_SLUG}
