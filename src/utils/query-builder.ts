@@ -140,7 +140,7 @@ class QueryBuilder {
                                     "body^10",
                                     "speech_details.person_name"
                                 ],
-                            },                        
+                            },
                         }
                     ]
                 }
@@ -208,7 +208,6 @@ class QueryBuilder {
         * @private
         */
     private setContentSort() {
-
         let selectedSort = this.payload.sort;
 
         const sortType: string[] | any = [];
@@ -335,7 +334,7 @@ class QueryBuilder {
                     }
                     this.must.push(baseStory);
                     break;
-                
+
                 default:
                     this.must.push({ match: { status: true } });
             }
@@ -350,163 +349,172 @@ class QueryBuilder {
      * @todo this is a hack to get past an mvp release. Integrate with the keyword search
      */
     public searchForPeople() {
-        return {
-            query: {
-                bool: {
-                    must: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "fields": ["name"],
-                                "operator": "and",
-                                "fuzziness": 3,
-                                "fuzzy_transpositions": false,
-                                "prefix_length": 2,
-                                "max_expansions": 3
+        if (this.payload.keywords !== "") {
+            return {
+                query: {
+                    bool: {
+                        must: [
+                            {
+                                multi_match: {
+                                    "query": this.payload.keywords,
+                                    "fields": ["name"],
+                                    "operator": "and",
+                                    "fuzziness": 3,
+                                    "fuzzy_transpositions": false,
+                                    "prefix_length": 2,
+                                    "max_expansions": 3
+                                }
+                            },
+                            {
+                                match: {langcode: this.payload.langcode}
+                            },
+                            {
+                                match: {'include_profile': "true"}
                             }
-                        },
-                        {
-                            match: { langcode: this.payload.langcode }
-                        },
-                        {
-                            match: { 'include_profile': "true" }
-                        }
-                    ],
-                    should: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "fields": ["name"],
-                                "operator": "or",
-                                "fuzzy_transpositions": false,
-                                "fuzziness": 3,
-                                "prefix_length": 2,
-                                "max_expansions": 3
+                        ],
+                        should: [
+                            {
+                                multi_match: {
+                                    "query": this.payload.keywords,
+                                    "fields": ["name"],
+                                    "operator": "or",
+                                    "fuzzy_transpositions": false,
+                                    "fuzziness": 3,
+                                    "prefix_length": 2,
+                                    "max_expansions": 3
+                                }
                             }
-                        }
-                    ]
+                        ]
 
+                    }
                 }
             }
         }
+
+        return {};
     }
 
-    public searchSpeeches() {
-        return {
-            query: {
-                bool: {
-                    must: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "cross_fields",
-                                "analyzer": "standard",
-                                "auto_generate_synonyms_phrase_query": true,
-                                "fields": [
-                                    "title^55",
-                                    "body^10",
-                                    "speech_details.person_name"
-                                ],
-                            },
-                        },
-                        {
-                            nested: {
-                                path: "story_type",
-                                query: {
-                                    match: { "story_type.name": "Speech" }
-                                },
-                                "ignore_unmapped": true
-                            }
-                        },
-                        {
-                            match: { langcode: this.payload.langcode }
-                        },
-                    ]
-                }
-            },
-            sort: [
-                {
-                    publication_date: {
-                        order: "desc"
-                    }
-                }
-            ],
-        };
 
+    public searchSpeeches() {
+        if (this.payload.keywords !== ""){
+            return {
+                query: {
+                    bool: {
+                        must: [
+                            {
+                                multi_match: {
+                                    "query": this.payload.keywords,
+                                    "type": "cross_fields",
+                                    "analyzer": "standard",
+                                    "auto_generate_synonyms_phrase_query": true,
+                                    "fields": [
+                                        "title^55",
+                                        "body^10",
+                                        "speech_details.person_name"
+                                    ],
+                                },
+                            },
+                            {
+                                nested: {
+                                    path: "story_type",
+                                    query: {
+                                        match: { "story_type.name": "Speech" }
+                                    },
+                                    "ignore_unmapped": true
+                                }
+                            },
+                            {
+                                match: { langcode: this.payload.langcode }
+                            },
+                        ]
+                    }
+                },
+                sort: [
+                    {
+                        publication_date: {
+                            order: "desc"
+                        }
+                    }
+                ],
+            };
+        }
+
+        return {}
     }
 
     public searchReports() {
-        return {
-            query: {
-                bool: {
-                    must: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "cross_fields",
-                                "analyzer": "standard",
-                                "operator": "and",
-                                "auto_generate_synonyms_phrase_query": true,
-                                "fields": [
-                                    "title^50",
-                                    "body^15",
-                                ],
-                            },
-                        },
-                        {
-                            match_phrase: {
-                                "title": {
+        if (this.payload.keywords !== "") {
+            return {
+                query: {
+                    bool: {
+                        must: [
+                            {
+                                multi_match: {
                                     "query": this.payload.keywords,
+                                    "type": "cross_fields",
                                     "analyzer": "standard",
+                                    "operator": "and",
+                                    "auto_generate_synonyms_phrase_query": true,
+                                    "fields": [
+                                        "title^50",
+                                        "body^15",
+                                    ],
+                                },
+                            },
+                            {
+                                match_phrase: {
+                                    "title": {
+                                        "query": this.payload.keywords,
+                                        "analyzer": "standard",
+                                    }
+                                }
+                            },
+                            {
+                                match: { langcode: this.payload.langcode }
+                            },
+                        ],
+                        should: [
+                            {
+                                multi_match: {
+                                    "query": this.payload.keywords,
+                                    "type": "phrase",
+                                    "fields": ["title^50", "body^15"]
+                                }
+                            },
+                            {
+                                match: { type: "report_flagship" }
+                            },
+                            {
+                                match: { type: "resource" }
+                            },
+                        ],
+                        must_not: [
+                            {
+                                wildcard: {
+                                    "title": {
+                                        "value": "CPR*",
+                                        "boost": 1.0,
+                                        "rewrite": "constant_score"
+                                    }
                                 }
                             }
-                        },
-                        {
-                            match: { langcode: this.payload.langcode }
-                        },
-                    ],
-                    should: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "phrase",
-                                "fields": ["title^50", "body^15"]
-                            }
-                        },
-                        {
-                            match: { type: "report_flagship" }
-                        },
-                        {
-                            match: { type: "resource" }
-                        },
-                    ],
-                    must_not: [
-                        {
-                            wildcard: {
-                                "title": {
-                                    "value": "CPR*",
-                                    "boost": 1.0,
-                                    "rewrite": "constant_score"
-                                }
-                            }
+                        ],
+                    }
+                },
+                sort: [
+                    {
+                        publication_date: {
+                            order: "desc"
                         }
-                    ],
-                }
-            },
-            sort: [
-                {
-                    publication_date: {
-                        order: "desc"
-                    }
-                },
-                {
-                    _score: {
-                        order: "desc"
-                    }
-                },
-            ],
-        };
-
+                    },
+                    {
+                        _score: {
+                            order: "desc"
+                        }
+                    },
+                ],
+            };
+        }
     }
 }
 
