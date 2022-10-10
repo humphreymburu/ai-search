@@ -5,7 +5,7 @@ module.exports = {
         localeDetection: false,
     },
     fallbackLng: {
-        'zh-hans': ['zh', 'zh-Hans'],
+        'zh-hans': ['zh-Hans'],
         'pt-br': ['pt-BR']
     },
     nonExplicitSupportedLngs: true,

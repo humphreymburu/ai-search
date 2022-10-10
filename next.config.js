@@ -8,8 +8,7 @@ module.exports = {
     locales: ['en', 'fr', 'es', 'ar', 'sw', 'zh-hans', 'ru', 'pt-br'],
     defaultLocale: 'en'
   },
-  reloadOnPrerender:	false,
-  assetPrefix: isProd ? 'https://cdn.unenvironment.org' : '',
+  assetPrefix: 'https://cdn.unenvironment.org',
   images: {
     domains: ['cdn.unenvironment.org', 'default', 'staging.unenvironment.xyz','assets.unenvironment.org'],
   },
