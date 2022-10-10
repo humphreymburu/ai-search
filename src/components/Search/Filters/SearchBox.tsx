@@ -22,9 +22,11 @@ function SearchBox () {
     const [keywordQuery, setKeywordQuery] = useState(query.keywords);
 
     useEffect(() => {
-        console.log(query)
+        console.log(keywordQuery)
+        const queryText = keywordQuery ? keywordQuery : '';
+
         const timeout = setTimeout(() => {
-            dispatch(setKeyword(keywordQuery))
+            dispatch(setKeyword(queryText))
         }, 300);
 
         return () => {
