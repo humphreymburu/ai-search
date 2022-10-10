@@ -58,7 +58,7 @@ backspaceRemovesValue,  isClearable,  dark,
                 defaultValue={defaultValue}
                 checked={checked}
                 value={value}
-                isMulti={isMulti}
+                isMulti={false}
                 filterOption={filterOption}
                 isSearchable={isSearchable}
                 isClearable={isClearable}
