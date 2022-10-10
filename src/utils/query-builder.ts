@@ -391,7 +391,7 @@ class QueryBuilder {
             }
         }
 
-        return null;
+        return {};
     }
 
 
@@ -439,7 +439,7 @@ class QueryBuilder {
             };
         }
 
-        return null
+        return {}
     }
 
     public searchReports() {
