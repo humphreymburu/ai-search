@@ -44,13 +44,13 @@ const parseContentType = (node: Result) => {
     }
 
     if (node._source.type === 'press_release') {
-        return type ='Press Release';
+        return 'Press Release';
     }
 
     if (node._source.type === 'technical_highlight') {
-        return type = 'Technical Highlight';
+        return 'Technical Highlight';
     }
-        
+
     if (node._source.type === 'resource') {
         return node._source.resource_type?.name
     }

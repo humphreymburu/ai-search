@@ -23,11 +23,11 @@ interface SelectBoxProps {
   checked?: any,
   value: any,
   isSearchable: boolean,
-  isMulti: boolean,
+  isMulti?: boolean,
   isClearable: boolean,
   backspaceRemovesValue: boolean,
   filterOption: any
-  id: number,
+  id: any,
   instanceId: number
 }
 
@@ -56,9 +56,8 @@ backspaceRemovesValue,  isClearable,  dark,
                 options={options.sort((a, b) => a.label.localeCompare(b.label))}
                 onChange={onChange}
                 defaultValue={defaultValue}
-                checked={checked}
                 value={value}
-                isMulti={isMulti}
+                isMulti={false}
                 filterOption={filterOption}
                 isSearchable={isSearchable}
                 isClearable={isClearable}
