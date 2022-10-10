@@ -23,7 +23,7 @@ interface SelectBoxProps {
   checked?: any,
   value: any,
   isSearchable: boolean,
-  isMulti: boolean,
+  isMulti?: boolean,
   isClearable: boolean,
   backspaceRemovesValue: boolean,
   filterOption: any
