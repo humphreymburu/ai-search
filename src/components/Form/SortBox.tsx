@@ -21,10 +21,10 @@ interface SelectBoxProps {
     onChange?: any,
     //isOptionSelected: boolean,
     dark: Boolean,
-    checked?: any,
+    checked?: Boolean,
     value: any,
-    isSearchable: Boolean,
-    isMulti: boolean,
+    isSearchable?: Boolean,
+    isMulti: Boolean,
     //getOptionLabel: string,
     //getOptionValue: Option,
     isClearable: Boolean,
@@ -54,15 +54,15 @@ function SelectBox({
                         options={options.sort((a, b) => a.label.localeCompare(b.label))}
                         onChange={onChange}
                         defaultValue={defaultValue}
-                        checked={checked}
+                        //checked={false}
                         value={value}
-                        isMulti={isMulti}
-                        isSearchable={isSearchable}
+                        isMulti={false}
+                        isSearchable={false}
                         //getOptionLabel={(option: Option) => option.label}
                         //getOptionValue={(option: Option) => option.value}
                         // options={options}
-                        isClearable={isClearable}
-                        backspaceRemovesValue={backspaceRemovesValue}
+                        isClearable={false}
+                        backspaceRemovesValue={false}
                     //onChange={onchange} 
                     />
 
