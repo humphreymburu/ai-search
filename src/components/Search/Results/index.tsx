@@ -71,7 +71,6 @@ const parseContentType = (node: Result) => {
 }
 
 function SearchResults() {
-
     const dispatch = useDispatch();
 
     const {t} = useTranslation();
