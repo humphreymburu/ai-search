@@ -3,6 +3,7 @@ import QueryBuilder from "@unep/utils/query-builder";
 import type { NextApiRequest, NextApiResponse } from 'next';
 import EsClient from 'src/services/es/Client';
 import OpensearchClient from "../../services/op/Client";
+import {cacheResults, getCachedValue, hashQuery} from "@unep/utils/caching/qc";
 
 export default async function handler(
   req: NextApiRequest,
@@ -10,11 +11,7 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
-  const bodyBuffer = new Buffer(JSON.stringify(req.body));
-
-  const bodyBase64 = bodyBuffer.toString('base64')
-
-  // @todo hook this up with redis
+  const isCachingEnabled = process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
 
   /**
    * Get keyword
@@ -26,34 +23,104 @@ export default async function handler(
    * Inger in Kenya
    */
 
-  const searchResults = await OpensearchClient().search({
-    index: process.env.OPENSEARCH_SEARCH_INDEX as string,
-    body: q.buildForSearch(),
-    search_type: "dfs_query_then_fetch"
-  });
+  const searchResults = async () => {
+    const cacheKey = `search_${hashQuery(req.body)}`;
 
-  const searchResources = await OpensearchClient().search({
-    index: process.env.OPENSEARCH_SEARCH_INDEX_RESOURCES as string,
-    body: q.searchReports(),
-    search_type: "dfs_query_then_fetch"
-  });
+    // Check if in cache
+    const cachedValue = await getCachedValue(cacheKey);
 
-  const searchForPeople = await OpensearchClient().search({
-    index: 'persons',
-    body: q.searchForPeople(),
-    search_type: "dfs_query_then_fetch"
-  });
+    if (isCachingEnabled && cachedValue) {
+      return JSON.parse(cachedValue);
+    } else {
+      const results = await OpensearchClient().search({
+        index: process.env.OPENSEARCH_SEARCH_INDEX as string,
+        body: q.buildForSearch(),
+        search_type: "dfs_query_then_fetch"
+      });
 
+      // Cache the results
+      if (results && isCachingEnabled) {
+        await cacheResults(cacheKey, results)
+      }
 
-  const searchSpeeches = await OpensearchClient().search({
-    index: process.env.OPENSEARCH_SEARCH_INDEX as string,
-    body: q.searchSpeeches()
-  });
+      return results;
+    }
+  }
+
+  const searchResources = async () => {
+    const cacheKey = `resources_${hashQuery(req.body)}`;
+
+    const cachedValue = await getCachedValue(cacheKey);
+
+    if (isCachingEnabled && cachedValue) {
+      return JSON.parse(cachedValue);
+    } else {
+      const results = await OpensearchClient().search({
+        index: process.env.OPENSEARCH_SEARCH_INDEX_RESOURCES as string,
+        body: q.searchReports(),
+        search_type: "dfs_query_then_fetch"
+      });
+
+      if (results && isCachingEnabled) {
+        await cacheResults(cacheKey, results)
+      }
+
+      return results;
+    }
+  }
+
+  const searchForPeople = async () => {
+    const cacheKey = `people_${hashQuery(req.body)}`;
+
+    const cachedValue = await getCachedValue(cacheKey);
+
+    if (isCachingEnabled && cachedValue) {
+      return JSON.parse(cachedValue);
+    } else{
+      const results = await OpensearchClient().search({
+        index: 'persons',
+        body: q.searchForPeople(),
+        search_type: "dfs_query_then_fetch"
+      });
+
+      if (results && isCachingEnabled) {
+        await cacheResults(cacheKey, results)
+      }
+
+      return results;
+    }
+  }
+
+  const searchSpeeches = async () => {
+    const cacheKey = `speeches_${hashQuery(req.body)}`;
+
+    const cachedValue = await getCachedValue(cacheKey);
+
+    if (isCachingEnabled && cachedValue) {
+      return JSON.parse(cachedValue);
+    } else {
+      const results = await OpensearchClient().search({
+        index: process.env.OPENSEARCH_SEARCH_INDEX as string,
+        body: q.searchSpeeches()
+      });
+
+      if (results && isCachingEnabled) {
+        await cacheResults(cacheKey, results)
+      }
+
+      return results;
+    }
+  }
+
+  const search = await searchResults();
+  const resources = await searchResources();
+  const people = await searchForPeople();
+  const speeches = await searchSpeeches();
 
   res.status(200).json({
-    searchResults: searchResults.body,
-    searchResources: searchResources.body,
-    people: searchForPeople.body,
-    speeches: searchSpeeches.body
+    searchResults: search.body,
+    searchResources: resources.body,
+    people: people.body,
+    speeches: speeches.body
   })
 }
