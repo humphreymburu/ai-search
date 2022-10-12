@@ -7,7 +7,6 @@
  * @licence MIT
  */
 import {createClient} from 'redis';
-import NodeCache from "node-cache";
 
 /**
  * Hash the query string to a base64 string

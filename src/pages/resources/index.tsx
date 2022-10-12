@@ -19,21 +19,6 @@ import {
 import FiltersWrapper from "@unep/components/Search/Filters";
 import {setPaginationPayload} from "@unep/store/slices/Search/search-slice";
 
-export async function getServerSideProps(context) {
-    const keywords = context.params
-
-    return {
-        props: {
-            ...await serverSideTranslations(context.locale, ['common']),
-            ...{
-                locale: context.locale,
-            environment: process.env.NODE_ENV,
-            keywords: null
-            }
-        }
-    }
-}
-
 function Resources() {
     const router = useRouter();
 
