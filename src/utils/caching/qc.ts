@@ -36,9 +36,13 @@ export const getCachedValue = async (key) => {
 
     await client.connect();
 
+    const cachedItem = client.get(key);
+
+    await client.quit()
+
     // Now that we have the driver we check if the value exists
     // @ts-ignore
-    return client.get(key);
+    return cachedItem;
 }
 
 export const cacheResults = async (key, results) => {
@@ -51,5 +55,7 @@ export const cacheResults = async (key, results) => {
 
     // Now that we have the driver we check if the value exists
     // @ts-ignore
-    await client.set(key, JSON.stringify(results));
+    await client.set(key, JSON.stringify(results), 'EX', 3600);
+
+    await client.quit()
 }
