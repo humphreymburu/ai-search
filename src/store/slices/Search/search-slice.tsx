@@ -10,6 +10,7 @@ export type SearchSliceState = {
     story_type: string;
     resource_type: string;
     title: string[];
+    tags?: number[];
     index: string;
     filter?: QueryFilter,
     pagination: {
@@ -73,6 +74,7 @@ export const searchSlice = createSlice({
         },
         updateSearchParameters: (state, action) => {
             state.keywords = action.payload.keywords
+            state.tags = action.payload.tags
         }
     },
 
