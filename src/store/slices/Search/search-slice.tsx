@@ -11,7 +11,7 @@ export type SearchSliceState = {
     resource_type: string;
     title: string[];
     index: string;
-    filter: QueryFilter,
+    filter?: QueryFilter,
     pagination: {
         offset: number;
         limit: number;
@@ -42,9 +42,6 @@ export const searchSlice = createSlice({
         }
     } as SearchSliceState,
     reducers: {
-        setKeyword: (state, action) => {
-            state.keywords = action.payload;
-        },
         setLangcode: (state, action) => {
             state.langcode = action.payload;
         },
@@ -73,19 +70,22 @@ export const searchSlice = createSlice({
         },
         unsetContentSort: (state, action) => {
             state.sort = '';
+        },
+        updateSearchParameters: (state, action) => {
+            state.keywords = action.payload.keywords
         }
     },
 
 });
 
 export const {
-    setKeyword,
     setLangcode,
     setContentSort,
     unsetContentSort,
     setPaginationPayload,
     setFilters,
     setOffset,
+    updateSearchParameters,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

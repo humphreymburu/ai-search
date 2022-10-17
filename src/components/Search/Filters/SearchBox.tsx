@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef } from "react";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 
 import SearchInput from "@unep/components/Form/SearchInput";
 
-import {setKeyword} from "@unep/store/slices/Search/search-slice";
+import {updateSearchParameters} from "@unep/store/slices/Search/search-slice";
 
 import {useTranslation} from 'next-i18next';
 
 import { useRouter } from 'next/router';
+import {RootState} from "@unep/store/Store";
 
 
 function SearchBox () {
@@ -17,20 +18,22 @@ function SearchBox () {
 
     const router = useRouter();
 
-    const { locale, query } = router;
+    const { locale } = router;
 
-    const [keywordQuery, setKeywordQuery] = useState(query.keywords);
+    const {keywords} = useSelector((state: RootState) => state.search);
+
+    const [keywordQuery, setKeywordQuery] = useState(keywords);
 
     useEffect(() => {
         const queryText = keywordQuery ? keywordQuery : '';
 
-        const timeout = setTimeout(() => {
-            dispatch(setKeyword(queryText))
-        }, 300);
+        // const timeout = setTimeout(() => {
+        //     dispatch(setKeyword(queryText))
+        // }, 300);
 
-        return () => {
-            clearTimeout(timeout);
-        };
+        // return () => {
+        //     clearTimeout(timeout);
+        // };
     }, [keywordQuery]);
 
     return (
@@ -43,6 +46,9 @@ function SearchBox () {
                 value={keywordQuery}
                 onChange={(e) => {
                     setKeywordQuery(e.target.value)
+                    updateSearchParameters({
+                        keywords: e.target.value
+                    })
                 }}
             />
         </div>

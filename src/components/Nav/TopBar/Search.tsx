@@ -1,10 +1,10 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import TopSearchInput from '@unep/components/Form/TopSearchInput';
-import { setKeyword } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import { useRouter } from 'next/router';
+import {RootState} from "@unep/store/Store";
 
 
 function Search() {
@@ -16,17 +16,19 @@ function Search() {
 
   const { locale } = router;
 
-  const [keywordQuery, setKeywordQuery] = useState('');
+    const {keywords} = useSelector((state: RootState) => state.search);
 
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      dispatch(setKeyword(keywordQuery))
-    }, 300);
+  const [keywordQuery, setKeywordQuery] = useState(keywords);
 
-    return () => {
-      clearTimeout(timeout);
-    };
-  }, [keywordQuery]);
+  // useEffect(() => {
+  //   const timeout = setTimeout(() => {
+  //     dispatch(setKeyword(keywordQuery))
+  //   }, 300);
+  //
+  //   return () => {
+  //     clearTimeout(timeout);
+  //   };
+  // }, [keywordQuery]);
 
 
   return (
@@ -41,7 +43,7 @@ function Search() {
               dark={false}
               value={keywordQuery}
               onChange={(e) => {
-                setKeywordQuery(e.target.value)
+                // setKeywordQuery(e.target.value)
               }}
               onFocus={(ref) => {
                 ref.currentTarget.className
