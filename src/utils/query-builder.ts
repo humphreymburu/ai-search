@@ -62,6 +62,11 @@ class QueryBuilder {
             .processFilters()
             .setLangcode()
             .setContentSort()
+            .setTags()
+            .setTopic()
+            .setRegion()
+            .setStoryType()
+            .setResourceType()
             .compileSortedSearch();
     }
 
@@ -185,6 +190,8 @@ class QueryBuilder {
                     ],
                 }
             })
+
+            console.log("poo", this.should)
         }
 
         return this;
@@ -516,6 +523,176 @@ class QueryBuilder {
             };
         }
     }
+
+    private setTags() {
+        const selectedTags = this.payload.tags! 
+        const tags = selectedTags || [];
+        if (tags[0] !== null) {
+            const shouldTags = [];
+            for (let i = 0; i < tags.length; i += 1) {
+                const selectedTag = tags[i];
+                console.log("clobi", selectedTag)
+                    // @ts-ignore
+                    shouldTags.push({ match: { "tags.id": selectedTag }})
+            }
+            const baseQuery = {
+                nested: {
+                    path: "tags",
+                    query: {
+                        bool: {
+                            should: shouldTags
+                        }
+                    },
+                    "ignore_unmapped": true
+                }
+            }
+            this.must.push(baseQuery);
+        }
+        return this;
+    }
+
+    private setTopic() {
+        const selectedTopics = this.payload.topic!;
+
+        const topics = selectedTopics || [];
+
+        if (topics[0] !== null) {
+            const shouldTopics = [];
+
+            for (let i = 0; i < topics.length; i += 1) {
+                const selectedTopic = topics[i]
+                    
+                if(selectedTopic !== null){
+                // @ts-ignore
+                    shouldTopics.push({ match: { "topics.id": selectedTopic } })
+                } else {
+                    break
+                }
+            }
+
+            const baseQuery = {
+                nested: {
+                    path: "topics",
+                    query: {
+                        bool: {
+                            should: shouldTopics
+                        }
+                    }
+                }
+            }
+
+            this.must.push(baseQuery);
+        }
+        return this;
+    }
+
+    private setRegion() {
+        const selectedRegions = this.payload.region!;
+
+        const regions = selectedRegions || [];
+       
+        if (regions[0] !== null) {
+
+            const shouldRegions = [];
+
+            for (let i = 0; i < regions.length; i += 1) {
+                const selectedRegion = regions[i]
+                console.log("chance", selectedRegion)
+                    // @ts-ignore
+                    shouldRegions.push({ match: { "regions.id": selectedRegion } })
+
+            }
+            const regionQuery = {
+                nested: {
+                    path: "regions",
+                    query: {
+                        bool: {
+                            should: shouldRegions
+                        }
+                    },
+                    "ignore_unmapped": true
+                }
+            }
+
+            this.must.push(regionQuery);
+        }
+
+        return this;
+    }
+
+    private setResourceType() {
+        const selectedResource = this.payload.resource_type!;
+        const resources = selectedResource || [];
+
+        if (resources[0] !== null) {
+            const shouldType = [];
+            for (let i = 0; resources.length; i += 1) {
+                const selectedType = resources[i];
+
+                console.log("selected", selectedType)
+                // @ts-ignore
+                shouldType.push({
+                    match: { "resource_type.id": selectedType },
+                })
+            }
+
+            const typeQuery = {
+                nested: {
+                    path: "resource_type",
+                    query: {
+                        bool: {
+                            should: shouldType
+                        },
+                    },
+                }
+
+            }
+
+
+            this.must.push(typeQuery);
+
+        }
+        return this;
+    }
+
+    private setStoryType() {
+        const selectedStories = this.payload.story_type!;
+        const stories = selectedStories || [];
+
+        if (stories[0] !== null) {
+            const shouldType = [];
+            for (let i = 0; stories.length; i += 1) {
+                const selectedType = stories[i];
+
+                console.log("selected", selectedType)
+                // @ts-ignore
+                shouldType.push({
+                    match: { "story_type.id": selectedType },
+                })
+            }
+
+            const typeQuery = {
+                nested: {
+                    path: "story_type",
+                    query: {
+                        bool: {
+                            should: shouldType
+                        },
+                    },
+                }
+
+            }
+
+
+            this.must.push(typeQuery);
+
+        }
+        return this;
+    }
+
+
+
+
 }
 
 export default QueryBuilder;

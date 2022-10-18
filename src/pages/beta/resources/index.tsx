@@ -18,7 +18,7 @@ import {
 import FiltersWrapper from "@unep/components/Search/Filters";
 import {
     SearchSliceState,
-    setKeyword,
+    //setKeyword,
     setPaginationPayload,
     updateSearchParameters
 } from "@unep/store/slices/Search/search-slice";
@@ -35,13 +35,13 @@ function Resources() {
 
     const currentSearchParameters = useSelector((state: RootState) => state.search);
 
-    const {keywords, filter, pagination, langcode, sort} = currentSearchParameters
+    const { keywords, filter, pagination, langcode, tags, region, resource_type, story_type, topic, sort} = currentSearchParameters
 
     const {data:searchResultsData} = useSelector((state: RootState) => state.search_results);
 
     const { offset, limit, total } = pagination;
 
-    const queryParameters = useMemo(() => ({ keywords, filter, langcode, offset, limit, total, sort }), [keywords, filter, langcode, offset, limit, total, sort])
+    const queryParameters = useMemo(() => ({ keywords, filter, langcode, offset, limit, total, tags, resource_type, story_type, topic, region, sort }), [keywords, filter, langcode, offset, limit, total, tags, resource_type, story_type, topic, region, sort])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
@@ -98,16 +98,26 @@ function Resources() {
                     case 'title':
                         updatedParams['keywords'] = obj['title']
                         break;
-                    case 'tag':
-                        updatedParams['tags'] = [parseInt(obj['tag'], 10)]
+                    case 'tags':
+                        updatedParams['tags'] = [parseInt(obj['tags'], 10)]
                         break;
                     case 'keywords':
                         updatedParams['keywords'] = obj['keywords']
                         break;
+                    case 'type':
+                        updatedParams['resource_type'] = [parseInt(obj['type'], 10)],
+                        updatedParams['story_type'] = [parseInt(obj['type'], 10)]
+                        break;
+                    case 'topic':
+                        updatedParams['topic'] = [parseInt(obj['topic'], 10)]
+                        break;
+                    case 'region':
+                        updatedParams['region'] = [parseInt(obj['region'], 10)]
+                        break;
                 }
             }
 
-            console.log(searchParameters)
+            console.log("polo",obj)
         }
 
 
