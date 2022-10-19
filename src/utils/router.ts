@@ -20,6 +20,14 @@ function paramUpdater(state: Pick<SearchSliceState, "keywords" | "filter" | "lan
   return JSON.stringify(state);
 }
 
+function splitFacets (originalObject, facet) {
+  const facetValue = originalObject[facet]
+
+  const splitFacetValue = facetValue.split(":");
+
+  return splitFacetValue.length > 1 ? splitFacetValue : null;
+}
+
 const urlToSearchTerms = (asPath) => {
   const updatedParams = {
     keywords: ""
@@ -56,27 +64,42 @@ const urlToSearchTerms = (asPath) => {
         case 'keywords':
             updatedParams['keywords'] = obj['keywords']
           break;
-        case 'type':
-              updatedParams['resource_type'] = [parseInt(obj['type'], 10)],
-              updatedParams['story_type'] = [parseInt(obj['type'], 10)]
-          break;
+        // case 'type':
+        //       updatedParams['resource_type'] = [parseInt(obj['type'], 10)],
+        //       updatedParams['story_type'] = [parseInt(obj['type'], 10)]
+        //   break;
         case 'topic':
-            updatedParams['topic'] = [parseInt(obj['topic'], 10)]
+            if (obj['topic'] !== 'All') {
+              updatedParams['topic'] = [parseInt(obj['topic'], 10)]
+            }
           break;
         case 'f[0]':
-          const facetValue = obj['f[0]']
+          const f0 = splitFacets(obj, 'f[0]');
 
-            const splitFacetValue = facetValue.split(":");
-
-            if (splitFacetValue.length > 1) {
-              if (splitFacetValue[0] === 'topic') {
-                updatedParams['topic'] = [parseInt(splitFacetValue[1], 10)]
-              }
-
-              if (splitFacetValue[0] === 'region') {
-                updatedParams['region'] = [parseInt(splitFacetValue[1], 10)]
+          if (f0) {
+            if (f0[0] === 'topic') {
+              if (f0[1] !== 'All') {
+                updatedParams['topic'] = [parseInt(f0[1], 10)]
               }
             }
+
+            if (f0[0] === 'region') {
+              updatedParams['region'] = [parseInt(f0[1], 10)]
+            }
+
+            if (f0[0] === 'type') {
+              updatedParams['resource_type'] = [parseInt(f0[1], 10)]
+            }
+
+            if (f0[0] === 'category' && 'f[1]' in obj) {
+              const f1 = splitFacets(obj, 'f[1]');
+
+              if (f1[0] === 'type') {
+                updatedParams['story_type'] = [parseInt(f1[1], 10)]
+              }
+            }
+          }
+
           // updatedParams['topic'] = [parseInt(obj['topic'], 10)]
           break;
         case 'region':
@@ -89,6 +112,10 @@ const urlToSearchTerms = (asPath) => {
   }
 
   console.log(updatedParams)
+  if ('tag' in updatedParams && 'resource_type' in updatedParams) {
+    // @ts-ignore
+    delete updatedParams.tag
+  }
 
   return updatedParams;
 }

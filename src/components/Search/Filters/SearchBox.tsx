@@ -3,12 +3,14 @@ import {useDispatch, useSelector} from "react-redux";
 
 import SearchInput from "@unep/components/Form/SearchInput";
 
-import {updateSearchParameters} from "@unep/store/slices/Search/search-slice";
+import {SearchSliceState, updateSearchParameters} from "@unep/store/slices/Search/search-slice";
 
 import {useTranslation} from 'next-i18next';
+import { debounce } from "lodash";
 
 import { useRouter } from 'next/router';
 import {RootState} from "@unep/store/Store";
+import {urlToSearchTerms} from "@unep/utils/router";
 
 
 function SearchBox () {
@@ -18,23 +20,45 @@ function SearchBox () {
 
     const router = useRouter();
 
-    const { locale } = router;
+    const { locale, asPath } = router;
 
-    const {keywords} = useSelector((state: RootState) => state.search);
+    const search = useSelector((state: RootState) => state.search);
 
-    const [keywordQuery, setKeywordQuery] = useState(keywords);
+    const [keywordQuery, setKeywordQuery] = useState<Partial<SearchSliceState>>({
+        ...{
+            keywords: "",
+            offset: 0
+        },
+        ...urlToSearchTerms(asPath)
+    });
 
-    useEffect(() => {
-        const queryText = keywordQuery ? keywordQuery : '';
+    const handleChangeWithLib = debounce(() => {
+        dispatch(updateSearchParameters({...search,keywords:keywordQuery}))
+    }, 200);
 
-        // const timeout = setTimeout(() => {
-        //     dispatch(setKeyword(queryText))
-        // }, 300);
+    const handleChange = (e) => {
+        setKeywordQuery(e.target.value)
+        //dispatch(updateSearchParameters({...search,keywords:keywordQuery}))
 
-        // return () => {
-        //     clearTimeout(timeout);
-        // };
-    }, [keywordQuery]);
+        handleChangeWithLib()
+    };
+
+    // useEffect(() => {
+    //     console.log('set')
+    //     setKeywordQuery(search.keywords)
+    // }, [search])
+
+    // useEffect(() => {
+    //     const queryText = keywordQuery ? keywordQuery : '';
+    //
+    //     const timeout = setTimeout(() => {
+    //         dispatch(updateSearchParameters({...search,keywords:queryText}))
+    //     }, 300);
+    //
+    //     return () => {
+    //         clearTimeout(timeout);
+    //     };
+    // }, [keywordQuery]);
 
     return (
         <div className={'w-full mb-0'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
@@ -43,13 +67,8 @@ function SearchBox () {
                 placeholder={t('Search ...')}
                 className={'h-me'}
                 dark={false}
-                value={keywordQuery}
-                onChange={(e) => {
-                    setKeywordQuery(e.target.value)
-                    updateSearchParameters({
-                        keywords: e.target.value
-                    })
-                }}
+                value={keywordQuery.keywords}
+                onChange={handleChange}
             />
         </div>
     )

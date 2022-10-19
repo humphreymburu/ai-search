@@ -59,11 +59,11 @@ class QueryBuilder {
             .processFilters()
             .setLangcode()
             .setContentSort()
-            //.setTags()
-            //.setTopic()
+            .setTags()
+            .setTopic()
             .setRegion()
-            // .setStoryType()
-            // .setResourceType()
+            .setStoryType()
+            .setResourceType()
             .compileSortedSearch();
     }
 
@@ -527,12 +527,14 @@ class QueryBuilder {
             for (let i = 0; i < tags.length; i += 1) {
                 const selectedTag = tags[i];
                 // @ts-ignore
-                shouldTags.push({match: {"tags.id": selectedTag}})
+                // shouldTags.push({match: {"tags.id": selectedTag}})
+                // @ts-ignore
+                shouldTags.push({match: {"main_tag.id": selectedTag}})
             }
 
             const baseQuery = {
                 nested: {
-                    path: "tags",
+                    path: "main_tag",
                     query: {
                         bool: {
                             should: shouldTags
@@ -619,30 +621,18 @@ class QueryBuilder {
         const resources = selectedResource || [];
 
         if (resources && Array.isArray(resources) && resources.length > 0) {
-            const shouldType = [];
-            for (let i = 0; resources.length; i += 1) {
-                const selectedType = resources[i];
-                // @ts-ignore
-                shouldType.push({
-                    match: {"resource_type.id": selectedType},
-                })
-            }
-
             const typeQuery = {
                 nested: {
                     path: "resource_type",
                     query: {
-                        bool: {
-                            should: shouldType
-                        },
+                        match: {"resource_type.id": resources[0]}
                     },
+                    "ignore_unmapped": true
                 }
 
             }
 
-
             this.must.push(typeQuery);
-
         }
         return this;
     }
@@ -652,31 +642,17 @@ class QueryBuilder {
         const stories = selectedStories || [];
 
         if (stories && Array.isArray(stories) && stories.length > 0) {
-            const shouldType = [];
-            for (let i = 0; stories.length; i += 1) {
-                const selectedType = stories[i];
-                // @ts-ignore
-                shouldType.push({
-                    match: {"story_type.id": selectedType},
-                })
-            }
-
             const typeQuery = {
                 nested: {
                     path: "story_type",
                     query: {
-                        bool: {
-                            should: shouldType
-                        },
+                        match: {"story_type.id": stories[0]}
                     },
                     "ignore_unmapped": true
                 }
-
             }
 
-
             this.must.push(typeQuery);
-
         }
         return this;
     }
