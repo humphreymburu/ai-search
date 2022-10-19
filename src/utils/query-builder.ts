@@ -679,6 +679,7 @@ class QueryBuilder {
                             should: shouldType
                         },
                     },
+                    "ignore_unmapped": true
                 }
 
             }
