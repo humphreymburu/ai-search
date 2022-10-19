@@ -18,7 +18,6 @@ import {
 import FiltersWrapper from "@unep/components/Search/Filters";
 import {
     SearchSliceState,
-    //setKeyword,
     setPaginationPayload,
     updateSearchParameters
 } from "@unep/store/slices/Search/search-slice";
@@ -27,17 +26,15 @@ import {
 function Resources() {
     const router = useRouter();
 
-    const { locale, query, asPath } = router;
+    const dispatch = useDispatch();
+
+    const { locale, asPath } = router;
 
     const { t } = useTranslation('common');
-
-    const dispatch = useDispatch();
 
     const currentSearchParameters = useSelector((state: RootState) => state.search);
 
     const { keywords, filter, pagination, langcode, tags, region, resource_type, story_type, topic, sort} = currentSearchParameters
-
-    const {data:searchResultsData} = useSelector((state: RootState) => state.search_results);
 
     const { offset, limit, total } = pagination;
 
@@ -134,15 +131,8 @@ function Resources() {
     }, [])
 
     useEffect(() => {
-        const params = paramUpdater({ keywords, filter, langcode, offset });
-
-        console.log('hit')
-        console.log(searchParameters)
         dispatch(updateSearchParameters(searchParameters))
-
-        // router.push(`/beta/resources?searchParams=${params}`, undefined, { shallow: true })
     }, [searchParameters])
-
 
     return (
         <>
