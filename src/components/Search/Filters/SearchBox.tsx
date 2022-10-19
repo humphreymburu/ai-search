@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import {useEffect, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 
 import SearchInput from "@unep/components/Form/SearchInput";
@@ -12,7 +12,6 @@ import { useRouter } from 'next/router';
 import {RootState} from "@unep/store/Store";
 import {urlToSearchTerms} from "@unep/utils/router";
 
-
 function SearchBox () {
     const dispatch = useDispatch();
 
@@ -24,35 +23,34 @@ function SearchBox () {
 
     const search = useSelector((state: RootState) => state.search);
 
-    const [keywordQuery, setKeywordQuery] = useState<Partial<SearchSliceState>>(urlToSearchTerms(asPath));
+    const {topbar_keywords} = search
+
+    const getDefaultValue = () => {
+        const path = urlToSearchTerms(asPath);
+
+        if (path.keywords === "" && search.keywords !== "") {
+            return search;
+        }
+
+        return path;
+    }
+
+    const [keywordQuery, setKeywordQuery] = useState<Partial<SearchSliceState>>(getDefaultValue());
 
     const handleChangeWithLib = debounce((val) => {
         dispatch(updateSearchParameters({...search,keywords:val}))
     }, 500);
 
     const handleChange = (e) => {
-        setKeywordQuery(e.target.value)
-        //dispatch(updateSearchParameters({...search,keywords:keywordQuery}))
+        setKeywordQuery({...keywordQuery, keywords: e.target.value})
 
         handleChangeWithLib(e.target.value)
     };
 
-    // useEffect(() => {
-    //     console.log('set')
-    //     setKeywordQuery(search.keywords)
-    // }, [search])
-
-    // useEffect(() => {
-    //     const queryText = keywordQuery ? keywordQuery : '';
-    //
-    //     const timeout = setTimeout(() => {
-    //         dispatch(updateSearchParameters({...search,keywords:queryText}))
-    //     }, 300);
-    //
-    //     return () => {
-    //         clearTimeout(timeout);
-    //     };
-    // }, [keywordQuery]);
+    useEffect(() => {
+        setKeywordQuery({...keywordQuery, keywords: topbar_keywords})
+        handleChangeWithLib(topbar_keywords)
+    },[topbar_keywords])
 
     return (
         <div className={'w-full mb-0'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>

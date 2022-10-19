@@ -111,7 +111,6 @@ const urlToSearchTerms = (asPath) => {
     }
   }
 
-  console.log(updatedParams)
   if ('tag' in updatedParams && 'resource_type' in updatedParams) {
     // @ts-ignore
     delete updatedParams.tag

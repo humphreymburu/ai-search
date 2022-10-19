@@ -3,6 +3,7 @@ import { QueryFilter } from "@unep/utils/types/query-parameter.type";
 
 export type SearchSliceState = {
     keywords: string;
+    topbar_keywords?: string;
     langcode: string;
     type: string;
     sort: string;
@@ -26,6 +27,7 @@ export const searchSlice = createSlice({
     name: 'search',
     initialState: {
         keywords: '',
+        topbar_keywords: '',
         type: '',
         offset: 0,
         langcode: "en",
@@ -49,6 +51,9 @@ export const searchSlice = createSlice({
     reducers: {
         setLangcode: (state, action) => {
             state.langcode = action.payload;
+        },
+        setTopbarKeywords: (state, action) => {
+            state.topbar_keywords = action.payload;
         },
         setResourcesContent: (state, action) => {
             state.index = action.payload;
@@ -94,6 +99,7 @@ export const {
     unsetContentSort,
     setPaginationPayload,
     setFilters,
+    setTopbarKeywords,
     updateSearchParameters,
 } = searchSlice.actions;
 
