@@ -103,7 +103,7 @@ const urlToSearchTerms = (asPath) => {
           // updatedParams['topic'] = [parseInt(obj['topic'], 10)]
           break;
         case 'region':
-            if (obj['region'] !== 'All') {
+            if (obj['region'] !== 'All' && !('f[0]' in obj)) {
               updatedParams['region'] = [parseInt(obj['region'], 10)]
             }
           break;

@@ -6,7 +6,7 @@ import {useTranslation} from "next-i18next";
 import useSWR from "swr";
 
 import {RootState} from '@unep/store/Store';
-import React, {useEffect, useMemo, useState} from "react";
+import React, {useEffect, useMemo} from "react";
 import SearchResults from "@unep/components/Search/Results";
 import {
     setPeopleResults,
@@ -16,11 +16,8 @@ import {
 } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/components/Search/Filters";
 import {
-    SearchSliceState,
-    setPaginationPayload,
-    updateSearchParameters
+    setPaginationPayload
 } from "@unep/store/slices/Search/search-slice";
-import {urlToSearchTerms} from "@unep/utils/router";
 
 
 function Resources() {
@@ -28,7 +25,7 @@ function Resources() {
 
     const dispatch = useDispatch();
 
-    const { locale, asPath } = router;
+    const { locale } = router;
 
     const { t } = useTranslation('common');
 
@@ -51,11 +48,6 @@ function Resources() {
         revalidateOnMount: true
     });
 
-    const [searchParameters, setSearchParameters] = useState<Partial<SearchSliceState>>({
-        keywords: "",
-        offset: 0
-    })
-
     useEffect(() => {
         try {
             if (data) {
@@ -73,19 +65,6 @@ function Resources() {
 
         }
     }, [data])
-
-    /**
-     * Handle URL parameters.
-     *
-     * @todo Should be triggered only once
-     */
-    useEffect(() => {
-        setSearchParameters({...urlToSearchTerms(asPath)});
-    }, [])
-
-    useEffect(() => {
-        dispatch(updateSearchParameters(searchParameters))
-    }, [searchParameters])
 
     return (
         <>

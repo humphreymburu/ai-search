@@ -38,7 +38,15 @@ function SearchBox () {
     const [keywordQuery, setKeywordQuery] = useState<Partial<SearchSliceState>>(getDefaultValue());
 
     const handleChangeWithLib = debounce((val) => {
-        dispatch(updateSearchParameters({...search,keywords:val}))
+        if (!search.keywords_read) {
+            const searchObject = {...search,...urlToSearchTerms(asPath)};
+            searchObject.keywords_read = true;
+            searchObject.keywords = val;
+
+            dispatch(updateSearchParameters({...search,...searchObject}))
+        } else {
+            dispatch(updateSearchParameters({...search,keywords:val}))
+        }
     }, 500);
 
     const handleChange = (e) => {
