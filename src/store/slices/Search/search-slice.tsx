@@ -3,14 +3,17 @@ import { QueryFilter } from "@unep/utils/types/query-parameter.type";
 
 export type SearchSliceState = {
     keywords: string;
+    topbar_keywords?: string;
     langcode: string;
     type: string;
     sort: string;
     offset: number;
-    story_type: string;
-    resource_type: string;
+    story_type: number[];
+    resource_type: number[];
     title: string[];
-    tags?: number[];
+    tag?: number[];
+    topic?: number[];
+    region?: number[];
     index: string;
     filter?: QueryFilter,
     pagination: {
@@ -24,14 +27,17 @@ export const searchSlice = createSlice({
     name: 'search',
     initialState: {
         keywords: '',
+        topbar_keywords: '',
         type: '',
         offset: 0,
         langcode: "en",
         sort: 'date',
-        resource_type: '',
-        story_type: '',
+        resource_type: [],
+        topic: [],
+        region: [],
+        story_type: [],
         title: [],
-        tags: [],
+        tag: [],
         index: '',
         filter: {
             name: 'All'
@@ -45,6 +51,9 @@ export const searchSlice = createSlice({
     reducers: {
         setLangcode: (state, action) => {
             state.langcode = action.payload;
+        },
+        setTopbarKeywords: (state, action) => {
+            state.topbar_keywords = action.payload;
         },
         setResourcesContent: (state, action) => {
             state.index = action.payload;
@@ -74,7 +83,11 @@ export const searchSlice = createSlice({
         },
         updateSearchParameters: (state, action) => {
             state.keywords = action.payload.keywords
-            state.tags = action.payload.tags
+            state.tag = action.payload.tag
+            state.resource_type = action.payload.resource_type
+            state.story_type = action.payload.story_type
+            state.region = action.payload.region
+            state.topic = action.payload.topic
         }
     },
 
@@ -86,7 +99,7 @@ export const {
     unsetContentSort,
     setPaginationPayload,
     setFilters,
-    setOffset,
+    setTopbarKeywords,
     updateSearchParameters,
 } = searchSlice.actions;
 

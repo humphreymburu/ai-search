@@ -7,7 +7,6 @@ import useSWR from "swr";
 
 import {RootState} from '@unep/store/Store';
 import React, {useEffect, useMemo, useState} from "react";
-import {paramUpdater} from "@unep/utils/router";
 import SearchResults from "@unep/components/Search/Results";
 import {
     setPeopleResults,
@@ -18,30 +17,32 @@ import {
 import FiltersWrapper from "@unep/components/Search/Filters";
 import {
     SearchSliceState,
-    setKeyword,
     setPaginationPayload,
     updateSearchParameters
 } from "@unep/store/slices/Search/search-slice";
+import {urlToSearchTerms} from "@unep/utils/router";
 
 
 function Resources() {
     const router = useRouter();
 
-    const { locale, query, asPath } = router;
+    const dispatch = useDispatch();
+
+    const { locale, asPath } = router;
 
     const { t } = useTranslation('common');
 
-    const dispatch = useDispatch();
-
     const currentSearchParameters = useSelector((state: RootState) => state.search);
 
-    const {keywords, filter, pagination, langcode, sort} = currentSearchParameters
-
-    const {data:searchResultsData} = useSelector((state: RootState) => state.search_results);
+    const { keywords, filter, pagination, langcode, tag, region, resource_type, story_type, topic, sort} = currentSearchParameters
 
     const { offset, limit, total } = pagination;
 
-    const queryParameters = useMemo(() => ({ keywords, filter, langcode, offset, limit, total, sort }), [keywords, filter, langcode, offset, limit, total, sort])
+    const queryParameters = useMemo(() => (
+        {
+          keywords, filter, langcode, offset, limit, total, tag, resource_type, story_type, topic, region, sort
+        }
+    ), [keywords, filter, langcode, offset, limit, total, tag, resource_type, story_type, topic, region, sort])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
@@ -50,7 +51,10 @@ function Resources() {
         revalidateOnMount: true
     });
 
-    const [searchParameters, setSearchParameters] = useState<Partial<SearchSliceState>>({})
+    const [searchParameters, setSearchParameters] = useState<Partial<SearchSliceState>>({
+        keywords: "",
+        offset: 0
+    })
 
     useEffect(() => {
         try {
@@ -70,81 +74,18 @@ function Resources() {
         }
     }, [data])
 
-    const urlToSearchTerms = () => {
-        const updatedParams = {}
-
-        // Decode
-        const decodedUrl = decodeURIComponent(asPath)
-
-        // Check if decoded url has ?
-        if (decodedUrl.includes('?')) {
-            // Parse the querystring
-            const splitStr = decodedUrl.split('?')
-
-            const queries = splitStr[1]
-
-            const queriesToArray = queries.split('&')
-
-            const obj  = {}
-
-            queriesToArray.forEach((q) => {
-                const splitItem = q.split('=');
-
-                obj[splitItem[0]] = splitItem[1]
-            })
-
-            for (const prop in obj) {
-                switch (prop) {
-                    case 'title':
-                        updatedParams['keywords'] = obj['title']
-                        break;
-                    case 'tag':
-                        updatedParams['tags'] = [parseInt(obj['tag'], 10)]
-                        break;
-                    case 'keywords':
-                        updatedParams['keywords'] = obj['keywords']
-                        break;
-                }
-            }
-
-            console.log(searchParameters)
-        }
-
-
-        setSearchParameters({...updatedParams});
-    }
-
-
-
     /**
      * Handle URL parameters.
      *
-     * Should be triggered only once
+     * @todo Should be triggered only once
      */
     useEffect(() => {
-
-
-        console.log(router)
-        urlToSearchTerms()
-
-        // evaluates for keywords query
-
-        // evaluate if its url encoded
-
-
-
+        setSearchParameters({...urlToSearchTerms(asPath)});
     }, [])
 
     useEffect(() => {
-        const params = paramUpdater({ keywords, filter, langcode, offset });
-
-        console.log('hit')
-        console.log(searchParameters)
         dispatch(updateSearchParameters(searchParameters))
-
-        // router.push(`/beta/resources?searchParams=${params}`, undefined, { shallow: true })
     }, [searchParameters])
-
 
     return (
         <>

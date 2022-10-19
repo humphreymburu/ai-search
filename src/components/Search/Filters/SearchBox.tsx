@@ -1,15 +1,16 @@
-import { useState, useEffect, useRef } from "react";
+import {useEffect, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 
 import SearchInput from "@unep/components/Form/SearchInput";
 
-import {updateSearchParameters} from "@unep/store/slices/Search/search-slice";
+import {SearchSliceState, updateSearchParameters} from "@unep/store/slices/Search/search-slice";
 
 import {useTranslation} from 'next-i18next';
+import { debounce } from "lodash";
 
 import { useRouter } from 'next/router';
 import {RootState} from "@unep/store/Store";
-
+import {urlToSearchTerms} from "@unep/utils/router";
 
 function SearchBox () {
     const dispatch = useDispatch();
@@ -18,23 +19,38 @@ function SearchBox () {
 
     const router = useRouter();
 
-    const { locale } = router;
+    const { locale, asPath } = router;
 
-    const {keywords} = useSelector((state: RootState) => state.search);
+    const search = useSelector((state: RootState) => state.search);
 
-    const [keywordQuery, setKeywordQuery] = useState(keywords);
+    const {topbar_keywords} = search
+
+    const getDefaultValue = () => {
+        const path = urlToSearchTerms(asPath);
+
+        if (path.keywords === "" && search.keywords !== "") {
+            return search;
+        }
+
+        return path;
+    }
+
+    const [keywordQuery, setKeywordQuery] = useState<Partial<SearchSliceState>>(getDefaultValue());
+
+    const handleChangeWithLib = debounce((val) => {
+        dispatch(updateSearchParameters({...search,keywords:val}))
+    }, 500);
+
+    const handleChange = (e) => {
+        setKeywordQuery({...keywordQuery, keywords: e.target.value})
+
+        handleChangeWithLib(e.target.value)
+    };
 
     useEffect(() => {
-        const queryText = keywordQuery ? keywordQuery : '';
-
-        // const timeout = setTimeout(() => {
-        //     dispatch(setKeyword(queryText))
-        // }, 300);
-
-        // return () => {
-        //     clearTimeout(timeout);
-        // };
-    }, [keywordQuery]);
+        setKeywordQuery({...keywordQuery, keywords: topbar_keywords})
+        handleChangeWithLib(topbar_keywords)
+    },[topbar_keywords])
 
     return (
         <div className={'w-full mb-0'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
@@ -43,13 +59,8 @@ function SearchBox () {
                 placeholder={t('Search ...')}
                 className={'h-me'}
                 dark={false}
-                value={keywordQuery}
-                onChange={(e) => {
-                    setKeywordQuery(e.target.value)
-                    updateSearchParameters({
-                        keywords: e.target.value
-                    })
-                }}
+                value={keywordQuery.keywords}
+                onChange={handleChange}
             />
         </div>
     )

@@ -10,7 +10,12 @@ export type QueryParameterType = {
   langcode: string
   offset: number
   category: string[]
-  type: string,
+  tag: number[]
+  region?: number[]
+  resource_type?: number[]
+  story_type?: number[]
+  topic?: number[]
+  type: number[],
   sort: string,
   index: string
   resources: string[]
