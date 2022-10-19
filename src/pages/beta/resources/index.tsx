@@ -124,25 +124,13 @@ function Resources() {
         setSearchParameters({...updatedParams});
     }
 
-
-
     /**
      * Handle URL parameters.
      *
-     * Should be triggered only once
+     * @todo Should be triggered only once
      */
     useEffect(() => {
-
-
-        console.log(router)
         urlToSearchTerms()
-
-        // evaluates for keywords query
-
-        // evaluate if its url encoded
-
-
-
     }, [])
 
     useEffect(() => {
