@@ -24,23 +24,17 @@ function SearchBox () {
 
     const search = useSelector((state: RootState) => state.search);
 
-    const [keywordQuery, setKeywordQuery] = useState<Partial<SearchSliceState>>({
-        ...{
-            keywords: "",
-            offset: 0
-        },
-        ...urlToSearchTerms(asPath)
-    });
+    const [keywordQuery, setKeywordQuery] = useState<Partial<SearchSliceState>>(urlToSearchTerms(asPath));
 
-    const handleChangeWithLib = debounce(() => {
-        dispatch(updateSearchParameters({...search,keywords:keywordQuery}))
-    }, 200);
+    const handleChangeWithLib = debounce((val) => {
+        dispatch(updateSearchParameters({...search,keywords:val}))
+    }, 500);
 
     const handleChange = (e) => {
         setKeywordQuery(e.target.value)
         //dispatch(updateSearchParameters({...search,keywords:keywordQuery}))
 
-        handleChangeWithLib()
+        handleChangeWithLib(e.target.value)
     };
 
     // useEffect(() => {
