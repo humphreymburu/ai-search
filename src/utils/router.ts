@@ -20,4 +20,57 @@ function paramUpdater(state: Pick<SearchSliceState, "keywords" | "filter" | "lan
   return JSON.stringify(state);
 }
 
-export {paramUpdater}
+const urlToSearchTerms = (asPath) => {
+  const updatedParams = {}
+
+  // Decode
+  const decodedUrl = decodeURIComponent(asPath)
+
+  // Check if decoded url has ?
+  if (decodedUrl.includes('?')) {
+    // Parse the querystring
+    const splitStr = decodedUrl.split('?')
+
+    const queries = splitStr[1]
+
+    const queriesToArray = queries.split('&')
+
+    const obj  = {}
+
+    queriesToArray.forEach((q) => {
+      const splitItem = q.split('=');
+
+      obj[splitItem[0]] = splitItem[1]
+    })
+
+    for (const prop in obj) {
+      switch (prop) {
+        case 'title':
+          updatedParams['keywords'] = obj['title']
+          break;
+        case 'tags':
+          updatedParams['tags'] = [parseInt(obj['tags'], 10)]
+          break;
+        case 'keywords':
+          updatedParams['keywords'] = obj['keywords']
+          break;
+        case 'type':
+          updatedParams['resource_type'] = [parseInt(obj['type'], 10)],
+              updatedParams['story_type'] = [parseInt(obj['type'], 10)]
+          break;
+        case 'topic':
+          updatedParams['topic'] = [parseInt(obj['topic'], 10)]
+          break;
+        case 'region':
+          updatedParams['region'] = [parseInt(obj['region'], 10)]
+          break;
+      }
+    }
+
+    console.log("polo",obj)
+  }
+
+  return updatedParams;
+}
+
+export {paramUpdater,urlToSearchTerms}
