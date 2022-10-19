@@ -82,7 +82,7 @@ export const searchSlice = createSlice({
             state.resource_type = action.payload.resource_type
             state.story_type = action.payload.story_type
             state.region = action.payload.region
-            state.topic= action.payload.topic
+            state.topic = action.payload.topic
         }
     },
 

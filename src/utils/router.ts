@@ -48,27 +48,41 @@ const urlToSearchTerms = (asPath) => {
     for (const prop in obj) {
       switch (prop) {
         case 'title':
-          updatedParams['keywords'] = obj['title']
+            updatedParams['keywords'] = obj['title']
           break;
         case 'tag':
-          updatedParams['tag'] = [parseInt(obj['tag'], 10)]
+            updatedParams['tag'] = [parseInt(obj['tag'], 10)]
           break;
         case 'keywords':
-          updatedParams['keywords'] = obj['keywords']
+            updatedParams['keywords'] = obj['keywords']
           break;
         case 'type':
-          updatedParams['resource_type'] = [parseInt(obj['type'], 10)],
+              updatedParams['resource_type'] = [parseInt(obj['type'], 10)],
               updatedParams['story_type'] = [parseInt(obj['type'], 10)]
           break;
         case 'topic':
-          updatedParams['topic'] = [parseInt(obj['topic'], 10)]
+            updatedParams['topic'] = [parseInt(obj['topic'], 10)]
+          break;
+        case 'f[0]':
+          const facetValue = obj['f[0]']
+
+            const splitFacetValue = facetValue.split(":");
+
+            if (splitFacetValue.length > 1) {
+              if (splitFacetValue[0] === 'topic') {
+                updatedParams['topic'] = [parseInt(splitFacetValue[1], 10)]
+              }
+            }
+          // updatedParams['topic'] = [parseInt(obj['topic'], 10)]
           break;
         case 'region':
-          updatedParams['region'] = [parseInt(obj['region'], 10)]
+            updatedParams['region'] = [parseInt(obj['region'], 10)]
           break;
       }
     }
   }
+
+  console.log(updatedParams)
 
   return updatedParams;
 }
