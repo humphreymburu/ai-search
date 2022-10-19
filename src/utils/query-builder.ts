@@ -60,8 +60,8 @@ class QueryBuilder {
             .setLangcode()
             .setContentSort()
             //.setTags()
-            .setTopic()
-            // .setRegion()
+            //.setTopic()
+            .setRegion()
             // .setStoryType()
             // .setResourceType()
             .compileSortedSearch();

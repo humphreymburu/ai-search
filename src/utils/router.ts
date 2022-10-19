@@ -72,11 +72,17 @@ const urlToSearchTerms = (asPath) => {
               if (splitFacetValue[0] === 'topic') {
                 updatedParams['topic'] = [parseInt(splitFacetValue[1], 10)]
               }
+
+              if (splitFacetValue[0] === 'region') {
+                updatedParams['region'] = [parseInt(splitFacetValue[1], 10)]
+              }
             }
           // updatedParams['topic'] = [parseInt(obj['topic'], 10)]
           break;
         case 'region':
-            updatedParams['region'] = [parseInt(obj['region'], 10)]
+            if (obj['region'] !== 'All') {
+              updatedParams['region'] = [parseInt(obj['region'], 10)]
+            }
           break;
       }
     }
