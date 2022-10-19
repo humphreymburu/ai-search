@@ -51,7 +51,10 @@ function Resources() {
         revalidateOnMount: true
     });
 
-    const [searchParameters, setSearchParameters] = useState<Partial<SearchSliceState>>({})
+    const [searchParameters, setSearchParameters] = useState<Partial<SearchSliceState>>({
+        keywords: "",
+        offset: 0
+    })
 
     useEffect(() => {
         try {
@@ -77,8 +80,6 @@ function Resources() {
      * @todo Should be triggered only once
      */
     useEffect(() => {
-        console.log(urlToSearchTerms(asPath));
-
         setSearchParameters({...urlToSearchTerms(asPath)});
     }, [])
 

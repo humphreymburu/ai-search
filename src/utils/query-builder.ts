@@ -37,10 +37,7 @@ class QueryBuilder {
 
         this.should = [];
 
-
         this.sort = [];
-
-
     }
 
     /**

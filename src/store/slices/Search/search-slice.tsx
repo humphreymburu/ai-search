@@ -94,7 +94,6 @@ export const {
     unsetContentSort,
     setPaginationPayload,
     setFilters,
-    setOffset,
     updateSearchParameters,
 } = searchSlice.actions;
 
