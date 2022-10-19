@@ -2,7 +2,7 @@
  * Unep speficic query builder for ES.
  *
  */
-import { QueryFilter, QueryParameterType } from "./types/query-parameter.type";
+import {QueryFilter, QueryParameterType} from "./types/query-parameter.type";
 
 class QueryBuilder {
     private payload: QueryParameterType;
@@ -129,27 +129,27 @@ class QueryBuilder {
     private searchByKeywords() {
         if (this.payload.keywords !== "") {
             this.must.push({
-                "bool": {
-                    should: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "cross_fields",
-                                "analyzer": "standard",
-                                "operator": "and",
-                                "auto_generate_synonyms_phrase_query": true,
-                                "minimum_should_match": "75%",
-                                "slop": 100,
-                                "fields": [
-                                    "title^55",
-                                    "body^10",
-                                    "speech_details.person_name"
-                                ],
-                            },
-                        }
-                    ]
+                    "bool": {
+                        should: [
+                            {
+                                multi_match: {
+                                    "query": this.payload.keywords,
+                                    "type": "cross_fields",
+                                    "analyzer": "standard",
+                                    "operator": "and",
+                                    "auto_generate_synonyms_phrase_query": true,
+                                    "minimum_should_match": "75%",
+                                    "slop": 100,
+                                    "fields": [
+                                        "title^55",
+                                        "body^10",
+                                        "speech_details.person_name"
+                                    ],
+                                },
+                            }
+                        ]
+                    }
                 }
-            }
             )
 
             this.should.push({
@@ -190,8 +190,6 @@ class QueryBuilder {
                     ],
                 }
             })
-
-            console.log("poo", this.should)
         }
 
         return this;
@@ -203,17 +201,17 @@ class QueryBuilder {
      * @private
      */
     private setLangcode() {
-        this.must.push({ match: { status: true } });
-        this.must.push({ match: { langcode: this.payload.langcode } });
+        this.must.push({match: {status: true}});
+        this.must.push({match: {langcode: this.payload.langcode}});
 
         return this;
     }
 
     /**
-        * Sort
-        *
-        * @private
-        */
+     * Sort
+     *
+     * @private
+     */
     private setContentSort() {
         let selectedSort = this.payload.sort;
 
@@ -228,7 +226,7 @@ class QueryBuilder {
                     sortType.push(
                         {
                             // @ts-ignore
-                            "publication_date": { order: "desc" }
+                            "publication_date": {order: "desc"}
                         }
                     )
 
@@ -240,7 +238,7 @@ class QueryBuilder {
                     sortType.push(
                         {
                             // @ts-ignore
-                            "_score": { order: "desc" }
+                            "_score": {order: "desc"}
                         }
                     )
                     this.sort = sortType;
@@ -251,15 +249,14 @@ class QueryBuilder {
                     sortType.push(
                         {
                             // @ts-ignore
-                            "publication_date": { order: "desc" }
+                            "publication_date": {order: "desc"}
                         },
                         {
                             // @ts-ignore
-                            "_score": { order: "desc" }
+                            "_score": {order: "desc"}
                         }
                     )
 
-                    console.log(sortType)
                     this.sort = sortType;
             }
         }
@@ -281,16 +278,16 @@ class QueryBuilder {
 
                     should.push(
                         {
-                            match: { "type": selectedFilter.value },
+                            match: {"type": selectedFilter.value},
                         },
                         {
                             // @ts-ignore
-                            match: { "type": selectedFilter.multi_value[0] },
+                            match: {"type": selectedFilter.multi_value[0]},
 
                         },
                         {
                             // @ts-ignore
-                            match: { "type": selectedFilter.multi_value[1] },
+                            match: {"type": selectedFilter.multi_value[1]},
                         }
                     )
 
@@ -309,7 +306,7 @@ class QueryBuilder {
                     should.push(
                         {
                             // @ts-ignore
-                            match: { "type": selectedFilter.value },
+                            match: {"type": selectedFilter.value},
                         }
                     )
 
@@ -326,7 +323,7 @@ class QueryBuilder {
                 case 'story_type':
 
                     // @ts-ignore
-                    should.push({ match: { "story_type.name": selectedFilter.value } })
+                    should.push({match: {"story_type.name": selectedFilter.value}})
 
                     const baseStory = {
                         nested: {
@@ -343,7 +340,7 @@ class QueryBuilder {
                     break;
 
                 default:
-                    this.must.push({ match: { status: true } });
+                    this.must.push({match: {status: true}});
             }
         }
 
@@ -403,7 +400,7 @@ class QueryBuilder {
 
 
     public searchSpeeches() {
-        if (this.payload.keywords !== ""){
+        if (this.payload.keywords !== "") {
             return {
                 query: {
                     bool: {
@@ -425,13 +422,13 @@ class QueryBuilder {
                                 nested: {
                                     path: "story_type",
                                     query: {
-                                        match: { "story_type.name": "Speech" }
+                                        match: {"story_type.name": "Speech"}
                                     },
                                     "ignore_unmapped": true
                                 }
                             },
                             {
-                                match: { langcode: this.payload.langcode }
+                                match: {langcode: this.payload.langcode}
                             },
                         ]
                     }
@@ -477,7 +474,7 @@ class QueryBuilder {
                                 }
                             },
                             {
-                                match: { langcode: this.payload.langcode }
+                                match: {langcode: this.payload.langcode}
                             },
                         ],
                         should: [
@@ -489,10 +486,10 @@ class QueryBuilder {
                                 }
                             },
                             {
-                                match: { type: "report_flagship" }
+                                match: {type: "report_flagship"}
                             },
                             {
-                                match: { type: "resource" }
+                                match: {type: "resource"}
                             },
                         ],
                         must_not: [
@@ -525,15 +522,15 @@ class QueryBuilder {
     }
 
     private setTags() {
-        const selectedTags = this.payload.tags! 
+        const selectedTags = this.payload.tags!
         const tags = selectedTags || [];
-        if (tags[0] !== null) {
+
+        if (tags && Array.isArray(tags) && tags.length > 0) {
             const shouldTags = [];
             for (let i = 0; i < tags.length; i += 1) {
                 const selectedTag = tags[i];
-                console.log("clobi", selectedTag)
-                    // @ts-ignore
-                    shouldTags.push({ match: { "tags.id": selectedTag }})
+                // @ts-ignore
+                shouldTags.push({match: {"tags.id": selectedTag}})
             }
             const baseQuery = {
                 nested: {
@@ -556,15 +553,15 @@ class QueryBuilder {
 
         const topics = selectedTopics || [];
 
-        if (topics[0] !== null) {
+        if (topics && Array.isArray(topics) && topics.length > 0) {
             const shouldTopics = [];
 
             for (let i = 0; i < topics.length; i += 1) {
                 const selectedTopic = topics[i]
-                    
-                if(selectedTopic !== null){
-                // @ts-ignore
-                    shouldTopics.push({ match: { "topics.id": selectedTopic } })
+
+                if (selectedTopic !== null) {
+                    // @ts-ignore
+                    shouldTopics.push({match: {"topics.id": selectedTopic}})
                 } else {
                     break
                 }
@@ -590,16 +587,14 @@ class QueryBuilder {
         const selectedRegions = this.payload.region!;
 
         const regions = selectedRegions || [];
-       
-        if (regions[0] !== null) {
 
+        if (regions && Array.isArray(regions) && regions.length > 0) {
             const shouldRegions = [];
 
             for (let i = 0; i < regions.length; i += 1) {
                 const selectedRegion = regions[i]
-                console.log("chance", selectedRegion)
-                    // @ts-ignore
-                    shouldRegions.push({ match: { "regions.id": selectedRegion } })
+                // @ts-ignore
+                shouldRegions.push({match: {"regions.id": selectedRegion}})
 
             }
             const regionQuery = {
@@ -624,15 +619,13 @@ class QueryBuilder {
         const selectedResource = this.payload.resource_type!;
         const resources = selectedResource || [];
 
-        if (resources[0] !== null) {
+        if (resources && Array.isArray(resources) && resources.length > 0) {
             const shouldType = [];
             for (let i = 0; resources.length; i += 1) {
                 const selectedType = resources[i];
-
-                console.log("selected", selectedType)
                 // @ts-ignore
                 shouldType.push({
-                    match: { "resource_type.id": selectedType },
+                    match: {"resource_type.id": selectedType},
                 })
             }
 
@@ -659,15 +652,13 @@ class QueryBuilder {
         const selectedStories = this.payload.story_type!;
         const stories = selectedStories || [];
 
-        if (stories[0] !== null) {
+        if (stories && Array.isArray(stories) && stories.length > 0) {
             const shouldType = [];
             for (let i = 0; stories.length; i += 1) {
                 const selectedType = stories[i];
-
-                console.log("selected", selectedType)
                 // @ts-ignore
                 shouldType.push({
-                    match: { "story_type.id": selectedType },
+                    match: {"story_type.id": selectedType},
                 })
             }
 
@@ -690,10 +681,6 @@ class QueryBuilder {
         }
         return this;
     }
-
-
-
-
 }
 
 export default QueryBuilder;
