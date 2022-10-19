@@ -77,6 +77,8 @@ function Resources() {
      * @todo Should be triggered only once
      */
     useEffect(() => {
+        console.log(urlToSearchTerms(asPath));
+
         setSearchParameters({...urlToSearchTerms(asPath)});
     }, [])
 

@@ -21,7 +21,9 @@ function paramUpdater(state: Pick<SearchSliceState, "keywords" | "filter" | "lan
 }
 
 const urlToSearchTerms = (asPath) => {
-  const updatedParams = {}
+  const updatedParams = {
+    keywords: ""
+  }
 
   // Decode
   const decodedUrl = decodeURIComponent(asPath)
@@ -66,8 +68,6 @@ const urlToSearchTerms = (asPath) => {
           break;
       }
     }
-
-    console.log("polo",obj)
   }
 
   return updatedParams;
