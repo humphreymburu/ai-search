@@ -10,7 +10,7 @@ export type SearchSliceState = {
     story_type: number[];
     resource_type: number[];
     title: string[];
-    tags?: number[];
+    tag?: number[];
     topic?: number[];
     region?: number[];
     index: string;
@@ -35,7 +35,7 @@ export const searchSlice = createSlice({
         region: [],
         story_type: [],
         title: [],
-        tags: [],
+        tag: [],
         index: '',
         filter: {
             name: 'All'
@@ -78,7 +78,7 @@ export const searchSlice = createSlice({
         },
         updateSearchParameters: (state, action) => {
             state.keywords = action.payload.keywords
-            state.tags = action.payload.tags
+            state.tag = action.payload.tag
             state.resource_type = action.payload.resource_type
             state.story_type = action.payload.story_type
             state.region = action.payload.region

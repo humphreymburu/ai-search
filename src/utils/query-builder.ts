@@ -63,10 +63,10 @@ class QueryBuilder {
             .setLangcode()
             .setContentSort()
             .setTags()
-            .setTopic()
-            .setRegion()
-            .setStoryType()
-            .setResourceType()
+            // .setTopic()
+            // .setRegion()
+            // .setStoryType()
+            // .setResourceType()
             .compileSortedSearch();
     }
 
@@ -522,16 +522,17 @@ class QueryBuilder {
     }
 
     private setTags() {
-        const selectedTags = this.payload.tags!
-        const tags = selectedTags || [];
+        const tags = this.payload.tag;
 
         if (tags && Array.isArray(tags) && tags.length > 0) {
             const shouldTags = [];
+
             for (let i = 0; i < tags.length; i += 1) {
                 const selectedTag = tags[i];
                 // @ts-ignore
                 shouldTags.push({match: {"tags.id": selectedTag}})
             }
+
             const baseQuery = {
                 nested: {
                     path: "tags",
@@ -543,6 +544,7 @@ class QueryBuilder {
                     "ignore_unmapped": true
                 }
             }
+
             this.must.push(baseQuery);
         }
         return this;

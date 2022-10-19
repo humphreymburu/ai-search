@@ -34,15 +34,15 @@ function Resources() {
 
     const currentSearchParameters = useSelector((state: RootState) => state.search);
 
-    const { keywords, filter, pagination, langcode, tags, region, resource_type, story_type, topic, sort} = currentSearchParameters
+    const { keywords, filter, pagination, langcode, tag, region, resource_type, story_type, topic, sort} = currentSearchParameters
 
     const { offset, limit, total } = pagination;
 
     const queryParameters = useMemo(() => (
         {
-          keywords, filter, langcode, offset, limit, total, tags, resource_type, story_type, topic, region, sort
+          keywords, filter, langcode, offset, limit, total, tag, resource_type, story_type, topic, region, sort
         }
-    ), [keywords, filter, langcode, offset, limit, total, tags, resource_type, story_type, topic, region, sort])
+    ), [keywords, filter, langcode, offset, limit, total, tag, resource_type, story_type, topic, region, sort])
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 

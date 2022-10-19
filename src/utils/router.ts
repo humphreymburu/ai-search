@@ -50,8 +50,8 @@ const urlToSearchTerms = (asPath) => {
         case 'title':
           updatedParams['keywords'] = obj['title']
           break;
-        case 'tags':
-          updatedParams['tags'] = [parseInt(obj['tags'], 10)]
+        case 'tag':
+          updatedParams['tag'] = [parseInt(obj['tag'], 10)]
           break;
         case 'keywords':
           updatedParams['keywords'] = obj['keywords']
