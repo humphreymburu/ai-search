@@ -41,8 +41,12 @@ function SearchBox () {
         if (!search.keywords_read) {
             const searchObject = {...search,...urlToSearchTerms(asPath)};
             searchObject.keywords_read = true;
-            searchObject.keywords = val;
 
+            if (searchObject.keywords === "") {
+                searchObject.keywords = val;
+            }
+
+            setKeywordQuery(searchObject);
             dispatch(updateSearchParameters({...search,...searchObject}))
         } else {
             dispatch(updateSearchParameters({...search,keywords:val}))

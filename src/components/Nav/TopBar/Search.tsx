@@ -17,27 +17,27 @@ function Search() {
 
     const router = useRouter();
 
-    const {locale, asPath} = router;
-
-    const search = useSelector((state: RootState) => state.search);
+    const {locale} = router;
 
     const [keywordQuery, setKeywordQuery] = useState("");
 
-    const handleChangeWithLib = debounce((val) => {
-        dispatch(setTopbarKeywords(val))
-    }, 500);
-
     const handleChange = (e) => {
         setKeywordQuery(e.target.value)
-
-        handleChangeWithLib(e.target.value)
     };
+
+    const searchOnEnter = (e) => {
+        e.preventDefault();
+
+        if (e.key === "Enter") {
+            dispatch(setTopbarKeywords(e.target.value))
+        }
+    }
 
 
     return (
         <div className='h-full mt-1 px-1.5	py-0 text-gray-500 text-sm italic min-w-100'>
             <div dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-                <form className="flex flex-row content-center items-center">
+                <div className="flex flex-row content-center items-center">
                     <FontAwesomeIcon icon='search'
                                      className="inline-block text-white font-hairline text-base mr-1 leading-10"/>
                     <TopSearchInput
@@ -54,8 +54,9 @@ function Search() {
                         onBlur={(ref) => {
                             ref.currentTarget.className = "text-white	border-transparent focus:border-transparent focus:ring-0 bg-darkgray  outline-0 inline-blockshadow border-transparent appearance-none w-28 py-1.6 px-3 leading-tight italic";
                         }}
+                        onKeyUp={searchOnEnter}
                     />
-                </form>
+                </div>
             </div>
 
         </div>
