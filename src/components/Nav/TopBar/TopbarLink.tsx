@@ -1,5 +1,5 @@
 import React from 'react';
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
 
 function TopbarLink({liststyles, name, to, styles}) {
     return(
@@ -8,6 +8,7 @@ function TopbarLink({liststyles, name, to, styles}) {
         </li>   
     )
 }
+
 
 TopbarLink.propTypes = {
     liststyles: PropTypes.string,

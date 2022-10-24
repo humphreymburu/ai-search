@@ -18,7 +18,7 @@ function Search({menuStatus, toggleMenuStatus, setMenuType}){
         }}
         className={`border-l border-gray-300 ${menuStatus ? 'bg-gray-100' : ''} hover:bg-gray-200 px-3 py-4`}
         >
-          <FontAwesomeIcon icon='search' className="text-darkblue"/>
+          <FontAwesomeIcon icon={faSearch} className="text-darkblue"/>
         </div>
     );
 }
