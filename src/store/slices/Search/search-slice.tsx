@@ -3,15 +3,20 @@ import { QueryFilter } from "@unep/utils/types/query-parameter.type";
 
 export type SearchSliceState = {
     keywords: string;
+    topbar_keywords?: string;
+    keywords_read?:boolean;
     langcode: string;
     type: string;
     sort: string;
     offset: number;
-    story_type: string;
-    resource_type: string;
+    story_type: number[];
+    resource_type: number[];
     title: string[];
+    tag?: number[];
+    topic?: number[];
+    region?: number[];
     index: string;
-    filter: QueryFilter,
+    filter?: QueryFilter,
     pagination: {
         offset: number;
         limit: number;
@@ -23,14 +28,18 @@ export const searchSlice = createSlice({
     name: 'search',
     initialState: {
         keywords: '',
+        topbar_keywords: '',
+        keywords_read: false,
         type: '',
         offset: 0,
         langcode: "en",
         sort: 'date',
-        resource_type: '',
-        story_type: '',
+        resource_type: [],
+        topic: [],
+        region: [],
+        story_type: [],
         title: [],
-        tags: [],
+        tag: [],
         index: '',
         filter: {
             name: 'All'
@@ -42,11 +51,11 @@ export const searchSlice = createSlice({
         }
     } as SearchSliceState,
     reducers: {
-        setKeyword: (state, action) => {
-            state.keywords = action.payload;
-        },
         setLangcode: (state, action) => {
             state.langcode = action.payload;
+        },
+        setTopbarKeywords: (state, action) => {
+            state.topbar_keywords = action.payload;
         },
         setResourcesContent: (state, action) => {
             state.index = action.payload;
@@ -73,19 +82,28 @@ export const searchSlice = createSlice({
         },
         unsetContentSort: (state, action) => {
             state.sort = '';
+        },
+        updateSearchParameters: (state, action) => {
+            state.keywords = action.payload.keywords
+            state.tag = action.payload.tag
+            state.resource_type = action.payload.resource_type
+            state.story_type = action.payload.story_type
+            state.region = action.payload.region
+            state.topic = action.payload.topic;
+            state.keywords_read = action.payload.keywords_read;
         }
     },
 
 });
 
 export const {
-    setKeyword,
     setLangcode,
     setContentSort,
     unsetContentSort,
     setPaginationPayload,
     setFilters,
-    setOffset,
+    setTopbarKeywords,
+    updateSearchParameters,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

@@ -98,56 +98,56 @@ spec:
       http:
         paths:
           - pathType: Exact
-            path: /beta/resources
+            path: /resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
           - pathType: Exact
-            path: /fr/beta/resources
+            path: /fr/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
           - pathType: Exact
-            path: /ru/beta/resources
+            path: /resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
           - pathType: Exact
-            path: /zh-hans/beta/resources
+            path: /zh-hans/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
           - pathType: Exact
-            path: /pt-br/beta/resources
+            path: /pt-br/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
           - pathType: Exact
-            path: /es/beta/resources
+            path: /es/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
           - pathType: Exact
-            path: /ar/beta/resources
+            path: /ar/resources
             backend:
               service:
                 name: unep-headless-v1-service
                 port:
                   number: 80
           - pathType: Exact
-            path: /sw/beta/resources
+            path: /sw/resources
             backend:
               service:
                 name: unep-headless-v1-service

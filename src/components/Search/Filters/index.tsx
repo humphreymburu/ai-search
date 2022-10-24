@@ -84,7 +84,7 @@ const FiltersWrapper: FC = () => {
                     <Filter
                         singleFilter={singleFilter}
                         key={key}
-                        active={singleFilter.name === currentFilter.name}
+                        active={singleFilter.name === currentFilter?.name}
                     />
                 ))
             }
