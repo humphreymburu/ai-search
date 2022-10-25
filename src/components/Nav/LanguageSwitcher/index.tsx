@@ -74,17 +74,11 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
           toggleMenuStatus(true)
         }}
            className='hover:bg-unep-gray active:bg-gray-600 px-2 py-3' href='#'>Languages
-          <FontAwesomeIcon icon={menuStatus ? faChevronUp : faChevronDown} className='ml-1 text-sm font-black'/>
-           
+          <FontAwesomeIcon icon={menuStatus ? faChevronUp : faChevronDown} className='ml-1 text-sm font-black'/>   
            </a>
-        
-        
-        
-        
         <ul
           className={`bg-unep-gray text-white max-w-lg w-auto absolute left-0 p-0 m-0 z-30 
           ${menuStatus ? 'block' : 'hidden'}`}>
-
           {langs.langs.map((language, key) => {
             return <LanguageLink
               name={t(parseLanguageAbbreviations(language))}
