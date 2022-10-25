@@ -12,7 +12,7 @@ function Message() {
       <>
       <h2 className="text-2xl italic font-medium text-gray-900 title-font mb-2">Searching for Results</h2>
       <p className="leading-relaxed text-grey-200">Ensure all words are spelled correctly or try different keywords.</p>
-    mm</>
+      </>
       :
       <><h2 className="text-2xl italic font-medium text-gray-900 title-font mb-2">
         No Results Found</h2>

@@ -6,12 +6,11 @@ import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 
 library.add(faBars,faTimes);
 
-
 /**
  * Toggle mobile navigation
  */
 function Toggle({menuStatus, toggleMenuStatus, menuType, setMenuType}){    
-    const icon = (menuStatus === true && menuType === 'links') ? 'times' : 'bars';
+    const icon = (menuStatus === true && menuType === 'links') ? faTimes: faBars;
 
     return (
         <div 
