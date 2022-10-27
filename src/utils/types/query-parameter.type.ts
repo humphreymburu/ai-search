@@ -11,6 +11,7 @@ export type QueryParameterType = {
   offset: number
   category: string[]
   tag: number[]
+  prefetch: boolean
   region?: number[]
   resource_type?: number[]
   story_type?: number[]
