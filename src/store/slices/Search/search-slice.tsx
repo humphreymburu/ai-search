@@ -5,6 +5,7 @@ export type SearchSliceState = {
     keywords: string;
     topbar_keywords?: string;
     keywords_read?:boolean;
+    prefetch?: boolean;
     langcode: string;
     type: string;
     sort: string;
@@ -30,6 +31,7 @@ export const searchSlice = createSlice({
         keywords: '',
         topbar_keywords: '',
         keywords_read: false,
+        prefetch: false,
         type: '',
         offset: 0,
         langcode: "en",
@@ -83,6 +85,12 @@ export const searchSlice = createSlice({
         unsetContentSort: (state, action) => {
             state.sort = '';
         },
+        setPrefetch: (state, action) => {
+            state.prefetch = action.payload;
+        },
+        unsetPrefetch: (state, action) => {
+            state.prefetch = action.payload
+        },
         updateSearchParameters: (state, action) => {
             state.keywords = action.payload.keywords
             state.tag = action.payload.tag
@@ -104,6 +112,8 @@ export const {
     setFilters,
     setTopbarKeywords,
     updateSearchParameters,
+    setPrefetch,
+    unsetPrefetch
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

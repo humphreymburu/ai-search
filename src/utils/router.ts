@@ -62,7 +62,7 @@ const urlToSearchTerms = (asPath) => {
             updatedParams['tag'] = [parseInt(obj['tag'], 10)]
           break;
         case 'keywords':
-            updatedParams['keywords'] = obj['keywords']
+          obj['keywords'].includes("+") ? updatedParams['keywords'] = obj['keywords'].split("+").join(" ") : obj['keywords']
           break;
         // case 'type':
         //       updatedParams['resource_type'] = [parseInt(obj['type'], 10)],
