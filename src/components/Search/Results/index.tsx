@@ -11,6 +11,7 @@ import UnepImage from "@unep/components/Images/UnepImage";
 import SortBox from "@unep/components/Search/Filters/SortBy";
 import {useRouter} from 'next/router';
 import {useTranslation} from 'next-i18next';
+import { setPrefetch, unsetPrefetch } from "@unep/store/slices/Search/search-slice";
 
 
 /**
@@ -130,6 +131,13 @@ function SearchResults() {
 
     const router = useRouter();
     const {locale} = router;
+
+    useEffect(() => {
+        return () => {
+            (!search.prefetch && search_results.data.length > 0) ? dispatch(setPrefetch(true)) : dispatch(unsetPrefetch(false))
+        }
+    }, [search_results])
+
 
     return (
         <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:pr-8 md:pl-12'}>
@@ -397,8 +405,18 @@ function SearchResults() {
                         </div>
                     );
                 }
-            }) : search_results.data.length > 0 ? '' : <Message/>
-            }
+            }) : search_results.data.length > 0 ? '' : 
+            (!search.prefetch) ? <>
+            <h2 className="text-2xl italic font-medium text-gray-900 title-font mb-2">Searching for Results</h2>
+            <p className="leading-relaxed text-grey-200">Ensure all words are spelled correctly or try different keywords.</p>
+            </> : 
+            <>
+            <h2 className="text-2xl italic font-medium text-gray-900 title-font mb-2">
+                        No Results Found</h2>
+                        <p className="leading-relaxed text-grey-200">{`Please try another keyword.`}</p>
+                        <p className="leading-relaxed text-grey-200">{`If you're searching for a keyword in another language, please make sure to toggle language version on top right.`}</p>
+            </>
+             }
             {search_results.data.length > 0 &&
                 <Pagination/>
             }
