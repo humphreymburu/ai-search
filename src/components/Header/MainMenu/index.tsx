@@ -50,7 +50,7 @@ function MainMenu() {
                 }}
                 className={`block border-b-4 border-white lg:h-35 lg:leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'About') ? 'border-unep-blue bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-2lg lg:text-4lg font-normal	py-2 px-4`}
                 href='#'>{t('Who we are')} <FontAwesomeIcon
-                icon={`${(menuDisplay && menuType === 'About') ? 'chevron-up' : 'chevron-down'}`}
+                  icon={menuDisplay && menuType === 'About' ? faChevronUp : faChevronDown }
                 className='text-base font-black'/></a>
               {menuType === 'About' &&
               <div className={`block absolute w-100 mx-auto mt-1 bg-unep-blue z-50 left-0 right-0`}>
@@ -81,7 +81,7 @@ function MainMenu() {
               }}
               className={`block border-b-4 border-white lg:h-35 lg:leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'Region') ? 'border-unep-blue bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-2lg lg:text-4lg font-normal py-2 px-4`}
               href='#'>{t('Where we work')} <FontAwesomeIcon
-              icon={`${(menuDisplay && menuType === 'Region') ? 'chevron-up' : 'chevron-down'}`}
+                icon={menuDisplay && menuType === 'Region' ? faChevronUp : faChevronUp }
               className='text-base font-black'/></a>
               {menuType === 'Region' &&
               <div className={`${menuDisplay ? 'block' : 'hidden'} absolute w-full bg-unep-blue z-50 left-0 right-0`}>
@@ -107,7 +107,7 @@ function MainMenu() {
               }}
               className={`block border-b-4 border-white lg:h-35 lg:leading-20 hover:bg-menu-pink hover:bg-opacity-25 ${(menuDisplay && menuType === 'Topics') ? 'border-unep-blue bg-menu-pink bg-opacity-25' : ''} text-menu-gray text-2lg lg:text-4lg font-normal py-2 px-4`}
               href='#'>{t('What we do')} <FontAwesomeIcon
-              icon={`${(menuDisplay && menuType === 'Topics') ? 'chevron-up' : 'chevron-down'}`}
+                icon={menuDisplay && menuType === 'Topics' ? faChevronUp : faChevronUp }
               className='text-base font-black'/></a>
               {menuType === 'Topics' &&
               <div className={`${menuDisplay ? 'block' : 'hidden'} absolute w-full unep-light-blue z-50 left-0 right-0`}>
