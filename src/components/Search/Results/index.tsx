@@ -138,7 +138,6 @@ function SearchResults() {
         }
     }, [search_results])
 
-    console.log("two", search.prefetch)
 
     return (
         <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:pr-8 md:pl-12'}>
