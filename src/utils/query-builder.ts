@@ -63,6 +63,7 @@ class QueryBuilder {
             .setTopic()
             .setRegion()
             .setStoryType()
+            .setType()
             .setResourceType()
             .compileSortedSearch();
     }
@@ -392,7 +393,46 @@ class QueryBuilder {
             }
         }
 
-        return {};
+        return {
+            query: {
+                bool: {
+                    must: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "fields": ["name"],
+                                "operator": "and",
+                                "fuzziness": 3,
+                                "fuzzy_transpositions": false,
+                                "prefix_length": 2,
+                                "max_expansions": 3
+                            }
+                        },
+                        {
+                            match: { langcode: this.payload.langcode }
+                        },
+                        {
+                            match: { 'include_profile': "true" }
+                        }
+                    ],
+                    should: [
+                        {
+                            multi_match: {
+                                "query": this.payload.keywords,
+                                "fields": ["name"],
+                                "operator": "or",
+                                "fuzzy_transpositions": false,
+                                "fuzziness": 3,
+                                "prefix_length": 2,
+                                "max_expansions": 3
+                            }
+                        }
+                    ]
+
+                }
+            }
+        }
+
     }
 
 
@@ -654,6 +694,16 @@ class QueryBuilder {
 
             this.must.push(typeQuery);
         }
+        return this;
+    }
+
+    private setType() {
+        const contentType = this.payload.type;
+
+        if (contentType && contentType.length > 0) {
+            this.must.push({match: {type: this.payload.type}});
+        }
+
         return this;
     }
 }
