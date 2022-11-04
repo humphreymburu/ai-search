@@ -19,8 +19,6 @@ export default async function handler(
    * Get value
    *
    * Serialize and store in Redis for 30 minutes
-   *
-   * Inger in Kenya
    */
 
   const searchResults = async () => {

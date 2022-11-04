@@ -16,7 +16,7 @@ export type QueryParameterType = {
   resource_type?: number[]
   story_type?: number[]
   topic?: number[]
-  type: number[],
+  type: string,
   sort: string,
   index: string
   resources: string[]

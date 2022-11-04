@@ -53,6 +53,8 @@ const urlToSearchTerms = (asPath) => {
       obj[splitItem[0]] = splitItem[1]
     })
 
+    console.log(obj)
+
     for (const prop in obj) {
       switch (prop) {
         case 'title':
@@ -95,7 +97,12 @@ const urlToSearchTerms = (asPath) => {
               const f1 = splitFacets(obj, 'f[1]');
 
               if (f1[0] === 'type') {
-                updatedParams['story_type'] = [parseInt(f1[1], 10)]
+                if (parseInt(f1[1], 10) === 52) {
+                  // Hack for press releases
+                  updatedParams['type'] = 'press_release'
+                } else {
+                  updatedParams['story_type'] = [parseInt(f1[1], 10)]
+                }
               }
             }
           }

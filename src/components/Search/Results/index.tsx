@@ -1,17 +1,14 @@
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "@unep/store/Store";
-import {Result} from "@unep/utils/types/search-result.type";
+import {AggregationBucket, Result} from "@unep/utils/types/search-result.type";
 import Pagination from "@unep/components/Pagination";
-import Message from "../Results/Message";
-import {useState, useEffect} from "react";
-import {AggregationBucket} from "@unep/utils/types/search-result.type";
+import {useEffect, useState} from "react";
 import SearchBox from "@unep/components/Search/Filters/SearchBox";
-import {setFilters} from "@unep/store/slices/Search/search-slice";
+import {setFilters, setPrefetch, unsetPrefetch} from "@unep/store/slices/Search/search-slice";
 import UnepImage from "@unep/components/Images/UnepImage";
 import SortBox from "@unep/components/Search/Filters/SortBy";
 import {useRouter} from 'next/router';
 import {useTranslation} from 'next-i18next';
-import { setPrefetch, unsetPrefetch } from "@unep/store/slices/Search/search-slice";
 
 
 /**
@@ -93,11 +90,7 @@ function SearchResults() {
      * @todo base categories should not be hardcoded
      */
     const buildResourceTypesCollection = (): AggregationBucket[] => {
-        let resourceTypes: AggregationBucket[] = [];
-
-        const selectedCategories = search.type;
-
-        return resourceTypes;
+        return [];
     };
 
     useEffect(() => {
@@ -405,11 +398,11 @@ function SearchResults() {
                         </div>
                     );
                 }
-            }) : search_results.data.length > 0 ? '' : 
+            }) : search_results.data.length > 0 ? '' :
             (!search.prefetch) ? <>
             <h2 className="text-2xl italic font-medium text-gray-900 title-font mb-2">Searching for Results</h2>
             <p className="leading-relaxed text-grey-200">Ensure all words are spelled correctly or try different keywords.</p>
-            </> : 
+            </> :
             <>
             <h2 className="text-2xl italic font-medium text-gray-900 title-font mb-2">
                         No Results Found</h2>

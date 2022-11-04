@@ -96,6 +96,7 @@ export const searchSlice = createSlice({
             state.tag = action.payload.tag
             state.resource_type = action.payload.resource_type
             state.story_type = action.payload.story_type
+            state.type = action.payload.type
             state.region = action.payload.region
             state.topic = action.payload.topic;
             state.keywords_read = action.payload.keywords_read;

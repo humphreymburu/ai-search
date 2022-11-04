@@ -63,6 +63,7 @@ class QueryBuilder {
             .setTopic()
             .setRegion()
             .setStoryType()
+            .setType()
             .setResourceType()
             .compileSortedSearch();
     }
@@ -693,6 +694,16 @@ class QueryBuilder {
 
             this.must.push(typeQuery);
         }
+        return this;
+    }
+
+    private setType() {
+        const contentType = this.payload.type;
+
+        if (contentType && contentType.length > 0) {
+            this.must.push({match: {type: this.payload.type}});
+        }
+
         return this;
     }
 }
