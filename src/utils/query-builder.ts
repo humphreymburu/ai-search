@@ -194,6 +194,17 @@ class QueryBuilder {
     }
 
     /**
+    * empty query 
+    * 
+    * @private
+   */
+    private setReset() {
+        return {
+            query: {}
+        }
+    }
+
+    /**
      * All searches are run within the context of a specific language.
      *
      * @private
