@@ -94,9 +94,16 @@ class QueryBuilder {
             },
             sort: [
                 {
-                    publication_date: {
+                    // In the future will have to use one date field to sort
+                    _script: {
+                        type: "number",
+                        script: {
+                            lang: "painless",
+                            source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
+                        },
                         order: "desc"
                     }
+
                 }
             ],
         };
@@ -111,6 +118,12 @@ class QueryBuilder {
                     filter: this.filter,
                     must: this.must,
                     should: this.should,
+                   // This prevents events with date that is greater than current day to displayon results
+                    must_not: [{
+                        range: {
+                            "event_start_date": { "gt": "now-1d/d" }
+                        }
+                    }]
                 }
             },
 
@@ -235,7 +248,14 @@ class QueryBuilder {
                     sortType.push(
                         {
                             // @ts-ignore
-                            "publication_date": {order: "desc"}
+                            _script: {
+                                type: "number",
+                                script: {
+                                    lang: "painless",
+                                    source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
+                                },
+                                order: "desc"
+                            }
                         }
                     )
 
@@ -247,7 +267,7 @@ class QueryBuilder {
                     sortType.push(
                         {
                             // @ts-ignore
-                            "_score": {order: "desc"}
+                            "_score": { order: "desc" }
                         }
                     )
                     this.sort = sortType;
@@ -258,11 +278,18 @@ class QueryBuilder {
                     sortType.push(
                         {
                             // @ts-ignore
-                            "publication_date": {order: "desc"}
+                            _script: {
+                                type: "number",
+                                script: {
+                                    lang: "painless",
+                                    source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
+                                },
+                                order: "desc"
+                            }
                         },
                         {
                             // @ts-ignore
-                            "_score": {order: "desc"}
+                            "_score": { order: "desc" }
                         }
                     )
 
