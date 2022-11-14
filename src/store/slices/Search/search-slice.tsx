@@ -4,12 +4,15 @@ import { QueryFilter } from "@unep/utils/types/query-parameter.type";
 export type SearchSliceState = {
     keywords: string;
     topbar_keywords?: string;
-    keywords_read?:boolean;
+    keywords_read?: boolean;
     prefetch?: boolean;
+    loading?: boolean;
+    reset: any;
     langcode: string;
     type: string;
     sort: string;
     offset: number;
+    default: any;
     story_type: number[];
     resource_type: number[];
     title: string[];
@@ -32,12 +35,15 @@ export const searchSlice = createSlice({
         topbar_keywords: '',
         keywords_read: false,
         prefetch: false,
+        loading: true,
+        reset: '',
         type: '',
         offset: 0,
         langcode: "en",
         sort: 'date',
         resource_type: [],
         topic: [],
+        default: '',
         region: [],
         story_type: [],
         title: [],
@@ -91,6 +97,15 @@ export const searchSlice = createSlice({
         unsetPrefetch: (state, action) => {
             state.prefetch = action.payload
         },
+        setLoading: (state, action) => {
+            state.loading = action.payload.loading;
+        },
+        setReset: (state, action) => {
+        
+            state.reset = action.payload;
+
+            console.log("oya", action.payload)
+        },
         updateSearchParameters: (state, action) => {
             state.keywords = action.payload.keywords
             state.tag = action.payload.tag
@@ -114,7 +129,9 @@ export const {
     setTopbarKeywords,
     updateSearchParameters,
     setPrefetch,
-    unsetPrefetch
+    unsetPrefetch,
+    setLoading,
+    setReset,
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

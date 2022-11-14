@@ -127,7 +127,7 @@ function SearchResults() {
 
     useEffect(() => {
         return () => {
-            (!search.prefetch && search_results.data.length > 0) ? dispatch(setPrefetch(true)) : dispatch(unsetPrefetch(false))
+            (!search.prefetch && search_results.data.length > 0) ? dispatch(setPrefetch(true)) : ''
         }
     }, [search_results])
 
