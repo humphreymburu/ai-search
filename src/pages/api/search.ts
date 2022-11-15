@@ -11,7 +11,7 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
-  const isCachingEnabled = false //process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
+  const isCachingEnabled = process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
 
   /**
    * Get keyword
