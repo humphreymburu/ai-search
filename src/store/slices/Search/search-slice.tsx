@@ -13,8 +13,8 @@ export type SearchSliceState = {
     sort: string;
     offset: number;
     default: any;
-    story_type: number[];
-    resource_type: number[];
+    story_type: number[] | any;
+    resource_type: number[] | any;
     title: string[];
     tag?: number[];
     topic?: number[];
@@ -101,10 +101,16 @@ export const searchSlice = createSlice({
             state.loading = action.payload.loading;
         },
         setReset: (state, action) => {
-        
             state.reset = action.payload;
-
-            console.log("oya", action.payload)
+        },
+        unsetStoryType: (state, action) => {
+            state.story_type = '';
+        },
+        unsetResourceType: (state, action) => {
+            state.resource_type = '';
+        },
+        unsetType: (state, action) => {
+            state.type = ''
         },
         updateSearchParameters: (state, action) => {
             state.keywords = action.payload.keywords
@@ -132,6 +138,10 @@ export const {
     unsetPrefetch,
     setLoading,
     setReset,
+    setStoryType,
+    unsetStoryType,
+    unsetResourceType,
+    unsetType
 } = searchSlice.actions;
 
 export default searchSlice.reducer;

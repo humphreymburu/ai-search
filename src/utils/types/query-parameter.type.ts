@@ -3,6 +3,7 @@ export type QueryFilter = {
   field_name?: string;
   value?: string;
   multi_value?: string[];
+  id?: number;
 }
 
 export type QueryParameterType = {
