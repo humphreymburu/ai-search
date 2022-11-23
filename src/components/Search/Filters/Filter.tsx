@@ -59,7 +59,7 @@ export default function Filter({ singleFilter, active, routerFilter }: FilterPro
         <button type="button"
             onClick={() => updateFilters()}
             className={`cursor-pointer inline-flex relative items-center py-2 px-4 w-full text-sm font-medium hover:bg-gray-100 hover:text-unep-blue focus:z-10 focus:ring-2 focus:text-unep-blue dark:border-gray-600 dark:hover:bg-gray-600 
-            dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white ${active ? 'text-unep-blue' : ''}`}
+            dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white ${active ? 'text-unep-blue ring-1 dark:active:ring-blue-500' : ''}`}
         >
             {t(singleName)}
         </button>
