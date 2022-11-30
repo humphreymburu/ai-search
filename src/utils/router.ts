@@ -64,7 +64,8 @@ const urlToSearchTerms = (asPath) => {
             updatedParams['tag'] = [parseInt(obj['tag'], 10)]
           break;
         case 'keywords':
-          obj['keywords'].includes("+") ? updatedParams['keywords'] = obj['keywords'].split("+").join(" ") : obj['keywords']
+          // obj['keywords'].includes("+") ? updatedParams['keywords'] = obj['keywords'].split("+").join(" ") : obj['keywords']
+            updatedParams['keywords'] = obj['keywords'].includes("+") ? obj['keywords'].split("+").join(" ") : obj['keywords']
           break;
         // case 'type':
         //       updatedParams['resource_type'] = [parseInt(obj['type'], 10)],
@@ -81,7 +82,11 @@ const urlToSearchTerms = (asPath) => {
           if (f0) {
             if (f0[0] === 'topic') {
               if (f0[1] !== 'All') {
-                updatedParams['topic'] = [parseInt(f0[1], 10)]
+                const parsedTopic = f0[1].split(',');
+
+                const reformattedTopics = parsedTopic.map((topic) => parseInt(topic.trim(), 10))
+
+                updatedParams['topic'] = reformattedTopics
               }
             }
 
@@ -126,4 +131,24 @@ const urlToSearchTerms = (asPath) => {
   return updatedParams;
 }
 
-export {paramUpdater,urlToSearchTerms}
+const isLegacyUrl = (params) => {
+  if ('q' in params) {
+    const parsedURL = () => {
+      try {
+        JSON.parse(params.q);
+
+        // @todo Humphrey to write regex
+        //return params.q.includes("{","}");
+        return false;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    return parsedURL();
+  }
+
+  return true;
+}
+
+export {paramUpdater,urlToSearchTerms, isLegacyUrl}

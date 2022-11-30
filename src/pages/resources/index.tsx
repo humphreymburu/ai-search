@@ -20,6 +20,7 @@ import {
     setLoading,
     setReset
 } from "@unep/store/slices/Search/search-slice";
+import withSearchParameters from "@unep/utils/hocs/withSearchParameters";
 
 
 function Resources() {
@@ -100,4 +101,4 @@ function Resources() {
     )
 }
 
-export default Resources;
+export default withSearchParameters(Resources);
