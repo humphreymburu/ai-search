@@ -126,6 +126,7 @@ deployToProd:
     - sed -i "s|<OPENSEARCH_SEARCH_INDEX_RESOURCES>|$OPENSEARCH_SEARCH_INDEX_RESOURCES|g" $CI_PROJECT_DIR/k8s/deployment/search-prod.unenvironment.yml
     - sed -i "s|<OPENSEARCH_SEARCH_INDEX>|$OPENSEARCH_SEARCH_INDEX|g" $CI_PROJECT_DIR/k8s/deployment/search-prod.unenvironment.yml
     - sed -i "s|<REDIS_URL>|$PROD_REDIS_URL|g" $CI_PROJECT_DIR/k8s/deployment/search-prod.unenvironment.yml
+    - sed -i "s|<NR_LICENSE>|$NR_LICENSE|g" $CI_PROJECT_DIR/k8s/deployment/search-prod.unenvironment.yml
     - aws eks update-kubeconfig --region $AWS_DEFAULT_REGION --name $AWS_K8S_PROD_CLUSTER
     - kubectl apply -f ./k8s/deployment/search-prod.unenvironment.yml
 

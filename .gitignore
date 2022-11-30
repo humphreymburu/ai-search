@@ -37,3 +37,5 @@ yarn-error.log*
 
 # VS Code
 .vscode
+
+newrelic_agent.log

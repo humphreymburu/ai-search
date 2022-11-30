@@ -48,12 +48,3 @@ Main Dependencies
 - Redux Toolkit
 - Typescript
 
-
-Search Fixes 17 Oct 2022
----
-- Query builder needs to support tags : Humphrey
-- Query builder needs to support story_type and resource_type : Humphrey
-- Search box component should be reused. : Bernard
-- Search box should display current keywords : Bernard
-- Code cleanup : Bernard
-- If resource_type is set; Set the filter to Resources instead of all : TBD

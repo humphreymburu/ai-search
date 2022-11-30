@@ -3,6 +3,7 @@ export type QueryFilter = {
   field_name?: string;
   value?: string;
   multi_value?: string[];
+  id?: number;
 }
 
 export type QueryParameterType = {
@@ -12,6 +13,8 @@ export type QueryParameterType = {
   category: string[]
   tag: number[]
   prefetch: boolean
+  reset: any
+  loading: boolean
   region?: number[]
   resource_type?: number[]
   story_type?: number[]

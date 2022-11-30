@@ -60,6 +60,8 @@ spec:
               value: <REDIS_URL>
             - name: OPENSEARCH_SEARCH_INDEX
               value: <OPENSEARCH_SEARCH_INDEX>
+            - name: NR_LICENSE
+              value: <NR_LICENSE>
       imagePullSecrets:
         - name: gitlab-registry-credentials
 ---

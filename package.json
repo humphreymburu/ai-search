@@ -6,9 +6,9 @@
     "node": ">=16"
   },
   "scripts": {
-    "dev": "next dev -p 3310",
+    "dev": "NODE_OPTIONS='-r @newrelic/next' next dev -p 3310",
     "build": "next build",
-    "start": "next start",
+    "start": "NODE_OPTIONS='-r @newrelic/next' next start",
     "lint": "next lint",
     "s3copy": "aws s3 sync ./.next/ s3://cdn.unenvironment.org/_next --acl public-read"
   },
@@ -40,12 +40,15 @@
     "@fortawesome/free-regular-svg-icons": "^6.1.1",
     "@fortawesome/free-solid-svg-icons": "^6.1.1",
     "@fortawesome/react-fontawesome": "^0.1.18",
+    "@newrelic/next": "^0.3.1",
     "@opensearch-project/opensearch": "^1.1.0",
     "@reduxjs/toolkit": "^1.8.3",
     "@tailwindcss/forms": "^0.3.3",
+    "@types/newrelic": "^7.0.4",
     "axios": "^0.21.4",
     "i18next-browser-languagedetector": "^6.1.4",
     "lodash": "^4.17.21",
+    "newrelic": "^9.7.0",
     "next": "12.3.1",
     "next-i18next": "^11.0.0",
     "react": "^18.2.0",
