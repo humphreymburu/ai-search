@@ -22,8 +22,19 @@ import {
 } from "@unep/store/slices/Search/search-slice";
 import withSearchParameters from "@unep/utils/hocs/withSearchParameters";
 
+export async function getServerSideProps(context) {
+    console.log(context.query)
 
-function Resources() {
+
+    return {
+        props: {
+            results: []
+        }, // will be passed to the page component as props
+    }
+}
+
+function Resources(props) {
+    console.log(props)
     const router = useRouter();
 
     const dispatch = useDispatch();
@@ -100,5 +111,6 @@ function Resources() {
 
     )
 }
+
 
 export default withSearchParameters(Resources);

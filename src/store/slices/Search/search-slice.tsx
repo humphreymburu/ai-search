@@ -7,21 +7,23 @@ export type SearchSliceState = {
     keywords_read?: boolean;
     prefetch?: boolean;
     loading?: boolean;
-    reset: any;
+    reset?: any;
     langcode: string;
-    type: string;
-    sort: string;
-    offset: number;
-    default: any;
-    story_type: number[] | any;
-    resource_type: number[] | any;
-    title: string[];
+    type?: string;
+    sort?: string;
+    offset?: number;
+    // Document this state
+    default?: any;
+    story_type?: number[] | any;
+    resource_type?: number[] | any;
+    // @todo why do we have a title and keyword?
+    title?: string[];
     tag?: number[];
     topic?: number[];
     region?: number[];
-    index: string;
+    index?: string;
     filter?: QueryFilter,
-    pagination: {
+    pagination?: {
         offset: number;
         limit: number;
         total?: number

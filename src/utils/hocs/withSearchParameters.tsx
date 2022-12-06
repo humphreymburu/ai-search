@@ -1,8 +1,7 @@
-import { useRouter } from 'next/router'
-import {NextPageContext} from "next";
-import {isLegacyUrl, urlToSearchTerms} from "@unep/utils/router";
+import {useRouter} from 'next/router';
+import {isLegacyUrl, paramUpdater, urlToSearchTerms} from "@unep/utils/router";
 
-export default function withSearchParameters(Component:any) {
+export default function withSearchParameters(Component: any) {
     return function SearchInjected(props: JSX.IntrinsicAttributes) {
         const router = useRouter();
 
@@ -14,14 +13,33 @@ export default function withSearchParameters(Component:any) {
             // Check if parameters match with new spec i.e. ?q="{"keywords":"brown","offset":2,"country":"kenya"}"
             const isOldURL = isLegacyUrl(router.query);
 
-            // if (isOldURL) {
-            //      // console.log('Yes')
-            //     // Parse into new format
-            //     // console.log(urlToSearchTerms(router.asPath))
-            //
-            // } else {
-            //     console.log('No')
-            // }
+            if (isOldURL) {
+                // Parse into new format
+                const newFormat = paramUpdater(urlToSearchTerms(router.asPath))
+
+                if (typeof window !== "undefined") {
+                    console.log('Not SSR')
+                    router.push({
+                            pathname: `/resources`,
+                            query: {
+                                q: `${newFormat}`
+                            },
+                        },
+                        undefined,
+                        {
+                            shallow: true
+                        }
+                    )
+                }
+
+            } else {
+                if (typeof window !== "undefined") {
+                    console.log('Not SSR')
+                    // router.push('/res',) // shallow redirect
+                }
+
+                console.log('New URL')
+            }
         }
 
         // @ts-ignore
