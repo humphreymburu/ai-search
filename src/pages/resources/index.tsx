@@ -47,7 +47,7 @@ function Resources(props) {
 
     const { keywords, filter, pagination, langcode, prefetch, loading, tag, region, resource_type, story_type, topic, sort, type } = currentSearchParameters
 
-    const { offset, limit, total } = pagination;
+    const { offset, limit, total } = pagination!;
 
     const queryParameters = useMemo(() => (
         {
@@ -73,6 +73,8 @@ function Resources(props) {
                     dispatch(setSpeeches(speeches?.hits.hits));
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
+
+                console.log(data)
 
             }
 
