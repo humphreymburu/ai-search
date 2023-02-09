@@ -74,6 +74,7 @@ function Resources(props) {
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
 
+
             }
 
             if (currentSearchParameters.story_type.length > 0) {
