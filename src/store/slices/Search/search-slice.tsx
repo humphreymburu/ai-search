@@ -23,9 +23,9 @@ export type SearchSliceState = {
     region?: number[];
     index?: string;
     filter?: QueryFilter,
-    pagination?: {
-        offset: number;
-        limit: number;
+    pagination: {
+        offset?: number;
+        limit?: number;
         total?: number
     }
 }
