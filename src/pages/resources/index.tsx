@@ -74,7 +74,6 @@ function Resources(props) {
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
 
-                console.log(data)
 
             }
 
