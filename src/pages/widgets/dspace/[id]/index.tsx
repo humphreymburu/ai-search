@@ -11,17 +11,16 @@ export async function getServerSideProps({ query }: any) {
     }
   });
 
-    const res = response.data.data;
+  const res = response.data.data;
 
-    for (let i = 0; i < res.length; i += 1) {
-      const pageviews = res[i].ga_v3_page_views;
-      const downloads = res[i].ga_v3_all_downloads;
+  for (let i = 0; i < res.length; i += 1) {
+    const pageviews = res[i].ga_v3_page_views;
+    const downloads = res[i].ga_v3_all_downloads;
 
-      return {
-        props: {
-          pageviews: pageviews || 0,
-          downloads: downloads || 0
-        }
+    return {
+      props: {
+        pageviews: pageviews || 0,
+        downloads: downloads || 0
       }
     }
   }
