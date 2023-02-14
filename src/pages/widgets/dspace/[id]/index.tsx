@@ -1,44 +1,62 @@
-import axios from "axios";
-import Image from "next/image";
+import { GetServerSideProps } from "next";
+import { ArrowDownCircleIcon, EyeIcon, } from "@heroicons/react/24/solid";
+import { GraphQLClient } from "graphql-request";
 
-// https://www.unep.org/widget/dspace/default?handle=&publication_id=mapnik
-export async function getServerSideProps({ query }: any) {
-  const queryParams = query.query;
+const static_token = process.env.DIRECTUS_STATIC_TOKEN;
+const end_point = process.env.DIRECTUS_END_POINT;
 
-  const response = await axios.get(`http://data-api.unenvironment.xyz/items/dspace_resources?search=${queryParams}`, {
-    headers: {
-      Authorization: "Bearer FLe6kuLKEDpT-1zkGxdgvnxmC9G9EnBq"
-    }
-  });
+// https://www.unep.org/widget/dspace/default?bitstream_url=&publication_id=mapnik
+// http://localhost:3000/widgets/dspace/default?bitstream_url=https://wedocs.unep.org/bitstream/handle/20.500.11822/11813/rsrs180.pdf?sequence=1&isAllowed=y
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const { bitstream_url } = context.query;
 
-  const res = response.data.data;
-
-  for (let i = 0; i < res.length; i += 1) {
-    const pageviews = res[i].ga_v3_page_views;
-    const downloads = res[i].ga_v3_all_downloads;
-
-    return {
-      props: {
-        pageviews: pageviews || 0,
-        downloads: downloads || 0
+  const getData = (query: string) => `
+    query {
+      dspace_resources(
+        limit: 1
+        filter: {
+          dspace_bitstream_url: {
+            _eq: "${query}"
+          }
+        }
+      ) {
+        id
+        ga_v3_all_downloads
+        dspace_bitstream_url
       }
     }
+  `;
+
+  function gqlClient() {
+    return new GraphQLClient(`${end_point}/graphql`, {
+      headers: {
+        Authorization: `Bearer ${static_token}`
+      }
+    });
   }
+
+  const getResources = await gqlClient().request(getData(bitstream_url));
+  const downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
+
+  return {
+    props: {
+      pageviews: 0,
+      downloads: downloads || 0,
+    }
+  };
 }
 
-function DspaceWidget(props: any) {
-    return (
-        <div>
-          <div className="flex flex-row">
-            <Image className="pl-1" height={25} width={25} src="/static/icons/download-icon.svg" alt="download-icon" />
-            <h4 className="pl-2"><span className="font-bold">{props.downloads}</span> Downloads</h4>
-          </div>
-          <div className="flex flex-row">
-            <Image className="pl-1" height={25} width={25} src="/static/icons/eye-icon.svg" alt="eye-icon" />
-            <h4 className="pl-2"><span className="font-bold">{props.pageviews}</span> Page Views</h4>
-          </div>
-        </div>
-    )
+export default function Home(props) {
+  return (
+    <div>
+      <div className="flex flex-row">
+        <ArrowDownCircleIcon className="pl-1 fill-[#0084b4]" height={25} width={25} />
+        <h4 className="pl-2"><span className="font-bold">{props.downloads}</span> Downloads</h4>
+      </div>
+      <div className="flex flex-row">
+        <EyeIcon className="pl-1 fill-[#0084b4]" height={25} width={25} />
+        <h4 className="pl-2"><span className="font-bold">{props.pageviews}</span> Page Views</h4>
+      </div>
+    </div>
+  );
 }
-
-export default DspaceWidget;
