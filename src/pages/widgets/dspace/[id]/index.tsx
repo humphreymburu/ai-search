@@ -5,8 +5,6 @@ import { GraphQLClient } from "graphql-request";
 const static_token = process.env.DIRECTUS_STATIC_TOKEN;
 const endpoint = process.env.DIRECTUS_END_POINT;
 
-// https://www.unep.org/widget/dspace/default?bitstream_url=&publication_id=mapnik
-// http://localhost:3000/widgets/dspace/default?bitstream_url=https://wedocs.unep.org/bitstream/handle/20.500.11822/11813/rsrs180.pdf?sequence=1&isAllowed=y
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const { bitstream_url } = context.query;
 
@@ -14,7 +12,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     query {
       dspace_resources(
         limit: 1
-        sort: "meta_scrape_date"
+        sort: "-meta_scrape_date"
         filter: {
           dspace_bitstream_url: {
             _eq: "${query}"
@@ -23,7 +21,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       ) {
         id
         ga_v3_all_downloads
-        dspace_bitstream_url
+        ga_v3_publication_pageviews
       }
     }
   `;
@@ -38,7 +36,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   const getResources = await gqlClient().request(getData(bitstream_url));
   const downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
-  const pageviews = getResources.dspace_resources[0].ga_v3_all_pageviews;
+  const pageviews = getResources.dspace_resources[0].ga_v3_publication_pageviews;
 
   return {
     props: {
