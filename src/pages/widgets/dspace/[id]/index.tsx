@@ -3,7 +3,7 @@ import { ArrowDownCircleIcon, EyeIcon, } from "@heroicons/react/24/solid";
 import { GraphQLClient } from "graphql-request";
 
 const static_token = process.env.DIRECTUS_STATIC_TOKEN;
-const end_point = process.env.DIRECTUS_END_POINT;
+const endpoint = process.env.DIRECTUS_END_POINT;
 
 // https://www.unep.org/widget/dspace/default?bitstream_url=&publication_id=mapnik
 // http://localhost:3000/widgets/dspace/default?bitstream_url=https://wedocs.unep.org/bitstream/handle/20.500.11822/11813/rsrs180.pdf?sequence=1&isAllowed=y
@@ -14,6 +14,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     query {
       dspace_resources(
         limit: 1
+        sort: "meta_scrape_date"
         filter: {
           dspace_bitstream_url: {
             _eq: "${query}"
@@ -28,7 +29,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   `;
 
   function gqlClient() {
-    return new GraphQLClient(`${end_point}/graphql`, {
+    return new GraphQLClient(`${endpoint}/graphql`, {
       headers: {
         Authorization: `Bearer ${static_token}`
       }
@@ -37,11 +38,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   const getResources = await gqlClient().request(getData(bitstream_url));
   const downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
+  const pageviews = getResources.dspace_resources[0].ga_v3_all_pageviews;
 
   return {
     props: {
-      pageviews: 0,
-      downloads: downloads || 0,
+      pageviews: pageviews ? 0 : pageviews,
+      downloads: downloads ? 0 : downloads
     }
   };
 }
