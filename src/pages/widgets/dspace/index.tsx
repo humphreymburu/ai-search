@@ -47,17 +47,26 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   };
 };
 
-export default function Home(props) {
+export default function Widget(props) {
+  const {query} = useRouter();
+  
   return (
-    <div>
-      <div className="flex flex-row">
-        <ArrowDownCircleIcon className="pl-1 fill-[#0084b4]" height={25} width={25} />
-        <h4 className="pl-2"><span className="font-bold">{props.downloads}</span> Downloads</h4>
+    <>
+    {'bitstream_url' in query && 
+      <div>
+        <div className="flex flex-row">
+          <ArrowDownCircleIcon className="pl-1 fill-[#0084b4]" height={25} width={25} />
+          <h4 className="pl-2"><span className="font-bold">{props.downloads}</span> Downloads</h4>
+        </div>
+        <div className="flex flex-row">
+          <EyeIcon className="pl-1 fill-[#0084b4]" height={25} width={25} />
+          <h4 className="pl-2"><span className="font-bold">{props.pageviews}</span> Page Views</h4>
+        </div>
       </div>
-      <div className="flex flex-row">
-        <EyeIcon className="pl-1 fill-[#0084b4]" height={25} width={25} />
-        <h4 className="pl-2"><span className="font-bold">{props.pageviews}</span> Page Views</h4>
-      </div>
-    </div>
+    }
+    {('bitstream_url' in query) === false &&
+      <div>No data</div>   
+    }
+    </>
   );
 }
