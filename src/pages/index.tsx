@@ -1,8 +1,10 @@
+import Layout from "@unep/components/Layout/Layout";
+
 export default function Home() {
   return (
-      <div>
+      <Layout>
         Home Placeholder
-      </div>
+      </Layout>
   )
 }
 
