@@ -2,10 +2,10 @@ import { GetServerSideProps } from "next";
 import { ArrowDownCircleIcon, EyeIcon, } from "@heroicons/react/24/solid";
 import { GraphQLClient } from "graphql-request";
 
-const static_token = process.env.DIRECTUS_STATIC_TOKEN;
-const endpoint = process.env.DIRECTUS_END_POINT;
-
 export const getServerSideProps: GetServerSideProps = async (context) => {
+  const static_token = process.env.DIRECTUS_STATIC_TOKEN;
+  const endpoint = process.env.DIRECTUS_ENDPOINT;
+
   const { bitstream_url } = context.query;
 
   const getData = (query: string) => `
@@ -22,19 +22,19 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         id
         ga_v3_all_downloads
         ga_v3_publication_pageviews
+        ga_v4_publication_pageviews
       }
     }
   `;
 
-  function gqlClient() {
-    return new GraphQLClient(`${endpoint}/graphql`, {
+  const gqlClient = () => new GraphQLClient(`${endpoint}/graphql`, {
       headers: {
         Authorization: `Bearer ${static_token}`
       }
-    });
-  }
-
+  });
+  
   const getResources = await gqlClient().request(getData(bitstream_url));
+  
   const downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
   const pageviews = getResources.dspace_resources[0].ga_v3_publication_pageviews;
 
