@@ -6,7 +6,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const static_token = process.env.DIRECTUS_STATIC_TOKEN;
   const endpoint = process.env.DIRECTUS_ENDPOINT;
 
-  const { bitstream_url } = context.query;
+  const bitstream_url = context.resolvedUrl.slice(38);
+  const decoded_bitstream = decodeURIComponent(bitstream_url);
 
   const getData = (query: string) => `
     query {
@@ -33,7 +34,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       }
   });
   
-  const getResources = await gqlClient().request(getData(bitstream_url));
+  const getResources = await gqlClient().request(getData(decoded_bitstream));
   
   const downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
   const pageviews = getResources.dspace_resources[0].ga_v3_publication_pageviews;
@@ -44,7 +45,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       downloads: downloads ? 0 : downloads
     }
   };
-}
+};
 
 export default function Home(props) {
   return (
