@@ -21,11 +21,9 @@ import {
     setReset
 } from "@unep/store/slices/Search/search-slice";
 import withSearchParameters from "@unep/utils/hocs/withSearchParameters";
+import Layout from '@unep/components/Layout/Layout';
 
 export async function getServerSideProps(context) {
-    console.log(context.query)
-
-
     return {
         props: {
             results: []
@@ -34,7 +32,6 @@ export async function getServerSideProps(context) {
 }
 
 function Resources(props) {
-    console.log(props)
     const router = useRouter();
 
     const dispatch = useDispatch();
@@ -91,7 +88,7 @@ function Resources(props) {
     }, [data])
 
     return (
-        <>
+        <Layout>
             <Head>
                 <title>Resources</title>
                 <link rel="shortcut icon" href="https://www.unep.org/themes/custom/UNEP_3Spot/favicon.ico" />
@@ -108,7 +105,7 @@ function Resources(props) {
                 <SearchResults />
                 <FiltersWrapper />
             </div>
-        </>
+        </Layout>
 
     )
 }
