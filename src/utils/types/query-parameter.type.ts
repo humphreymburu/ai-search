@@ -24,4 +24,9 @@ export type QueryParameterType = {
   sort: string;
   index: string;
   resources: string[];
+  filter: QueryFilter;
+  pagination: {
+    offset,
+    limit
+  }
 }
