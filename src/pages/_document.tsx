@@ -1,5 +1,4 @@
 import Document, {Html, Head, Main, NextScript, DocumentContext, DocumentInitialProps} from 'next/document'
-import newrelic from 'newrelic'
 
 class UnepDocument extends Document {
     static async getInitialProps(
@@ -7,17 +6,11 @@ class UnepDocument extends Document {
     ): Promise<DocumentInitialProps> {
         const initialProps = await Document.getInitialProps(ctx);
 
-        const browserTimingHeader = newrelic.getBrowserTimingHeader({
-            hasToRemoveScriptWrapper: true,
-        });
-
         // newrelic.setTransactionName("App started transaction");
         // newrelic.addCustomAttribute("AppAttribute", "NextJs New Relic attribute");
 
         return {
-            ...initialProps,
-            // @ts-ignore
-            browserTimingHeader,
+            ...initialProps
         };
     }
 
@@ -25,11 +18,7 @@ class UnepDocument extends Document {
         return (
             <Html>
                 <Head>
-                    <script
-                        type="text/javascript"
-                        // @ts-ignore
-                        dangerouslySetInnerHTML={{ __html: this.props.browserTimingHeader }}
-                    />
+                    
                 </Head>
                 <body>
                 <Main />
