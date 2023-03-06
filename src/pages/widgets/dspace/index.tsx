@@ -47,6 +47,7 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
     if (urlString) {
       const getResources = await gqlClient().request(query);
       
+      // @ts-expect-error
       if (getResources.dspace_resources.length > 0) {
         dspaceAnalyticsData.downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
         dspaceAnalyticsData.pageviews = getResources.dspace_resources[0].ga_v3_publication_pageviews;
