@@ -1,0 +1,9 @@
+name: headless-v0
+stack: nextjs
+version: 13
+ingress:
+    host: www.unep.org
+    prefix: /resources
+    weight: 799
+analytics:
+  gtm_tag: "GTM-KGV3SQ"
