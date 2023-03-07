@@ -183,7 +183,7 @@ function SearchResults() {
                                                      <div className={'w-100 md:w-full'}>
                                                          <div
                                                              className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
-                                                             <a href={`https://www.unep.org/node/${node._source.nid}`}>
+                                                             <a href={`https://www.unep.org${node._source.path}`}>
                                                                  {node._source.name}
                                                              </a>
                                                          </div>
@@ -236,7 +236,7 @@ function SearchResults() {
                                                  <div className={'w-100 md:w-full'}>
                                                      <div
                                                          className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
-                                                         <a href={`https://www.unep.org/node/${node._source.nid}`}>
+                                                         <a href={`https://www.unep.org${node._source.path}`}>
                                                              {node._source.title}
                                                          </a>
                                                      </div>
@@ -307,7 +307,7 @@ function SearchResults() {
                                                  <div className={'w-100 md:w-full'}>
                                                      <div
                                                          className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
-                                                         <a href={`https://www.unep.org/node/${node._source.nid}`}>
+                                                         <a href={`https://www.unep.org${node._source.path}`}>
                                                              {node._source.title}
                                                          </a>
                                                      </div>

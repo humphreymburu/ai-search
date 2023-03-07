@@ -15,6 +15,12 @@ import {SearchSliceState} from "@unep/store/slices/Search/search-slice";
 
 /**
  * Takes in state values and returns a url encoded json object.
+ *
+ * {
+ *     keywords: "",
+ *     offset: 2,
+ *
+ * }
  */
 function paramUpdater(state: Pick<SearchSliceState, "keywords" | "filter" | "langcode" | "offset">): string{
   return JSON.stringify(state);
@@ -30,7 +36,8 @@ function splitFacets (originalObject, facet) {
 
 const urlToSearchTerms = (asPath) => {
   const updatedParams = {
-    keywords: ""
+    keywords: "",
+    langcode: "en"
   }
 
   // Decode
@@ -52,8 +59,6 @@ const urlToSearchTerms = (asPath) => {
 
       obj[splitItem[0]] = splitItem[1]
     })
-
-    console.log(obj)
 
     for (const prop in obj) {
       switch (prop) {

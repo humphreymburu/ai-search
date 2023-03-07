@@ -98,7 +98,7 @@ spec:
       http:
         paths:
           - pathType: Exact
-            path: /resources
+            path: /beta/resources
             backend:
               service:
                 name: unep-headless-v1-service
@@ -155,6 +155,13 @@ spec:
                   number: 80
           - pathType: Prefix
             path: /api
+            backend:
+              service:
+                name: unep-headless-v1-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /widgets
             backend:
               service:
                 name: unep-headless-v1-service

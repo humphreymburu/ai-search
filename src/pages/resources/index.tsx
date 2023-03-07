@@ -21,9 +21,17 @@ import {
     setReset
 } from "@unep/store/slices/Search/search-slice";
 import withSearchParameters from "@unep/utils/hocs/withSearchParameters";
+import Layout from '@unep/components/Layout/Layout';
 
+export async function getServerSideProps(context) {
+    return {
+        props: {
+            results: []
+        }, // will be passed to the page component as props
+    }
+}
 
-function Resources() {
+function Resources(props) {
     const router = useRouter();
 
     const dispatch = useDispatch();
@@ -63,6 +71,7 @@ function Resources() {
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
 
+
             }
 
             if (currentSearchParameters.story_type.length > 0) {
@@ -79,7 +88,7 @@ function Resources() {
     }, [data])
 
     return (
-        <>
+        <Layout>
             <Head>
                 <title>Resources</title>
                 <link rel="shortcut icon" href="https://www.unep.org/themes/custom/UNEP_3Spot/favicon.ico" />
@@ -96,9 +105,10 @@ function Resources() {
                 <SearchResults />
                 <FiltersWrapper />
             </div>
-        </>
+        </Layout>
 
     )
 }
+
 
 export default withSearchParameters(Resources);

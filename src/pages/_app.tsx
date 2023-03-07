@@ -32,9 +32,7 @@ function MyApp({Component, pageProps}: AppProps) {
             </Script>
             <Provider store={Store}>
                 <LangWrapper>
-                    <Layout>
-                        <Component {...pageProps} />
-                    </Layout>
+                    <Component {...pageProps} />
                 </LangWrapper>
             </Provider>
         </>

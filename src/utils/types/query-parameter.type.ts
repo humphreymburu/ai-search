@@ -6,6 +6,7 @@ export type QueryFilter = {
   id?: number;
 }
 
+// @todo match the search slice. Delete this
 export type QueryParameterType = {
   keywords?: string
   langcode: string
@@ -19,10 +20,10 @@ export type QueryParameterType = {
   resource_type?: number[]
   story_type?: number[]
   topic?: number[]
-  type: string,
-  sort: string,
-  index: string
-  resources: string[]
+  type: string;
+  sort: string;
+  index: string;
+  resources: string[];
   filter: QueryFilter;
   pagination: {
     offset,

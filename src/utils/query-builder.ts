@@ -122,8 +122,13 @@ class QueryBuilder {
                     must_not: [{
                         range: {
                             "event_start_date": { "gt": "now-1d/d" }
+                        },          
+                    },{
+                        match: {
+                            "nid": 0
                         }
-                    }]
+                    }
+                   ]
                 }
             },
 
@@ -574,7 +579,16 @@ class QueryBuilder {
                                         "value": "CPR*",
                                         "boost": 1.0,
                                         "rewrite": "constant_score"
-                                    }
+                                    },
+                                    //"nid": {
+                                     //   "value": 0
+                                    //}
+                                }
+                                
+                            },
+                            {
+                                "match": {
+                                    "nid": 0
                                 }
                             }
                         ],

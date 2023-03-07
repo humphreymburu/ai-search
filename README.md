@@ -48,3 +48,13 @@ Main Dependencies
 - Redux Toolkit
 - Typescript
 
+
+Legacy URLS Handling
+---
+- Introduce getServerSideProps()
+- By default main parameters for search are available on the url
+- Rely on parameter changes as the sole driver for querying. Shallow routing on the frontend and for SSR we simply read the query parameters
+
+
+
+
