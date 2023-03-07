@@ -6,7 +6,7 @@
     "node": ">=16"
   },
   "scripts": {
-    "dev": "next dev -p 3310",
+    "dev": "NODE_ENV=development next dev -p 3310",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
