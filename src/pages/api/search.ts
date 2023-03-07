@@ -11,8 +11,6 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
-  const indices = "posts,events,resources,persons"
-
   const isCachingEnabled = process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
 
   /**
@@ -26,18 +24,14 @@ export default async function handler(
   const searchResults = async () => {
     const cacheKey = `search_${hashQuery(req.body)}`;
 
-    
+    // Check if in cache
+    const cachedValue = await getCachedValue(cacheKey);
 
-    if (isCachingEnabled) {
-      // Check if in cache
-      const cachedValue = await getCachedValue(cacheKey);
-      if(cachedValue) {
-        return JSON.parse(cachedValue);
-      }
-      
+    if (isCachingEnabled && cachedValue) {
+      return JSON.parse(cachedValue);
     } else {
       const results = await OpensearchClient().search({
-        index: indices,
+        index: process.env.OPENSEARCH_SEARCH_INDEX as string,
         body: q.buildForSearch(),
         search_type: "dfs_query_then_fetch"
       });
@@ -54,15 +48,13 @@ export default async function handler(
   const searchResources = async () => {
     const cacheKey = `resources_${hashQuery(req.body)}`;
 
-    if (isCachingEnabled) {
-      // Check if in cache
-      const cachedValue = await getCachedValue(cacheKey);
-      if(cachedValue) {
-        return JSON.parse(cachedValue);
-      }
+    const cachedValue = await getCachedValue(cacheKey);
+
+    if (isCachingEnabled && cachedValue) {
+      return JSON.parse(cachedValue);
     } else {
       const results = await OpensearchClient().search({
-        index: indices,
+        index: process.env.OPENSEARCH_SEARCH_INDEX_RESOURCES as string,
         body: q.searchReports(),
         search_type: "dfs_query_then_fetch"
       });
@@ -78,12 +70,10 @@ export default async function handler(
   const searchForPeople = async () => {
     const cacheKey = `people_${hashQuery(req.body)}`;
 
-    if (isCachingEnabled) {
-      // Check if in cache
-      const cachedValue = await getCachedValue(cacheKey);
-      if(cachedValue) {
-        return JSON.parse(cachedValue);
-      }
+    const cachedValue = await getCachedValue(cacheKey);
+
+    if (isCachingEnabled && cachedValue) {
+      return JSON.parse(cachedValue);
     } else{
       const results = await OpensearchClient().search({
         index: 'persons',
@@ -102,15 +92,13 @@ export default async function handler(
   const searchSpeeches = async () => {
     const cacheKey = `speeches_${hashQuery(req.body)}`;
 
-    if (isCachingEnabled) {
-      // Check if in cache
-      const cachedValue = await getCachedValue(cacheKey);
-      if(cachedValue) {
-        return JSON.parse(cachedValue);
-      }
+    const cachedValue = await getCachedValue(cacheKey);
+
+    if (isCachingEnabled && cachedValue) {
+      return JSON.parse(cachedValue);
     } else {
       const results = await OpensearchClient().search({
-        index: indices,
+        index: process.env.OPENSEARCH_SEARCH_INDEX as string,
         body: q.searchSpeeches()
       });
 
