@@ -1,7 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import QueryBuilder from "@unep/utils/query-builder";
 import type { NextApiRequest, NextApiResponse } from 'next';
-import EsClient from 'src/services/es/Client';
 import OpensearchClient from "../../services/op/Client";
 import {cacheResults, getCachedValue, hashQuery} from "@unep/utils/caching/qc";
 
@@ -11,7 +10,10 @@ export default async function handler(
 ) {
   const q = new QueryBuilder(req.body);
 
-  const isCachingEnabled = process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
+  const isCachingEnabled = false; // process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
+
+  console.log(process.env.OPENSEARCH_SERVICE_URL)
+  console.log(process.env.OPENSEARCH_PASSWORD)
 
   /**
    * Get keyword
@@ -25,11 +27,11 @@ export default async function handler(
     const cacheKey = `search_${hashQuery(req.body)}`;
 
     // Check if in cache
-    const cachedValue = await getCachedValue(cacheKey);
+    // const cachedValue = await getCachedValue(cacheKey);
 
-    if (isCachingEnabled && cachedValue) {
-      return JSON.parse(cachedValue);
-    } else {
+    // if (isCachingEnabled && cachedValue) {
+    //   return JSON.parse(cachedValue);
+    // } else {
       const results = await OpensearchClient().search({
         index: process.env.OPENSEARCH_SEARCH_INDEX as string,
         body: q.buildForSearch(),
@@ -42,17 +44,17 @@ export default async function handler(
       }
 
       return results;
-    }
+    //}
   }
 
   const searchResources = async () => {
     const cacheKey = `resources_${hashQuery(req.body)}`;
 
-    const cachedValue = await getCachedValue(cacheKey);
+    // const cachedValue = await getCachedValue(cacheKey);
 
-    if (isCachingEnabled && cachedValue) {
-      return JSON.parse(cachedValue);
-    } else {
+    // if (isCachingEnabled && cachedValue) {
+    //   return JSON.parse(cachedValue);
+    // } else {
       const results = await OpensearchClient().search({
         index: process.env.OPENSEARCH_SEARCH_INDEX_RESOURCES as string,
         body: q.searchReports(),
@@ -64,17 +66,17 @@ export default async function handler(
       }
 
       return results;
-    }
+    //}
   }
 
   const searchForPeople = async () => {
     const cacheKey = `people_${hashQuery(req.body)}`;
 
-    const cachedValue = await getCachedValue(cacheKey);
+    // const cachedValue = await getCachedValue(cacheKey);
 
-    if (isCachingEnabled && cachedValue) {
-      return JSON.parse(cachedValue);
-    } else{
+    // if (isCachingEnabled && cachedValue) {
+    //   return JSON.parse(cachedValue);
+    // } else{
       const results = await OpensearchClient().search({
         index: 'persons',
         body: q.searchForPeople(),
@@ -86,17 +88,17 @@ export default async function handler(
       }
 
       return results;
-    }
+    //}
   }
 
   const searchSpeeches = async () => {
     const cacheKey = `speeches_${hashQuery(req.body)}`;
 
-    const cachedValue = await getCachedValue(cacheKey);
+    // const cachedValue = await getCachedValue(cacheKey);
 
-    if (isCachingEnabled && cachedValue) {
-      return JSON.parse(cachedValue);
-    } else {
+    // if (isCachingEnabled && cachedValue) {
+    //   return JSON.parse(cachedValue);
+    // } else {
       const results = await OpensearchClient().search({
         index: process.env.OPENSEARCH_SEARCH_INDEX as string,
         body: q.searchSpeeches()
@@ -107,7 +109,7 @@ export default async function handler(
       }
 
       return results;
-    }
+    //}
   }
 
   const search = await searchResults();
