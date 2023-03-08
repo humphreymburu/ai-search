@@ -1,7 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import QueryBuilder from "@unep/utils/query-builder";
 import type { NextApiRequest, NextApiResponse } from 'next';
-import EsClient from 'src/services/es/Client';
 import OpensearchClient from "../../services/op/Client";
 import {cacheResults, getCachedValue, hashQuery} from "@unep/utils/caching/qc";
 
@@ -12,6 +11,9 @@ export default async function handler(
   const q = new QueryBuilder(req.body);
 
   const isCachingEnabled = false; // process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
+
+  console.log(process.env.OPENSEARCH_SERVICE_URL)
+  console.log(process.env.OPENSEARCH_PASSWORD)
 
   /**
    * Get keyword
