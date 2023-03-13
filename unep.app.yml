@@ -3,7 +3,27 @@ stack: nextjs
 version: 13
 ingress:
     host: www.unep.org
-    prefix: /resources
     weight: 799
+    paths:
+      - pathType: Exact
+        path: /resources
+      - pathType: Exact
+        path: /fr/resources
+      - pathType: Exact
+        path: /ru/resources
+      - pathType: Exact
+        path: /zh-hans/resources
+      - pathType: Exact
+        path: /pt-br/resources
+      - pathType: Exact
+        path: /es/resources
+      - pathType: Exact
+        path: /ar/resources
+      - pathType: Exact
+        path: /sw/resources
+      - pathType: Prefix
+        path: /api
+      - pathType: Prefix
+        path: /widgets
 analytics:
   gtm_tag: "GTM-KGV3SQ"
