@@ -11,7 +11,12 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
 
   const { query: queryParameters } = context;
 
-  const dspaceAnalyticsData = {
+  type WidgetType = {
+    pageviews: number;
+    downloads: number;
+  };
+
+  const dspaceAnalyticsData: WidgetType = {
     pageviews: 0,
     downloads: 0
   }
@@ -47,11 +52,10 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
     if (urlString) {
       const getResources = await gqlClient().request(query);
       
-      
-      // if (getResources.dspace_resources.length > 0) {
-      //   dspaceAnalyticsData.downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
-      //   dspaceAnalyticsData.pageviews = getResources.dspace_resources[0].ga_v3_publication_pageviews;
-      // }
+      if (getResources.dspace_resources.length > 0) {
+        dspaceAnalyticsData.downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
+        dspaceAnalyticsData.pageviews = getResources.dspace_resources[0].ga_v3_publication_pageviews;
+      }
     }
   }
 
