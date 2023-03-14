@@ -3,6 +3,7 @@ import { GraphQLClient } from 'graphql-request';
 import { useRouter } from 'next/router';
 import { ArrowDownCircleIcon, EyeIcon, } from '@heroicons/react/24/solid';
 
+import { WidgetType, DspaceResources } from '@unep/utils/types/widgets.type';
 import Icons from '@unep/components/Widget/Icons';
 
 export const getServerSideProps: GetServerSideProps = async (context: GetServerSidePropsContext) => {
@@ -10,11 +11,6 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
   const endpoint = process.env.DIRECTUS_ENDPOINT;
 
   const { query: queryParameters } = context;
-
-  type WidgetType = {
-    pageviews: number;
-    downloads: number;
-  };
 
   const dspaceAnalyticsData: WidgetType = {
     pageviews: 0,
@@ -48,9 +44,11 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
         Authorization: `Bearer ${static_token}`
       }
     });
+
+    
     
     if (urlString) {
-      const getResources = await gqlClient().request(query);
+      const getResources: DspaceResources = await gqlClient().request(query);
       
       if (getResources.dspace_resources.length > 0) {
         dspaceAnalyticsData.downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
