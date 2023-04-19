@@ -33,6 +33,7 @@ function SearchInput({
 
                 <div className="pt-0 pb-2">
                     <input
+                        id="searchId"
                         className={`w-full bg-white rounded border
                         border-gray-300 focus:border-unep-blue focus:bg-white focus:ring-2
                         focus:ring-indigo-200 text-xl outline-none text-gray-700 py-3 px-3
