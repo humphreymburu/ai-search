@@ -1,6 +1,7 @@
 import React, { ReactElement } from 'react';
 
 interface SelectBoxProps {
+    id?: string,
     className?: string,
     label?: string,
     type?: string,
@@ -18,7 +19,7 @@ interface Option {
 }
 
 function SearchInput({
-    className, label, onChange, type, placeholder, value, dark
+    id, className, label, onChange, type, placeholder, value, dark
 }: SelectBoxProps): ReactElement {
     return (
         <div className={`w-100 ${label === undefined ? 'pt-0' : 'pt-0'}`}>
@@ -33,7 +34,7 @@ function SearchInput({
 
                 <div className="pt-0 pb-2">
                     <input
-                        id="searchId"
+                        id={id}
                         className={`w-full bg-white rounded border
                         border-gray-300 focus:border-unep-blue focus:bg-white focus:ring-2
                         focus:ring-indigo-200 text-xl outline-none text-gray-700 py-3 px-3
