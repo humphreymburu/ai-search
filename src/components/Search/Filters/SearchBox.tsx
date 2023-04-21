@@ -67,6 +67,7 @@ function SearchBox () {
     return (
         <div className={'w-full mb-0'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
             <SearchInput
+                id={'searchId'}
                 type={'search'}
                 placeholder={t('Search ...')}
                 className={'h-me'}
