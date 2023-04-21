@@ -15,9 +15,8 @@ const getPlaceholders = (contentType: string) => {
         return 'https://cdn.unenvironment.org/default_images/resources/placeholder_unep.jpg'
     }
 
-    const sourceImage = Math.floor(Math.random() * 8)
-
-    return `https://cdn.unenvironment.org/default_images/stories/${sourceImage}.jpg`
+    //const sourceImage = Math.floor(Math.random() * 8)
+    return `https://cdn.unenvironment.org/default_images/stories/placeholder_unep.jpg`
 }
 
 function UnepImage({imageUrl,nodeType, alt, width, height, style}: UnepImageProps) {
