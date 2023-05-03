@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "NODE_OPTIONS='-r @newrelic/next' next start",
     "lint": "next lint",
     "s3copy": "aws s3 sync ./.next/ s3://cdn.unenvironment.org/_next --acl public-read"
   },
@@ -28,7 +28,7 @@
     "graphql-request": "^5.1.0",
     "i18next-browser-languagedetector": "^6.1.4",
     "lodash": "^4.17.21",
-    "newrelic": "^9.7.0",
+    "newrelic": "^9.15.0",
     "next": "12.3.1",
     "next-i18next": "^11.0.0",
     "react": "^18.2.0",
