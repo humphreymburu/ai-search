@@ -209,6 +209,7 @@ class QueryBuilder {
         }
 
         return this;
+        console.log(this);
     }
 
     /**
@@ -312,6 +313,7 @@ class QueryBuilder {
 
         const should: string[] | any = [];
 
+        console.log("dream",selectedFilter);
 
         if (selectedFilter) {
             switch (selectedFilter.field_name) {
@@ -339,6 +341,41 @@ class QueryBuilder {
                     }
 
                     this.must.push(baseType);
+
+                    break;
+                
+                case 'other_type':
+
+                    should.push(
+                        {
+                            match: { "type": selectedFilter.value },
+                        },
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.multi_value[0] },
+
+                        },
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.multi_value[1] },
+                        },
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.multi_value[2] },
+                        },
+                        {
+                            // @ts-ignore
+                            match: { "type": selectedFilter.multi_value[3] },
+                        }
+                    )
+
+                    const baseOtherType = {
+                        bool: {
+                            should
+                        }
+                    }
+
+                    this.must.push(baseOtherType);
 
                     break;
 
@@ -758,6 +795,10 @@ class QueryBuilder {
 
         return this;
     }
+
+
+
+
 }
 
 export default QueryBuilder;
