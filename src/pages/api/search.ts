@@ -12,9 +12,6 @@ export default async function handler(
 
   const isCachingEnabled = false; // process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
 
-  console.log(process.env.OPENSEARCH_SERVICE_URL)
-  console.log(process.env.OPENSEARCH_PASSWORD)
-
   /**
    * Get keyword
    *
