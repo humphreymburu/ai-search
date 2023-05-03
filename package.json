@@ -13,7 +13,6 @@
     "s3copy": "aws s3 sync ./.next/ s3://cdn.unenvironment.org/_next --acl public-read"
   },
   "dependencies": {
-    "@elastic/elasticsearch": "^7.8.0",
     "@fortawesome/fontawesome-svg-core": "^6.1.1",
     "@fortawesome/free-regular-svg-icons": "^6.1.1",
     "@fortawesome/free-solid-svg-icons": "^6.1.1",

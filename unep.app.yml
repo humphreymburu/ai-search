@@ -26,6 +26,6 @@ ingress:
       - pathType: Prefix
         path: /widgets
       - pathType: Prefix
-        path: /wxyz
+        path: /beta/resources
 analytics:
   gtm_tag: "GTM-KGV3SQ"
