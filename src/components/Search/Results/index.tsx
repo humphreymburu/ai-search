@@ -19,11 +19,11 @@ const parseImageURL = (node: Result) => {
     let url;
 
     if (['press_release', 'article', 'event_item', 'report_flagship', 'landing_page', 'our_work', 'regional_program_activity_work', 'page'].includes(node._source.type)) {
-        url = node._source.billboard_image ? node._source.billboard_image?.[0]?.url : '';
+        url = node._source.billboard_image ? node._source.billboard_image?.url : '';
     } else if (['resource'].includes(node._source.type)) {
-        url = node._source?.resource_cover_image ? node._source.resource_cover_image?.[0]?.url : ''
+        url = node._source?.resource_cover_image ? node._source.resource_cover_image?.url : ''
     } else if (['people'].includes(node._source.type)) {
-        url = node._source?.profile_picture ? node._source?.profile_picture?.[0]?.url : ''
+        url = node._source?.profile_picture ? node._source?.profile_picture?.url : ''
     }
 
     return url;
@@ -70,7 +70,7 @@ const parseContentType = (node: Result) => {
     }
 
     if (node._source.type === 'our_work') {
-        return 'Topics';
+        return 'Explore Topics';
     }
 
     if (node._source.type === 'regional_program_activity_work') {
@@ -78,7 +78,7 @@ const parseContentType = (node: Result) => {
     }
 
     if (node._source.type === 'page') {
-        return 'More Topics';
+        return 'Topics';
     }
 
     return type;

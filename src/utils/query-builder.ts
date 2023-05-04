@@ -55,17 +55,17 @@ class QueryBuilder {
      */
     public buildForSearch() {
         return this.resetBuild()
-            .searchByKeywords()
-            .processFilters()
-            .setLangcode()
-            .setContentSort()
-            .setTags()
-            .setTopic()
-            .setRegion()
-            .setStoryType()
-            .setType()
-            .setResourceType()
-            .compileSortedSearch();
+           .searchByKeywords()
+           .processFilters()
+           .setLangcode()
+           .setContentSort()
+           .setTags()
+           .setTopic()
+           .setRegion()
+           .setStoryType()
+           .setType()
+           .setResourceType()
+           .compileSortedSearch();
     }
 
     /**
@@ -254,12 +254,7 @@ class QueryBuilder {
                     sortType.push(
                         {
                             // @ts-ignore
-                            _script: {
-                                type: "number",
-                                script: {
-                                    lang: "painless",
-                                    source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
-                                },
+                            "publication_date": {
                                 order: "desc"
                             }
                         }
@@ -284,13 +279,8 @@ class QueryBuilder {
                     sortType.push(
                         {
                             // @ts-ignore
-                            _script: {
-                                type: "number",
-                                script: {
-                                    lang: "painless",
-                                    source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
-                                },
-                                order: "desc"
+                            "publication_date": {
+                                order : "desc"
                             }
                         },
                         {
@@ -404,16 +394,13 @@ class QueryBuilder {
                     should.push({match: {"story_type.name": selectedFilter.value}})
 
                     const baseStory = {
-                        nested: {
-                            path: "story_type",
-                            query: {
-                                bool: {
+                            bool: {
                                     should
                                 }
-                            },
-                            "ignore_unmapped": true
-                        }
-                    }
+                            }
+                            //"ignore_unmapped": true
+                        
+                    
                     this.must.push(baseStory);
                     break;
 
