@@ -39,11 +39,14 @@ export default async function handler(
       if (results && isCachingEnabled) {
         await cacheResults(cacheKey, results)
       }
+      
+      console.log(results.body);
 
       return results;
     //}
   }
 
+ 
   const searchResources = async () => {
     const cacheKey = `resources_${hashQuery(req.body)}`;
 
@@ -109,6 +112,7 @@ export default async function handler(
     //}
   }
 
+
   const search = await searchResults();
   const resources = await searchResources();
   const people = await searchForPeople();
@@ -118,6 +122,8 @@ export default async function handler(
     searchResults: search.body,
     searchResources: resources.body,
     people: people.body,
-    speeches: speeches.body
+    speeches: speeches.body,
   })
+
+  console.log(res);
 }

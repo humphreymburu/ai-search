@@ -63,6 +63,12 @@ export const filters: QueryFilter[] = [
         value: 'technical_highlight',
         multi_value: ['']
     },
+    {
+        name: 'Other Content',
+        field_name: 'other_type',
+        value: '',
+        multi_value: ['landing_page', 'our_work', 'regional_program_activity_work', 'page']
+    },
 ]
 
 const FiltersWrapper: FC = () => {
@@ -90,6 +96,8 @@ const FiltersWrapper: FC = () => {
     }
 
     const { filter: currentFilter } = search;
+
+    console.log("oool", currentFilter?.name, story_type);
 
     return (
         <div className={'mx-auto w-11/12 md:w-80 mt-4 bg-grey-100 px-5 py-3'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
