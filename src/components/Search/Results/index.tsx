@@ -64,21 +64,12 @@ const parseContentType = (node: Result) => {
     if (node._source.type === 'report_flagship') {
         return 'Flagship Report'
     }
-
-    if (node._source.type === 'landing_page') {
-        return 'About';
-    }
-
-    if (node._source.type === 'our_work') {
-        return 'Explore Topics';
-    }
-
-    if (node._source.type === 'regional_program_activity_work') {
-        return 'Regional Initiatives';
-    }
-
-    if (node._source.type === 'page') {
-        return 'Topics';
+    
+    if (node._source.type === 'landing_page'
+        || node._source.type === 'our_work'
+        || node._source.type === 'regional_program_activity_work'
+        || node._source.type === 'page') {
+        return 'Other';
     }
 
     return type;
