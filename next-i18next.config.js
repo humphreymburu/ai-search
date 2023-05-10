@@ -1,6 +1,6 @@
 module.exports = {
     i18n: {
-        locales: ['en', 'fr', 'es', 'ar', 'sw', 'pt-br', 'ru', 'zh-Hans'],
+        locales: ['en', 'fr', 'es', 'ar', 'sw', 'pt-br', 'ru', 'zh-hans'],
         defaultLocale: 'en',
         localeDetection: false,
     },
@@ -9,5 +9,5 @@ module.exports = {
         'pt-br': ['pt-BR']
     },
     nonExplicitSupportedLngs: true,
-    trailingSlash: true,
+    // trailingSlash: true,
 };

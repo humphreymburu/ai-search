@@ -1,22 +1,20 @@
+// @ts-nocheck
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import TopSearchInput from '@unep/components/Form/TopSearchInput';
 import {useTranslation} from 'next-i18next';
 import {useState} from "react";
-import {useDispatch, useSelector} from "react-redux";
+import {useDispatch} from "react-redux";
 import {useRouter} from 'next/router';
-import {RootState} from "@unep/store/Store";
-import {SearchSliceState, setTopbarKeywords, updateSearchParameters} from "@unep/store/slices/Search/search-slice";
-import {urlToSearchTerms} from "@unep/utils/router";
-import {debounce} from "lodash";
+import {setTopbarKeywords} from "@unep/store/slices/Search/search-slice";
 
 library.add(faSearch);
 
 function Search() {
     const dispatch = useDispatch();
 
-    const {t} = useTranslation();
+    const {t} = useTranslation('common');
 
     const router = useRouter();
 
@@ -36,16 +34,16 @@ function Search() {
         }
     }
 
-
     return (
         <div className='h-full mt-1 px-1.5	py-0 text-gray-500 text-sm italic min-w-100'>
             <div dir={locale === 'ar' ? 'rtl' : 'ltr'}>
                 <div className="flex flex-row content-center items-center">
-                    <FontAwesomeIcon icon= {faSearch}
-                                     className="inline-block text-white font-hairline text-base mr-1 leading-10"/>
-                    <TopSearchInput
-                        type={'search'}
-                        placeholder={t('Search ...')}
+                    <FontAwesomeIcon
+                        icon= {faSearch}
+                        className="inline-block text-white font-hairline text-base mr-1 leading-10"
+                    />
+                    {/* // @ts-ignore */}
+                    <TopSearchInput type={'search'} placeholder={t('Search ...')}
                         className={'w-28 h-me'}
                         dark={false}
                         value={keywordQuery}
