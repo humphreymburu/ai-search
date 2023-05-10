@@ -22,10 +22,10 @@ const TranslatedLink = ({ href, children }) => {
     const as = translatedPath ? `/${locale}${translatedPath}` : undefined
 
     return (
-        <Link href={href} as={as}>
+        <Link href={href} as={as} legacyBehavior>
             {children}
         </Link>
-    )
+    );
 }
 
 export default TranslatedLink
