@@ -4,10 +4,7 @@ const isProd = process.env.NODE_ENV === 'production'
 
 module.exports = {
   reactStrictMode: true,
-  i18n: {
-    locales: ['en', 'fr', 'es', 'ar', 'sw', 'zh-hans', 'ru', 'pt-br'],
-    defaultLocale: 'en'
-  },
+  i18n,
   assetPrefix: isProd ? 'https://cdn.unenvironment.org' : '',
   images: {
     domains: ['cdn.unenvironment.org', 'default', 'staging.unenvironment.xyz','assets.unenvironment.org'],
