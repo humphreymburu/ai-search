@@ -3,11 +3,11 @@ import {library} from '@fortawesome/fontawesome-svg-core';
 import {faChevronUp, faChevronDown, faSearch} from '@fortawesome/free-solid-svg-icons';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import LanguageLink from "./LanguageLink";
-import OutsideClickHandler from 'react-outside-click-handler';
 import PropTypes from "prop-types";
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import useLangContext  from '../../context/LanguageList.context';
+import {useDetectClickOutside} from "react-detect-click-outside";
 
 library.add(faChevronUp, faChevronDown, faSearch);
 
@@ -63,12 +63,14 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
     return languageName;
   }
 
+  const ref = useDetectClickOutside({
+    onTriggered: () => {
+      toggleMenuStatus(false);
+    }
+  });
+
   return (
-    <OutsideClickHandler
-      onOutsideClick={() => {
-        toggleMenuStatus(false);
-      }}
-    >
+    <div ref={ref}>
       <>
         <a onClick={() => {
           toggleMenuStatus(true)
@@ -88,7 +90,7 @@ function LanguageSwitcher({menuStatus, toggleMenuStatus}) {
           })}
         </ul>
       </>
-    </OutsideClickHandler>
+    </div>
   );
 }
 
