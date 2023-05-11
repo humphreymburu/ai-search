@@ -7,14 +7,14 @@ import useSWR from "swr";
 
 import { RootState } from '@unep/store/Store';
 import React, { useEffect, useMemo } from "react";
-import SearchResults from "@unep/components/Search/Results";
+import SearchResults from "@unep/components/Search/ResultsBeta";
 import {
     setPeopleResults,
     setSearchResources,
     setSearchResults,
     setSpeeches
 } from "@unep/store/slices/Search/search-results.slice";
-import FiltersWrapper from "@unep/components/Search/Filters";
+import FiltersWrapper from "@unep/components/Search/FiltersBeta";
 import {
     setPaginationPayload,
     setLoading,
@@ -54,7 +54,7 @@ function Resources(props) {
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
-    const { data } = useSWR(['/api/search', queryParameters], fetcher, {
+    const { data } = useSWR(['/api/searchBeta', queryParameters], fetcher, {
         revalidateOnFocus: false,
         revalidateOnMount: true
     });
@@ -62,16 +62,16 @@ function Resources(props) {
     useEffect(() => {
         try {
             if (data) {
-                const { searchResults, searchResources, people, speeches } = data.data;
+                const { searchResults, resources, people, speeches } = data.data;
                 batch(() => {
                     dispatch(setSearchResults(searchResults?.hits.hits));
-                    dispatch(setSearchResources(searchResources?.hits.hits));
+                    dispatch(setSearchResources(resources?.hits.hits));
                     dispatch(setPeopleResults(people?.hits.hits));
                     dispatch(setSpeeches(speeches?.hits.hits));
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
 
-
+                
             }
 
             if (currentSearchParameters.story_type.length > 0) {

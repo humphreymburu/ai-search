@@ -16,9 +16,10 @@ import {useTranslation} from 'next-i18next';
  * @param node
  */
 const parseImageURL = (node: Result) => {
+
     let url;
 
-    if (['press_release', 'article', 'event_item', 'report_flagship', 'landing_page', 'our_work', 'regional_program_activity_work', 'page'].includes(node._source.type)) {
+    if (['press_release', 'article', 'event_item', 'report_flagship'].includes(node._source.type)) {
         url = node._source.billboard_image ? node._source.billboard_image?.url : '';
     } else if (['resource'].includes(node._source.type)) {
         url = node._source?.resource_cover_image ? node._source.resource_cover_image?.url : ''
@@ -65,13 +66,6 @@ const parseContentType = (node: Result) => {
         return 'Flagship Report'
     }
     
-    if (node._source.type === 'landing_page'
-        || node._source.type === 'our_work'
-        || node._source.type === 'regional_program_activity_work'
-        || node._source.type === 'page') {
-        return 'Other';
-    }
-
     return type;
 }
 
@@ -388,7 +382,7 @@ function SearchResults() {
                                     </div>
                                     <div dangerouslySetInnerHTML={
                                         {
-                                            __html: (node._source.body != null && ['resource', 'report_flagship', 'landing_page', 'our_work', 'regional_program_activity_work', 'technical_highlight', 'page'].includes(node._source.type))
+                                            __html: (node._source.body != null && ['resource', 'report_flagship','technical_highlight'].includes(node._source.type))
                                                 ? node._source.body?.substring(0, 350).split('.').join(' ') + "..."
                                                 : node._source.synopsis
                                         }
