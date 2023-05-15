@@ -30,7 +30,7 @@ export default async function handler(
     //   return JSON.parse(cachedValue);
     // } else {
       const resultsBeta = await OpensearchClient().search({
-        index: process.env.OPENSEARCH_SEARCH_INDEX_BETA as string,
+        index: 'v5',
         body: q.buildForSearch(),
         search_type: "dfs_query_then_fetch"
       });
@@ -96,7 +96,7 @@ export default async function handler(
     //   return JSON.parse(cachedValue);
     // } else {
     const results = await OpensearchClient().search({
-      index: process.env.OPENSEARCH_SEARCH_INDEX_BETA as string,
+      index: 'v5',
       body: q.searchReports(),
       search_type: "dfs_query_then_fetch"
     });
