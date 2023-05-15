@@ -10,21 +10,21 @@ import SortBox from "@unep/components/Search/Filters/SortBy";
 import {useRouter} from 'next/router';
 import {useTranslation} from 'next-i18next';
 
-
 /**
  * Get the correct image url depending on the node type.
  *
  * @param node
  */
 const parseImageURL = (node: Result) => {
+
     let url;
 
     if (['press_release', 'article', 'event_item', 'report_flagship'].includes(node._source.type)) {
-        url = node._source.billboard_image?.url ? node._source.billboard_image?.url : '';
+        url = node._source.billboard_image ? node._source.billboard_image?.url : '';
     } else if (['resource'].includes(node._source.type)) {
-        url = node._source?.resource_cover_image ? node._source?.resource_cover_image : ''
+        url = node._source?.resource_cover_image ? node._source.resource_cover_image?.url : ''
     } else if (['people'].includes(node._source.type)) {
-        url = node._source?.profile_picture?.url ? node._source?.profile_picture?.url : ''
+        url = node._source?.profile_picture ? node._source?.profile_picture?.url : ''
     }
 
     return url;
@@ -34,11 +34,12 @@ const parseContentType = (node: Result) => {
     let type;
 
     if (node._source.resource_type !== undefined) {
-        type = node._source.resource_type.name
+        type = node._source.resource_type?.name
     }
 
+
     if (node._source.story_type !== undefined) {
-        type = node._source.story_type.name
+        type = node._source.story_type?.name
     }
 
     if (node._source.type === 'press_release') {
@@ -64,7 +65,7 @@ const parseContentType = (node: Result) => {
     if (node._source.type === 'report_flagship') {
         return 'Flagship Report'
     }
-
+    
     return type;
 }
 
@@ -379,11 +380,15 @@ function SearchResults() {
                                             {node._source.title}
                                         </a>
                                     </div>
-                                    <div dangerouslySetInnerHTML={node._source.type === 'resource' || node._source.type === "report_flagship" ?
+                                    <div dangerouslySetInnerHTML={
                                         {
-                                            __html: node._source.body != null ? node._source.body?.substring(0, 320).split('.') + "..." : ''
-                                        } : { __html: node._source.synopsis }} />
+                                            __html: (node._source.body != null && ['resource', 'report_flagship','technical_highlight'].includes(node._source.type))
+                                                ? node._source.body?.substring(0, 350).split('.').join(' ') + "..."
+                                                : node._source.synopsis
+                                        }
+                                    } />
                                 </div>
+                                
                                 <div
                                     className={"w-full md:w-3/12 pb-3 md:py-0 md:ml-6 h-40 md:h-32 overflow-hidden"}
                                     dir={locale === 'ar' ? 'rtl' : 'ltr'}

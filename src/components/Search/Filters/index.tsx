@@ -62,7 +62,7 @@ export const filters: QueryFilter[] = [
         field_name: 'category_type',
         value: 'technical_highlight',
         multi_value: ['']
-    },
+    }
 ]
 
 const FiltersWrapper: FC = () => {
@@ -113,12 +113,14 @@ const FiltersWrapper: FC = () => {
             }
 
             <div className={'font-semibold uppercase text-sm my-4'}>
-                <Link href="https://www.unep.org/data-resources">
-                    <a className="hover:text-unep-blue">{t("VIEW DATA RESOURCES")}</a>
+                <Link
+                    href="https://www.unep.org/data-resources"
+                    className="hover:text-unep-blue">
+                    {t("VIEW DATA RESOURCES")}
                 </Link>
             </div>
         </div>
-    )
+    );
 }
 
 export default FiltersWrapper;

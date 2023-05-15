@@ -22,11 +22,13 @@ import {
 } from "@unep/store/slices/Search/search-slice";
 import withSearchParameters from "@unep/utils/hocs/withSearchParameters";
 import Layout from '@unep/components/Layout/Layout';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 
-export async function getServerSideProps(context) {
+export async function getServerSideProps({ locale }) {
     return {
         props: {
-            results: []
+            results: [],
+            ...(await serverSideTranslations(locale, ['common']))
         }, // will be passed to the page component as props
     }
 }

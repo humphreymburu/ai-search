@@ -55,6 +55,7 @@ export default function Filter({ singleFilter, active, routerFilter }: FilterPro
 
     const singleName = singleFilter.name!;
 
+
     return (
         <button type="button"
             onClick={() => updateFilters()}
@@ -64,4 +65,5 @@ export default function Filter({ singleFilter, active, routerFilter }: FilterPro
             {t(singleName)}
         </button>
     )
+
 }

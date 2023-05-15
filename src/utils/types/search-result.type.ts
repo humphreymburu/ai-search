@@ -9,6 +9,7 @@ type Image = {
   image_credit: string;
 }
 
+
 export type Node = {
   title: string;
   name: string;
@@ -26,7 +27,7 @@ export type Node = {
   billboard_image?: Image;
   profile_picture?: Image;
   path: string;
-  resource_cover_image?: string;
+  resource_cover_image?: Image
   promo_image?: string;
   available_translations_links: string;
   nid: number;

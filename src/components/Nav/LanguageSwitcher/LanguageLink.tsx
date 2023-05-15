@@ -9,11 +9,14 @@ type LinkProps = {
 function LanguageLink({href, name}:LinkProps) {
     return (
         <li>
-            <Link href={href} locale={false}>
-                <a className={`px-5 pt-1 block mx-auto hover:bg-darkgray`}>{name}</a>
+            <Link
+                href={href}
+                locale={false}
+                className={`px-5 pt-1 block mx-auto hover:bg-darkgray`}>
+                {name}
             </Link>
         </li>
-    )
+    );
 }
 
 export default LanguageLink;
