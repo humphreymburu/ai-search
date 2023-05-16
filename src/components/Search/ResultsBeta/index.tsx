@@ -277,14 +277,16 @@ function SearchResults() {
                      </div>
                      <div className="flex flex-row flex-wrap mb-6">
                         {search_results.resources.length > 0 && search.keywords.length > 0 && search_results.resources.some((node: Result) => node._source.type === 'resource') ? (
-                        <div style={{ display: search?.filter?.name !== 'All' || search_results.people.length > 0 || search_results.resources.some((node: Result) => node._source.type !== 'resource') ? "none" : "block" }} className="flex w-full">
+                        <div style={{
+                            display: search?.filter?.name !== 'All' || search_results.people.length > 0 || search_results.resources.some((node: Result) => node._source.type !== 'resource' ||
+                                search_results.resources.some((node: Result) => node._source.type === 'report_flagship')) ? "none" : "block" }} className="flex w-full">
                                 <h1 className="font-semibold uppercase text-sm">{t("Publications")}</h1>
                             </div>
                         ) : ''}
 
                          {search_results.resources.length > 0 && search.keywords.length > 0 ? 
                          search_results.resources.slice(0, 3)
-                         .filter((node: Result) => node._source.type === 'resource')
+                         .filter((node: Result) => node._source.type === 'resource' || node._source.type === 'report_flagship')
                          .map((node: Result, key) => {
 
                              return (
@@ -332,7 +334,7 @@ function SearchResults() {
                              )
                          }) : ''}
 
-                    {search_results.resources.length > 0 && search.keywords.length > 0 && search_results.resources.some((node: Result) => node._source.type === 'resource') ?
+                    {search_results.resources.length > 0 && search.keywords.length > 0 && search_results.resources.some((node: Result) => node._source.type === 'resource' || node._source.type === 'report_flagship') ?
                              <div className="flex w-full"
                             style={{ display: search?.filter?.name !== 'All' || search_results.people.length > 0 || search_results.resources.some((node: Result) => node._source.type !== 'resource') ? "none" : "block"}}
                                   dir={locale === 'ar' ? 'rtl' : 'ltr'}>
