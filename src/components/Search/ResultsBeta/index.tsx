@@ -338,7 +338,7 @@ function SearchResults() {
 
                     {search_results.resources.length > 0 && search.keywords.length > 0 && search_results.resources.some((node: Result) => node._source.type === 'resource' || node._source.type === 'report_flagship') ?
                              <div className="flex w-full"
-                            style={{ display: search?.filter?.name !== 'All' || search_results.people.length > 0 || search_results.resources.some((node: Result) => node._source.type !== 'resource') ? "none" : "block"}}
+                            style={{ display: search?.filter?.name !== 'All' || search_results.people.length > 0 && search_results.resources.some((node: Result) => node._source.type !== 'resource') ? "none" : "block"}}
                                   dir={locale === 'ar' ? 'rtl' : 'ltr'}>
                                  <button type="button" onClick={findReports}
                                          className="mb-6 py-4 text-blue-100 bg-transparent hover:bg-transparent font-medium rounded-lg text-sm pr-5 text-left inline-flex items-start dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
