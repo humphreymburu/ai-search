@@ -17,6 +17,9 @@ import {useTranslation} from 'next-i18next';
  */
 const parseImageURL = (node: Result) => {
 
+    console.log('Node type:', node._source.type);
+
+
     let url;
 
     if (['press_release', 'article', 'event_item', 'report_flagship', 'landing_page', 'our_work', 'regional_program_activity_work', 'page'].includes(node._source.type)) {
@@ -276,63 +279,62 @@ function SearchResults() {
                          }
                      </div>
                      <div className="flex flex-row flex-wrap mb-6">
-                        {search_results.resources.length > 0 && search.keywords.length > 0 && search_results.resources.some((node: Result) => node._source.type === 'resource') ? (
+                    {search_results.resources.length > 0 && search.keywords.length > 0 && search_results.resources.some((node: Result) => node._source.type === 'resource' || node._source.type === 'report_flagship') ? (
                         <div style={{
-                            display: search?.filter?.name !== 'All' || search_results.people.length > 0 || search_results.resources.some((node: Result) => node._source.type !== 'resource' ||
-                                search_results.resources.some((node: Result) => node._source.type === 'report_flagship')) ? "none" : "block" }} className="flex w-full">
+                            display: search?.filter?.name !== 'All' || search_results.people.length > 0 && search_results.resources.some((node: Result) => node._source.type === 'resource' || node._source.type === 'report_flagship') ? "none" : "block" }} className="flex w-full">
                                 <h1 className="font-semibold uppercase text-sm">{t("Publications")}</h1>
                             </div>
                         ) : ''}
 
-                         {search_results.resources.length > 0 && search.keywords.length > 0 ? 
-                         search_results.resources.slice(0, 3)
-                         .filter((node: Result) => node._source.type === 'resource' || node._source.type === 'report_flagship')
-                         .map((node: Result, key) => {
+                    {search_results.resources.length > 0 && search.keywords.length > 0 ?
+                        search_results.resources
+                            .filter((node: Result) => node._source.type === 'resource' || node._source.type === 'report_flagship')
+                            .slice(0, 3)
+                            .map((node: Result, key) => {
+                                return (
+                                    <>
+                                        <div key={node._id}
+                                            style={{ display: search?.filter?.name !== 'All' || search_results.people.length > 0 ? "none" : "block" }}
+                                            className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}
+                                            dir={locale === 'ar' ? 'rtl' : 'ltr'}
+                                        >
+                                            <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
+                                                <UnepImage
+                                                    imageUrl={`${parseImageURL(node)}`}
+                                                    nodeType={node._source.type}
+                                                    alt={node._source.title}
+                                                    style={{ height: search_results.resources.length > 0 ? '205px' : '' }}
+                                                />
+                                                <div className="my-3 uppercase flex md:flex-row">
+                                                    <div className={'mr-2'}>
+                                                        {(new Date(node._source.publication_date).toLocaleDateString('en-GB', options))}
+                                                    </div>
+                                                    {parseContentType(node) !== undefined && (
+                                                        <>
+                                                            <span className={'mr-2'}>|</span>
+                                                            <div>
+                                                                {parseContentType(node)}
+                                                            </div>
+                                                        </>
+                                                    )}
+                                                </div>
 
-                             return (
-                                 <>
-                                     <div key={node._id}
-                                          style={{display: search?.filter?.name !== 'All' || search_results.people.length > 0 ? "none" : "block"}}
+                                                <div className={'flex md:flex-row'}>
+                                                    <div className={'w-100 md:w-full'}>
+                                                        <div className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
+                                                            <a href={`https://www.unep.org${node._source.path}`}>
+                                                                {node._source.title}
+                                                            </a>
+                                                        </div>
+                                                        <div dangerouslySetInnerHTML={{ __html: node._source.synopsis }} />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </>
+                                );
+                            }) : ''}
 
-                                          className={'flex md:flex-col mb-4 pb-0 md:w-1/3'}
-                                          dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-                                         <div className={'py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3'}>
-                                             <UnepImage
-                                                 imageUrl={`${parseImageURL(node)}`}
-                                                 nodeType={node._source.type}
-                                                 alt={node._source.title}
-                                                 style={{height: search_results.resources.length > 0 ? '205px' : ''}}
-                                             />
-                                             <div className="my-3 uppercase flex md:flex-row">
-                                                 <div className={'mr-2'}>{
-                                                     (new Date(node._source.publication_date).toLocaleDateString('en-GB', options))}
-                                                 </div>
-                                                 {parseContentType(node) !== undefined &&
-                                                     <>
-                                                         <span className={'mr-2'}>|</span>
-                                                         <div>
-                                                             {parseContentType(node)}
-                                                         </div>
-                                                     </>
-                                                 }
-                                             </div>
-
-                                             <div className={'flex md:flex-row'}>
-                                                 <div className={'w-100 md:w-full'}>
-                                                     <div
-                                                         className={'text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75'}>
-                                                         <a href={`https://www.unep.org${node._source.path}`}>
-                                                             {node._source.title}
-                                                         </a>
-                                                     </div>
-                                                     <div dangerouslySetInnerHTML={{__html: node._source.synopsis}}/>
-                                                 </div>
-                                             </div>
-                                         </div>
-                                     </div>
-                                 </>
-                             )
-                         }) : ''}
 
                     {search_results.resources.length > 0 && search.keywords.length > 0 && search_results.resources.some((node: Result) => node._source.type === 'resource' || node._source.type === 'report_flagship') ?
                              <div className="flex w-full"
