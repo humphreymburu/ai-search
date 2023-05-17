@@ -139,6 +139,7 @@ class QueryBuilder {
 
     /**
      * If keywords are provided search in the title and body for relevant content.
+     * 
      *
      * @private
      */
@@ -150,12 +151,11 @@ class QueryBuilder {
                             {
                                 multi_match: {
                                     "query": this.payload.keywords,
-                                    "type": "cross_fields",
-                                    "analyzer": "standard",
-                                    "operator": "and",
+                                    // "type": "cross_fields",
+                                    // "analyzer": "standard",
+                                    // "operator": "and",
                                     "auto_generate_synonyms_phrase_query": true,
-                                    "minimum_should_match": "75%",
-                                    "slop": 100,
+                                    "minimum_should_match": 1,
                                     "fields": [
                                         "title^55",
                                         "body^10",
@@ -168,44 +168,44 @@ class QueryBuilder {
                 }
             )
 
-            this.should.push({
-                "bool": {
-                    must: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "phrase",
-                                "slop": 100,
-                                "analyzer": "standard",
-                                "zero_terms_query": "none",
-                                "fields": ["title^55", "body^15"],
-                                "auto_generate_synonyms_phrase_query": true,
-                                "minimum_should_match": "75%",
-                            }
-                        }
-                    ],
+            // this.should.push({
+            //     "bool": {
+            //         must: [
+            //             {
+            //                 multi_match: {
+            //                     "query": this.payload.keywords,
+            //                     "type": "phrase",
+            //                     "slop": 100,
+            //                     "analyzer": "standard",
+            //                     "zero_terms_query": "none",
+            //                     "fields": ["title^55", "body^15"],
+            //                     "auto_generate_synonyms_phrase_query": true,
+            //                     "minimum_should_match": "75%",
+            //                 }
+            //             }
+            //         ],
 
-                    should: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "fields": ["title", "body", "speech_details.person_name"],
-                                "operator": "and",
-                                "fuzziness": 3,
-                                "prefix_length": 2,
-                                "max_expansions": 3,
-                                "minimum_should_match": "75%",
-                            }
-                        },
-                        {
-                            simple_query_string: {
-                                "fields": ["title^55", "body^15"],
-                                "query": this.payload.keywords
-                            }
-                        }
-                    ],
-                }
-            })
+            //         should: [
+            //             {
+            //                 multi_match: {
+            //                     "query": this.payload.keywords,
+            //                     "fields": ["title", "body", "speech_details.person_name"],
+            //                     "operator": "and",
+            //                     "fuzziness": 3,
+            //                     "prefix_length": 2,
+            //                     "max_expansions": 3,
+            //                     "minimum_should_match": "75%",
+            //                 }
+            //             },
+            //             {
+            //                 simple_query_string: {
+            //                     "fields": ["title^55", "body^15"],
+            //                     "query": this.payload.keywords
+            //                 }
+            //             }
+            //         ],
+            //     }
+            // })
         }
 
         return this;
