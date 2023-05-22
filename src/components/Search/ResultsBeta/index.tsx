@@ -69,7 +69,7 @@ const parseContentType = (node: Result) => {
         || node._source.type === 'our_work'
         || node._source.type === 'regional_program_activity_work'
         || node._source.type === 'page') {
-        return 'Other';
+        return 'Topic';
     }
 
     return type;
