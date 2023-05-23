@@ -68,7 +68,7 @@ const parseContentType = (node: Result) => {
     if (node._source.type === 'landing_page'
         || node._source.type === 'our_work'
         || node._source.type === 'feature_portal'
-        || node._source.type === 'stab_content'
+        || node._source.type === 'stub_content'
         || node._source.type === 'regional_program_activity_work'
         || node._source.type === 'page') {
         return 'Topic';
@@ -87,7 +87,7 @@ function SearchResults() {
     const [resourcesToShow, setResourcesToShow] = useState<Result[]>([]);
 
     const nodebody = (node: Result) => {
-        const supportedContentWithBody = ['resource', 'report_flagship', 'landing_page', 'feature_portal', 'stab_content', 'our_work', 'regional_program_activity_work', 'technical_highlight', 'page'];
+        const supportedContentWithBody = ['resource', 'report_flagship', 'landing_page', 'feature_portal', 'stub_content', 'our_work', 'regional_program_activity_work', 'technical_highlight', 'page'];
 
         if (node._source.body !== null && supportedContentWithBody.includes(node._source.type) && typeof node._source.body === 'string') {
 
