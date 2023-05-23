@@ -67,7 +67,7 @@ export const filters: QueryFilter[] = [
         name: 'Topics',
         field_name: 'other_type',
         value: '',
-        multi_value: ['landing_page', 'our_work', 'regional_program_activity_work', 'page']
+        multi_value: ['landing_page', 'our_work', 'regional_program_activity_work', 'page', 'feature_portal', 'stab_content']
     },
 ]
 
