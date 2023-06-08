@@ -92,7 +92,7 @@ function Resources(props) {
     return (
         <Layout>
             <Head>
-                <title>Resources</title>
+                <title>Resources | UNEP</title>
                 <link rel="shortcut icon" href="https://www.unep.org/themes/custom/UNEP_3Spot/favicon.ico" />
                 <link rel="canonical" href="https://www.unep.org/resources" />
             </Head>
