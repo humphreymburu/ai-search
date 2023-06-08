@@ -3,7 +3,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { FaFacebook, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo } from "react-icons/fa";
 import InfoBox from "./InfoBox";
-import {UnepLogoImage} from "./UnepLogoImage";
+import { UnepLogoImage } from "./UnepLogoImage";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -550,14 +550,14 @@ const Footer = () => {
           </div>
 
           <div className="flex flex-wrap md:flex md:flex-nowrap lg:flex-nowrap lg:flex" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-            <div className="md:w-1/2 lg:w-4/6 lg:mr-2">
-              <div className="block lg:flex lg:flex-row lg:flex-nowrap lg:justify-start xl:flex xl:flex-row xl:flex-nowrap xl:justify-start md:mb-6 lg:mb-6 items-center my-4 lg:max-w-logoFooter overflow-hidden">
+            <div className="w-full flex flex-col">
+              <div className="block lg:flex lg:flex-row lg:flex-nowrap lg:justify-start xl:flex xl:flex-row xl:flex-nowrap xl:justify-start md:mb-6 lg:mb-6 items-center my-4 overflow-hidden">
                 <div className="w-auto md:w-1/3 lg:w-1/3 lg:pr-4">
-                  <UnepLogoImage/>
+                  <UnepLogoImage />
                 </div>
-                <div className="w-auto md:w-2/3 lg:w-2/3">
+                <div className="flex-grow flex sm:flex-row-reverse">
                   <a
-                    className="px-4 py-4 text-white border border-solid border-white uppercase text-sm text-center tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40 w-3/4 mx-auto block lg:inline-block xl:inline-block md:mr-7"
+                    className="px-4 py-4 text-white border border-solid border-white uppercase text-sm text-center tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40 mx-auto sm:mx-0 block lg:inline-block xl:inline-block h-[50px]"
                     href="https://unep.org/subscribe"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -567,7 +567,7 @@ const Footer = () => {
                 </div>
               </div>
 
-              <div className="lg:mt-0 md:mt-0 gap-2 mt-2 overflow-hidden flex">
+              <div className="lg:mt-0 md:mt-0 gap-2 mt-2 overflow-hidden flex flex-col sm:flex-row">
                 <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto max-w-max inline-block">
                   <li className="inline-block leading-3">
                     <a href="#" className="pr-2.5 text-white text-opacity-50 text-truexs leading-3">
@@ -688,12 +688,6 @@ const Footer = () => {
                     </a>
                   </li>
                 </ul>
-              </div>
-            </div>
-
-            <div className="w-full mx-0 md:w-1/2 lg:w-2/5 lg:mr-0 md:mr-0 order-first md:order-last lg:order-last">
-              <div className="w-full lg:mt-7.5 md:mt-7.5 md:h-52 lg:h-45 h-36 flex flex-row text-center border-white border-solid border-4">
-                <InfoBox />
               </div>
             </div>
           </div>
