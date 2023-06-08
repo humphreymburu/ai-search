@@ -72,8 +72,6 @@ function Resources(props) {
                     dispatch(setSpeeches(speeches?.hits.hits));
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
-
-
             }
 
             if (currentSearchParameters.story_type.length > 0) {
@@ -108,9 +106,7 @@ function Resources(props) {
                 <FiltersWrapper />
             </div>
         </Layout>
-
     )
 }
-
 
 export default withSearchParameters(Resources);
