@@ -566,8 +566,8 @@ const Footer = () => {
                 </div>
               </div>
 
-              <div className="lg:mt-0 md:mt-0 gap-2 mt-2 overflow-hidden flex flex-col sm:flex-row">
-                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto max-w-max inline-block">
+              <div className="md:mt-0 mt-2 overflow-hidden flex flex-col sm:flex-row w-full">
+                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto w-full sm:w-1/2 inline-block">
                   <li className="inline-block leading-3">
                     <a href="#" className="pr-2.5 text-white text-opacity-50 text-truexs leading-3">
                       © UNEP
@@ -615,7 +615,7 @@ const Footer = () => {
                   </li>
                 </ul>
 
-                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center md:pr-8 max-w-max float-right">
+                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center md:pr-8 flex-grow flex items-center justify-center sm:justify-end">
                   <li className="inline-block text-white">
                     <a
                       className="hover:opacity-50 px-3 block"
