@@ -1,10 +1,7 @@
 import React from "react";
-import Link from 'next/link'
 import { useRouter } from 'next/router';
 
-
-const LogoImage = () => {
-
+export const UnepLogoImage = () => {
   const router = useRouter();
   const { locale } = router;
 
@@ -22,13 +19,3 @@ const LogoImage = () => {
     return <img src={'https://cdn.unenvironment.org/unep-logo-footer.png'} alt="Unep Logo" className="h-auto w-1/3 mx-auto lg:mx-0 lg:w-24 xl:mx-0 xl:w-24"/>
   }
 }
-
-const Unep = () => {
-
-  return (
-    <LogoImage />
-  );
-  
-}
-
-export default Unep;

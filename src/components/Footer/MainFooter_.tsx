@@ -1,5 +1,5 @@
 import React from "react";
-import Unep from './Unep'
+import Unep from './UnepLogoImage'
 import Emblem from './Emblem'
 import InfoBox from './InfoBox'
 import {FaFacebookSquare, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo} from 'react-icons/fa';
