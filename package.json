@@ -30,7 +30,7 @@
     "i18next-browser-languagedetector": "^6.1.4",
     "lodash": "^4.17.21",
     "newrelic": "^9.15.0",
-    "next": "^13.4.1",
+    "next": "^13.4.4",
     "next-i18next": "^13.2.2",
     "react": "^18.2.0",
     "react-autosuggest": "^10.1.0",
