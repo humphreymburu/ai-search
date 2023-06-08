@@ -2,7 +2,6 @@ import { useRouter } from "next/router";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { FaFacebook, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo } from "react-icons/fa";
-import InfoBox from "./InfoBox";
 import { UnepLogoImage } from "./UnepLogoImage";
 
 const Footer = () => {
