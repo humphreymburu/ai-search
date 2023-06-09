@@ -23,6 +23,9 @@
       "@unep/components/*": [
         "src/components/*"
       ],
+      "@unep/bundles/*": [
+        "src/bundles/*"
+      ],
       "@unep/store/*": [
         "src/store/*"
       ],

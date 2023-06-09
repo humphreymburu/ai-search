@@ -48,11 +48,9 @@ function Resources(props) {
 
     const { offset, limit, total } = pagination;
 
-    const queryParameters = useMemo(() => (
-        {
-            keywords, filter, langcode, offset, limit, total, tag, loading, resource_type, story_type, type, topic, region, prefetch, sort
-        }
-    ), [keywords, filter, langcode, offset, limit, total, tag, loading, resource_type, story_type, type, topic, region, prefetch, sort])
+    const queryParameters = {
+        keywords, filter, langcode, offset, limit, total, tag, loading, resource_type, story_type, type, topic, region, prefetch, sort
+    }
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
