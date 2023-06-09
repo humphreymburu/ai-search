@@ -1,5 +1,4 @@
-import React, {useEffect, useState} from "react";
-import Image from 'next/image';
+import React, {useState} from "react";
 
 type UnepImageProps = {
     imageUrl: string;
@@ -19,15 +18,16 @@ const getPlaceholders = (contentType: string) => {
     return `https://cdn.unenvironment.org/default_images/stories/placeholder_unep.jpg`
 }
 
+const parseImageUrl = (imageUrl: string) => {
+    if (imageUrl.includes('http://www.unep.org/s3/files')) {
+        return imageUrl.replace('http://www.unep.org/s3/files', 'https://cdn.unenvironment.org')
+    }
+
+    return imageUrl;
+}
+
 function UnepImage({imageUrl,nodeType, alt, width, height, style}: UnepImageProps) {
     const [hasError, setImageError] = useState<boolean>(false);
-
-    useEffect(() => {
-        if (imageUrl === '') {
-            setImageError(true)
-        }
-    }, [imageUrl])
-
 
     return (
         <>
@@ -44,7 +44,7 @@ function UnepImage({imageUrl,nodeType, alt, width, height, style}: UnepImageProp
 
             {imageUrl !== '' &&
                 <img
-                    src={hasError ? getPlaceholders(nodeType) : imageUrl }
+                    src={hasError ? getPlaceholders(nodeType) : parseImageUrl(imageUrl) }
                     alt={alt}
                     width={width ? width : "350px"}
                     height={height ? height : "300px"}
@@ -54,7 +54,6 @@ function UnepImage({imageUrl,nodeType, alt, width, height, style}: UnepImageProp
                 />
             }
         </>
-
     )
 }
 

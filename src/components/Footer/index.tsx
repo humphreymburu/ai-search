@@ -1,21 +1,17 @@
+import { useRouter } from "next/router";
 import React from "react";
-import Unep from './Unep'
-import Emblem from './Emblem'
-import InfoBox from './InfoBox'
-import {FaFacebook, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo} from 'react-icons/fa';
-import {useTranslation} from 'react-i18next';
-import Link from 'next/link'
-import { useRouter } from 'next/router';
+import { useTranslation } from "react-i18next";
+import { FaFacebook, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaWeibo } from "react-icons/fa";
+import { UnepLogoImage } from "./UnepLogoImage";
 
-
-const MainFooter = () => {
-  const {t} = useTranslation();
+const Footer = () => {
+  const { t } = useTranslation();
   const router = useRouter();
 
   const { locale } = router;
 
   return (
-    <div className="w-full bg-unep-blue">
+    <footer className="w-full bg-unep-blue">
       <div className="footer container mt-12 lg:max-w-{1400px} mx-auto pt-8 pb-3">
         <div className="page_container px-4 lg:p-0 xl:p-0 m-0">
           <div className="flex flex-col md:flex-row flex-nowrap justify-between mb-12 lg:mt-12 md:mt-12 lg:mb-20	md:mb-20">
@@ -29,7 +25,6 @@ const MainFooter = () => {
                     <li className="text-lg">
                       <a
                         href="https://unep.org/people/inger-andersen"
-                        target="_blank"
                         rel="noopener noreferrer"
                       >
                         {t("Executive Director")}
@@ -38,7 +33,6 @@ const MainFooter = () => {
                     <li className="text-lg">
                       <a
                         href="https://www.unep.org/people/sonja-leighton-kone"
-                        target="_blank"
                         rel="noopener noreferrer"
                       >
                         {t("Acting Deputy Executive Director")}
@@ -47,7 +41,6 @@ const MainFooter = () => {
                     <li className="text-lg">
                       <a
                         href="https://www.unep.org/people/leadership"
-                        target="_blank"
                         rel="noopener noreferrer"
                       >
                         {t("Senior Management Team")}
@@ -56,7 +49,6 @@ const MainFooter = () => {
                     <li className="text-lg">
                       <a
                         href="https://www.unep.org/cpr"
-                        target="_blank"
                         rel="noopener noreferrer"
                       >
                         {t("Committee of Permanent Representatives")}
@@ -557,14 +549,14 @@ const MainFooter = () => {
           </div>
 
           <div className="flex flex-wrap md:flex md:flex-nowrap lg:flex-nowrap lg:flex" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-            <div className="md:w-1/2 lg:w-4/6 lg:mr-2">
-              <div className="block lg:flex lg:flex-row lg:flex-nowrap lg:justify-start xl:flex xl:flex-row xl:flex-nowrap xl:justify-start md:mb-6 lg:mb-6 items-center my-4 lg:max-w-logoFooter overflow-hidden">
+            <div className="w-full flex flex-col">
+              <div className="block lg:flex lg:flex-row lg:flex-nowrap lg:justify-start xl:flex xl:flex-row xl:flex-nowrap xl:justify-start md:mb-6 lg:mb-6 items-center my-4 overflow-hidden">
                 <div className="w-auto md:w-1/3 lg:w-1/3 lg:pr-4">
-                  <Unep />
+                  <UnepLogoImage />
                 </div>
-                <div className="w-auto md:w-2/3 lg:w-2/3">
+                <div className="flex-grow flex sm:flex-row-reverse">
                   <a
-                    className="px-4 py-4 text-white border border-solid border-white uppercase text-sm text-center tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40 w-3/4 mx-auto block lg:inline-block xl:inline-block md:mr-7"
+                    className="px-4 py-4 text-white border border-solid border-white uppercase text-sm text-center tracking-widest transition-colors font-medium hover:bg-black hover:bg-opacity-40 mx-auto sm:mx-0 block lg:inline-block xl:inline-block h-[50px]"
                     href="https://unep.org/subscribe"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -574,8 +566,8 @@ const MainFooter = () => {
                 </div>
               </div>
 
-              <div className="lg:mt-0 md:mt-0 gap-2 mt-2 overflow-hidden flex">
-                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto max-w-max inline-block">
+              <div className="md:mt-0 mt-2 overflow-hidden flex flex-col sm:flex-row w-full">
+                <ul className="divide-x divide-white divide-opacity-40 lg:text-sm md:text-base lg:text-left md:text-left text-center mt-12 mb-12 lg:mt-auto lg:mb-auto w-full sm:w-1/2 inline-block">
                   <li className="inline-block leading-3">
                     <a href="#" className="pr-2.5 text-white text-opacity-50 text-truexs leading-3">
                       © UNEP
@@ -623,7 +615,7 @@ const MainFooter = () => {
                   </li>
                 </ul>
 
-                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center md:pr-8 max-w-max float-right">
+                <ul className="text-3lg lg:text-lg lg:col-span-3 lg:text-right md:text-right text-center md:pr-8 flex-grow flex items-center justify-center sm:justify-end">
                   <li className="inline-block text-white">
                     <a
                       className="hover:opacity-50 px-3 block"
@@ -631,9 +623,9 @@ const MainFooter = () => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                     
-                        <FaFacebook />
-                     
+
+                      <FaFacebook />
+
                     </a>
                   </li>
                   <li className="inline-block text-white">
@@ -643,9 +635,9 @@ const MainFooter = () => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                     
-                        <FaTwitter />
-                     
+
+                      <FaTwitter />
+
                     </a>
                   </li>
                   <li className="inline-block text-white">
@@ -655,9 +647,9 @@ const MainFooter = () => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                     
-                        <FaLinkedinIn />
-                     
+
+                      <FaLinkedinIn />
+
                     </a>
                   </li>
                   <li className="inline-block text-white">
@@ -667,9 +659,9 @@ const MainFooter = () => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                     
-                        <FaInstagram />
-                     
+
+                      <FaInstagram />
+
                     </a>
                   </li>
                   <li className="inline-block text-white">
@@ -679,9 +671,9 @@ const MainFooter = () => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                     
-                        <FaYoutube />
-                     
+
+                      <FaYoutube />
+
                     </a>
                   </li>
                   <li className="inline-block text-white">
@@ -691,25 +683,17 @@ const MainFooter = () => {
                       target="_blank"
                       rel="noreferrer"
                     >
-                     
-                        <FaWeibo />
-                     
+                      <FaWeibo />
                     </a>
                   </li>
                 </ul>
               </div>
             </div>
-
-            <div className="w-full mx-0 md:w-1/2 lg:w-2/5 lg:mr-0 md:mr-0 order-first md:order-last lg:order-last">
-              <div className="w-full lg:mt-7.5 md:mt-7.5 md:h-52 lg:h-45 h-36 flex flex-row text-center border-white border-solid border-4">
-                <InfoBox />
-              </div>
-            </div>
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
 
-export default MainFooter;
+export default Footer;

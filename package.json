@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "NODE_OPTIONS='-r @newrelic/next' next start",
+    "start": "next start",
     "lint": "next lint",
     "s3copy": "aws s3 sync ./.next/ s3://cdn.unenvironment.org/_next --acl public-read"
   },
@@ -29,9 +29,9 @@
     "i18next": "^22.4.15",
     "i18next-browser-languagedetector": "^6.1.4",
     "lodash": "^4.17.21",
-    "newrelic": "^9.15.0",
-    "next": "^13.4.1",
+    "next": "^13.4.4",
     "next-i18next": "^13.2.2",
+    "posthog-js": "^1.66.1",
     "react": "^18.2.0",
     "react-autosuggest": "^10.1.0",
     "react-date-range": "^1.4.0",
@@ -55,6 +55,7 @@
     "autoprefixer": "10.4.5",
     "eslint": "7.29.0",
     "eslint-config-next": "^13.4.1",
+    "eslint-config-prettier": "^8.8.0",
     "jest": "^29.1.2",
     "jest-environment-jsdom": "^29.1.2",
     "lint-staged": "^13.0.3",

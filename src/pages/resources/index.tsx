@@ -48,11 +48,9 @@ function Resources(props) {
 
     const { offset, limit, total } = pagination;
 
-    const queryParameters = useMemo(() => (
-        {
-            keywords, filter, langcode, offset, limit, total, tag, loading, resource_type, story_type, type, topic, region, prefetch, sort
-        }
-    ), [keywords, filter, langcode, offset, limit, total, tag, loading, resource_type, story_type, type, topic, region, prefetch, sort])
+    const queryParameters = {
+        keywords, filter, langcode, offset, limit, total, tag, loading, resource_type, story_type, type, topic, region, prefetch, sort
+    }
 
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
@@ -72,8 +70,6 @@ function Resources(props) {
                     dispatch(setSpeeches(speeches?.hits.hits));
                     dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
-
-
             }
 
             if (currentSearchParameters.story_type.length > 0) {
@@ -92,7 +88,7 @@ function Resources(props) {
     return (
         <Layout>
             <Head>
-                <title>Resources</title>
+                <title>Resources | UNEP</title>
                 <link rel="shortcut icon" href="https://www.unep.org/themes/custom/UNEP_3Spot/favicon.ico" />
                 <link rel="canonical" href="https://www.unep.org/resources" />
             </Head>
@@ -108,9 +104,7 @@ function Resources(props) {
                 <FiltersWrapper />
             </div>
         </Layout>
-
     )
 }
-
 
 export default withSearchParameters(Resources);
