@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import { QueryFilter } from "@unep/utils/types/query-parameter.type";
-import Filter from "@unep/components/Search/Filters/Filter";
+import Filter from "@unep/bundles/search/Filters/Filter";
 import Link from 'next/link'
 import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
 import { useSelector } from "react-redux";
@@ -62,7 +62,13 @@ export const filters: QueryFilter[] = [
         field_name: 'category_type',
         value: 'technical_highlight',
         multi_value: ['']
-    }
+    },
+    {
+        name: 'Topics',
+        field_name: 'other_type',
+        value: '',
+        multi_value: ['landing_page', 'our_work', 'regional_program_activity_work', 'page', 'feature_portal', 'stub_content']
+    },
 ]
 
 const FiltersWrapper: FC = () => {

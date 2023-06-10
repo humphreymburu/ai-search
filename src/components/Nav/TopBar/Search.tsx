@@ -2,7 +2,7 @@
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import TopSearchInput from '@unep/components/Form/TopSearchInput';
+import TopSearchInput from '@unep/bundles/search/Form/TopSearchInput';
 import {useTranslation} from 'next-i18next';
 import {useState} from "react";
 import {useDispatch} from "react-redux";

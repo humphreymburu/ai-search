@@ -1,15 +1,12 @@
-import { useSelector, useDispatch } from "react-redux";
-import SelectBox from "@unep/components/Form/SelectBox";
+import { useDispatch } from "react-redux";
+import SelectBox from "@unep/bundles/search/Form/SelectBox";
 import React, { useState } from "react"
 import { useTranslation } from 'next-i18next';
 import {
     setContentSort,
     unsetContentSort,
 } from "@unep/store/slices/Search/search-slice";
-
 import { useRouter } from 'next/router';
-
-
 function SortBox() {
 
     const { t } = useTranslation();

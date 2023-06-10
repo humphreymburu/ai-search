@@ -3,8 +3,8 @@ import { useDispatch, useSelector, batch } from "react-redux";
 import { setFilters, unsetStoryType, unsetResourceType, unsetType } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from 'next-i18next';
 import { RootState } from "@unep/store/Store";
-import React, { useEffect, useRef, useState } from "react";
-import { filters } from "@unep/components/Search/Filters";
+import React, { useEffect } from "react";
+import { filters } from "@unep/bundles/search/Filters";
 import { useRouter } from 'next/router';
 
 

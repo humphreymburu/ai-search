@@ -7,14 +7,14 @@ import useSWR from "swr";
 
 import { RootState } from '@unep/store/Store';
 import React, { useEffect, useMemo } from "react";
-import SearchResults from "@unep/components/Search/ResultsBeta";
+import SearchResults from "@unep/bundles/search/ResultsBeta";
 import {
     setPeopleResults,
     setSearchResources,
     setSearchResults,
     setSpeeches
 } from "@unep/store/slices/Search/search-results.slice";
-import FiltersWrapper from "@unep/components/Search/FiltersBeta";
+import FiltersWrapper from "@unep/bundles/search/FiltersBeta";
 import {
     setPaginationPayload,
     setLoading,
