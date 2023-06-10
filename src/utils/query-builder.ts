@@ -95,14 +95,14 @@ class QueryBuilder {
             sort: [
                 {
                     // In the future will have to use one date field to sort
-                    _script: {
-                        type: "number",
-                        script: {
-                            lang: "painless",
-                            source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
-                        },
-                        order: "desc"
-                    }
+                    // _script: {
+                    //     type: "number",
+                    //     script: {
+                    //         lang: "painless",
+                    //         source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
+                    //     },
+                    //     order: "desc"
+                    // }
 
                 }
             ],

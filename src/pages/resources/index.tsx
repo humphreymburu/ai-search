@@ -6,7 +6,7 @@ import { useTranslation } from "next-i18next";
 import useSWR from "swr";
 
 import { RootState } from '@unep/store/Store';
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect } from "react";
 import SearchResults from "@unep/bundles/search/Results";
 import {
     setPeopleResults,
@@ -59,31 +59,31 @@ function Resources(props) {
         revalidateOnMount: true
     });
 
-    useEffect(() => {
-        try {
-            if (data) {
-                const { searchResults, searchResources, people, speeches } = data.data;
-                batch(() => {
-                    dispatch(setSearchResults(searchResults?.hits.hits));
-                    dispatch(setSearchResources(searchResources?.hits.hits));
-                    dispatch(setPeopleResults(people?.hits.hits));
-                    dispatch(setSpeeches(speeches?.hits.hits));
-                    dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
-                });
-            }
-
-            if (currentSearchParameters.story_type.length > 0) {
-                const reset = 'reset'
-                batch(() => {
-                    dispatch(setReset(reset))
-                    dispatch(setLoading({ loading: false }))
-                });
-            }
-
-        } catch (error) {
-
-        }
-    }, [data])
+    // useEffect(() => {
+    //     try {
+    //         if (data) {
+    //             const { searchResults, searchResources, people, speeches } = data.data;
+    //             batch(() => {
+    //                 dispatch(setSearchResults(searchResults?.hits.hits));
+    //                 dispatch(setSearchResources(searchResources?.hits.hits));
+    //                 dispatch(setPeopleResults(people?.hits.hits));
+    //                 dispatch(setSpeeches(speeches?.hits.hits));
+    //                 dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
+    //             });
+    //         }
+    //
+    //         if (currentSearchParameters.story_type.length > 0) {
+    //             const reset = 'reset'
+    //             batch(() => {
+    //                 dispatch(setReset(reset))
+    //                 dispatch(setLoading({ loading: false }))
+    //             });
+    //         }
+    //
+    //     } catch (error) {
+    //
+    //     }
+    // }, [data])
 
     return (
         <Layout>

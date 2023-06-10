@@ -1,7 +1,7 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import QueryBuilder from "@unep/utils/query-builder-beta";
 import type { NextApiRequest, NextApiResponse } from 'next';
-import OpensearchClient from "../../services/op/Client";
+import OpensearchClient from "../../utils/services/op/Client";
 import {cacheResults, getCachedValue, hashQuery} from "@unep/utils/caching/qc";
 
 export default async function handler(
