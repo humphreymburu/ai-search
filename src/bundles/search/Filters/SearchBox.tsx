@@ -1,17 +1,14 @@
 // @ts-nocheck
 import {useEffect, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
-
-import SearchInput from "@unep/components/Form/SearchInput";
-
+import SearchInput from "@unep/bundles/search/Form/SearchInput";
 import {SearchSliceState, updateSearchParameters} from "@unep/store/slices/Search/search-slice";
-
 import {useTranslation} from 'next-i18next';
 import { debounce } from "lodash";
-
 import { useRouter } from 'next/router';
 import {RootState} from "@unep/store/Store";
 import {urlToSearchTerms} from "@unep/utils/router";
+import {captureEvent} from "@unep/utils/analytics";
 
 function SearchBox () {
     const dispatch = useDispatch();
@@ -51,6 +48,10 @@ function SearchBox () {
             dispatch(updateSearchParameters({...search,...searchObject}))
         } else {
             dispatch(updateSearchParameters({...search,keywords:val}))
+        }
+
+        if(keywordQuery.keywords !== "" && !window.location.host.includes('localhost')) {
+            captureEvent('search_keywords', { keywords: keywordQuery })
         }
     }, 500);
 
