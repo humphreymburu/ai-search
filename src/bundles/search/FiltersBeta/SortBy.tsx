@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux";
-import SelectBox from "@unep/components/Form/SelectBox";
+import SelectBox from "@unep/bundles/search/Form/SelectBox";
 import React, { useState } from "react"
 import { useTranslation } from 'next-i18next';
 import {

@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import { QueryFilter } from "@unep/utils/types/query-parameter.type";
-import Filter from "@unep/components/Search/Filters/Filter";
+import Filter from "@unep/bundles/search/Filters/Filter";
 import Link from 'next/link'
 import PaginationNumber from '@unep/components/Pagination/PaginationNumber';
 import { useSelector } from "react-redux";
