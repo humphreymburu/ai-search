@@ -99,31 +99,31 @@ function Resources(props) {
     });
 
     useEffect(() => {
-    //     try {
-            if (data) {
-                const results = data.data.results;
+        //     try {
+        if (data) {
+            const results = data.data.results;
 
-                console.log(results[0])
-                batch(() => {
-                    dispatch(setSearchResults(results[0].hits.hits));
-    //                 dispatch(setSearchResources(searchResources?.hits.hits));
-    //                 dispatch(setPeopleResults(people?.hits.hits));
-    //                 dispatch(setSpeeches(speeches?.hits.hits));
-    //                 dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
-                });
-            }
-    //
-    //         if (currentSearchParameters.story_type.length > 0) {
-    //             const reset = 'reset'
-    //             batch(() => {
-    //                 dispatch(setReset(reset))
-    //                 dispatch(setLoading({ loading: false }))
-    //             });
-    //         }
-    //
-    //     } catch (error) {
-    //
-    //     }
+            console.log(results[0])
+            batch(() => {
+                dispatch(setSearchResults(results[0].hits.hits));
+                //                 dispatch(setSearchResources(searchResources?.hits.hits));
+                //                 dispatch(setPeopleResults(people?.hits.hits));
+                //                 dispatch(setSpeeches(speeches?.hits.hits));
+                dispatch(setPaginationPayload({ total: results[0].hits.total.value }))
+            });
+        }
+        //
+        //         if (currentSearchParameters.story_type.length > 0) {
+        //             const reset = 'reset'
+        //             batch(() => {
+        //                 dispatch(setReset(reset))
+        //                 dispatch(setLoading({ loading: false }))
+        //             });
+        //         }
+        //
+        //     } catch (error) {
+        //
+        //     }
     }, [data])
     console.log(data?.data.results)
 
