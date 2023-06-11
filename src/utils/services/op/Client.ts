@@ -1,4 +1,5 @@
-import { Client } from '@opensearch-project/opensearch'
+import { Client } from '@opensearch-project/opensearch';
+
 const OpensearchClient = () => {
     return new Client({
         node: process.env.OPENSEARCH_SERVICE_URL,

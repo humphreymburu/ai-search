@@ -3,16 +3,63 @@
  * 
  * Composable and built around msearch
  */
-export class OpensearchQueryBuilder {
-    private _query: any = {
-        index: process.env.OPENSEARCH_SEARCH_INDEX as string,
-        body: []
-    }
+class OpensearchQueryBuilder {
+    private targetIndex: string = "v2";
+
+    private queryBody: any = [];
     
     constructor() {
     }
 
-    async build() {
-        return this._query;
-    } 
+    build() {
+        return {
+            body: this.queryBody
+        };
+    }
+
+    index(index: string) {
+        this.targetIndex =  index;
+
+        return this;
+    }
+
+    /**
+     * Composable element for msearch
+     */
+    query(query: SearchBaseQuery) {
+        this.queryBody.push({ index: this.targetIndex, search_type: "query_then_fetch" });
+        this.queryBody.push(query);
+        return this;
+    }
+}
+
+// Boolean queries for everything
+export interface SearchBaseQuery {
+    from: number;
+    size: number;
+    query: OpenSearchQuery;
+}
+
+export interface OpenSearchQuery {
+    [key: string]: OpenSearchBoolQuery;
+}
+
+export type OpenSearchBoolQuery = {
+    [key in OpenSearchBoolQueryRule]?: OpensearchFullTextQuery[];
+}
+
+export type OpensearchFullTextQuery = {
+    [key in OpensearchFullTextQueryTypes]?: OpenSearchMatchQuery;
+}
+
+export type OpenSearchMatchQuery = {
+    [key: string]: string | number | boolean;
+}
+
+export type OpenSearchBoolQueryRule = "must" | "must_not" | "should" | "filter" | "minimum_number_should_match";
+
+export type OpensearchFullTextQueryTypes = "match" | "match_phrase" | "match_phrase_prefix" | "multi_match" | "common" | "query_string" | "simple_query_string";
+
+export function QueryBuilder() {
+    return new OpensearchQueryBuilder();
 }
