@@ -62,8 +62,20 @@ function Resources(props) {
                 bool: {
                     must: [
                         {
+                            multi_match: {
+                                query: keywords,
+                                fields: [
+                                    'title', 
+                                    'body', 
+                                    'tags.name',
+                                    'speech_details.person_name',
+                                    'topic.name',
+                                ]
+                            }
+                        },
+                        {
                             match: {
-                                title: "climate"
+                                langcode
                             }
                         }
                     ]
@@ -78,7 +90,7 @@ function Resources(props) {
                     must: [
                         {
                             match: {
-                                body: "climate"
+                                body: keywords
                             }
                         }
                     ]

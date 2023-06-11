@@ -167,45 +167,6 @@ class QueryBuilder {
                 }
             }
             )
-
-            this.should.push({
-                "bool": {
-                    must: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "phrase",
-                                "slop": 100,
-                                "analyzer": "standard",
-                                "zero_terms_query": "none",
-                                "fields": ["title^55", "body^15"],
-                                "auto_generate_synonyms_phrase_query": true,
-                                "minimum_should_match": "75%",
-                            }
-                        }
-                    ],
-
-                    should: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "fields": ["title", "body", "speech_details.person_name"],
-                                "operator": "and",
-                                "fuzziness": 3,
-                                "prefix_length": 2,
-                                "max_expansions": 3,
-                                "minimum_should_match": "75%",
-                            }
-                        },
-                        {
-                            simple_query_string: {
-                                "fields": ["title^55", "body^15"],
-                                "query": this.payload.keywords
-                            }
-                        }
-                    ],
-                }
-            })
         }
 
         return this;

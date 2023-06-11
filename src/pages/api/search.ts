@@ -1,8 +1,6 @@
-import QueryBuilder from "@unep/utils/query-builder";
 import type { NextApiRequest, NextApiResponse } from 'next';
 import OpensearchClient from "@unep/utils/services/op/Client";
 import { cacheResults, getCachedValue, hashQuery } from "@unep/utils/caching/qc";
-import { OpensearchQueryBuilder } from "@unep/bundles/search/builder";
 
 export default async function handler(
   req: NextApiRequest,

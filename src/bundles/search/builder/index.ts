@@ -49,16 +49,24 @@ export type OpenSearchBoolQuery = {
 }
 
 export type OpensearchFullTextQuery = {
-    [key in OpensearchFullTextQueryTypes]?: OpenSearchMatchQuery;
+    match?: OpenSearchMatchQuery;
+    multi_match?: OpenSearchMultiMatchQuery;
 }
 
 export type OpenSearchMatchQuery = {
     [key: string]: string | number | boolean;
 }
 
+export type OpenSearchMultiMatchQuery = {
+    query: string;
+    fields: string[];
+    type?: "best_fields" | "most_fields" | "cross_fields" | "phrase" | "phrase_prefix";
+    prefix_length?: number;
+}
+
 export type OpenSearchBoolQueryRule = "must" | "must_not" | "should" | "filter" | "minimum_number_should_match";
 
-export type OpensearchFullTextQueryTypes = "match" | "match_phrase" | "match_phrase_prefix" | "multi_match" | "common" | "query_string" | "simple_query_string";
+export type OpensearchFullTextQueryTypes = "match" | "match_phrase" | "match_phrase_prefix" | "common" | "multi_match" | "query_string" | "simple_query_string";
 
 export function QueryBuilder() {
     return new OpensearchQueryBuilder();
