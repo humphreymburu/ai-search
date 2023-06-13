@@ -77,6 +77,14 @@ function Resources(props) {
                             match: {
                                 langcode
                             }
+                        },
+                        {
+                            match: {
+                                status: true,
+                            }
+                        },
+                        {
+                            match:{}
                         }
                     ]
                 }

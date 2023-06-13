@@ -62,6 +62,7 @@ export type OpenSearchMultiMatchQuery = {
     fields: string[];
     type?: "best_fields" | "most_fields" | "cross_fields" | "phrase" | "phrase_prefix";
     prefix_length?: number;
+    minimum_should_match?: string;
 }
 
 export type OpenSearchBoolQueryRule = "must" | "must_not" | "should" | "filter" | "minimum_number_should_match";
