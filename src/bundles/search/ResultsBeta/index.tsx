@@ -155,6 +155,12 @@ function SearchResults() {
         <div className={'mx-auto w-11/12 md:w-full flex-grow py-6 px-0 md:pr-8 md:pl-12'}>
             <SearchBox />
             <SortBox />
+            <div className="flex flex-wrap pb-6">
+                <h6 className="text-3xl leading-7 font-bold">  
+                {search.filter?.name !== 'All' && search.filter?.name}
+                </h6>
+            </div>
+
             {search.keywords && search.keywords !== "" &&
                 <>
                     <div className="flex flex-row flex-wrap mb-6">
