@@ -44,8 +44,7 @@ class QueryBuilder {
      * Build an elastic search query
      */
     public build() {
-        return this.searchByKeywords()
-            .processFilters()
+        return this.processFilters()
             .compile();
 
     }
@@ -55,7 +54,6 @@ class QueryBuilder {
      */
     public buildForSearch() {
         return this.resetBuild()
-            .searchByKeywords()
             .processFilters()
             .setLangcode()
             .setContentSort()
@@ -95,14 +93,14 @@ class QueryBuilder {
             sort: [
                 {
                     // In the future will have to use one date field to sort
-                    _script: {
-                        type: "number",
-                        script: {
-                            lang: "painless",
-                            source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
-                        },
-                        order: "desc"
-                    }
+                    // _script: {
+                    //     type: "number",
+                    //     script: {
+                    //         lang: "painless",
+                    //         source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
+                    //     },
+                    //     order: "desc"
+                    // }
 
                 }
             ],
@@ -135,80 +133,6 @@ class QueryBuilder {
             sort: this.sort
 
         };
-    }
-
-    /**
-     * If keywords are provided search in the title and body for relevant content.
-     *
-     * @private
-     */
-    private searchByKeywords() {
-        if (this.payload.keywords !== "") {
-            this.must.push({
-                "bool": {
-                    should: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "cross_fields",
-                                "analyzer": "standard",
-                                "operator": "and",
-                                "auto_generate_synonyms_phrase_query": true,
-                                "minimum_should_match": "75%",
-                                "slop": 100,
-                                "fields": [
-                                    "title^55",
-                                    "body^10",
-                                    "speech_details.person_name"
-                                ],
-                            },
-                        }
-                    ]
-                }
-            }
-            )
-
-            this.should.push({
-                "bool": {
-                    must: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "type": "phrase",
-                                "slop": 100,
-                                "analyzer": "standard",
-                                "zero_terms_query": "none",
-                                "fields": ["title^55", "body^15"],
-                                "auto_generate_synonyms_phrase_query": true,
-                                "minimum_should_match": "75%",
-                            }
-                        }
-                    ],
-
-                    should: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "fields": ["title", "body", "speech_details.person_name"],
-                                "operator": "and",
-                                "fuzziness": 3,
-                                "prefix_length": 2,
-                                "max_expansions": 3,
-                                "minimum_should_match": "75%",
-                            }
-                        },
-                        {
-                            simple_query_string: {
-                                "fields": ["title^55", "body^15"],
-                                "query": this.payload.keywords
-                            }
-                        }
-                    ],
-                }
-            })
-        }
-
-        return this;
     }
 
     /**

@@ -6,7 +6,7 @@ import { useTranslation } from "next-i18next";
 import useSWR from "swr";
 
 import { RootState } from '@unep/store/Store';
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect } from "react";
 import SearchResults from "@unep/bundles/search/Results";
 import {
     setPeopleResults,
@@ -23,6 +23,7 @@ import {
 import withSearchParameters from "@unep/utils/hocs/withSearchParameters";
 import Layout from '@unep/components/Layout/Layout';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { QueryBuilder } from '@unep/bundles/search/builder';
 
 export async function getServerSideProps({ locale }) {
     return {
@@ -52,38 +53,99 @@ function Resources(props) {
         keywords, filter, langcode, offset, limit, total, tag, loading, resource_type, story_type, type, topic, region, prefetch, sort
     }
 
+    const query = QueryBuilder()
+        .index('v2')
+        .query({
+            from: 0,
+            size: 20,
+            query: {
+                bool: {
+                    must: [
+                        {
+                            multi_match: {
+                                query: keywords,
+                                fields: [
+                                    'title', 
+                                    'body', 
+                                    'tags.name',
+                                    'speech_details.person_name',
+                                    'topic.name',
+                                ]
+                            }
+                        },
+                        {
+                            match: {
+                                langcode
+                            }
+                        },
+                        {
+                            match: {
+                                status: true,
+                            }
+                        },
+                        {
+                            match:{}
+                        }
+                    ]
+                }
+            }
+        })
+        .query({
+            from: 0,
+            size: 20,
+            query: {
+                bool: {
+                    must: [
+                        {
+                            match: {
+                                body: keywords
+                            }
+                        }
+                    ]
+                }
+            }
+        })
+        .build();
+
+    console.log(query)
+
+
+
     const fetcher = async (url, parameters) => axios.post(url, parameters);
 
-    const { data } = useSWR(['/api/search', queryParameters], fetcher, {
+    const { data } = useSWR(['/api/search', query], fetcher, {
         revalidateOnFocus: false,
         revalidateOnMount: true
     });
 
     useEffect(() => {
-        try {
-            if (data) {
-                const { searchResults, searchResources, people, speeches } = data.data;
-                batch(() => {
-                    dispatch(setSearchResults(searchResults?.hits.hits));
-                    dispatch(setSearchResources(searchResources?.hits.hits));
-                    dispatch(setPeopleResults(people?.hits.hits));
-                    dispatch(setSpeeches(speeches?.hits.hits));
-                    dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
-                });
-            }
+        //     try {
+        if (data) {
+            const results = data.data.results;
 
-            if (currentSearchParameters.story_type.length > 0) {
-                const reset = 'reset'
-                batch(() => {
-                    dispatch(setReset(reset))
-                    dispatch(setLoading({ loading: false }))
-                });
-            }
-
-        } catch (error) {
-
+            console.log(results[0])
+            batch(() => {
+                dispatch(setSearchResults(results[0].hits.hits));
+                //                 dispatch(setSearchResources(searchResources?.hits.hits));
+                //                 dispatch(setPeopleResults(people?.hits.hits));
+                //                 dispatch(setSpeeches(speeches?.hits.hits));
+                dispatch(setPaginationPayload({ total: results[0].hits.total.value }))
+            });
         }
+        //
+        //         if (currentSearchParameters.story_type.length > 0) {
+        //             const reset = 'reset'
+        //             batch(() => {
+        //                 dispatch(setReset(reset))
+        //                 dispatch(setLoading({ loading: false }))
+        //             });
+        //         }
+        //
+        //     } catch (error) {
+        //
+        //     }
     }, [data])
+    console.log(data?.data.results)
 
     return (
         <Layout>
