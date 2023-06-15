@@ -1,48 +1,30 @@
 import {useRouter} from 'next/router';
-import {isLegacyUrl, paramUpdater, urlToSearchTerms} from "@unep/utils/router";
 
+/**
+ * Transcribe URL query parameters into a state object.
+ * 
+ * @param Component 
+ * @returns 
+ */
 export default function withSearchParameters(Component: any) {
     return function SearchInjected(props: JSX.IntrinsicAttributes) {
-        const router = useRouter();
+        const {query} = useRouter();
 
-        const paramsExist = () => {
-            return Object.keys(router.query).length > 0;
-        }
+        // @ts-expect-error
+        const filters: string[] = query.filter;
 
-        if (paramsExist()) {
-            // Check if parameters match with new spec i.e. ?q="{"keywords":"brown","offset":2,"country":"kenya"}"
-            const isOldURL = isLegacyUrl(router.query);
-
-            if (isOldURL) {
-                // Parse into new format
-                const newFormat = paramUpdater(urlToSearchTerms(router.asPath))
-
-                if (typeof window !== "undefined") {
-                    console.log('Not SSR')
-                    router.push({
-                            pathname: `/resources`,
-                            query: {
-                                q: `${newFormat}`
-                            },
-                        },
-                        undefined,
-                        {
-                            shallow: true
-                        }
-                    )
-                }
-
-            } else {
-                if (typeof window !== "undefined") {
-                    console.log('Not SSR')
-                    // router.push('/res',) // shallow redirect
-                }
-
-                console.log('New URL')
+        const filtersArray = filters?.map((filter, key) => {
+            if (key !== 0) {
+                return filter.split('=')
             }
-        }
+        }).filter((fltr) => fltr !== undefined)
+
+        // @ts-expect-error
+        const obj = Object.fromEntries(filtersArray)
+
+        const propsWithParameters = {...props, ...{filterObject:obj}}
 
         // @ts-ignore
-        return <Component {...props} />
+        return <Component {...propsWithParameters} />
     }
 }

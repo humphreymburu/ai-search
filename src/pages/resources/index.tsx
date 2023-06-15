@@ -20,7 +20,6 @@ import {
     setLoading,
     setReset
 } from "@unep/store/slices/Search/search-slice";
-import withSearchParameters from "@unep/utils/hocs/withSearchParameters";
 import Layout from '@unep/components/Layout/Layout';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { QueryBuilder } from '@unep/bundles/search/builder';
@@ -169,4 +168,4 @@ function Resources(props) {
     )
 }
 
-export default withSearchParameters(Resources);
+export default Resources;
