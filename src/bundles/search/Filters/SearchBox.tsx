@@ -1,84 +1,103 @@
 // @ts-nocheck
-import {useEffect, useState} from "react";
+import {useEffect, useState, useRef,useMemo, useCallback} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import SearchInput from "@unep/bundles/search/Form/SearchInput";
 import {SearchSliceState, updateSearchParameters} from "@unep/store/slices/Search/search-slice";
 import {useTranslation} from 'next-i18next';
-import { debounce } from "lodash";
 import { useRouter } from 'next/router';
-import {RootState} from "@unep/store/Store";
-import {urlToSearchTerms} from "@unep/utils/router";
-import {captureEvent} from "@unep/utils/analytics";
 
-function SearchBox () {
+
+function SearchBox() {
     const dispatch = useDispatch();
-
-    const {t} = useTranslation();
-
+    const { t } = useTranslation();
     const router = useRouter();
-
     const { locale, asPath } = router;
+    const search = useSelector((state) => state.search);
+    const { keywords } = search;
 
-    const search = useSelector((state: RootState) => state.search);
+    const processKeywordsFromURL = () => {
+        const path = asPath.split('/');
 
-    const {topbar_keywords} = search
+        const keywordsIndex = path.findIndex((segment) => segment.startsWith('keywords='));
 
-    const getDefaultValue = () => {
-        const path = urlToSearchTerms(asPath);
-
-        if (path.keywords === "" && search.keywords !== "") {
-            return search;
+        if (keywordsIndex !== -1) {
+            const encodedKeywords = path[keywordsIndex].split('=')[1];
+            const keywords = decodeURIComponent(encodedKeywords);
+            return keywords;
         }
 
-        return path;
-    }
+        return '';
+    };
 
-    const [keywordQuery, setKeywordQuery] = useState<Partial<SearchSliceState>>(getDefaultValue());
 
-    const handleChangeWithLib = debounce((val) => {
+    const keywordsFromURL = processKeywordsFromURL();
+
+    const useDebounce = (callback, delay) => {
+        const debounceTimerRef = useRef();
+
+        useEffect(() => {
+            return () => clearTimeout(debounceTimerRef.current);
+        }, []);
+
+        const debouncedCallback = useCallback(
+            (...args) => {
+                clearTimeout(debounceTimerRef.current);
+                debounceTimerRef.current = setTimeout(() => {
+                    callback(...args);
+                }, delay);
+            },
+            [callback, delay]
+        );
+
+        return debouncedCallback;
+    };
+
+    const [inputValue, setInputValue] = useState(keywordsFromURL);
+
+    const handleInputChange = (e) => {
+        const value = e.target.value;
+        setInputValue(value);
+    };
+
+    const debouncedUpdateURLKeyword = useDebounce((value) => {
+        const newPath = asPath.replace(/\/keywords=.*/, '') + (value ? `/keywords=${encodeURIComponent(value)}` : '');
+        router.push(newPath);
+
+
         if (!search.keywords_read) {
-            const searchObject = {...search,...urlToSearchTerms(asPath)};
+            const searchObject = { ...search, ...urlToSearchTerms(asPath) };
             searchObject.keywords_read = true;
 
             if (searchObject.keywords === "") {
-                searchObject.keywords = val;
+                searchObject.keywords = value;
             }
 
-            setKeywordQuery(searchObject);
-            dispatch(updateSearchParameters({...search,...searchObject}))
+            dispatch(updateSearchParameters({ ...search, ...searchObject }));
         } else {
-            dispatch(updateSearchParameters({...search,keywords:val}))
+            dispatch(updateSearchParameters({ ...search, keywords: value }));
         }
 
-        if(keywordQuery.keywords !== "" && !window.location.host.includes('localhost')) {
-            captureEvent('search_keywords', { keywords: keywordQuery })
-        }
+
+
     }, 500);
 
-    const handleChange = (e) => {
-        setKeywordQuery({...keywordQuery, keywords: e.target.value})
-
-        handleChangeWithLib(e.target.value)
-    };
-
     useEffect(() => {
-        setKeywordQuery({...keywordQuery, keywords: topbar_keywords})
-        handleChangeWithLib(topbar_keywords)
-    },[topbar_keywords])
+        debouncedUpdateURLKeyword(inputValue);
+    }, [inputValue]);
 
     return (
-        <div className={'w-full mb-0'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+        <div className="w-full mb-0" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
             <SearchInput
-                id={'searchId'}
-                type={'search'}
+                id="searchId"
+                type="search"
                 placeholder={t('Search ...')}
-                className={'h-me'}
+                className="h-me"
                 dark={false}
-                value={keywordQuery.keywords}
-                onChange={handleChange}
+                value={inputValue}
+                onChange={handleInputChange}
             />
         </div>
-    )
+    );
 }
 
 export default SearchBox;
