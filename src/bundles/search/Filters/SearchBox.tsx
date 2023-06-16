@@ -5,6 +5,7 @@ import SearchInput from "@unep/bundles/search/Form/SearchInput";
 import {SearchSliceState, updateSearchParameters} from "@unep/store/slices/Search/search-slice";
 import {useTranslation} from 'next-i18next';
 import { useRouter } from 'next/router';
+import { urlToSearchTerms } from "@unep/utils/router";
 
 
 function SearchBox() {
@@ -60,7 +61,10 @@ function SearchBox() {
     };
 
     const debouncedUpdateURLKeyword = useDebounce((value) => {
-        const newPath = asPath.replace(/\/keywords=.*/, '') + (value ? `/keywords=${encodeURIComponent(value)}` : '');
+        const encodedValue = encodeURIComponent(value);
+        const encodeValue = encodedValue.replace(/%20/g, '+') // Encode the keywords value
+        const newPath = asPath.replace(/\/keywords=.*/, '') + (encodeValue ? `/keywords=${encodeValue}` : '');
+        
         router.push(newPath);
 
 
