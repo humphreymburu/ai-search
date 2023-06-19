@@ -8,31 +8,39 @@ import {useState} from "react";
 import {useDispatch} from "react-redux";
 import {useRouter} from 'next/router';
 import {setTopbarKeywords} from "@unep/store/slices/Search/search-slice";
+import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters";
+import { debounce } from "lodash";
+import { removeSpaces } from "@unep/bundles/search/utils/keywords"
+
 
 library.add(faSearch);
 
-function Search() {
-    const dispatch = useDispatch();
+function Search({filterObject, router }) {
+    const [keywords, setKeywords] = useState(filterObject?.keywords || '');
+
+    const routerLocal = useRouter();
+
+    const { locale } = routerLocal;
 
     const {t} = useTranslation('common');
 
-    const router = useRouter();
+    const handleDebouncedChange = debounce((val) => {
+      const newPath = { ...filterObject, ...{ keywords: removeSpaces(val) } }
 
-    const {locale} = router;
+        // Convert object to path
+       const pathAsString = Object.keys(newPath).map((key) => {
+            return `${key}=${newPath[key]}`
+        })
 
-    const [keywordQuery, setKeywordQuery] = useState("");
+        router.push(`/resources/filters/${pathAsString.join('/')}`, null, {
+            shallow: true
+        })
+    }, 500);
 
     const handleChange = (e) => {
-        setKeywordQuery(e.target.value)
+        setKeywords(e.target.value);
+        handleDebouncedChange(e.target.value)
     };
-
-    const searchOnEnter = (e) => {
-        e.preventDefault();
-
-        if (e.key === "Enter") {
-            dispatch(setTopbarKeywords(e.target.value))
-        }
-    }
 
     return (
         <div className='h-full mt-1 px-1.5	py-0 text-gray-500 text-sm italic min-w-100'>
@@ -46,7 +54,7 @@ function Search() {
                     <TopSearchInput type={'search'} placeholder={t('Search ...')}
                         className={'w-28 h-me'}
                         dark={false}
-                        value={keywordQuery}
+                        value={keywords}
                         onChange={handleChange}
                         onFocus={(ref) => {
                             ref.currentTarget.className
@@ -55,7 +63,7 @@ function Search() {
                         onBlur={(ref) => {
                             ref.currentTarget.className = "text-white	border-transparent focus:border-transparent focus:ring-0 bg-darkgray  outline-0 inline-blockshadow border-transparent appearance-none w-28 py-1.6 px-3 leading-tight italic";
                         }}
-                        onKeyUp={searchOnEnter}
+                        onKeyUp={handleChange}
                     />
                 </div>
             </div>
@@ -64,4 +72,4 @@ function Search() {
     );
 }
 
-export default Search;
+export default withSearchParameters(Search);
