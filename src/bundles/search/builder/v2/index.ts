@@ -1,5 +1,10 @@
 import { QueryBuilder } from "..";
 
+type FilterObject = {
+    keywords: string;
+    langcode: string;
+    tags: number[];
+}
 
 
 /**
@@ -7,55 +12,76 @@ import { QueryBuilder } from "..";
  * 
  * With a more settled DSL this will keep improving on readability and usability.
  */
-const query = (keywords: string, langcode: string) => QueryBuilder()
-    .index('v2')
-    .query({
-        from: 0,
-        size: 20,
-        query: {
-            bool: {
-                must: [
-                    {
-                        multi_match: {
-                            query: keywords,
-                            fields: [
-                                'title',
-                                'body',
-                                'tags.name',
-                                'speech_details.person_name',
-                                'topic.name',
-                            ]
+const query = (filterObject: FilterObject) => {
+    const tags = filterObject.tags;
+
+    console.log(tags);
+
+
+
+    return QueryBuilder()
+        .index('v5')
+        .query({
+            from: 0,
+            size: 20,
+            query: {
+                bool: {
+                    minimum_should_match: 1,
+                    must: [
+                        {
+                            multi_match: {
+                                query: filterObject.keywords,
+                                fields: [
+                                    'title',
+                                    'body',
+                                    'tags.name',
+                                    'speech_details.person_name',
+                                    'topic.name',
+                                ]
+                            }
+                        },
+                        {
+                            match: {
+                                langcode: filterObject.langcode ?? 'en'
+                            }
+                        },
+                        {
+                            match: {
+                                status: true,
+                            }
+                        },
+                    ],
+                    should: [
+                        {
+                            match: {
+                                'tags.id': 134
+                            }
+                        },
+                        {
+                            match: {
+                                'main_tag.id': 134
+                            }
                         }
-                    },
-                    {
-                        match: {
-                            langcode
-                        }
-                    },
-                    {
-                        match: {
-                            status: true,
-                        }
-                    },
-                ]
+                    ]
+                }
             }
-        }
-    })
-    .query({
-        from: 0,
-        size: 20,
-        query: {
-            bool: {
-                must: [
-                    {
-                        match: {
-                            body: keywords
+        })
+        .query({
+            from: 0,
+            size: 20,
+            query: {
+                bool: {
+                    must: [
+                        {
+                            match: {
+                                body: filterObject.keywords
+                            }
                         }
-                    }
-                ]
+                    ]
+                }
             }
-        }
-    })
-    .build();
+        })
+        .build();
+}
 
 export { query as UnepSearchQuery };

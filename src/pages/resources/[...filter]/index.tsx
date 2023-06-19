@@ -30,9 +30,7 @@ function Resources(props) {
 
     const { filterObject } = props;
 
-    const [keywords, setKeywords] = React.useState<string>(filterObject?.keywords ? filterObject.keywords.replace('+',' ') : "");
-
-    const query = UnepSearchQuery(keywords, locale)
+    const [query, setQuery] = React.useState<string>(UnepSearchQuery(filterObject));
 
     const { data } = useSWR(['/api/search', query], SearchFetcher, {
         revalidateOnFocus: true,
