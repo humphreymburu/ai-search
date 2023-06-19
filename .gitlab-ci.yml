@@ -11,6 +11,7 @@ lint:commit:
   image: node:18-alpine3.18
   allow_failure: true
   script:
+    - npm install -g @commitlint/cli @commitlint/config-conventional
     - echo "${CI_COMMIT_MESSAGE}" | npx commitlint
 
 include:
