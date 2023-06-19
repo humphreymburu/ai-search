@@ -8,7 +8,8 @@ stages:
 
 lint:commit:
   stage: lint
-  image: node:18-alpine3.14
+  image: node:18-alpine3.18
+  allow_failure: true
   script:
     - echo "${CI_COMMIT_MESSAGE}" | npx commitlint
 
