@@ -11,6 +11,7 @@ import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters"
 import Layout from '@unep/components/Layout/Layout';
 import { UnepSearchQuery } from '@unep/bundles/search/builder/v2';
 import { SearchFetcher } from '@unep/bundles/search';
+import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 
 export async function getServerSideProps({ locale }) {
     return {
@@ -30,7 +31,7 @@ function Resources(props) {
 
     const { filterObject } = props;
 
-    const [query, setQuery] = React.useState<string>(UnepSearchQuery(filterObject));
+    const [query] = React.useState(UnepSearchQuery(filterObject));
 
     const { data } = useSWR(['/api/search', query], SearchFetcher, {
         revalidateOnFocus: true,
@@ -38,13 +39,12 @@ function Resources(props) {
     });
 
     useEffect(() => {
+        console.log(data)
         try {
             if (data) {
                 batch(() => {
                     dispatch(setSearchResults(data.data.results[0].hits.hits));
-                    // dispatch(setSearchResources(searchResources?.hits.hits));
-                    // dispatch(setSpeeches(speeches?.hits.hits));
-                    // dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
+                    dispatch(setPaginationPayload({ total: data.data.results[0].hits.total.value }))
                 });
             }
         } catch (error) {

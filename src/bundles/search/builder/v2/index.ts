@@ -13,11 +13,21 @@ type FilterObject = {
  * With a more settled DSL this will keep improving on readability and usability.
  */
 const query = (filterObject: FilterObject) => {
-    const tags = filterObject.tags;
+    const tags = filterObject.tags.split(',').map((tag) => {
+        return {
+            match: {
+                'tags.id': tag
+            }
+        }
+    });
 
-    console.log(tags);
-
-
+    const mainTag = filterObject.tags.split(',').map((tag) => {
+        return {
+            match: {
+                'main_tag.id': tag
+            }
+        }
+    });
 
     return QueryBuilder()
         .index('v5')
@@ -52,16 +62,8 @@ const query = (filterObject: FilterObject) => {
                         },
                     ],
                     should: [
-                        {
-                            match: {
-                                'tags.id': 134
-                            }
-                        },
-                        {
-                            match: {
-                                'main_tag.id': 134
-                            }
-                        }
+                        ...tags,
+                        ...mainTag
                     ]
                 }
             }
