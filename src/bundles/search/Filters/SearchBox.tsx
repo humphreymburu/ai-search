@@ -65,8 +65,7 @@ function SearchBox() {
         const encodeValue = encodedValue.replace(/%20/g, '+') // Encode the keywords value
         const newPath = asPath.replace(/\/keywords=.*/, '') + (encodeValue ? `/keywords=${encodeValue}` : '');
         
-        router.push(newPath);
-
+        router.push(newPath, undefined, { shallow: true });
 
         if (!search.keywords_read) {
             const searchObject = { ...search, ...urlToSearchTerms(asPath) };
