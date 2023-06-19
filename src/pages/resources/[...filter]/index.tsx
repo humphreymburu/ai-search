@@ -1,26 +1,16 @@
+import React, { useEffect } from "react";
 import Head from 'next/head';
-import axios from "axios";
-import { useDispatch, useSelector, batch } from 'react-redux';
+import { useDispatch, batch } from 'react-redux';
 import { useTranslation } from "next-i18next";
 import useSWR from "swr";
-import { RootState } from '@unep/store/Store';
-import React, { useEffect } from "react";
-import SearchResults from "@unep/bundles/search/Results";
-import {
-    setSearchResources,
-    setSearchResults,
-    setSpeeches
-} from "@unep/store/slices/Search/search-results.slice";
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import SearchResults from "@unep/bundles/search/results";
+import { setSearchResults } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/bundles/search/Filters";
-import {
-    setPaginationPayload,
-    setLoading,
-    setReset
-} from "@unep/store/slices/Search/search-slice";
 import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters";
 import Layout from '@unep/components/Layout/Layout';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { QueryBuilder } from '@unep/bundles/search/builder';
+import { UnepSearchQuery } from '@unep/bundles/search/builder/v2';
+import { SearchFetcher } from '@unep/bundles/search';
 
 export async function getServerSideProps({ locale }) {
     return {
@@ -40,80 +30,11 @@ function Resources(props) {
 
     const { filterObject } = props;
 
-    console.log('flobj', filterObject)
+    const [keywords, setKeywords] = React.useState<string>(filterObject?.keywords ? filterObject.keywords.replace('+',' ') : "");
 
-    const currentSearchParameters = useSelector((state: RootState) => state.search);
+    const query = UnepSearchQuery(keywords, locale)
 
-    const [keywords, setKeywords] = React.useState<string[]>(filterObject?.keywords ? filterObject.keywords.replace('+',' ') : "");
-
-    const { filter, pagination, langcode, prefetch, loading, tag, region, resource_type, story_type, topic, sort, type } = currentSearchParameters
-
-    const { offset, limit, total } = pagination;
-
-    console.log('keywords', keywords)
-
-    const queryParameters = {
-      filter, langcode, offset, limit, total, tag, loading, resource_type, story_type, type, topic, region, prefetch, sort
-    }
-
-    const query = QueryBuilder()
-        .index('v2')
-        .query({
-            from: 0,
-            size: 20,
-            query: {
-                bool: {
-                    must: [
-                        {
-                            multi_match: {
-                                // @ts-expect-error
-                                query: keywords,
-                                fields: [
-                                    'title', 
-                                    'body', 
-                                    'tags.name',
-                                    'speech_details.person_name',
-                                    'topic.name',
-                                ]
-                            }
-                        },
-                        {
-                            match: {
-                                langcode
-                            }
-                        },
-                        {
-                            match: {
-                                status: true,
-                            }
-                        },
-                    ]
-                }
-            }
-        })
-        .query({
-            from: 0,
-            size: 20,
-            query: {
-                bool: {
-                    must: [
-                        {
-                            match: {
-                                // @ts-expect-error
-                                body: keywords ?? ''
-                            }
-                        }
-                    ]
-                }
-            }
-        })
-        .build();
-
-    console.log(query)
-    
-    const fetcher = async (url, parameters) => axios.post(url, parameters);
-
-    const { data } = useSWR(['/api/search', query], fetcher, {
+    const { data } = useSWR(['/api/search', query], SearchFetcher, {
         revalidateOnFocus: true,
         revalidateOnMount: true
     });
@@ -128,15 +49,6 @@ function Resources(props) {
                     // dispatch(setPaginationPayload({ total: searchResults.hits.total.value }))
                 });
             }
-
-            // if (currentSearchParameters.story_type.length > 0) {
-            //     const reset = 'reset'
-            //     batch(() => {
-            //         dispatch(setReset(reset))
-            //         dispatch(setLoading({ loading: false }))
-            //     });
-            // }
-
         } catch (error) {
 
         }
@@ -161,7 +73,6 @@ function Resources(props) {
                 <FiltersWrapper />
             </div>
         </Layout>
-
     )
 }
 

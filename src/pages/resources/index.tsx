@@ -7,7 +7,7 @@ import useSWR from "swr";
 
 import { RootState } from '@unep/store/Store';
 import React, { useEffect } from "react";
-import SearchResults from "@unep/bundles/search/Results";
+import SearchResults from "@unep/bundles/search/results";
 import {
     setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
