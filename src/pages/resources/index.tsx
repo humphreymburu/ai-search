@@ -9,16 +9,11 @@ import { RootState } from '@unep/store/Store';
 import React, { useEffect } from "react";
 import SearchResults from "@unep/bundles/search/Results";
 import {
-    setPeopleResults,
-    setSearchResources,
-    setSearchResults,
-    setSpeeches
+    setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/bundles/search/Filters";
 import {
-    setPaginationPayload,
-    setLoading,
-    setReset
+    setPaginationPayload
 } from "@unep/store/slices/Search/search-slice";
 import Layout from '@unep/components/Layout/Layout';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';

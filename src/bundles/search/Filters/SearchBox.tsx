@@ -37,7 +37,7 @@ function SearchBox({filterObject, router}) {
                 placeholder={t('Search ...')}
                 className="h-me"
                 dark={false}
-                value={keywords}
+                value={keywords.replace('+',' ')}
                 onChange={handleChange}
             />
         </div>
