@@ -3,15 +3,17 @@ import {useRouter} from 'next/router';
 /**
  * Transcribe URL query parameters into a state object.
  * 
+ *  This works with both NextJS pages and any other React component. within the app.
+ * 
  * @param Component 
  * @returns 
  */
 export default function withSearchParameters(Component: any) {
     return function SearchInjected(props: JSX.IntrinsicAttributes) {
-        const {query} = useRouter();
+        const router = useRouter();
 
         // @ts-expect-error
-        const filters: string[] = query.filter;
+        const filters: string[] = router.query.filter;
 
         const filtersArray = filters?.map((filter, key) => {
             if (key !== 0) {
@@ -22,7 +24,7 @@ export default function withSearchParameters(Component: any) {
         // @ts-expect-error
         const obj = Object.fromEntries(filtersArray)
 
-        const propsWithParameters = {...props, ...{filterObject:obj}}
+        const propsWithParameters = {...props, ...{filterObject:obj, router}}
 
         // @ts-ignore
         return <Component {...propsWithParameters} />

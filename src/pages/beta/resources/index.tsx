@@ -20,7 +20,7 @@ import {
     setLoading,
     setReset
 } from "@unep/store/slices/Search/search-slice";
-import withSearchParameters from "@unep/utils/hocs/withSearchParameters";
+import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters";
 import Layout from '@unep/components/Layout/Layout';
 
 export async function getServerSideProps(context) {
