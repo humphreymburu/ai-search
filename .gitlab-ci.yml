@@ -1,9 +1,15 @@
 stages:
+- lint
 - test
 - prebuild
 - asset_versioning
 - build
 - deploy
+
+lint:commit:
+  stage: lint
+  script:
+    - echo "${CI_COMMIT_MESSAGE}" | npx commitlint
 
 include:
   - project: 'unep/infra/deploykit'
