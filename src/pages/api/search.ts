@@ -6,7 +6,6 @@ export default async function handler(
   req: NextApiRequest,
   res: any, //NextApiResponse<Data>
 ) {
-  console.log(req.body)
   const isCachingEnabled = false; // process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
 
   /**
@@ -18,24 +17,10 @@ export default async function handler(
    */
   const cacheKey = `search_${hashQuery(req.body)}`;
 
-  // Check if in cache
-  // const cachedValue = await getCachedValue(cacheKey);
-
-  // if (isCachingEnabled && cachedValue) {
-  //   return JSON.parse(cachedValue);
-  // } else {
-    // const f = {
-    //   index: process.env.OPENSEARCH_SEARCH_INDEX as string,
-    //   body: q.buildForSearch(),
-    //   search_type: "dfs_query_then_fetch"
-    // }
-
   // @todo would be nice to have a build
   const results = await OpensearchClient().msearch(req.body);
 
   const re = await OpensearchClient().search() 
-
-  console.log("body", results.body)
 
   // Cache the results
   if (results && isCachingEnabled) {
