@@ -1,15 +1,13 @@
 import React, {useState} from "react";
-import PropTypes from "prop-types";
 import {library} from '@fortawesome/fontawesome-svg-core'
 import {faChevronUp, faChevronDown, faSearch} from '@fortawesome/free-solid-svg-icons'
-
-library.add(faChevronUp, faChevronDown, faSearch);
 import TopbarLink from "./TopbarLink";
 import Search from "./Search";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 
+library.add(faChevronUp, faChevronDown, faSearch);
 
 function TopBar() {
   const [menuStatus, toggleMenuStatus] = useState(false)
@@ -42,10 +40,6 @@ function TopBar() {
       </div>
     </div>
   );
-}
-
-TopBar.propTypes = {
-  //pageContext: PropTypes.object,
 }
 
 export default TopBar;
