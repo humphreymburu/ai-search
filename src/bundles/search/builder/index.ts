@@ -45,7 +45,11 @@ export interface OpenSearchQuery {
 }
 
 export type OpenSearchBoolQuery = {
-    [key in OpenSearchBoolQueryRule]?: OpensearchFullTextQuery[];
+    must?: OpensearchFullTextQuery[] 
+    must_not?: OpensearchFullTextQuery[];
+    should?: OpensearchFullTextQuery[];
+    filter?: OpensearchFullTextQuery[];
+    minimum_should_match?: number;
 }
 
 export type OpensearchFullTextQuery = {
@@ -64,8 +68,6 @@ export type OpenSearchMultiMatchQuery = {
     prefix_length?: number;
     minimum_should_match?: string;
 }
-
-export type OpenSearchBoolQueryRule = "must" | "must_not" | "should" | "filter" | "minimum_number_should_match";
 
 export type OpensearchFullTextQueryTypes = "match" | "match_phrase" | "match_phrase_prefix" | "common" | "multi_match" | "query_string" | "simple_query_string";
 
