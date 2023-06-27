@@ -21,6 +21,7 @@ import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters"
 import Layout from '@unep/components/Layout/Layout';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { QueryBuilder } from '@unep/bundles/search/builder';
+import Title  from  "@unep/bundles/search/Filters/Title";
 
 export async function getServerSideProps({ locale }) {
     return {
@@ -151,7 +152,10 @@ function Resources(props) {
             </Head>
 
             <div className={'py-13 bg-unep-blue text-white flex justify-start items-center text-5xl font-bold mx-auto'} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-                <div className={'container sub-container mx-auto leading-19 pl-4 sm:pl-0'}>{t("Resources")}</div>
+                <div className={'container sub-container mx-auto leading-19 pl-4 sm:pl-0'}>{t("Resources")}
+                <Title />
+                </div>
+                
             </div>
 
             <div
