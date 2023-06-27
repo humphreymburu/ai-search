@@ -8,8 +8,8 @@ import {useRouter} from 'next/router';
  * @param Component 
  * @returns 
  */
-export default function withSearchParameters(Component: any) {
-    return function SearchInjected(props: JSX.IntrinsicAttributes) {
+export default function withSearchParameters(Component: React.ComponentType<any>) {
+    return function SearchInjected(props:any) {
         const router = useRouter();
 
         // @ts-expect-error
