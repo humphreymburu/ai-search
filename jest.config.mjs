@@ -8,6 +8,8 @@ const createJestConfig = nextJest({
 const customJestConfig = {
     moduleDirectories: ['node_modules', '<rootDir>/'],
     testEnvironment: 'jest-environment-jsdom',
+    collectCoverageFrom: ["src/**/*.tsx", "src/**/*.ts", "!**/node_modules/**"],
+    coverageReporters: ["html", "text", "text-summary", "cobertura"],
 }
 
 export default createJestConfig(customJestConfig)

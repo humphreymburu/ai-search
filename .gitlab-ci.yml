@@ -18,9 +18,14 @@ unit tests:
   stage: test
   image: node:18-alpine3.18
   allow_failure: false
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
   script:
     - npm install
-    - npm run test
+    - npm run test:ci
 
 include:
   - project: 'unep/infra/deploykit'
