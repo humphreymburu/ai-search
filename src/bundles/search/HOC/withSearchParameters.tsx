@@ -22,7 +22,7 @@ export default function withSearchParameters(Component: any) {
         }).filter((fltr) => fltr !== undefined)
 
         // @ts-expect-error
-        const obj = Object.fromEntries(filtersArray)
+        const obj = filtersArray ? Object.fromEntries(filtersArray) : {}
 
         const propsWithParameters = {...props, ...{filterObject:obj, router}}
 

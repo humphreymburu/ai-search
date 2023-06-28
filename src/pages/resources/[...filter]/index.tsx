@@ -3,7 +3,6 @@ import Head from 'next/head';
 import { useDispatch, batch } from 'react-redux';
 import { useTranslation } from "next-i18next";
 import useSWR from "swr";
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import SearchResults from "@unep/bundles/search/results";
 import { setSearchResults } from "@unep/store/slices/Search/search-results.slice";
 import FiltersWrapper from "@unep/bundles/search/filters";
@@ -13,23 +12,12 @@ import { UnepSearchQuery } from '@unep/bundles/search/builder/v2';
 import { SearchFetcher } from '@unep/bundles/search';
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 
-export async function getServerSideProps({ locale }) {
-    return {
-        props: {
-            results: [],
-            ...(await serverSideTranslations(locale, ['common']))
-        },
-    }
-}
-
 function Resources(props) {
     const dispatch = useDispatch();
 
-    const { locale } = props.router;
+    const { router:{locale}, filterObject } = props;
 
     const { t } = useTranslation('common');
-
-    const { filterObject } = props;
 
     const [query] = React.useState(UnepSearchQuery(filterObject));
 
@@ -39,7 +27,6 @@ function Resources(props) {
     });
 
     useEffect(() => {
-        console.log(data)
         try {
             if (data) {
                 batch(() => {

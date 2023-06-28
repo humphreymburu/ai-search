@@ -1,10 +1,10 @@
-import type { NextApiRequest, NextApiResponse } from 'next';
+import type { NextApiRequest } from 'next';
 import OpensearchClient from "@unep/utils/services/op/Client";
-import { cacheResults, getCachedValue, hashQuery } from "@unep/utils/caching/qc";
+import { cacheResults, hashQuery } from "@unep/utils/caching/qc";
 
 export default async function handler(
   req: NextApiRequest,
-  res: any, //NextApiResponse<Data>
+  res: any,
 ) {
   const isCachingEnabled = false; // process.env.NODE_ENV === 'production' || process.env.CACHING_ENABLED
 
@@ -20,14 +20,11 @@ export default async function handler(
   // @todo would be nice to have a build
   const results = await OpensearchClient().msearch(req.body);
 
-  const re = await OpensearchClient().search() 
-
   // Cache the results
   if (results && isCachingEnabled) {
     await cacheResults(cacheKey, results)
   }
-  //}
-
+  
   try {
     res.status(200).json({
       results: results.body.responses
@@ -37,6 +34,4 @@ export default async function handler(
       error: error
     })
   }
-
-  
 }

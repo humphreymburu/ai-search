@@ -3,7 +3,9 @@ import { QueryBuilder } from "..";
 type FilterObject = {
     keywords: string;
     langcode: string;
-    tags: number[];
+    tags?: string;
+    main_tag?: string;
+    topics?: string;
 }
 
 
@@ -13,21 +15,52 @@ type FilterObject = {
  * With a more settled DSL this will keep improving on readability and usability.
  */
 const query = (filterObject: FilterObject) => {
-    const tags = filterObject.tags.split(',').map((tag) => {
-        return {
-            match: {
-                'tags.id': tag
-            }
+    const tags = () => {
+        if ('tags' in filterObject) {
+            return filterObject.tags.split(',').map((tag) => {
+                return {
+                    match: {
+                        'tags.id': tag
+                    }
+                }
+            });
         }
-    });
 
-    const mainTag = filterObject.tags.split(',').map((tag) => {
-        return {
-            match: {
-                'main_tag.id': tag
-            }
+        return [];
+    }
+
+    const mainTag = () => {
+        if ('main_tag' in filterObject) {
+            return filterObject.main_tag.split(',').map((tag) => {
+                return {
+                    match: {
+                        'main_tag.id': tag
+                    }
+                }
+            });
         }
-    });
+
+        return [];
+    }
+
+    const keywords = () => {
+        if ('keywords' in filterObject) {
+            return [{
+                multi_match: {
+                    query: filterObject.keywords,
+                    fields: [
+                        'title',
+                        'body',
+                        'tags.name',
+                        'speech_details.person_name',
+                        'topic.name',
+                    ]
+                }
+            }]
+        }
+
+        return [];
+    }
 
     return QueryBuilder()
         .index('v5')
@@ -36,20 +69,9 @@ const query = (filterObject: FilterObject) => {
             size: 20,
             query: {
                 bool: {
-                    minimum_should_match: 1,
+                    // minimum_should_match: 1,
                     must: [
-                        {
-                            multi_match: {
-                                query: filterObject.keywords,
-                                fields: [
-                                    'title',
-                                    'body',
-                                    'tags.name',
-                                    'speech_details.person_name',
-                                    'topic.name',
-                                ]
-                            }
-                        },
+                        ...keywords(),
                         {
                             match: {
                                 langcode: filterObject.langcode ?? 'en'
@@ -62,8 +84,8 @@ const query = (filterObject: FilterObject) => {
                         },
                     ],
                     should: [
-                        ...tags,
-                        ...mainTag
+                        ...tags(),
+                        ...mainTag()
                     ]
                 }
             }
@@ -76,7 +98,7 @@ const query = (filterObject: FilterObject) => {
                     must: [
                         {
                             match: {
-                                body: filterObject.keywords
+                                body: 'keywords' in filterObject ? filterObject.keywords : ''
                             }
                         }
                     ]
