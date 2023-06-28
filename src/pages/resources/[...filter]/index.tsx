@@ -20,6 +20,7 @@ function Resources(props) {
     const { t } = useTranslation('common');
 
     const [query] = React.useState(UnepSearchQuery(filterObject));
+    
 
     const { data } = useSWR(['/api/search', query], SearchFetcher, {
         revalidateOnFocus: true,

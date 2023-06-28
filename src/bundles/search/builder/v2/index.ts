@@ -43,20 +43,15 @@ const query = (filterObject: FilterObject) => {
         return [];
     }
 
-    const keywords = () => {
-        if ('keywords' in filterObject) {
-            return [{
-                multi_match: {
-                    query: filterObject.keywords,
-                    fields: [
-                        'title',
-                        'body',
-                        'tags.name',
-                        'speech_details.person_name',
-                        'topic.name',
-                    ]
+    const main_topic = () => {
+        if ('main_topic' in filterObject) {
+            return filterObject.main_tag.split(',').map((tag) => {
+                return {
+                    match: {
+                        'main_tag.id': tag
+                    }
                 }
-            }]
+            });
         }
 
         return [];
@@ -71,7 +66,18 @@ const query = (filterObject: FilterObject) => {
                 bool: {
                     // minimum_should_match: 1,
                     must: [
-                        ...keywords(),
+                        {
+                            multi_match: {
+                                query: filterObject.keywords,
+                                fields: [
+                                    'title',
+                                    'body',
+                                    'tags.name',
+                                    'speech_details.person_name',
+                                    'topic.name',
+                                ]
+                            }
+                        },
                         {
                             match: {
                                 langcode: filterObject.langcode ?? 'en'
@@ -84,7 +90,7 @@ const query = (filterObject: FilterObject) => {
                         },
                     ],
                     should: [
-                        ...tags(),
+                        //...tags(),
                         ...mainTag()
                     ]
                 }
