@@ -1,6 +1,6 @@
 UNEP Headless Layer
 ---
-![coverage](https://gitlab.com/unep/js/search-2.0/badges/master/coverage.svg?job=coverage)
+![coverage](https://gitlab.com/unep/js/search-2.0/badges/develop/coverage.svg?job=coverage)
 
 This project is based on NextJS(https://nextjs.org/) + Elastic Search.
 
