@@ -3,10 +3,10 @@ import {RootState} from "@unep/store/Store";
 import {AggregationBucket, Result} from "@unep/utils/types/search-result.type";
 import Pagination from "@unep/components/Pagination";
 import {useEffect, useState} from "react";
-import SearchBox from "@unep/bundles/search/Filters/SearchBox";
+import SearchBox from "@unep/bundles/search/filters/SearchBox";
 import {setFilters, setPrefetch} from "@unep/store/slices/Search/search-slice";
 import UnepImage from "@unep/components/Images/UnepImage";
-import SortBox from "@unep/bundles/search/Filters/SortBy";
+import SortBox from "@unep/bundles/search/filters/SortBy";
 import {useRouter} from 'next/router';
 import {useTranslation} from 'next-i18next';
 

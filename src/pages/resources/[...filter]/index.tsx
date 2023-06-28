@@ -6,7 +6,7 @@ import useSWR from "swr";
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import SearchResults from "@unep/bundles/search/results";
 import { setSearchResults } from "@unep/store/slices/Search/search-results.slice";
-import FiltersWrapper from "@unep/bundles/search/Filters";
+import FiltersWrapper from "@unep/bundles/search/filters";
 import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters";
 import Layout from '@unep/components/Layout/Layout';
 import { UnepSearchQuery } from '@unep/bundles/search/builder/v2';

@@ -11,7 +11,7 @@ import SearchResults from "@unep/bundles/search/results";
 import {
     setSearchResults
 } from "@unep/store/slices/Search/search-results.slice";
-import FiltersWrapper from "@unep/bundles/search/Filters";
+import FiltersWrapper from "@unep/bundles/search/filters";
 import {
     setPaginationPayload
 } from "@unep/store/slices/Search/search-slice";

@@ -4,7 +4,7 @@ import { setFilters, unsetStoryType, unsetResourceType, unsetType } from "@unep/
 import { useTranslation } from 'next-i18next';
 import { RootState } from "@unep/store/Store";
 import React, { useEffect } from "react";
-import { filters } from "@unep/bundles/search/Filters";
+import { filters } from "@unep/bundles/search/filters";
 import { useRouter } from 'next/router';
 
 type FilterProps = {
