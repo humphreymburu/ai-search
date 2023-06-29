@@ -7,6 +7,7 @@ export type FilterObject = {
   main_tag?: string;
   topics?: string;
   resource_type?: string;
+  page?: number;
 };
 
 /**
@@ -99,7 +100,7 @@ const query = (filterObject: FilterObject) => {
   return QueryBuilder()
     .index("v5")
     .query({
-      from: 0,
+      from: "page" in filterObject ? filterObject.page! * 20 + 1 : 0,
       size: 20,
       query: {
         bool: {
@@ -119,7 +120,7 @@ const query = (filterObject: FilterObject) => {
               },
             },
           ],
-          should: [...tags()],
+          should: [...tags(), ...main_topic()],
         },
       },
     })
