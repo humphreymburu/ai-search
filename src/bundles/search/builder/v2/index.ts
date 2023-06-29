@@ -7,6 +7,7 @@ export type FilterObject = {
   main_tag?: string;
   topics?: string;
   resource_type?: string;
+  story_type?: string;
   page?: number;
 };
 
@@ -76,6 +77,21 @@ const query = (filterObject: FilterObject) => {
     return [];
   };
 
+  const story_type = () => {
+    if ("story_type" in filterObject) {
+      // @ts-expect-error
+      return filterObject.story_type.split(",").map((tag) => {
+        return {
+          match: {
+            "story_type.id": tag,
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
   const keywords = () => {
     if ("keywords" in filterObject) {
       return [
@@ -109,6 +125,7 @@ const query = (filterObject: FilterObject) => {
             ...keywords(),
             ...mainTag(),
             ...resource_type(),
+            ...story_type(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
