@@ -1,4 +1,5 @@
 import { batch, useDispatch } from "react-redux";
+import { FilterObject, UnepSearchQuery } from "@unep/bundles/search/builder/v2";
 import React, { useEffect, useState } from "react";
 import FiltersWrapper from "@unep/bundles/search/filters";
 import Head from "next/head";
@@ -6,13 +7,23 @@ import Layout from "@unep/components/Layout/Layout";
 import SearchResults from "@unep/bundles/search/results";
 import useSWR from "swr";
 import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters";
+import { NextPage } from "next";
+import { NextRouter } from "next/router";
 import { SearchFetcher } from "@unep/bundles/search";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 import { setSearchResults } from "@unep/store/slices/Search/search-results.slice";
-import { UnepSearchQuery } from "@unep/bundles/search/builder/v2";
 import { useTranslation } from "next-i18next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-function Resources(props) {
+type ResourcesProps = {
+  router: NextRouter;
+  filterObject: FilterObject;
+};
+
+/**
+ * @todo needs to find a way to run this page in static mode
+ */
+const Resources: NextPage<ResourcesProps> = (props) => {
   const dispatch = useDispatch();
 
   const {
@@ -47,7 +58,7 @@ function Resources(props) {
   return (
     <Layout>
       <Head>
-        <title>Resources</title>
+        <title>Resources | UNEP</title>
         <link
           rel="shortcut icon"
           href="https://www.unep.org/themes/custom/UNEP_3Spot/favicon.ico"
@@ -78,6 +89,15 @@ function Resources(props) {
       </div>
     </Layout>
   );
+};
+
+export async function getServerSideProps({ locale }) {
+  return {
+    props: {
+      results: [],
+      ...(await serverSideTranslations(locale, ["common"])),
+    },
+  };
 }
 
 export default withSearchParameters(Resources);
