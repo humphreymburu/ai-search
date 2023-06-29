@@ -140,6 +140,13 @@ const query = (filterObject: FilterObject) => {
           should: [...tags(), ...main_topic()],
         },
       },
+      sort: [
+        {
+          publication_date: {
+            order: "desc",
+          },
+        },
+      ],
     })
     .query({
       from: 0,
