@@ -2,13 +2,12 @@ type ResourceType = {
   id: number;
   name: string;
   url: string;
-}
+};
 
 type Image = {
   url: string;
   image_credit: string;
-}
-
+};
 
 export type Node = {
   title: string;
@@ -27,28 +26,28 @@ export type Node = {
   billboard_image?: Image;
   profile_picture?: Image;
   path: string;
-  resource_cover_image?: Image
+  resource_cover_image?: Image;
   promo_image?: string;
   available_translations_links: string;
   nid: number;
   include_profile?: boolean;
-}
+};
 
 export type Result = {
   _index: string;
   _id: string;
   _score: number;
   _source: Node;
-}
+};
 
 export type AggregationBucket = {
   key: string;
   doc_count: number;
-}
+};
 
 export type Resource = {
   _index: string;
   _id: string;
   _score: number;
   _source: Node;
-}
+};

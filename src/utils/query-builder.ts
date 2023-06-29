@@ -5,684 +5,655 @@
 import { QueryFilter, QueryParameterType } from "./types/query-parameter.type";
 
 class QueryBuilder {
-    private payload: QueryParameterType;
+  private payload: QueryParameterType;
 
-    private must: any[];
+  private must: any[];
 
-    private must_not: any[];
+  private must_not: any[];
 
-    private should: any[];
+  private should: any[];
 
-    private filter: any[];
+  private filter: any[];
 
-    private sort: any[];
+  private sort: any[];
 
-    constructor(queryParameters: QueryParameterType) {
-        this.payload = queryParameters;
+  constructor(queryParameters: QueryParameterType) {
+    this.payload = queryParameters;
 
-        // Helps avoid immediately created articles without an nid from drupal
-        this.must = [
-            {
-                range: {
-                    "nid": {
-                        "gt": 0,
-                    }
-                }
-            }
-        ];
+    // Helps avoid immediately created articles without an nid from drupal
+    this.must = [
+      {
+        range: {
+          nid: {
+            gt: 0,
+          },
+        },
+      },
+    ];
 
-        this.filter = [];
+    this.filter = [];
 
-        this.must_not = [];
+    this.must_not = [];
 
-        this.should = [];
+    this.should = [];
 
-        this.sort = [];
-    }
+    this.sort = [];
+  }
 
-    /**
-     * Build an elastic search query
-     */
-    public build() {
-        return this.processFilters()
-            .compile();
-
-    }
-
-    /**
-     * Hack for building search.
-     */
-    public buildForSearch() {
-        return this.resetBuild()
-            .processFilters()
-            .setLangcode()
-            .setContentSort()
-            .setTags()
-            .setTopic()
-            .setRegion()
-            .setStoryType()
-            .setType()
-            .setResourceType()
-            .compileSortedSearch();
-    }
-
-    /**
-     * Reset the parameters for the ES query.
-     *
-     * @private
-     */
-    private resetBuild() {
-        this.must = [];
-        this.should = [];
-        this.filter = [];
-        this.sort = [];
-
-        return this;
-    }
-
-    private compile() {
-        return {
-            from: this.payload.offset || 0,
-            query: {
-                bool: {
-                    must: this.must,
-                    should: this.should,
-                    must_not: this.must_not,
-                },
-            },
-            sort: [
-                {
-                    // In the future will have to use one date field to sort
-                    // _script: {
-                    //     type: "number",
-                    //     script: {
-                    //         lang: "painless",
-                    //         source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
-                    //     },
-                    //     order: "desc"
-                    // }
-
-                }
-            ],
-        };
-    }
-
-    private compileSortedSearch() {
-        return {
-            from: this.payload.offset * 25 || 0,
-            size: 25,
-            query: {
-                bool: {
-                    filter: this.filter,
-                    must: this.must,
-                    should: this.should,
-                    // This prevents events with date that is greater than current day to displayon results
-                    must_not: [{
-                        range: {
-                            "event_start_date": { "gt": "now-1d/d" }
-                        },
-                    }, {
-                        match: {
-                            "nid": 0
-                        }
-                    }
-                    ]
-                }
-            },
-
-            sort: this.sort
-
-        };
-    }
-
-    /**
-    * empty query 
-    * 
-    * @private
+  /**
+   * Build an elastic search query
    */
-    private setReset() {
-        return {
-            query: {}
-        }
-    }
+  public build() {
+    return this.processFilters().compile();
+  }
 
-    /**
-     * All searches are run within the context of a specific language.
-     *
-     * @private
-     */
-    private setLangcode() {
-        this.must.push({ match: { status: true } });
-        this.must.push({ match: { langcode: this.payload.langcode } });
+  /**
+   * Hack for building search.
+   */
+  public buildForSearch() {
+    return this.resetBuild()
+      .processFilters()
+      .setLangcode()
+      .setContentSort()
+      .setTags()
+      .setTopic()
+      .setRegion()
+      .setStoryType()
+      .setType()
+      .setResourceType()
+      .compileSortedSearch();
+  }
 
-        return this;
-    }
+  /**
+   * Reset the parameters for the ES query.
+   *
+   * @private
+   */
+  private resetBuild() {
+    this.must = [];
+    this.should = [];
+    this.filter = [];
+    this.sort = [];
 
-    /**
-     * Sort
-     *
-     * @private
-     */
-    private setContentSort() {
-        let selectedSort = this.payload.sort;
+    return this;
+  }
 
-        const sortType: string[] | any = [];
+  private compile() {
+    return {
+      from: this.payload.offset || 0,
+      query: {
+        bool: {
+          must: this.must,
+          should: this.should,
+          must_not: this.must_not,
+        },
+      },
+      sort: [
+        {
+          // In the future will have to use one date field to sort
+          // _script: {
+          //     type: "number",
+          //     script: {
+          //         lang: "painless",
+          //         source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
+          //     },
+          //     order: "desc"
+          // }
+        },
+      ],
+    };
+  }
 
+  private compileSortedSearch() {
+    return {
+      from: this.payload.offset * 25 || 0,
+      size: 25,
+      query: {
+        bool: {
+          filter: this.filter,
+          must: this.must,
+          should: this.should,
+          // This prevents events with date that is greater than current day to displayon results
+          must_not: [
+            {
+              range: {
+                event_start_date: { gt: "now-1d/d" },
+              },
+            },
+            {
+              match: {
+                nid: 0,
+              },
+            },
+          ],
+        },
+      },
 
-        if (selectedSort !== '') {
+      sort: this.sort,
+    };
+  }
 
-            switch (selectedSort) {
-                case 'date':
+  /**
+   * empty query
+   *
+   * @private
+   */
+  private setReset() {
+    return {
+      query: {},
+    };
+  }
 
-                    sortType.push(
-                        {
-                            // @ts-ignore
-                            _script: {
-                                type: "number",
-                                script: {
-                                    lang: "painless",
-                                    source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
-                                },
-                                order: "desc"
-                            }
-                        }
-                    )
+  /**
+   * All searches are run within the context of a specific language.
+   *
+   * @private
+   */
+  private setLangcode() {
+    this.must.push({ match: { status: true } });
+    this.must.push({ match: { langcode: this.payload.langcode } });
 
-                    this.sort = sortType;
+    return this;
+  }
 
-                    break;
+  /**
+   * Sort
+   *
+   * @private
+   */
+  private setContentSort() {
+    let selectedSort = this.payload.sort;
 
-                case 'relevance':
-                    sortType.push(
-                        {
-                            // @ts-ignore
-                            "_score": { order: "desc" }
-                        }
-                    )
-                    this.sort = sortType;
+    const sortType: string[] | any = [];
 
-                    break;
+    if (selectedSort !== "") {
+      switch (selectedSort) {
+        case "date":
+          sortType.push({
+            // @ts-ignore
+            _script: {
+              type: "number",
+              script: {
+                lang: "painless",
+                source:
+                  "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }",
+              },
+              order: "desc",
+            },
+          });
 
-                default:
-                    sortType.push(
-                        {
-                            // @ts-ignore
-                            _script: {
-                                type: "number",
-                                script: {
-                                    lang: "painless",
-                                    source: "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }"
-                                },
-                                order: "desc"
-                            }
-                        },
-                        {
-                            // @ts-ignore
-                            "_score": { order: "desc" }
-                        }
-                    )
+          this.sort = sortType;
 
-                    this.sort = sortType;
+          break;
+
+        case "relevance":
+          sortType.push({
+            // @ts-ignore
+            _score: { order: "desc" },
+          });
+          this.sort = sortType;
+
+          break;
+
+        default:
+          sortType.push(
+            {
+              // @ts-ignore
+              _script: {
+                type: "number",
+                script: {
+                  lang: "painless",
+                  source:
+                    "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }",
+                },
+                order: "desc",
+              },
+            },
+            {
+              // @ts-ignore
+              _score: { order: "desc" },
             }
-        }
-        return this;
+          );
+
+          this.sort = sortType;
+      }
     }
+    return this;
+  }
 
-    /**
-     * Process all filters and adjust the query accordingly
-     */
-    private processFilters() {
-        let selectedFilter: QueryFilter = this.payload.filter
+  /**
+   * Process all filters and adjust the query accordingly
+   */
+  private processFilters() {
+    let selectedFilter: QueryFilter = this.payload.filter;
 
-        const should: string[] | any = [];
+    const should: string[] | any = [];
 
-
-        if (selectedFilter) {
-            switch (selectedFilter.field_name) {
-                case 'type':
-
-                    should.push(
-                        {
-                            match: { "type": selectedFilter.value },
-                        },
-                        {
-                            // @ts-ignore
-                            match: { "type": selectedFilter.multi_value[0] },
-
-                        },
-                        {
-                            // @ts-ignore
-                            match: { "type": selectedFilter.multi_value[1] },
-                        }
-                    )
-
-                    const baseType = {
-                        bool: {
-                            should
-                        }
-                    }
-
-                    this.must.push(baseType);
-
-                    break;
-
-                case 'category_type':
-
-                    should.push(
-                        {
-                            // @ts-ignore
-                            match: { "type": selectedFilter.value },
-                        }
-                    )
-
-                    const baseCategoryType = {
-                        bool: {
-                            should
-                        }
-                    }
-
-                    this.must.push(baseCategoryType);
-
-                    break
-
-                case 'story_type':
-
-                    // @ts-ignore
-                    should.push({ match: { "story_type.name": selectedFilter.value } })
-
-                    const baseStory = {
-                        nested: {
-                            path: "story_type",
-                            query: {
-                                bool: {
-                                    should
-                                }
-                            },
-                            "ignore_unmapped": true
-                        }
-                    }
-                    this.must.push(baseStory);
-                    break;
-
-                default:
-                    this.must.push({ match: { status: true } });
+    if (selectedFilter) {
+      switch (selectedFilter.field_name) {
+        case "type":
+          should.push(
+            {
+              match: { type: selectedFilter.value },
+            },
+            {
+              // @ts-ignore
+              match: { type: selectedFilter.multi_value[0] },
+            },
+            {
+              // @ts-ignore
+              match: { type: selectedFilter.multi_value[1] },
             }
-        }
+          );
 
-        return this;
-    }
+          const baseType = {
+            bool: {
+              should,
+            },
+          };
 
-    /**
-     * Search for people. We only try to match stuff on the name field.
-     *
-     * @todo this is a hack to get past an mvp release. Integrate with the keyword search
-     */
-    public searchForPeople() {
-        if (this.payload.keywords !== "") {
-            return {
-                query: {
-                    bool: {
-                        must: [
-                            {
-                                multi_match: {
-                                    "query": this.payload.keywords,
-                                    "fields": ["name"],
-                                    "operator": "and",
-                                    "fuzziness": 3,
-                                    "fuzzy_transpositions": false,
-                                    "prefix_length": 2,
-                                    "max_expansions": 3
-                                }
-                            },
-                            {
-                                match: { langcode: this.payload.langcode }
-                            },
-                            {
-                                match: { 'include_profile': "true" }
-                            }
-                        ],
-                        should: [
-                            {
-                                multi_match: {
-                                    "query": this.payload.keywords,
-                                    "fields": ["name"],
-                                    "operator": "or",
-                                    "fuzzy_transpositions": false,
-                                    "fuzziness": 3,
-                                    "prefix_length": 2,
-                                    "max_expansions": 3
-                                }
-                            }
-                        ]
+          this.must.push(baseType);
 
-                    }
-                }
-            }
-        }
+          break;
 
-        return {
-            query: {
+        case "category_type":
+          should.push({
+            // @ts-ignore
+            match: { type: selectedFilter.value },
+          });
+
+          const baseCategoryType = {
+            bool: {
+              should,
+            },
+          };
+
+          this.must.push(baseCategoryType);
+
+          break;
+
+        case "story_type":
+          // @ts-ignore
+          should.push({ match: { "story_type.name": selectedFilter.value } });
+
+          const baseStory = {
+            nested: {
+              path: "story_type",
+              query: {
                 bool: {
-                    must: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "fields": ["name"],
-                                "operator": "and",
-                                "fuzziness": 3,
-                                "fuzzy_transpositions": false,
-                                "prefix_length": 2,
-                                "max_expansions": 3
-                            }
-                        },
-                        {
-                            match: { langcode: this.payload.langcode }
-                        },
-                        {
-                            match: { 'include_profile': "true" }
-                        }
-                    ],
-                    should: [
-                        {
-                            multi_match: {
-                                "query": this.payload.keywords,
-                                "fields": ["name"],
-                                "operator": "or",
-                                "fuzzy_transpositions": false,
-                                "fuzziness": 3,
-                                "prefix_length": 2,
-                                "max_expansions": 3
-                            }
-                        }
-                    ]
-
-                }
-            }
-        }
-
-    }
-
-
-    public searchSpeeches() {
-        if (this.payload.keywords !== "") {
-            return {
-                query: {
-                    bool: {
-                        must: [
-                            {
-                                multi_match: {
-                                    "query": this.payload.keywords,
-                                    "type": "cross_fields",
-                                    "analyzer": "standard",
-                                    "auto_generate_synonyms_phrase_query": true,
-                                    "fields": [
-                                        "title^55",
-                                        "body^10",
-                                        "speech_details.person_name"
-                                    ],
-                                },
-                            },
-                            {
-                                nested: {
-                                    path: "story_type",
-                                    query: {
-                                        match: { "story_type.name": "Speech" }
-                                    },
-                                    "ignore_unmapped": true
-                                }
-                            },
-                            {
-                                match: { langcode: this.payload.langcode }
-                            },
-                        ]
-                    }
+                  should,
                 },
-                sort: [
-                    {
-                        publication_date: {
-                            order: "desc"
-                        }
-                    }
-                ],
-            };
-        }
+              },
+              ignore_unmapped: true,
+            },
+          };
+          this.must.push(baseStory);
+          break;
 
-        return {}
+        default:
+          this.must.push({ match: { status: true } });
+      }
     }
 
-    public searchReports() {
-        if (this.payload.keywords !== "") {
-            return {
-                query: {
-                    bool: {
-                        must: [
-                            {
-                                multi_match: {
-                                    "query": this.payload.keywords,
-                                    "type": "cross_fields",
-                                    "analyzer": "standard",
-                                    "operator": "and",
-                                    "auto_generate_synonyms_phrase_query": true,
-                                    "fields": [
-                                        "title^50",
-                                        "body^15",
-                                    ],
-                                },
-                            },
-                            {
-                                match_phrase: {
-                                    "title": {
-                                        "query": this.payload.keywords,
-                                        "analyzer": "standard",
-                                    }
-                                }
-                            },
-                            {
-                                match: { langcode: this.payload.langcode }
-                            },
-                        ],
-                        should: [
-                            {
-                                multi_match: {
-                                    "query": this.payload.keywords,
-                                    "type": "phrase",
-                                    "fields": ["title^50", "body^15"]
-                                }
-                            },
-                            {
-                                match: { type: "report_flagship" }
-                            },
-                            {
-                                match: { type: "resource" }
-                            },
-                        ],
-                        must_not: [
-                            {
-                                wildcard: {
-                                    "title": {
-                                        "value": "CPR*",
-                                        "boost": 1.0,
-                                        "rewrite": "constant_score"
-                                    },
-                                    //"nid": {
-                                    //   "value": 0
-                                    //}
-                                }
+    return this;
+  }
 
-                            },
-                            {
-                                "match": {
-                                    "nid": 0
-                                }
-                            }
-                        ],
-                    }
+  /**
+   * Search for people. We only try to match stuff on the name field.
+   *
+   * @todo this is a hack to get past an mvp release. Integrate with the keyword search
+   */
+  public searchForPeople() {
+    if (this.payload.keywords !== "") {
+      return {
+        query: {
+          bool: {
+            must: [
+              {
+                multi_match: {
+                  query: this.payload.keywords,
+                  fields: ["name"],
+                  operator: "and",
+                  fuzziness: 3,
+                  fuzzy_transpositions: false,
+                  prefix_length: 2,
+                  max_expansions: 3,
                 },
-                sort: [
-                    {
-                        publication_date: {
-                            order: "desc"
-                        }
-                    },
-                    {
-                        _score: {
-                            order: "desc"
-                        }
-                    },
-                ],
-            };
-        }
+              },
+              {
+                match: { langcode: this.payload.langcode },
+              },
+              {
+                match: { include_profile: "true" },
+              },
+            ],
+            should: [
+              {
+                multi_match: {
+                  query: this.payload.keywords,
+                  fields: ["name"],
+                  operator: "or",
+                  fuzzy_transpositions: false,
+                  fuzziness: 3,
+                  prefix_length: 2,
+                  max_expansions: 3,
+                },
+              },
+            ],
+          },
+        },
+      };
     }
 
-    private setTags() {
-        const tags = this.payload.tag;
+    return {
+      query: {
+        bool: {
+          must: [
+            {
+              multi_match: {
+                query: this.payload.keywords,
+                fields: ["name"],
+                operator: "and",
+                fuzziness: 3,
+                fuzzy_transpositions: false,
+                prefix_length: 2,
+                max_expansions: 3,
+              },
+            },
+            {
+              match: { langcode: this.payload.langcode },
+            },
+            {
+              match: { include_profile: "true" },
+            },
+          ],
+          should: [
+            {
+              multi_match: {
+                query: this.payload.keywords,
+                fields: ["name"],
+                operator: "or",
+                fuzzy_transpositions: false,
+                fuzziness: 3,
+                prefix_length: 2,
+                max_expansions: 3,
+              },
+            },
+          ],
+        },
+      },
+    };
+  }
 
-        if (tags && Array.isArray(tags) && tags.length > 0) {
-            const shouldTags = [];
-
-            for (let i = 0; i < tags.length; i += 1) {
-                const selectedTag = tags[i];
-                // @ts-ignore
-                // shouldTags.push({match: {"tags.id": selectedTag}})
-                // @ts-ignore
-                shouldTags.push({ match: { "main_tag.id": selectedTag } })
-            }
-
-            const baseQuery = {
+  public searchSpeeches() {
+    if (this.payload.keywords !== "") {
+      return {
+        query: {
+          bool: {
+            must: [
+              {
+                multi_match: {
+                  query: this.payload.keywords,
+                  type: "cross_fields",
+                  analyzer: "standard",
+                  auto_generate_synonyms_phrase_query: true,
+                  fields: ["title^55", "body^10", "speech_details.person_name"],
+                },
+              },
+              {
                 nested: {
-                    path: "main_tag",
-                    query: {
-                        bool: {
-                            should: shouldTags
-                        }
-                    },
-                    "ignore_unmapped": true
-                }
-            }
-
-            this.must.push(baseQuery);
-        }
-        return this;
+                  path: "story_type",
+                  query: {
+                    match: { "story_type.name": "Speech" },
+                  },
+                  ignore_unmapped: true,
+                },
+              },
+              {
+                match: { langcode: this.payload.langcode },
+              },
+            ],
+          },
+        },
+        sort: [
+          {
+            publication_date: {
+              order: "desc",
+            },
+          },
+        ],
+      };
     }
 
-    private setTopic() {
-        const selectedTopics = this.payload.topic!;
+    return {};
+  }
 
-        const topics = selectedTopics || [];
+  public searchReports() {
+    if (this.payload.keywords !== "") {
+      return {
+        query: {
+          bool: {
+            must: [
+              {
+                multi_match: {
+                  query: this.payload.keywords,
+                  type: "cross_fields",
+                  analyzer: "standard",
+                  operator: "and",
+                  auto_generate_synonyms_phrase_query: true,
+                  fields: ["title^50", "body^15"],
+                },
+              },
+              {
+                match_phrase: {
+                  title: {
+                    query: this.payload.keywords,
+                    analyzer: "standard",
+                  },
+                },
+              },
+              {
+                match: { langcode: this.payload.langcode },
+              },
+            ],
+            should: [
+              {
+                multi_match: {
+                  query: this.payload.keywords,
+                  type: "phrase",
+                  fields: ["title^50", "body^15"],
+                },
+              },
+              {
+                match: { type: "report_flagship" },
+              },
+              {
+                match: { type: "resource" },
+              },
+            ],
+            must_not: [
+              {
+                wildcard: {
+                  title: {
+                    value: "CPR*",
+                    boost: 1.0,
+                    rewrite: "constant_score",
+                  },
+                  //"nid": {
+                  //   "value": 0
+                  //}
+                },
+              },
+              {
+                match: {
+                  nid: 0,
+                },
+              },
+            ],
+          },
+        },
+        sort: [
+          {
+            publication_date: {
+              order: "desc",
+            },
+          },
+          {
+            _score: {
+              order: "desc",
+            },
+          },
+        ],
+      };
+    }
+  }
 
-        if (topics && Array.isArray(topics) && topics.length > 0) {
-            const shouldTopics = [];
+  private setTags() {
+    const tags = this.payload.tag;
 
-            for (let i = 0; i < topics.length; i += 1) {
-                const selectedTopic = topics[i]
+    if (tags && Array.isArray(tags) && tags.length > 0) {
+      const shouldTags = [];
 
-                if (selectedTopic !== null) {
-                    // @ts-ignore
-                    shouldTopics.push({ match: { "topics.id": selectedTopic } })
-                } else {
-                    break
-                }
-            }
+      for (let i = 0; i < tags.length; i += 1) {
+        const selectedTag = tags[i];
+        // @ts-ignore
+        // shouldTags.push({match: {"tags.id": selectedTag}})
+        // @ts-ignore
+        shouldTags.push({ match: { "main_tag.id": selectedTag } });
+      }
 
-            const baseQuery = {
-                nested: {
-                    path: "topics",
-                    query: {
-                        bool: {
-                            should: shouldTopics
-                        }
-                    }
-                }
-            }
+      const baseQuery = {
+        nested: {
+          path: "main_tag",
+          query: {
+            bool: {
+              should: shouldTags,
+            },
+          },
+          ignore_unmapped: true,
+        },
+      };
 
-            this.must.push(baseQuery);
+      this.must.push(baseQuery);
+    }
+    return this;
+  }
+
+  private setTopic() {
+    const selectedTopics = this.payload.topic!;
+
+    const topics = selectedTopics || [];
+
+    if (topics && Array.isArray(topics) && topics.length > 0) {
+      const shouldTopics = [];
+
+      for (let i = 0; i < topics.length; i += 1) {
+        const selectedTopic = topics[i];
+
+        if (selectedTopic !== null) {
+          // @ts-ignore
+          shouldTopics.push({ match: { "topics.id": selectedTopic } });
+        } else {
+          break;
         }
-        return this;
+      }
+
+      const baseQuery = {
+        nested: {
+          path: "topics",
+          query: {
+            bool: {
+              should: shouldTopics,
+            },
+          },
+        },
+      };
+
+      this.must.push(baseQuery);
+    }
+    return this;
+  }
+
+  private setRegion() {
+    const selectedRegions = this.payload.region!;
+
+    const regions = selectedRegions || [];
+
+    if (regions && Array.isArray(regions) && regions.length > 0) {
+      const shouldRegions = [];
+
+      for (let i = 0; i < regions.length; i += 1) {
+        const selectedRegion = regions[i];
+        // @ts-ignore
+        shouldRegions.push({ match: { "regions.id": selectedRegion } });
+      }
+      const regionQuery = {
+        nested: {
+          path: "regions",
+          query: {
+            bool: {
+              should: shouldRegions,
+            },
+          },
+          ignore_unmapped: true,
+        },
+      };
+
+      this.must.push(regionQuery);
     }
 
-    private setRegion() {
-        const selectedRegions = this.payload.region!;
+    return this;
+  }
 
-        const regions = selectedRegions || [];
+  private setResourceType() {
+    const selectedResource = this.payload.resource_type!;
+    const resources = selectedResource || [];
 
-        if (regions && Array.isArray(regions) && regions.length > 0) {
-            const shouldRegions = [];
+    if (resources && Array.isArray(resources) && resources.length > 0) {
+      const typeQuery = {
+        nested: {
+          path: "resource_type",
+          query: {
+            match: { "resource_type.id": resources[0] },
+          },
+          ignore_unmapped: true,
+        },
+      };
 
-            for (let i = 0; i < regions.length; i += 1) {
-                const selectedRegion = regions[i]
-                // @ts-ignore
-                shouldRegions.push({ match: { "regions.id": selectedRegion } })
+      this.must.push(typeQuery);
+    }
+    return this;
+  }
 
-            }
-            const regionQuery = {
-                nested: {
-                    path: "regions",
-                    query: {
-                        bool: {
-                            should: shouldRegions
-                        }
-                    },
-                    "ignore_unmapped": true
-                }
-            }
+  private setStoryType() {
+    const selectedStories = this.payload.story_type!;
+    const stories = selectedStories || [];
 
-            this.must.push(regionQuery);
-        }
+    if (stories && Array.isArray(stories) && stories.length > 0) {
+      const typeQuery = {
+        nested: {
+          path: "story_type",
+          query: {
+            match: { "story_type.id": stories[0] },
+          },
+          ignore_unmapped: true,
+        },
+      };
 
-        return this;
+      this.must.push(typeQuery);
+    }
+    return this;
+  }
+
+  private setType() {
+    const contentType = this.payload.type;
+
+    if (contentType && contentType.length > 0) {
+      this.must.push({ match: { type: this.payload.type } });
     }
 
-    private setResourceType() {
-        const selectedResource = this.payload.resource_type!;
-        const resources = selectedResource || [];
-
-        if (resources && Array.isArray(resources) && resources.length > 0) {
-            const typeQuery = {
-                nested: {
-                    path: "resource_type",
-                    query: {
-                        match: { "resource_type.id": resources[0] }
-                    },
-                    "ignore_unmapped": true
-                }
-
-            }
-
-            this.must.push(typeQuery);
-        }
-        return this;
-    }
-
-    private setStoryType() {
-        const selectedStories = this.payload.story_type!;
-        const stories = selectedStories || [];
-
-        if (stories && Array.isArray(stories) && stories.length > 0) {
-            const typeQuery = {
-                nested: {
-                    path: "story_type",
-                    query: {
-                        match: { "story_type.id": stories[0] }
-                    },
-                    "ignore_unmapped": true
-                }
-            }
-
-            this.must.push(typeQuery);
-        }
-        return this;
-    }
-
-    private setType() {
-        const contentType = this.payload.type;
-
-        if (contentType && contentType.length > 0) {
-            this.must.push({ match: { type: this.payload.type } });
-        }
-
-        return this;
-    }
+    return this;
+  }
 }
 
 export default QueryBuilder;
-
