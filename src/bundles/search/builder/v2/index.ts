@@ -6,6 +6,7 @@ export type FilterObject = {
   tags?: string;
   main_tag?: string;
   topics?: string;
+  resource_type?: string;
 };
 
 /**
@@ -16,6 +17,7 @@ export type FilterObject = {
 const query = (filterObject: FilterObject) => {
   const tags = () => {
     if ("tags" in filterObject) {
+      // @ts-expect-error
       return filterObject.tags.split(",").map((tag) => {
         return {
           match: {
@@ -30,6 +32,7 @@ const query = (filterObject: FilterObject) => {
 
   const mainTag = () => {
     if ("main_tag" in filterObject) {
+      // @ts-expect-error
       return filterObject.main_tag.split(",").map((tag) => {
         return {
           match: {
@@ -44,10 +47,26 @@ const query = (filterObject: FilterObject) => {
 
   const main_topic = () => {
     if ("main_topic" in filterObject) {
+      // @ts-expect-error
       return filterObject.main_tag.split(",").map((tag) => {
         return {
           match: {
             "main_tag.id": tag,
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
+  const resource_type = () => {
+    if ("resource_type" in filterObject) {
+      // @ts-expect-error
+      return filterObject.resource_type.split(",").map((tag) => {
+        return {
+          match: {
+            "resource_type.id": tag,
           },
         };
       });
@@ -88,6 +107,7 @@ const query = (filterObject: FilterObject) => {
           must: [
             ...keywords(),
             ...mainTag(),
+            ...resource_type(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
