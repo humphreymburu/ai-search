@@ -56,6 +56,27 @@ const query = (filterObject: FilterObject) => {
     return [];
   };
 
+  const keywords = () => {
+    if ("keywords" in filterObject) {
+      return [
+        {
+          multi_match: {
+            query: "keywords" in filterObject ? filterObject.keywords : "",
+            fields: [
+              "title",
+              "body",
+              "tags.name",
+              "speech_details.person_name",
+              "topic.name",
+            ],
+          },
+        },
+      ];
+    }
+
+    return [];
+  };
+
   return QueryBuilder()
     .index("v5")
     .query({
@@ -65,18 +86,8 @@ const query = (filterObject: FilterObject) => {
         bool: {
           // minimum_should_match: 1,
           must: [
-            {
-              multi_match: {
-                query: filterObject.keywords,
-                fields: [
-                  "title",
-                  "body",
-                  "tags.name",
-                  "speech_details.person_name",
-                  "topic.name",
-                ],
-              },
-            },
+            ...keywords(),
+            ...mainTag(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
@@ -88,10 +99,7 @@ const query = (filterObject: FilterObject) => {
               },
             },
           ],
-          should: [
-            //...tags(),
-            ...mainTag(),
-          ],
+          should: [...tags()],
         },
       },
     })
