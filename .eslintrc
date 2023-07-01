@@ -1,12 +1,15 @@
 {
   "extends": ["prettier", "next/core-web-vitals"],
+  "plugins": ["simple-import-sort", "import"],
   "rules": {
     "no-console": 2,
     "no-unused-vars": 2,
     "no-multiple-empty-lines": [2, {"max": 1}],
-    "sort-imports": ["warn", {
-      "ignoreCase": true
-    }],
+    "simple-import-sort/imports": "error",
+    "simple-import-sort/exports": "error",
+    "import/first": "error",
+    "import/newline-after-import": "error",
+    "import/no-duplicates": "error",
     "@next/next/no-img-element": "off"
   }
 }
