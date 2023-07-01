@@ -33,12 +33,16 @@ const Resources: NextPage<ResourcesProps> = (props) => {
 
   const { t } = useTranslation("common");
 
-  const [query] = useState(UnepSearchQuery(filterObject));
+  const [searchQuery, setSearchQuery] = useState({});
 
-  const { data } = useSWR(["/api/search", query], SearchFetcher, {
+  const { data } = useSWR(["/api/search", searchQuery], SearchFetcher, {
     revalidateOnFocus: true,
     revalidateOnMount: true,
   });
+
+  useEffect(() => {
+    setSearchQuery(UnepSearchQuery(filterObject));
+  }, [filterObject]);
 
   useEffect(() => {
     try {
