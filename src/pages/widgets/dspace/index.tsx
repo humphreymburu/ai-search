@@ -1,12 +1,14 @@
-import { GetServerSideProps, GetServerSidePropsContext } from 'next';
-import { GraphQLClient } from 'graphql-request';
-import { useRouter } from 'next/router';
-import { ArrowDownCircleIcon, EyeIcon, } from '@heroicons/react/24/solid';
+import { GetServerSideProps, GetServerSidePropsContext } from "next";
+import { GraphQLClient } from "graphql-request";
+import { useRouter } from "next/router";
+import { ArrowDownCircleIcon, EyeIcon } from "@heroicons/react/24/solid";
 
-import { WidgetType, DspaceResources } from '@unep/utils/types/widgets.type';
-import Icons from '@unep/components/Widget/Icons';
+import { DspaceResources, WidgetType } from "@unep/utils/types/widgets.type";
+import Icons from "@unep/components/Widget/Icons";
 
-export const getServerSideProps: GetServerSideProps = async (context: GetServerSidePropsContext) => {
+export const getServerSideProps: GetServerSideProps = async (
+  context: GetServerSidePropsContext
+) => {
   const static_token = process.env.DIRECTUS_STATIC_TOKEN;
   const endpoint = process.env.DIRECTUS_ENDPOINT;
 
@@ -14,14 +16,17 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
 
   const dspaceAnalyticsData: WidgetType = {
     pageviews: 0,
-    downloads: 0
-  }
+    downloads: 0,
+  };
 
-  if ('bitstream_url' in queryParameters) {
+  if ("bitstream_url" in queryParameters) {
     //@ts-ignore
-    const urlString = Buffer.from(queryParameters.bitstream_url, 'base64').toString('utf-8');
-    
-    const query =`
+    const urlString = Buffer.from(
+      queryParameters.bitstream_url,
+      "base64"
+    ).toString("utf-8");
+
+    const query = `
       query getResources {
         dspace_resources(
           limit: 1
@@ -38,48 +43,47 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
         }
       }
     `;
-    
-    const gqlClient = () => new GraphQLClient(`${endpoint}/graphql`, {
-      headers: {
-        Authorization: `Bearer ${static_token}`
-      }
-    });
 
-    
-    
+    const gqlClient = () =>
+      new GraphQLClient(`${endpoint}/graphql`, {
+        headers: {
+          Authorization: `Bearer ${static_token}`,
+        },
+      });
+
     if (urlString) {
       const getResources: DspaceResources = await gqlClient().request(query);
-      
+
       if (getResources.dspace_resources.length > 0) {
-        dspaceAnalyticsData.downloads = getResources.dspace_resources[0].ga_v3_all_downloads;
-        dspaceAnalyticsData.pageviews = getResources.dspace_resources[0].ga_v3_publication_pageviews;
+        dspaceAnalyticsData.downloads =
+          getResources.dspace_resources[0].ga_v3_all_downloads;
+        dspaceAnalyticsData.pageviews =
+          getResources.dspace_resources[0].ga_v3_publication_pageviews;
       }
     }
   }
 
   return {
-    props: {...dspaceAnalyticsData}
+    props: { ...dspaceAnalyticsData },
   };
 };
 
 export default function Widget(props) {
-  const {query} = useRouter();
-  
+  const { query } = useRouter();
+
   return (
     <>
-      {'bitstream_url' in query &&
+      {"bitstream_url" in query && (
         <div>
-          <Icons count={props.downloads} name='Downloads'>
-            <ArrowDownCircleIcon className="text-unep-blue h-10"/>
+          <Icons count={props.downloads} name="Downloads">
+            <ArrowDownCircleIcon className="text-unep-blue h-10" />
           </Icons>
-          <Icons count={props.pageviews} name='Pageviews'>
-            <EyeIcon className="text-unep-blue h-10"/>
+          <Icons count={props.pageviews} name="Pageviews">
+            <EyeIcon className="text-unep-blue h-10" />
           </Icons>
         </div>
-      }
-      {('bitstream_url' in query) === false &&
-        <div>No data</div>   
-      }
+      )}
+      {"bitstream_url" in query === false && <div>No data</div>}
     </>
   );
 }
