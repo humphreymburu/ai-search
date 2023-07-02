@@ -4,11 +4,9 @@
  * Composable and built around msearch
  */
 class OpensearchQueryBuilder {
-  private targetIndex: string = "v2";
+  private targetIndex = "v2";
 
   private queryBody: any = [];
-
-  constructor() {}
 
   build() {
     return {

@@ -1,7 +1,7 @@
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@unep/store/Store";
-import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 import { useTranslation } from "next-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
+import type { RootState } from "@unep/store/Store";
 
 /**
  * Pagination component.
@@ -14,8 +14,6 @@ export default function Pagination() {
   const { t } = useTranslation();
 
   const dispatch = useDispatch();
-
-  //const { search: searchParameters } = useSelector((state: RootState) => state);
 
   const offset = useSelector(
     (state: RootState) => state.search.pagination?.offset

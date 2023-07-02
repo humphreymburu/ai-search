@@ -1,50 +1,45 @@
-import React from 'react';
+import React from "react";
 
 let language;
 
 if (typeof window !== "undefined") {
-  // browser code 
+  try {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    const parsedURL = new URL(url);
 
-    try {
-      const url = typeof window !== 'undefined' ? window.location.href : '';
-      const parsedURL = new URL(url);
+    const pathname = parsedURL.pathname;
+    const parsedPathname = pathname.split("/");
 
-      const pathname = parsedURL.pathname;
-      const parsedPathname = pathname.split('/')
-
-      switch (parsedPathname[0]) {
-        case 'fr':
-          language = 'fr';
-          break;
-        case 'sw':
-          language = 'sw';
-          break;
-        case 'ru':
-          language = 'ru';
-          break;
-        case 'pt-br':
-          language = 'pt-BR';
-          break;
-        case 'zh-hans':
-          language = 'zh-Hans';
-          break;
-        case 'es':
-          language = 'es';
-          break;
-        case 'ar':
-          language = 'ar';
-          break;
-        case 'en':
-          language = 'en';
-          break;
-        default:
-          language = 'en';
-      }
-    } catch (e) {
-      console.log(e)
+    switch (parsedPathname[0]) {
+      case "fr":
+        language = "fr";
+        break;
+      case "sw":
+        language = "sw";
+        break;
+      case "ru":
+        language = "ru";
+        break;
+      case "pt-br":
+        language = "pt-BR";
+        break;
+      case "zh-hans":
+        language = "zh-Hans";
+        break;
+      case "es":
+        language = "es";
+        break;
+      case "ar":
+        language = "ar";
+        break;
+      case "en":
+        language = "en";
+        break;
+      default:
+        language = "en";
     }
+  } catch (e) {}
 }
-
 
 const LanguageContext = React.createContext(language);
 
