@@ -1,94 +1,18 @@
-import type { FC } from "react";
-import { QueryFilter } from "@unep/utils/types/query-parameter.type";
-import Filter from "@unep/bundles/search/filters/Filter";
 import Link from "next/link";
-import { useSelector } from "react-redux";
-import { RootState } from "@unep/store/Store";
-import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
+import type { FC } from "react";
+import { useSelector } from "react-redux";
+import { sidebarFilters } from "@unep/bundles/search/filters/data";
+import SingleFilter from "@unep/bundles/search/filters/single.filter";
 import CurrentPosition from "@unep/components/pagination/current-items";
-export const filters: QueryFilter[] = [
-  {
-    name: "All",
-    field_name: "",
-  },
-  {
-    name: "Publications",
-    field_name: "type",
-    value: "",
-    multi_value: ["resource", "report_flagship", "technical_highlight"],
-  },
-  {
-    name: "Speeches",
-    field_name: "story_type",
-    value: "Speech",
-    id: 408,
-  },
-  {
-    name: "Press Releases",
-    field_name: "category_type",
-    value: "press_release",
-    multi_value: [""],
-    id: 52,
-  },
-  {
-    name: "Stories",
-    field_name: "story_type",
-    value: "Story",
-    id: 55,
-  },
-  {
-    name: "Statements",
-    field_name: "story_type",
-    value: "Statements",
-    id: 429,
-  },
-  {
-    name: "Events",
-    field_name: "category_type",
-    value: "event_item",
-    multi_value: [""],
-  },
-  {
-    name: "Videos",
-    field_name: "story_type",
-    value: "Video",
-    id: 59,
-  },
-  {
-    name: "Technical Highlights",
-    field_name: "category_type",
-    value: "technical_highlight",
-    multi_value: [""],
-  },
-];
+import type { RootState } from "@unep/store/Store";
 
 const FiltersWrapper: FC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { locale } = router;
   const { search } = useSelector((state: RootState) => state);
-  const { story_type, type } = search;
-
-  const urlFilter = () => {
-    let filterName: string = "";
-
-    if (Number(story_type) === 55) {
-      filterName = "Stories";
-    } else if (Number(story_type) === 429) {
-      filterName = "Statements";
-    } else if (Number(story_type) === 408) {
-      filterName = "Speeches";
-    } else if (type === "press_release") {
-      filterName = "Press Releases";
-    } else if (Number(story_type) === 59) {
-      filterName = "Speeches";
-    }
-
-    return filterName;
-  };
-
-  const { filter: currentFilter } = search;
 
   return (
     <div
@@ -105,17 +29,9 @@ const FiltersWrapper: FC = () => {
       <div className={"font-semibold uppercase text-sm mb-4"}>
         Filter by Type
       </div>
-      {filters.map((singleFilter, key) => (
-        <Filter
-          singleFilter={singleFilter}
-          key={key}
-          active={
-            story_type.length > 0 || type!.length > 0
-              ? singleFilter.name === urlFilter()
-              : singleFilter.name === currentFilter?.name
-          }
-          routerFilter={urlFilter()}
-        />
+
+      {sidebarFilters.map((singleFilter, key) => (
+        <SingleFilter filter={singleFilter} key={key} />
       ))}
 
       <div className={"font-semibold uppercase text-sm my-4"}>

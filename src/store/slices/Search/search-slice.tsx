@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { QueryFilter } from "@unep/utils/types/query-parameter.type";
+import type { QueryFilter } from "@unep/utils/types/query-parameter.type";
 
 export type SearchSliceState = {
   keywords: string;

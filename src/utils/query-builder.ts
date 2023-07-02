@@ -2,7 +2,7 @@
  * Unep speficic query builder for ES.
  *
  */
-import { QueryFilter, QueryParameterType } from "./types/query-parameter.type";
+import type { QueryParameterType } from "./types/query-parameter.type";
 
 class QueryBuilder {
   private payload: QueryParameterType;
@@ -41,23 +41,11 @@ class QueryBuilder {
   }
 
   /**
-   * Build an elastic search query
-   */
-  public build() {
-    return this.processFilters().compile();
-  }
-
-  /**
    * Hack for building search.
    */
   public buildForSearch() {
     return this.resetBuild()
-      .processFilters()
       .setLangcode()
-      .setContentSort()
-      .setTags()
-      .setTopic()
-      .setRegion()
       .setStoryType()
       .setType()
       .setResourceType()
@@ -152,148 +140,6 @@ class QueryBuilder {
   private setLangcode() {
     this.must.push({ match: { status: true } });
     this.must.push({ match: { langcode: this.payload.langcode } });
-
-    return this;
-  }
-
-  /**
-   * Sort
-   *
-   * @private
-   */
-  private setContentSort() {
-    let selectedSort = this.payload.sort;
-
-    const sortType: string[] | any = [];
-
-    if (selectedSort !== "") {
-      switch (selectedSort) {
-        case "date":
-          sortType.push({
-            // @ts-ignore
-            _script: {
-              type: "number",
-              script: {
-                lang: "painless",
-                source:
-                  "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }",
-              },
-              order: "desc",
-            },
-          });
-
-          this.sort = sortType;
-
-          break;
-
-        case "relevance":
-          sortType.push({
-            // @ts-ignore
-            _score: { order: "desc" },
-          });
-          this.sort = sortType;
-
-          break;
-
-        default:
-          sortType.push(
-            {
-              // @ts-ignore
-              _script: {
-                type: "number",
-                script: {
-                  lang: "painless",
-                  source:
-                    "if (!doc.containsKey('event_start_date')) { return doc['publication_date'].value.getMillis(); } else { return doc['event_start_date'].value.getMillis(); }",
-                },
-                order: "desc",
-              },
-            },
-            {
-              // @ts-ignore
-              _score: { order: "desc" },
-            }
-          );
-
-          this.sort = sortType;
-      }
-    }
-    return this;
-  }
-
-  /**
-   * Process all filters and adjust the query accordingly
-   */
-  private processFilters() {
-    let selectedFilter: QueryFilter = this.payload.filter;
-
-    const should: string[] | any = [];
-
-    if (selectedFilter) {
-      switch (selectedFilter.field_name) {
-        case "type":
-          should.push(
-            {
-              match: { type: selectedFilter.value },
-            },
-            {
-              // @ts-ignore
-              match: { type: selectedFilter.multi_value[0] },
-            },
-            {
-              // @ts-ignore
-              match: { type: selectedFilter.multi_value[1] },
-            }
-          );
-
-          const baseType = {
-            bool: {
-              should,
-            },
-          };
-
-          this.must.push(baseType);
-
-          break;
-
-        case "category_type":
-          should.push({
-            // @ts-ignore
-            match: { type: selectedFilter.value },
-          });
-
-          const baseCategoryType = {
-            bool: {
-              should,
-            },
-          };
-
-          this.must.push(baseCategoryType);
-
-          break;
-
-        case "story_type":
-          // @ts-ignore
-          should.push({ match: { "story_type.name": selectedFilter.value } });
-
-          const baseStory = {
-            nested: {
-              path: "story_type",
-              query: {
-                bool: {
-                  should,
-                },
-              },
-              ignore_unmapped: true,
-            },
-          };
-          this.must.push(baseStory);
-          break;
-
-        default:
-          this.must.push({ match: { status: true } });
-      }
-    }
 
     return this;
   }
@@ -506,103 +352,6 @@ class QueryBuilder {
         ],
       };
     }
-  }
-
-  private setTags() {
-    const tags = this.payload.tag;
-
-    if (tags && Array.isArray(tags) && tags.length > 0) {
-      const shouldTags = [];
-
-      for (let i = 0; i < tags.length; i += 1) {
-        const selectedTag = tags[i];
-        // @ts-ignore
-        // shouldTags.push({match: {"tags.id": selectedTag}})
-        // @ts-ignore
-        shouldTags.push({ match: { "main_tag.id": selectedTag } });
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "main_tag",
-          query: {
-            bool: {
-              should: shouldTags,
-            },
-          },
-          ignore_unmapped: true,
-        },
-      };
-
-      this.must.push(baseQuery);
-    }
-    return this;
-  }
-
-  private setTopic() {
-    const selectedTopics = this.payload.topic!;
-
-    const topics = selectedTopics || [];
-
-    if (topics && Array.isArray(topics) && topics.length > 0) {
-      const shouldTopics = [];
-
-      for (let i = 0; i < topics.length; i += 1) {
-        const selectedTopic = topics[i];
-
-        if (selectedTopic !== null) {
-          // @ts-ignore
-          shouldTopics.push({ match: { "topics.id": selectedTopic } });
-        } else {
-          break;
-        }
-      }
-
-      const baseQuery = {
-        nested: {
-          path: "topics",
-          query: {
-            bool: {
-              should: shouldTopics,
-            },
-          },
-        },
-      };
-
-      this.must.push(baseQuery);
-    }
-    return this;
-  }
-
-  private setRegion() {
-    const selectedRegions = this.payload.region!;
-
-    const regions = selectedRegions || [];
-
-    if (regions && Array.isArray(regions) && regions.length > 0) {
-      const shouldRegions = [];
-
-      for (let i = 0; i < regions.length; i += 1) {
-        const selectedRegion = regions[i];
-        // @ts-ignore
-        shouldRegions.push({ match: { "regions.id": selectedRegion } });
-      }
-      const regionQuery = {
-        nested: {
-          path: "regions",
-          query: {
-            bool: {
-              should: shouldRegions,
-            },
-          },
-          ignore_unmapped: true,
-        },
-      };
-
-      this.must.push(regionQuery);
-    }
-
-    return this;
   }
 
   private setResourceType() {

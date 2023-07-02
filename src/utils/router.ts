@@ -9,7 +9,7 @@
  *
  * @todo really think about how to keep the browser parameters and redux matched.
  */
-import { SearchSliceState } from "@unep/store/slices/Search/search-slice";
+import type { SearchSliceState } from "@unep/store/slices/Search/search-slice";
 
 /**
  * Takes in state values and returns a url encoded json object.
@@ -130,11 +130,6 @@ const urlToSearchTerms = (asPath) => {
           break;
       }
     }
-  }
-
-  if ("tag" in updatedParams && "resource_type" in updatedParams) {
-    // @ts-ignore
-    delete updatedParams.tag;
   }
 
   return updatedParams;

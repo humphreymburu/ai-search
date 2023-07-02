@@ -1,8 +1,10 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 import { QueryBuilder } from "..";
 
 export type FilterObject = {
-  keywords: string;
-  langcode: string;
+  keywords?: string;
+  langcode?: string;
   tags?: string;
   main_tag?: string;
   topics?: string;
@@ -19,7 +21,8 @@ export type FilterObject = {
 const query = (filterObject: FilterObject) => {
   const tags = () => {
     if ("tags" in filterObject) {
-      // @ts-expect-error
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       return filterObject.tags.split(",").map((tag) => {
         return {
           match: {
@@ -34,6 +37,7 @@ const query = (filterObject: FilterObject) => {
 
   const mainTag = () => {
     if ("main_tag" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-expect-error
       return filterObject.main_tag.split(",").map((tag) => {
         return {
@@ -49,6 +53,7 @@ const query = (filterObject: FilterObject) => {
 
   const main_topic = () => {
     if ("main_topic" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-expect-error
       return filterObject.main_tag.split(",").map((tag) => {
         return {
@@ -64,6 +69,7 @@ const query = (filterObject: FilterObject) => {
 
   const resource_type = () => {
     if ("resource_type" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-expect-error
       return filterObject.resource_type.split(",").map((tag) => {
         return {
@@ -79,6 +85,7 @@ const query = (filterObject: FilterObject) => {
 
   const story_type = () => {
     if ("story_type" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-expect-error
       return filterObject.story_type.split(",").map((tag) => {
         return {

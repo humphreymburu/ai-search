@@ -14,8 +14,7 @@ export default function withSearchParameters(
   return function SearchInjected(props: any) {
     const router = useRouter();
 
-    // @ts-expect-error
-    const filters: string[] = router.query.filter;
+    const filters: string[] = router.query.filter as string[];
 
     const filtersArray = filters
       ?.map((filter, key) => {
@@ -25,11 +24,13 @@ export default function withSearchParameters(
       })
       .filter((fltr) => fltr !== undefined);
 
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-expect-error
     const obj = filtersArray ? Object.fromEntries(filtersArray) : {};
 
     const propsWithParameters = { ...props, ...{ filterObject: obj, router } };
 
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     return <Component {...propsWithParameters} />;
   };

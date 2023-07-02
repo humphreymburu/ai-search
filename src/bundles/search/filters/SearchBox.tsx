@@ -1,14 +1,10 @@
-// @ts-nocheck
 import { debounce } from "lodash";
-import { removeSpaces } from "../utils/keywords";
 import { useState } from "react";
-import { useTranslation } from "next-i18next";
 import SearchInput from "@unep/bundles/search/Form/SearchInput";
-import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters";
+import withSearchParameters from "@unep/bundles/search/withSearchParameters";
+import { removeSpaces } from "../utils/keywords";
 
 function SearchBox({ filterObject, router }) {
-  const { t } = useTranslation();
-
   const [keywords, setKeywords] = useState(
     "keywords" in filterObject ? filterObject.keywords : ""
   );
@@ -36,7 +32,7 @@ function SearchBox({ filterObject, router }) {
       <SearchInput
         id="searchId"
         type="search"
-        placeholder={t("Search ...")}
+        placeholder={"Search ..."}
         className="h-me"
         dark={false}
         value={keywords.replace("+", " ")}

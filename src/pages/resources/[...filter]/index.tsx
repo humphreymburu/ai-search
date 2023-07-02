@@ -1,19 +1,20 @@
-import { batch, useDispatch } from "react-redux";
-import { FilterObject, UnepSearchQuery } from "@unep/bundles/search/builder/v2";
-import React, { useEffect, useState } from "react";
-import FiltersWrapper from "@unep/bundles/search/filters";
+import type { NextPage } from "next";
 import Head from "next/head";
-import Layout from "@unep/components/Layout/Layout";
-import SearchResults from "@unep/bundles/search/results";
-import useSWR from "swr";
-import withSearchParameters from "@unep/bundles/search/HOC/withSearchParameters";
-import { NextPage } from "next";
-import { NextRouter } from "next/router";
-import { SearchFetcher } from "@unep/bundles/search";
-import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
-import { setSearchResults } from "@unep/store/slices/Search/search-results.slice";
+import type { NextRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import React, { useEffect, useState } from "react";
+import { batch, useDispatch } from "react-redux";
+import useSWR from "swr";
+import { SearchFetcher } from "@unep/bundles/search";
+import type { FilterObject } from "@unep/bundles/search/builder/v2";
+import { UnepSearchQuery } from "@unep/bundles/search/builder/v2";
+import FiltersWrapper from "@unep/bundles/search/filters";
+import SearchResults from "@unep/bundles/search/results";
+import withSearchParameters from "@unep/bundles/search/withSearchParameters";
+import Layout from "@unep/components/Layout/Layout";
+import { setSearchResults } from "@unep/store/slices/Search/search-results.slice";
+import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 
 type ResourcesProps = {
   router: NextRouter;
