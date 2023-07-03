@@ -50,7 +50,7 @@ function SingleFilter({ filter, filterObject }: SingleFilterProps) {
       ]);
 
       router.push(
-        `/resources/filters/${convertFilterObjectToUrl(pickedItems).join("/")}`,
+        `/resources/filter/${convertFilterObjectToUrl(pickedItems).join("/")}`,
         undefined,
         {
           shallow: true,
@@ -61,7 +61,7 @@ function SingleFilter({ filter, filterObject }: SingleFilterProps) {
       const filteredItems = pick(filterObject, BaseFieldPicks);
 
       router.push(
-        `/resources/filters/${convertFilterObjectToUrl(filteredItems).join(
+        `/resources/filter/${convertFilterObjectToUrl(filteredItems).join(
           "/"
         )}`,
         undefined,

@@ -18,7 +18,7 @@ function SearchBox({ filterObject, router }) {
       keywords.length > 0 ? newPath : omit(newPath, ["keywords"]);
 
     router.push(
-      `/resources/filters/${convertFilterObjectToUrl(pickedItems).join("/")}`,
+      `/resources/filter/${convertFilterObjectToUrl(pickedItems).join("/")}`,
       null,
       {
         shallow: true,

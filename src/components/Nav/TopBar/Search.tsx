@@ -22,7 +22,7 @@ function Search({ filterObject, router }) {
       return `${key}=${newPath[key]}`;
     });
 
-    router.push(`/resources/filters/${pathAsString.join("/")}`, null, {
+    router.push(`/resources/filter/${pathAsString.join("/")}`, null, {
       shallow: true,
     });
   }, 500);
