@@ -1,6 +1,7 @@
-import { debounce } from "lodash";
+import { debounce, omit } from "lodash";
 import { useState } from "react";
-import SearchInput from "@unep/bundles/search/Form/SearchInput";
+import { convertFilterObjectToUrl } from "@unep/bundles/search/filters/utils";
+import SearchInput from "@unep/bundles/search/Form/search.input";
 import withSearchParameters from "@unep/bundles/search/withSearchParameters";
 import { removeSpaces } from "../utils/keywords";
 
@@ -12,14 +13,17 @@ function SearchBox({ filterObject, router }) {
   const handleDebouncedChange = debounce((val) => {
     const newPath = { ...filterObject, ...{ keywords: removeSpaces(val) } };
 
-    // Convert object to path
-    const pathAsString = Object.keys(newPath).map((key) => {
-      return `${key}=${newPath[key]}`;
-    });
+    // if the keywords are blank omit them from the url
+    const pickedItems =
+      keywords.length > 0 ? newPath : omit(newPath, ["keywords"]);
 
-    router.push(`/resources/filters/${pathAsString.join("/")}`, null, {
-      shallow: true,
-    });
+    router.push(
+      `/resources/filters/${convertFilterObjectToUrl(pickedItems).join("/")}`,
+      null,
+      {
+        shallow: true,
+      }
+    );
   }, 500);
 
   const handleChange = (e) => {
