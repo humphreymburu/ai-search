@@ -1,28 +1,27 @@
-function processTopics(): any[]{
+function processTopics(): any[] {
   return [];
 }
 
-function processTags(): any[]{
+function processTags(): any[] {
   return [];
 }
 
-function processCountries(): any[]{
+function processCountries(): any[] {
   return [];
 }
 
-function processRegions(): any[]{
-  return []
+function processRegions(): any[] {
+  return [];
 }
 
 export const availableReportTypes = [
-
   {
-  name: 'Publication',
-  type: 'Publication'
+    name: "Publication",
+    type: "Publication",
   },
   {
-    name: 'Report',
-    type: 'Report'
+    name: "Report",
+    type: "Report",
   },
   /** 
   {
@@ -30,53 +29,50 @@ export const availableReportTypes = [
     type: 'Fact Sheet'
   },
   */
-]
+];
 
 export const availableStoryTypes = [
   {
-    name: 'press_release',
-    type: 'Press Release'
-  }
-]
-
+    name: "press_release",
+    type: "Press Release",
+  },
+];
 
 export const availablePostTypes = [
   {
-    name: 'Story',
-    type: 'Story',
+    name: "Story",
+    type: "Story",
     types: [],
   },
   {
-    name: 'Statements',
-    type: 'Statements',
+    name: "Statements",
+    type: "Statements",
     types: [],
   },
   {
-    name: 'Speech',
-    type: 'Speech',
+    name: "Speech",
+    type: "Speech",
     types: [],
   },
   {
-  name: 'Event',
-  type: 'Event',
-  types: ['event_item'],
+    name: "Event",
+    type: "Event",
+    types: ["event_item"],
   },
   {
-    name: 'Video',
-    type: 'Video',
+    name: "Video",
+    type: "Video",
     types: [],
-  }
-]
-
+  },
+];
 
 export const availableCategories = [
   {
-    name: 'Event',
-    types: ['event_item'],
-    subtypes: ['Agenda', 'Report', 'Flagship Report', 'Publication']
-  }
+    name: "Event",
+    types: ["event_item"],
+    subtypes: ["Agenda", "Report", "Flagship Report", "Publication"],
+  },
 ];
-
 
 export default function ProcessFacets() {
   return {
@@ -84,5 +80,5 @@ export default function ProcessFacets() {
     tags: processTags(),
     countries: processCountries(),
     regions: processRegions(),
-  }
+  };
 }

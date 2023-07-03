@@ -1,0 +1,194 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
+import { QueryBuilder } from "..";
+
+export type FilterObject = {
+  keywords?: string;
+  langcode?: string;
+  page?: number;
+  tags?: string;
+  main_tag?: string;
+  topics?: string;
+  resource_type?: string;
+  story_type?: string;
+  type?: string;
+};
+
+/**
+ * Actual search query with a few hardcoded elements meant for this apecific application.
+ *
+ * With a more settled DSL this will keep improving on readability and usability.
+ */
+const query = (filterObject: FilterObject) => {
+  const tags = () => {
+    if ("tags" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      return filterObject.tags.split(",").map((tag) => {
+        return {
+          match: {
+            "tags.id": tag,
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
+  const mainTag = () => {
+    if ("main_tag" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
+      return filterObject.main_tag.split(",").map((tag) => {
+        return {
+          match: {
+            "main_tag.id": tag,
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
+  const main_topic = () => {
+    if ("main_topic" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
+      return filterObject.main_topic.split(",").map((tag) => {
+        return {
+          match: {
+            "main_topic.id": tag,
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
+  const resource_type = () => {
+    if ("resource_type" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
+      return filterObject.resource_type.split(",").map((tag) => {
+        return {
+          match: {
+            "resource_type.id": tag,
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
+  const story_type = () => {
+    if ("story_type" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
+      return filterObject.story_type.split(",").map((tag) => {
+        return {
+          match: {
+            "story_type.id": tag,
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
+  const keywords = () => {
+    if ("keywords" in filterObject) {
+      return [
+        {
+          multi_match: {
+            query: "keywords" in filterObject ? filterObject.keywords : "",
+            fields: [
+              "title",
+              "body",
+              "tags.name",
+              "speech_details.person_name",
+              "topic.name",
+            ],
+          },
+        },
+      ];
+    }
+
+    return [];
+  };
+
+  const filterByType = () => {
+    if ("type" in filterObject) {
+      return [
+        {
+          terms: {
+            type: filterObject.type.split(","),
+          },
+        },
+      ];
+    }
+
+    return [];
+  };
+
+  return QueryBuilder()
+    .index("v5")
+    .query({
+      from: "page" in filterObject ? filterObject.page! * 20 + 1 : 0,
+      size: 20,
+      query: {
+        bool: {
+          // minimum_should_match: 1,
+          must: [
+            ...keywords(),
+            ...mainTag(),
+            ...resource_type(),
+            ...story_type(),
+            ...filterByType(),
+            ...tags(),
+            ...main_topic(),
+            {
+              match: {
+                langcode: filterObject.langcode ?? "en",
+              },
+            },
+            {
+              match: {
+                status: true,
+              },
+            },
+          ],
+          should: [],
+        },
+      },
+      sort: [
+        {
+          publication_date: {
+            order: "desc",
+          },
+        },
+      ],
+    })
+    .query({
+      from: 0,
+      size: 20,
+      query: {
+        bool: {
+          must: [
+            {
+              match: {
+                body: "keywords" in filterObject ? filterObject.keywords : "",
+              },
+            },
+          ],
+        },
+      },
+    })
+    .build();
+};
+
+export { query as UnepSearchQuery };

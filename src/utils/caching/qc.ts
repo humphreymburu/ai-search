@@ -6,16 +6,16 @@
  * @copyright 2022
  * @licence MIT
  */
-import {createClient} from 'redis';
+import { createClient } from "redis";
 
 /**
  * Hash the query string to a base64 string
  */
 export const hashQuery = (query) => {
-    const buff = new Buffer(JSON.stringify(query));
+  const buff = new Buffer(JSON.stringify(query));
 
-    return buff.toString('base64');
-}
+  return buff.toString("base64");
+};
 
 /**
  * In local dev environments, we use the node-cache driver.
@@ -23,38 +23,31 @@ export const hashQuery = (query) => {
  * To prevent having to do the initialization elsewhere, the value returned is of the driver.
  */
 
-
 export const getCachedValue = async (key) => {
-    // Get the driver
-    // const client = await initDriver().connect();
-    //
-    // console.log(client)
-    const client = createClient({
-        url: process.env.REDIS_URL || 'redis://localhost:6379'
-    });
+  const client = createClient({
+    url: process.env.REDIS_URL || "redis://localhost:6379",
+  });
 
-    await client.connect();
+  await client.connect();
 
-    const cachedItem = client.get(key);
+  const cachedItem = client.get(key);
 
-    await client.quit()
+  await client.quit();
 
-    // Now that we have the driver we check if the value exists
-    // @ts-ignore
-    return cachedItem;
-}
+  // Now that we have the driver we check if the value exists
+  return cachedItem;
+};
 
 export const cacheResults = async (key, results) => {
-    const client = createClient({
-        url: process.env.REDIS_URL || 'redis://localhost:6379'
-    });
+  const client = createClient({
+    url: process.env.REDIS_URL || "redis://localhost:6379",
+  });
 
-    // Get the driver
-    await client.connect();
+  // Get the driver
+  await client.connect();
 
-    // Now that we have the driver we check if the value exists
-    // @ts-ignore
-    await client.set(key, JSON.stringify(results), { EX: 3600 });
+  // Now that we have the driver we check if the value exists
+  await client.set(key, JSON.stringify(results), { EX: 3600 });
 
-    await client.quit()
-}
+  await client.quit();
+};

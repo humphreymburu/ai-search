@@ -1,20 +1,12 @@
-UNEP Search 2.0
+UNEP Headless Layer
 ---
+![coverage](https://gitlab.com/unep/js/search-2.0/badges/develop/coverage.svg?job=coverage)
+
 This project is based on NextJS(https://nextjs.org/) + Elastic Search.
 
 Credentials for Elastic search are as shared for the other projects.
 
-Local Setup
----
-- You will need Node 16+
-- Clone the repository and install the dependencies using `npm i`
-- Create a `.env.local` file with the following values;
 
-```
-ELASTIC_CLOUD_ID=""
-ELASTIC_CLOUD_PASSWORD=""
-ELASTIC_SEARCH_INDEX="unep"
-```
 - Start the application by running `npm run start`. The application will be available at `http://localhost:3310`
 
 Folder Structure

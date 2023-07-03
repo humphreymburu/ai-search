@@ -1,9 +1,32 @@
 stages:
+- lint
 - test
 - prebuild
 - asset_versioning
 - build
 - deploy
+
+lint:commit:
+  stage: lint
+  image: node:18-alpine3.18
+  allow_failure: true
+  script:
+    - npm install -g @commitlint/cli @commitlint/config-conventional
+    - echo "${CI_COMMIT_MESSAGE}" | npx commitlint
+
+unit tests:
+  stage: test
+  image: node:18-alpine3.18
+  allow_failure: false
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+  script:
+    - npm install
+    - npm run test:ci
 
 include:
   - project: 'unep/infra/deploykit'

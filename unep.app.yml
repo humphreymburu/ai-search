@@ -7,6 +7,8 @@ ingress:
     paths:
       - pathType: Exact
         path: /resources
+      - pathType: Prefix
+        path: /resources/filter
       - pathType: Exact
         path: /fr/resources
       - pathType: Exact
