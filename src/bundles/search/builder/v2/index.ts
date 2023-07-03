@@ -11,6 +11,7 @@ export type FilterObject = {
   topics?: string;
   resource_type?: string;
   story_type?: string;
+  type?: string;
 };
 
 /**
@@ -120,6 +121,20 @@ const query = (filterObject: FilterObject) => {
     return [];
   };
 
+  const filterByType = () => {
+    if ("type" in filterObject) {
+      return [
+        {
+          terms: {
+            type: filterObject.type.split(","),
+          },
+        },
+      ];
+    }
+
+    return [];
+  };
+
   return QueryBuilder()
     .index("v5")
     .query({
@@ -133,6 +148,7 @@ const query = (filterObject: FilterObject) => {
             ...mainTag(),
             ...resource_type(),
             ...story_type(),
+            ...filterByType(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
