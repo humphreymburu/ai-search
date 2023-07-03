@@ -43,8 +43,14 @@ function SingleFilter({ filter, filterObject }: SingleFilterProps) {
 
       const newPath = { ...filterObject, ...filterObjectsToApply };
 
+      // keep only the base fields and the filter fields
+      const pickedItems = pick(newPath, [
+        ...BaseFieldPicks,
+        ...Object.keys(filterObjectsToApply),
+      ]);
+
       router.push(
-        `/resources/filters/${convertFilterObjectToUrl(newPath).join("/")}`,
+        `/resources/filters/${convertFilterObjectToUrl(pickedItems).join("/")}`,
         undefined,
         {
           shallow: true,
