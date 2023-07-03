@@ -5,7 +5,7 @@ ingress:
     host: www.unep.org
     weight: 799
     paths:
-      - pathType: Exact
+      - pathType: Prefix
         path: /resources
       - pathType: Exact
         path: /fr/resources
