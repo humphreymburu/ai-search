@@ -56,10 +56,10 @@ const query = (filterObject: FilterObject) => {
     if ("main_topic" in filterObject) {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-expect-error
-      return filterObject.main_tag.split(",").map((tag) => {
+      return filterObject.main_topic.split(",").map((tag) => {
         return {
           match: {
-            "main_tag.id": tag,
+            "main_topic.id": tag,
           },
         };
       });
@@ -149,6 +149,8 @@ const query = (filterObject: FilterObject) => {
             ...resource_type(),
             ...story_type(),
             ...filterByType(),
+            ...tags(),
+            ...main_topic(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
@@ -160,7 +162,7 @@ const query = (filterObject: FilterObject) => {
               },
             },
           ],
-          should: [...tags(), ...main_topic()],
+          should: [],
         },
       },
       sort: [
