@@ -1,6 +1,9 @@
+import { pick } from "lodash";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import type { FilterObject } from "@unep/bundles/search/builder/v2";
+import { BaseFieldPicks } from "@unep/bundles/search/filters/data";
+import { convertFilterObjectToUrl } from "@unep/bundles/search/filters/utils";
 import type { QueryFilter } from "@unep/utils/types/query-parameter.type";
 
 import withSearchParameters from "../withSearchParameters";
@@ -40,14 +43,26 @@ function SingleFilter({ filter, filterObject }: SingleFilterProps) {
 
       const newPath = { ...filterObject, ...filterObjectsToApply };
 
-      // Convert object to path
-      const pathAsString = Object.keys(newPath).map((key) => {
-        return `${key}=${newPath[key]}`;
-      });
+      router.push(
+        `/resources/filters/${convertFilterObjectToUrl(newPath).join("/")}`,
+        undefined,
+        {
+          shallow: true,
+        }
+      );
+    } else {
+      // pick items from the filter object
+      const filteredItems = pick(filterObject, BaseFieldPicks);
 
-      router.push(`/resources/filters/${pathAsString.join("/")}`, undefined, {
-        shallow: true,
-      });
+      router.push(
+        `/resources/filters/${convertFilterObjectToUrl(filteredItems).join(
+          "/"
+        )}`,
+        undefined,
+        {
+          shallow: true,
+        }
+      );
     }
   };
 

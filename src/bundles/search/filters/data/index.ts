@@ -1,5 +1,12 @@
 import type { QueryFilter } from "@unep/utils/types/query-parameter.type";
 
+/**
+ * every filter can only work with a limited set of fields. these are determined here.
+ *
+ * switching between filters will reset the fields to this default set + the fields supported by the filter
+ */
+export const BaseFieldPicks = ["keywords", "page", "langcode"];
+
 export const sidebarFilters: QueryFilter[] = [
   {
     name: "All",

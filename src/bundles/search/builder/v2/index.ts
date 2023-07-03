@@ -5,12 +5,12 @@ import { QueryBuilder } from "..";
 export type FilterObject = {
   keywords?: string;
   langcode?: string;
+  page?: number;
   tags?: string;
   main_tag?: string;
   topics?: string;
   resource_type?: string;
   story_type?: string;
-  page?: number;
 };
 
 /**
