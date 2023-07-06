@@ -1,18 +1,24 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-nocheck
+import { z } from "zod";
 import { QueryBuilder } from "..";
 
-export type FilterObject = {
-  keywords?: string;
-  langcode?: string;
-  page?: number;
-  tags?: string;
-  main_tag?: string;
-  topics?: string;
-  resource_type?: string;
-  story_type?: string;
-  type?: string;
-};
+export const ConcreteFilterObject = z.strictObject({
+  keywords: z.string().optional(),
+  langcode: z.string().optional(),
+  page: z.number().optional(),
+  tags: z.string().optional(),
+  main_tag: z.string().optional(),
+  topics: z.string().optional(),
+  resource_type: z.string().optional(),
+  story_type: z.string().optional(),
+  type: z.string().optional(),
+  sort_criterion: z.string().optional(),
+  country: z.string().optional(),
+  region: z.string().optional(),
+});
+
+export type FilterObject = z.infer<typeof ConcreteFilterObject>;
 
 /**
  * Actual search query with a few hardcoded elements meant for this apecific application.
