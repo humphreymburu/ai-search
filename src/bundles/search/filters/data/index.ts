@@ -29,7 +29,7 @@ export const sidebarFilters: QueryFilter[] = [
       },
       {
         field_name: "story_type",
-        value: [408],
+        value: ["408"],
       },
     ],
   },
@@ -60,7 +60,7 @@ export const sidebarFilters: QueryFilter[] = [
       },
       {
         field_name: "story_type",
-        value: [429],
+        value: ["429"],
       },
     ],
   },
@@ -82,7 +82,7 @@ export const sidebarFilters: QueryFilter[] = [
       },
       {
         field_name: "story_type",
-        value: [59],
+        value: ["59"],
       },
     ],
   },

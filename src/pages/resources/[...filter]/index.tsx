@@ -10,6 +10,7 @@ import { SearchFetcher } from "@unep/bundles/search";
 import type { FilterObject } from "@unep/bundles/search/builder/v2";
 import { UnepSearchQuery } from "@unep/bundles/search/builder/v2";
 import FiltersWrapper from "@unep/bundles/search/filters";
+import { getPageTitleFromFilterObject } from "@unep/bundles/search/filters/utils";
 import SearchResults from "@unep/bundles/search/results";
 import withSearchParameters from "@unep/bundles/search/withSearchParameters";
 import Layout from "@unep/components/Layout/Layout";
@@ -80,7 +81,9 @@ const Resources: NextPage<ResourcesProps> = (props) => {
         <div
           className={"container sub-container mx-auto leading-19 pl-4 sm:pl-0"}
         >
-          {t("Resources")}
+          {`${t("Resources")} ${t(
+            getPageTitleFromFilterObject(props.filterObject)
+          )}`}
         </div>
       </div>
 
