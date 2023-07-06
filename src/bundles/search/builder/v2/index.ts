@@ -13,7 +13,8 @@ export const ConcreteFilterObject = z.strictObject({
   resource_type: z.string().optional(),
   story_type: z.string().optional(),
   type: z.string().optional(),
-  sort_criterion: z.string().optional(),
+  sort_by: z.string().default("publication_date"),
+  sort_order: z.string().default("desc"),
   country: z.string().optional(),
   region: z.string().optional(),
 });

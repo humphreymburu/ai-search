@@ -1,4 +1,12 @@
+import type { Router } from "next/router";
 import { useRouter } from "next/router";
+import type { FilterObject } from "./builder/v2";
+import { setDefaultSortCriteriaIfNotSet } from "./utils/sort-criterion";
+
+export interface DefaultSearchProps {
+  filterObject: FilterObject;
+  router: Router;
+}
 
 /**
  * Transcribe URL query parameters into a state object.
@@ -28,7 +36,12 @@ export default function withSearchParameters(
     // @ts-expect-error
     const obj = filtersArray ? Object.fromEntries(filtersArray) : {};
 
-    const propsWithParameters = { ...props, ...{ filterObject: obj, router } };
+    const filterObjectWithSort = setDefaultSortCriteriaIfNotSet(obj);
+
+    const propsWithParameters = {
+      ...props,
+      ...{ filterObject: filterObjectWithSort, router },
+    };
 
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
