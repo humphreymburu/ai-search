@@ -1,24 +1,14 @@
-import { useRouter } from "next/router";
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
 import SelectBox from "@unep/bundles/search/Form/SelectBox";
-import {
-  setContentSort,
-  unsetContentSort,
-} from "@unep/store/slices/Search/search-slice";
+import type { DefaultSearchProps } from "../withSearchParameters";
+import withSearchParameters from "../withSearchParameters";
 
-function SortBox() {
-  const router = useRouter();
-
+function DefaultSortBox({ filterObject, router }: DefaultSearchProps) {
   const { locale } = router;
 
-  const dispatch = useDispatch();
-
-  const [setOption, setSelectedOption] = useState<any>([]);
-
-  const sortOptions = [
+  const sortByOptions = [
     {
-      value: "date",
+      value: "publication_date",
       label: "Date",
     },
     {
@@ -27,8 +17,12 @@ function SortBox() {
     },
   ];
 
+  const [defaultSortOption, setDefaultOption] = useState(
+    sortByOptions.filter((f) => f.value === filterObject.sort_by)[0]
+  );
+
   const mapOptions = () => {
-    const q = sortOptions.map((item) => {
+    return sortByOptions.map((item) => {
       const obj = {
         label: "",
         value: "",
@@ -39,16 +33,10 @@ function SortBox() {
 
       return obj;
     });
-
-    return q;
   };
 
   const handleChange = (selectedOption) => {
-    setSelectedOption(selectedOption);
-    const selected = selectedOption.value;
-    selectedOption.value !== ""
-      ? dispatch(setContentSort(selected))
-      : dispatch(unsetContentSort());
+    setDefaultOption(selectedOption.value);
   };
 
   return (
@@ -68,14 +56,14 @@ function SortBox() {
       <div className={"lg:w-1/6 w-full"} dir={locale === "ar" ? "rtl" : "ltr"}>
         <SelectBox
           dark={false}
-          defaultValue={mapOptions[0]}
+          defaultValue={mapOptions()[0]}
           options={mapOptions()}
           isMulti={false}
           backspaceRemovesValue={false}
           isClearable={false}
-          value={setOption}
-          id={setOption}
-          instanceId={setOption}
+          value={defaultSortOption}
+          id={defaultSortOption}
+          instanceId={defaultSortOption.value}
           isSearchable={false}
           filterOption={({ label }, input) => {
             return label.toLowerCase().includes(input.toLowerCase());
@@ -91,4 +79,4 @@ function SortBox() {
   );
 }
 
-export default SortBox;
+export default withSearchParameters(DefaultSortBox);

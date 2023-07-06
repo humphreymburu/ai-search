@@ -3,7 +3,7 @@ import { useTranslation } from "next-i18next";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import SearchBox from "@unep/bundles/search/filters/SearchBox";
-import SortBox from "@unep/bundles/search/filters/SortBy";
+import DefaultSortBox from "@unep/bundles/search/sort";
 import UnepImage from "@unep/components/Images/UnepImage";
 import Pagination from "@unep/components/pagination";
 import {
@@ -142,7 +142,7 @@ function SearchResults() {
       }
     >
       <SearchBox />
-      <SortBox />
+      <DefaultSortBox />
       {search.keywords && search.keywords !== "" && (
         <>
           <div className="flex flex-row flex-wrap mb-6">
