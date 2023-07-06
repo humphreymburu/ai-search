@@ -1,4 +1,4 @@
-type QueryFilterField = {
+export type QueryFilterField = {
   field_name: string;
   value: string[] | number[];
 };
