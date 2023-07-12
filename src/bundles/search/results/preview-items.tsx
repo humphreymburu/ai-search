@@ -24,6 +24,8 @@ export const PreviewItems = ({ scope, keywords }: PreviewItemsProps) => {
     }
   }, [scope]);
 
+  // Once the keyword is available; run a query for resources and people
+
   return (
     <>
       {canRunPreview && <div>Show Preview {keywords}</div>}
