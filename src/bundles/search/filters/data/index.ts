@@ -49,6 +49,10 @@ export const sidebarFilters: QueryFilter[] = [
         field_name: "type",
         value: ["article"],
       },
+      {
+        field_name: "story_type",
+        value: ["55"],
+      },
     ],
   },
   {
@@ -94,5 +98,14 @@ export const sidebarFilters: QueryFilter[] = [
         value: ["technical_highlight"],
       },
     ],
+  },
+  {
+    name: 'Topics',
+    fields: [
+      {
+        field_name: 'type',
+        value: ['landing_page', 'our_work', 'regional_program_activity_work', 'page', 'feature_portal', 'stub_content']
+      }
+    ]
   },
 ];
