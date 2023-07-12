@@ -3,6 +3,8 @@
 import { z } from "zod";
 import { QueryBuilder } from "..";
 
+export { OpenSearchDslBuilder } from "./dsl";
+
 export const ConcreteFilterObject = z.strictObject({
   keywords: z.string().optional(),
   langcode: z.string().optional(),
