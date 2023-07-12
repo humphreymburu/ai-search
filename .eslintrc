@@ -1,4 +1,7 @@
 {
+  "ignorePatterns": [
+    "tailwind.config.js"
+  ],
   "extends": [
     "plugin:@typescript-eslint/recommended",
     "prettier",
