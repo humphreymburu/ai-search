@@ -9,6 +9,7 @@ import type {
   AggregationBucket,
   Result,
 } from "@unep/utils/types/search-result.type";
+import { DefaultResults } from "./default-results";
 import { parseContentType, parseImageURL } from "./utils";
 import withSearchParameters from "../withSearchParameters";
 
@@ -126,6 +127,8 @@ function SearchResults({ router }) {
             );
           }
         })}
+
+      {search_results.data.length === 0 && <DefaultResults />}
 
       {search_results.data.length > 0 && <Pagination />}
     </div>
