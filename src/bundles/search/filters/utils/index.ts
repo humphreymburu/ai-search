@@ -29,23 +29,10 @@ export const convertFilterObjectToUrl = (
  * @returns string
  */
 export const getPageTitleFromFilterObject = (filterObject: FilterObject) => {
-  const queries: QueryFilterField[] = [];
+  const activeFilter = getActiveFilter(filterObject);
 
-  for (const key in filterObject) {
-    queries.push({
-      field_name: key,
-      value: filterObject[key].split(","),
-    });
-  }
-
-  const filteredQueries: QueryFilter[] = sidebarFilters.filter((query) => {
-    if (JSON.stringify(query.fields) === JSON.stringify(queries)) {
-      return query;
-    }
-  });
-
-  if (filteredQueries.length === 1) {
-    return `: ${filteredQueries[0].name.toLowerCase()}`;
+  if (activeFilter.length > 0 && activeFilter[0].name !== "All") {
+    return `: ${activeFilter[0].name.toLowerCase()}`;
   }
 
   return "";
@@ -55,7 +42,6 @@ export const getPageTitleFromFilterObject = (filterObject: FilterObject) => {
  * Detect the active filter
  *
  * @param filterObject
- * @todo reduce code duplication with getPageTitleFromFilterObject
  */
 export const getActiveFilter = (filterObject: FilterObject) => {
   const queries: QueryFilterField[] = [];
