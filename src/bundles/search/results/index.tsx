@@ -10,10 +10,12 @@ import type {
   Result,
 } from "@unep/utils/types/search-result.type";
 import { DefaultResults } from "./default-results";
+import { PreviewItems } from "./preview-items";
 import { parseContentType, parseImageURL } from "./utils";
+import { getActiveFilter } from "../filters/utils";
 import withSearchParameters from "../withSearchParameters";
 
-function SearchResults({ router }) {
+function SearchResults({ filterObject, router }) {
   const { search_results } = useSelector((state: RootState) => state);
 
   /**
@@ -44,6 +46,13 @@ function SearchResults({ router }) {
       <SearchBox />
 
       <DefaultSortBox />
+
+      {"keywords" in filterObject && filterObject.keywords !== "" && (
+        <PreviewItems
+          scope={getActiveFilter(filterObject)}
+          keywords={filterObject.keywords}
+        />
+      )}
 
       {search_results.data.length > 0 &&
         search_results.data.map((node: Result) => {
