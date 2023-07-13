@@ -23,6 +23,17 @@ function SearchResults({ router }) {
     return [];
   };
 
+  const nodebody = (node: Result) => {
+    const supportedContentWithBody = ['resource', 'report_flagship', 'landing_page', 'feature_portal', 'stub_content', 'our_work', 'regional_program_activity_work', 'technical_highlight', 'page'];
+
+    if (node._source.body !== null && supportedContentWithBody.includes(node._source.type) && typeof node._source.body === 'string') {
+
+      return node._source.body?.substring(0, 350).split('.').join(' ') + "..."
+    }
+
+    return node._source.synopsis
+  }
+
   useEffect(() => {
     buildResourceTypesCollection();
   }, [search_results]);
@@ -92,22 +103,13 @@ function SearchResults({ router }) {
                         {node._source.title}
                       </a>
                     </div>
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html:
-                          node._source.body !== null &&
-                          [
-                            "resource",
-                            "report_flagship",
-                            "technical_highlight",
-                          ].includes(node._source.type)
-                            ? node._source.body
-                                ?.substring(0, 350)
-                                .split(".")
-                                .join(" ") + "..."
-                            : node._source.synopsis,
-                      }}
-                    />
+                
+                      <div dangerouslySetInnerHTML={
+                      {
+                        __html: nodebody(node)
+                      }
+                    } />
+                   
                   </div>
 
                   <div

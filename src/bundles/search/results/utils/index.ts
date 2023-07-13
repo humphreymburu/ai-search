@@ -7,24 +7,17 @@ import type { Result } from "@unep/utils/types/search-result.type";
 export const parseImageURL = (node: Result) => {
   let url;
 
-  if (
-    ["press_release", "article", "event_item", "report_flagship"].includes(
-      node._source.type
-    )
-  ) {
-    url = node._source.billboard_image ? node._source.billboard_image?.url : "";
-  } else if (["resource"].includes(node._source.type)) {
-    url = node._source?.resource_cover_image
-      ? node._source.resource_cover_image?.url
-      : "";
-  } else if (["people"].includes(node._source.type)) {
-    url = node._source?.profile_picture
-      ? node._source?.profile_picture?.url
-      : "";
+  if (['press_release', 'article', 'event_item', 'report_flagship', 'landing_page', 'our_work', 'regional_program_activity_work', 'page'].includes(node._source.type)) {
+    url = node._source.billboard_image ? node._source.billboard_image?.url : '';
+  } else if (['resource'].includes(node._source.type)) {
+    url = node._source?.resource_cover_image ? node._source.resource_cover_image?.url : ''
+  } else if (['people'].includes(node._source.type)) {
+    url = node._source?.profile_picture ? node._source?.profile_picture?.url : ''
   }
 
   return url;
-};
+}
+
 
 export const parseContentType = (node: Result) => {
   let type;
@@ -59,6 +52,15 @@ export const parseContentType = (node: Result) => {
 
   if (node._source.type === "report_flagship") {
     return "Flagship Report";
+  }
+
+  if (node._source.type === 'landing_page'
+    || node._source.type === 'our_work'
+    || node._source.type === 'feature_portal'
+    || node._source.type === 'stub_content'
+    || node._source.type === 'regional_program_activity_work'
+    || node._source.type === 'page') {
+    return 'Topic';
   }
 
   return type;
