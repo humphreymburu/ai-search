@@ -1,1 +1,1 @@
-export const removeSpaces = (str: string) => str.replace(/\s/g, '+');
+export const removeSpaces = (str: string) => str.replace(/\s/g, "+");
