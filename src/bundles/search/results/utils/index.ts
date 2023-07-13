@@ -1,5 +1,6 @@
-import type { Result } from "@opensearch-project/opensearch/api/types";
-
+import type {
+  Result,
+} from "@unep/utils/types/search-result.type";
 /**
  * Get the correct image url depending on the node type.
  *
