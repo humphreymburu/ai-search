@@ -10,12 +10,10 @@ import type {
   Result,
 } from "@unep/utils/types/search-result.type";
 import { DefaultResults } from "./default-results";
-import { PreviewItems } from "./preview-items";
 import { parseContentType, parseImageURL } from "./utils";
-import { getActiveFilter } from "../filters/utils";
 import withSearchParameters from "../withSearchParameters";
 
-function SearchResults({ filterObject, router }) {
+function SearchResults({ router }) {
   const { search_results } = useSelector((state: RootState) => state);
 
   /**
