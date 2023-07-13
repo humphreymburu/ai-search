@@ -115,9 +115,14 @@ const query = (filterObject: FilterObject) => {
         {
           multi_match: {
             query: "keywords" in filterObject ? filterObject.keywords : "",
+            type: "cross_fields",
+            operator: "and",
+            minimum_should_match: "75%",
+            slop: 100,
+            analyzer: "standard",
             fields: [
-              "title",
-              "body",
+              "title^50",
+              "body^15",
               "tags.name",
               "speech_details.person_name",
               "topic.name",
@@ -172,6 +177,7 @@ const query = (filterObject: FilterObject) => {
             },
           ],
           should: [],
+          must_not: [],
         },
       },
       sort: [

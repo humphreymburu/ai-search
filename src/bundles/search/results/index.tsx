@@ -104,7 +104,7 @@ function SearchResults({ filterObject, router }) {
                     <div
                       dangerouslySetInnerHTML={{
                         __html:
-                          node._source.body != null &&
+                          node._source.body !== null &&
                           [
                             "resource",
                             "report_flagship",
