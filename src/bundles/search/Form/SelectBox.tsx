@@ -23,7 +23,7 @@ interface SelectBoxProps {
   backspaceRemovesValue: boolean;
   filterOption: any;
   id: any;
-  instanceId: number;
+  instanceId: number | string;
 }
 
 function SelectBox({

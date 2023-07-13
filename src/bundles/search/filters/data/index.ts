@@ -5,7 +5,13 @@ import type { QueryFilter } from "@unep/utils/types/query-parameter.type";
  *
  * switching between filters will reset the fields to this default set + the fields supported by the filter
  */
-export const BaseFieldPicks = ["keywords", "page", "langcode"];
+export const BaseFieldPicks = [
+  "keywords",
+  "page",
+  "langcode",
+  "sort_by",
+  "sort_order",
+];
 
 export const sidebarFilters: QueryFilter[] = [
   {
@@ -48,6 +54,10 @@ export const sidebarFilters: QueryFilter[] = [
       {
         field_name: "type",
         value: ["article"],
+      },
+      {
+        field_name: "story_type",
+        value: ["55"],
       },
     ],
   },
@@ -92,6 +102,22 @@ export const sidebarFilters: QueryFilter[] = [
       {
         field_name: "type",
         value: ["technical_highlight"],
+      },
+    ],
+  },
+  {
+    name: "Topics",
+    fields: [
+      {
+        field_name: "type",
+        value: [
+          "landing_page",
+          "our_work",
+          "regional_program_activity_work",
+          "page",
+          "feature_portal",
+          "stub_content",
+        ],
       },
     ],
   },

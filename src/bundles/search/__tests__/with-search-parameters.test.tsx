@@ -38,7 +38,10 @@ describe("withSearchParameters tests", () => {
     // https://robertmarshall.dev/blog/react-component-props-passed-to-child-jest-unit-test/
     expect(mockComponent).toHaveBeenCalledWith(
       expect.objectContaining({
-        filterObject: {},
+        filterObject: {
+          sort_by: "publication_date",
+          sort_order: "desc",
+        },
         router: fakeRouter,
       }),
       {}
