@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import SelectBox from "@unep/bundles/search/Form/SelectBox";
+import { convertFilterObjectToUrl } from "../filters/utils";
 import type { DefaultSearchProps } from "../withSearchParameters";
 import withSearchParameters from "../withSearchParameters";
 
@@ -21,6 +22,8 @@ function DefaultSortBox({ filterObject, router }: DefaultSearchProps) {
     sortByOptions.filter((f) => f.value === filterObject.sort_by)[0]
   );
 
+  console.log(defaultSortOption, "swa")
+
   const mapOptions = () => {
     return sortByOptions.map((item) => {
       const obj = {
@@ -36,7 +39,17 @@ function DefaultSortBox({ filterObject, router }: DefaultSearchProps) {
   };
 
   const handleChange = (selectedOption) => {
+    const newPath = { ...filterObject, ...{ sort_by: selectedOption.value } };
+
     setDefaultOption(selectedOption.value);
+
+    router.push(
+      `/resources/filter/${convertFilterObjectToUrl(newPath).join("/")}`,
+      undefined,
+      {
+        shallow: true,
+      }
+    );
   };
 
   return (
@@ -61,7 +74,7 @@ function DefaultSortBox({ filterObject, router }: DefaultSearchProps) {
           isMulti={false}
           backspaceRemovesValue={false}
           isClearable={false}
-          value={defaultSortOption}
+          value={defaultSortOption.label}
           id={defaultSortOption}
           instanceId={defaultSortOption.value}
           isSearchable={false}

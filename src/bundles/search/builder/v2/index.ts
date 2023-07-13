@@ -115,9 +115,14 @@ const query = (filterObject: FilterObject) => {
         {
           multi_match: {
             query: "keywords" in filterObject ? filterObject.keywords : "",
+            type: "cross_fields",
+            operator: "and",
+            minimum_should_match: "75%",
+            slop: 100,
+            analyzer: "standard",
             fields: [
-              "title",
-              "body",
+              "title^50",
+              "body^15",
               "tags.name",
               "speech_details.person_name",
               "topic.name",
@@ -142,6 +147,44 @@ const query = (filterObject: FilterObject) => {
     }
 
     return [];
+  };
+
+  const sort_by = () => {
+    if ("sort_by" in filterObject) {
+      const sortOptions = filterObject.sort_by.split(",").map((desc) => {
+
+        if (desc === "publication_date") {
+
+          return {
+            publication_date: {
+              order: "desc",
+            },
+
+          };
+        } else if (desc === "relevance") {
+          return {
+
+            _score: {
+              order: "desc",
+            },
+
+          };
+        } else {
+          return {
+
+            publication_date: {
+              order: "desc",
+            },
+
+          };
+        }
+      });
+      console.log(sortOptions.filter((option) => option !== null));
+
+      return sortOptions.filter((option) => option !== null);
+    }
+
+    return;
   };
 
   return QueryBuilder()
@@ -172,15 +215,10 @@ const query = (filterObject: FilterObject) => {
             },
           ],
           should: [],
+          must_not: [],
         },
       },
-      sort: [
-        {
-          publication_date: {
-            order: "desc",
-          },
-        },
-      ],
+      sort: sort_by(),
     })
     .query({
       from: 0,
