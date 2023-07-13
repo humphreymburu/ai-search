@@ -47,13 +47,6 @@ function SearchResults({ filterObject, router }) {
 
       <DefaultSortBox />
 
-      {"keywords" in filterObject && filterObject.keywords !== "" && (
-        <PreviewItems
-          scope={getActiveFilter(filterObject)}
-          keywords={filterObject.keywords}
-        />
-      )}
-
       {search_results.data.length > 0 &&
         search_results.data.map((node: Result) => {
           if (node._source.nid > 0) {
