@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import SelectBox from "@unep/bundles/search/Form/SelectBox";
+import { convertFilterObjectToUrl } from "../filters/utils";
 import type { DefaultSearchProps } from "../withSearchParameters";
 import withSearchParameters from "../withSearchParameters";
 
@@ -36,7 +37,17 @@ function DefaultSortBox({ filterObject, router }: DefaultSearchProps) {
   };
 
   const handleChange = (selectedOption) => {
+    const newPath = { ...filterObject, ...{ sort_by: selectedOption.value } };
+
     setDefaultOption(selectedOption.value);
+
+    router.push(
+      `/resources/filter/${convertFilterObjectToUrl(newPath).join("/")}`,
+      undefined,
+      {
+        shallow: true,
+      }
+    );
   };
 
   return (
