@@ -149,6 +149,44 @@ const query = (filterObject: FilterObject) => {
     return [];
   };
 
+  const sort_by = () => {
+    if ("sort_by" in filterObject) {
+      const sortOptions = filterObject.sort_by.split(",").map((desc) => {
+
+        if (desc === "publication_date") {
+
+          return {
+            publication_date: {
+              order: "desc",
+            },
+
+          };
+        } else if (desc === "relevance") {
+          return {
+
+            _score: {
+              order: "desc",
+            },
+
+          };
+        } else {
+          return {
+
+            publication_date: {
+              order: "desc",
+            },
+
+          };
+        }
+      });
+      console.log(sortOptions.filter((option) => option !== null));
+
+      return sortOptions.filter((option) => option !== null);
+    }
+
+    return;
+  };
+
   return QueryBuilder()
     .index("v5")
     .query({
@@ -180,13 +218,7 @@ const query = (filterObject: FilterObject) => {
           must_not: [],
         },
       },
-      sort: [
-        {
-          publication_date: {
-            order: "desc",
-          },
-        },
-      ],
+      sort: sort_by(),
     })
     .query({
       from: 0,
