@@ -1,9 +1,15 @@
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import {
+  parseContentType,
+  parseImageURL,
+} from "@unep/bundles/search/results/utils";
+import UnepImage from "@unep/components/Images/UnepImage";
+import type { RootState } from "@unep/store/Store";
 import type { QueryFilter } from "@unep/utils/types/query-parameter.type";
 
 type PreviewItemsProps = {
   scope: QueryFilter[];
-  keywords: string;
 };
 
 /**
@@ -15,8 +21,12 @@ type PreviewItemsProps = {
  *
  * @todo scope has to be an enum
  */
-export const PreviewItems = ({ scope, keywords }: PreviewItemsProps) => {
+export const PreviewItems = ({ scope }: PreviewItemsProps) => {
   const [canRunPreview, setCanRunPreview] = useState(false);
+
+  const {
+    search_results: { resources },
+  } = useSelector((state: RootState) => state);
 
   useEffect(() => {
     if (scope.length > 0 && scope[0].name === "All") {
@@ -28,7 +38,60 @@ export const PreviewItems = ({ scope, keywords }: PreviewItemsProps) => {
 
   return (
     <>
-      {canRunPreview && <div>Show Preview {keywords}</div>}
+      {canRunPreview && resources.length > 0 && (
+        <div className={"flex flex-row flex-wrap mb-6"}>
+          {resources.map((node: any) => (
+            <div
+              key={node._id}
+              className={"flex md:flex-col mb-4 pb-0 md:w-1/3"}
+            >
+              <div
+                className={
+                  "py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3"
+                }
+              >
+                <UnepImage
+                  imageUrl={`${parseImageURL(node)}`}
+                  nodeType={node._source.type}
+                  alt={node._source.title}
+                />
+                <div className="my-3 uppercase flex md:flex-row">
+                  {/*<div className={"mr-2"}>*/}
+                  {/*  {new Date(*/}
+                  {/*      node._source.publication_date*/}
+                  {/*  ).toLocaleDateString("en-GB", options)}*/}
+                  {/*</div>*/}
+                  {parseContentType(node) !== undefined && (
+                    <>
+                      <span className={"mr-2"}>|</span>
+                      <div>{parseContentType(node)}</div>
+                    </>
+                  )}
+                </div>
+
+                <div className={"flex md:flex-row"}>
+                  <div className={"w-100 md:w-full"}>
+                    <div
+                      className={
+                        "text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75"
+                      }
+                    >
+                      <a href={`https://www.unep.org${node._source.path}`}>
+                        {node._source.title}
+                      </a>
+                    </div>
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: node._source.synopsis,
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       {/* {'keywords' in filterObject && filterObject.keywords !== "" && (
             <>
             <div className="flex flex-row flex-wrap mb-6">

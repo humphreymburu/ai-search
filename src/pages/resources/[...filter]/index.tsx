@@ -14,7 +14,10 @@ import { getPageTitleFromFilterObject } from "@unep/bundles/search/filters/utils
 import SearchResults from "@unep/bundles/search/results";
 import withSearchParameters from "@unep/bundles/search/withSearchParameters";
 import Layout from "@unep/components/Layout/Layout";
-import { setSearchResults } from "@unep/store/slices/Search/search-results.slice";
+import {
+  setSearchResources,
+  setSearchResults,
+} from "@unep/store/slices/Search/search-results.slice";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 
 type ResourcesProps = {
@@ -51,6 +54,7 @@ const Resources: NextPage<ResourcesProps> = (props) => {
       if (data) {
         batch(() => {
           dispatch(setSearchResults(data.data.results[0].hits.hits));
+          dispatch(setSearchResources(data.data.results[1].hits.hits));
           dispatch(
             setPaginationPayload({
               total: data.data.results[0].hits.total.value,
