@@ -1,7 +1,7 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore } from "@reduxjs/toolkit";
 
-import searchReducer from '@unep/store/slices/Search/search-slice';
-import searchResultsReducer from '@unep/store/slices/Search/search-results.slice';
+import searchResultsReducer from "@unep/store/slices/Search/search-results.slice";
+import searchReducer from "@unep/store/slices/Search/search-slice";
 
 const store = configureStore({
   reducer: {

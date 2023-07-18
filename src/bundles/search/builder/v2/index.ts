@@ -132,8 +132,6 @@ const query = (filterObject: FilterObject) => {
       ];
     }
 
-
-
     return [];
   };
 
@@ -151,25 +149,20 @@ const query = (filterObject: FilterObject) => {
     return [];
   };
 
-  const searchReports = () => {
-    if ("keywords" in filterObject) {
-
-      const typeFilters = [];
-
-      
-        typeFilters.push({ match: { type: "report_flagship" } });
-      
-
-      
-        typeFilters.push({ match: { type: "resource" } });
-      
-
-      return typeFilters;
-    }
-
-    return [];
-  };
-
+  // const searchReports = () => {
+  //   if ("keywords" in filterObject) {
+  //
+  //     const typeFilters = [];
+  //
+  //       typeFilters.push({ match: { type: "report_flagship" } });
+  //
+  //       typeFilters.push({ match: { type: "resource" } });
+  //
+  //     return typeFilters;
+  //   }
+  //
+  //   return [];
+  // };
 
   const sort_by = () => {
     if ("sort_by" in filterObject) {
@@ -248,58 +241,55 @@ const query = (filterObject: FilterObject) => {
                 analyzer: "standard",
                 operator: "and",
                 auto_generate_synonyms_phrase_query: true,
-                fields: [
-                  "title^50",
-                  "body^15",
-                ],
+                fields: ["title^50", "body^15"],
               },
             },
             {
               bool: {
                 should: [
                   {
-                    match: { type: "report_flagship" }
+                    match: { type: "report_flagship" },
                   },
                   {
-                    match: { type: "resource" }
+                    match: { type: "resource" },
                   },
-                ]
-              }
-
-            }
+                ],
+              },
+            },
           ],
           should: [
             {
               multi_match: {
                 query: "keywords" in filterObject ? filterObject.keywords : "",
                 type: "phrase",
-                fields: ["title^50", "body^15"]
-              }
+                fields: ["title^50", "body^15"],
+              },
             },
             {
               match_phrase: {
-                "title": {
-                  query: "keywords" in filterObject ? filterObject.keywords : "",
+                title: {
+                  query:
+                    "keywords" in filterObject ? filterObject.keywords : "",
                   analyzer: "standard",
-                }
-              }
+                },
+              },
             },
             {
-              match: { langcode: "en" }
-            }
+              match: { langcode: "en" },
+            },
           ],
           must_not: [
             {
               wildcard: {
-                "title": {
-                  "value": "CPR*",
-                  "boost": 1.0,
-                  "rewrite": "constant_score"
-                }
-              }
-            }
+                title: {
+                  value: "CPR*",
+                  boost: 1.0,
+                  rewrite: "constant_score",
+                },
+              },
+            },
           ],
-        }
+        },
       },
     })
 
@@ -307,26 +297,26 @@ const query = (filterObject: FilterObject) => {
       from: 0,
       size: 20,
       query: {
-      bool: {
-        must: [
-          {
-            multi_match: {
-               query: "keywords" in filterObject ? filterObject.keywords : "",
-               fields: ["name"],
-               operator: "and",
-               fuzziness: 3,
-               fuzzy_transpositions: false,
-               prefix_length: 2,
-               max_expansions: 3
-            }
-          },
-          {
-            match: { langcode: "en" }
-          },
-          {
-            match: { 'include_profile': "true" }
-          }
-        ],
+        bool: {
+          must: [
+            {
+              multi_match: {
+                query: "keywords" in filterObject ? filterObject.keywords : "",
+                fields: ["name"],
+                operator: "and",
+                fuzziness: 3,
+                fuzzy_transpositions: false,
+                prefix_length: 2,
+                max_expansions: 3,
+              },
+            },
+            {
+              match: { langcode: "en" },
+            },
+            {
+              match: { include_profile: "true" },
+            },
+          ],
           should: [
             {
               multi_match: {
@@ -336,13 +326,12 @@ const query = (filterObject: FilterObject) => {
                 fuzzy_transpositions: false,
                 fuzziness: 3,
                 prefix_length: 2,
-                max_expansions: 3
-              }
-            }
-          ]
-
-      }
-      }
+                max_expansions: 3,
+              },
+            },
+          ],
+        },
+      },
     })
 
     .query({
@@ -357,29 +346,26 @@ const query = (filterObject: FilterObject) => {
                 //"fuzzy_transpositions": true,
                 analyzer: "standard",
                 auto_generate_synonyms_phrase_query: true,
-                fields: [
-                  "title^55",
-                  "body^10",
-                  "speech_details.person_name"
-                ],
+                fields: ["title^55", "body^10", "speech_details.person_name"],
               },
             },
             {
               match_phrase: {
                 body: {
-                  query: "keywords" in filterObject ? filterObject.keywords : "",  
-                  boost: 0.9
-                }
-              }
+                  query:
+                    "keywords" in filterObject ? filterObject.keywords : "",
+                  boost: 0.9,
+                },
+              },
             },
             {
-              match: { "story_type.name": "Speech" }
+              match: { "story_type.name": "Speech" },
             },
             {
-              match: { langcode: "en" }
+              match: { langcode: "en" },
             },
-          ]
-        }
+          ],
+        },
       },
     })
 

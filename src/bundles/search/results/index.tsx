@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import SearchBox from "@unep/bundles/search/filters/SearchBox";
+import { getActiveFilter } from "@unep/bundles/search/filters/utils";
+import { PreviewItems } from "@unep/bundles/search/results/preview-items";
 import DefaultSortBox from "@unep/bundles/search/sort";
 import UnepImage from "@unep/components/Images/UnepImage";
 import Pagination from "@unep/components/pagination";
@@ -13,7 +15,7 @@ import { DefaultResults } from "./default-results";
 import { parseContentType, parseImageURL } from "./utils";
 import withSearchParameters from "../withSearchParameters";
 
-function SearchResults({ router }) {
+function SearchResults({ filterObject, router }) {
   const { search_results } = useSelector((state: RootState) => state);
 
   /**
@@ -24,15 +26,28 @@ function SearchResults({ router }) {
   };
 
   const nodebody = (node: Result) => {
-    const supportedContentWithBody = ['resource', 'report_flagship', 'landing_page', 'feature_portal', 'stub_content', 'our_work', 'regional_program_activity_work', 'technical_highlight', 'page'];
+    const supportedContentWithBody = [
+      "resource",
+      "report_flagship",
+      "landing_page",
+      "feature_portal",
+      "stub_content",
+      "our_work",
+      "regional_program_activity_work",
+      "technical_highlight",
+      "page",
+    ];
 
-    if (node._source.body !== null && supportedContentWithBody.includes(node._source.type) && typeof node._source.body === 'string') {
-
-      return node._source.body?.substring(0, 350).split('.').join(' ') + "..."
+    if (
+      node._source.body !== null &&
+      supportedContentWithBody.includes(node._source.type) &&
+      typeof node._source.body === "string"
+    ) {
+      return node._source.body?.substring(0, 350).split(".").join(" ") + "...";
     }
 
-    return node._source.synopsis
-  }
+    return node._source.synopsis;
+  };
 
   useEffect(() => {
     buildResourceTypesCollection();
@@ -53,6 +68,10 @@ function SearchResults({ router }) {
       }
     >
       <SearchBox />
+
+      {filterObject.keywords && filterObject.keywords !== "" && (
+        <PreviewItems scope={getActiveFilter(filterObject)} />
+      )}
 
       <DefaultSortBox />
 
@@ -103,13 +122,12 @@ function SearchResults({ router }) {
                         {node._source.title}
                       </a>
                     </div>
-                
-                      <div dangerouslySetInnerHTML={
-                      {
-                        __html: nodebody(node)
-                      }
-                    } />
-                   
+
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: nodebody(node),
+                      }}
+                    />
                   </div>
 
                   <div

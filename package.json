@@ -12,6 +12,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "lint:fix": "next lint --fix",
     "s3copy": "aws s3 sync ./.next/ s3://cdn.unenvironment.org/_next --acl public-read",
     "prepare": "is-ci || husky install"
   },
