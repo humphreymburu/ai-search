@@ -41,7 +41,7 @@ export const parseContentType = (node: Result) => {
   }
 
   if (node._source.story_type !== undefined) {
-    type = node._source.story_type?.name;
+    type = node._source.story_type?.name || node._source.story_type?.[0].name;
   }
 
   if (node._source.type === "press_release") {
@@ -53,7 +53,7 @@ export const parseContentType = (node: Result) => {
   }
 
   if (node._source.type === "resource") {
-    return node._source.resource_type?.name;
+    return node._source.resource_type?.name || node._source.resource_type?.[0].name;
   }
 
   if (node._source.type === "event_item") {
