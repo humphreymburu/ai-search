@@ -20,10 +20,12 @@ const FiltersWrapper: FC = () => {
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
       <div className="w-full block pt-4 pb-6">
-        <CurrentPosition
-          total_items={search.pagination.total ?? 0}
-          current_page={search.pagination.offset ?? 0}
-        />
+        {search.pagination.total !== 0 && (
+          <CurrentPosition
+            total_items={search.pagination.total ?? 0}
+            current_page={search.pagination.offset ?? 0}
+          />
+        )}
       </div>
 
       <div className={"font-semibold uppercase text-sm mb-4"}>
