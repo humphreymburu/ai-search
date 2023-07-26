@@ -71,9 +71,9 @@ export const PreviewItems = ({ scope }: PreviewItemsProps) => {
       );
 
       setContextData([...ppl, ...sortedItems]);
+    } else {
+      setContextData([...resources, ...speeches, ...people]);
     }
-
-    setContextData([...resources, ...speeches, ...people]);
   };
 
   useEffect(() => {
