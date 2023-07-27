@@ -1,9 +1,17 @@
+import { sortBy } from "lodash";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import {
+  parseContentType,
+  parseImageURL,
+} from "@unep/bundles/search/results/utils";
+import UnepImage from "@unep/components/Images/UnepImage";
+import type { RootState } from "@unep/store/Store";
 import type { QueryFilter } from "@unep/utils/types/query-parameter.type";
+import type { Result } from "@unep/utils/types/search-result.type";
 
 type PreviewItemsProps = {
   scope: QueryFilter[];
-  keywords: string;
 };
 
 /**
@@ -15,8 +23,58 @@ type PreviewItemsProps = {
  *
  * @todo scope has to be an enum
  */
-export const PreviewItems = ({ scope, keywords }: PreviewItemsProps) => {
+export const PreviewItems = ({ scope }: PreviewItemsProps) => {
   const [canRunPreview, setCanRunPreview] = useState(false);
+  const [contextData, setContextData] = useState<Result[]>([]);
+
+  const {
+    search_results: { resources, people, speeches },
+  } = useSelector((state: RootState) => state);
+
+  const decipherTitleOrName = (node) => {
+    if ("name" in node) {
+      return node.name;
+    }
+
+    return node.title;
+  };
+
+  const decipherSynopsisOrBiography = (node) => {
+    if ("functional_title" in node) {
+      return node.functional_title;
+    }
+
+    return node.synopsis;
+  };
+
+  const mergeAndSortResults = () => {
+    let sortedItems: Result[] = [];
+
+    const mergedResults: Result[] = [...people, ...speeches, ...resources];
+
+    // if the people array is populated: people -> speeches -> resources
+    if (people.length > 0) {
+      // pick the people item out first
+      const ppl = mergedResults.filter((r) => {
+        return r._source.type === "people";
+      });
+
+      sortedItems = sortBy(
+        mergedResults.filter((r) => {
+          return r._source.type !== "people";
+        }),
+        [
+          function (o) {
+            return o._source.type;
+          },
+        ]
+      );
+
+      setContextData([...ppl, ...sortedItems]);
+    }
+
+    setContextData([...resources, ...speeches, ...people]);
+  };
 
   useEffect(() => {
     if (scope.length > 0 && scope[0].name === "All") {
@@ -24,11 +82,79 @@ export const PreviewItems = ({ scope, keywords }: PreviewItemsProps) => {
     }
   }, [scope]);
 
-  // Once the keyword is available; run a query for resources and people
+  useEffect(() => {
+    mergeAndSortResults();
+  }, [resources, people, speeches]);
 
   return (
     <>
-      {canRunPreview && <div>Show Preview {keywords}</div>}
+      {canRunPreview && contextData.length > 0 && (
+        <div className={"flex flex-row flex-wrap mb-6"}>
+          {contextData.map((node: any, key) => (
+            <>
+              {key < 3 && (
+                <div
+                  key={node._id}
+                  className={"flex md:flex-col mb-4 pb-0 md:w-1/3"}
+                >
+                  <div
+                    className={
+                      "py-4 pr-6 md:w-100 sm:mb-0 mb-6 text-sm text-grey-200 pb-3"
+                    }
+                  >
+                    <div className={"w-full pb-3 md:py-0 h-40 overflow-hidden"}>
+                      <UnepImage
+                        imageUrl={`${parseImageURL(node)}`}
+                        nodeType={node._source.type}
+                        alt={node._source.title}
+                        height={"160px"}
+                        width={"100%"}
+                      />
+                    </div>
+
+                    <div className="my-3 uppercase flex md:flex-row">
+                      <div className={"mr-2"}>
+                        {new Date(
+                          node._source.publication_date
+                        ).toLocaleDateString("en-GB", {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        })}
+                      </div>
+                      {parseContentType(node) !== undefined && (
+                        <>
+                          <span className={"mr-2"}>|</span>
+                          <div>{parseContentType(node)}</div>
+                        </>
+                      )}
+                    </div>
+
+                    <div className={"flex md:flex-row"}>
+                      <div className={"w-100 md:w-full"}>
+                        <div
+                          className={
+                            "text-sm md:text-base font-bold leading-snug md:leading-normal pr-0 pb-3 md:pb-0 text-blue-100 hover:text-opacity-75"
+                          }
+                        >
+                          <a href={`https://www.unep.org${node._source.path}`}>
+                            {decipherTitleOrName(node._source)}
+                          </a>
+                        </div>
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html: decipherSynopsisOrBiography(node._source),
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
+          ))}
+        </div>
+      )}
       {/* {'keywords' in filterObject && filterObject.keywords !== "" && (
             <>
             <div className="flex flex-row flex-wrap mb-6">

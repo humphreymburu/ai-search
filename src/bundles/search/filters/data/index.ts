@@ -106,12 +106,19 @@ export const sidebarFilters: QueryFilter[] = [
     ],
   },
   {
-    name: 'Topics',
+    name: "Topics",
     fields: [
       {
-        field_name: 'type',
-        value: ['landing_page', 'our_work', 'regional_program_activity_work', 'page', 'feature_portal', 'stub_content']
-      }
-    ]
+        field_name: "type",
+        value: [
+          "landing_page",
+          "our_work",
+          "regional_program_activity_work",
+          "page",
+          "feature_portal",
+          "stub_content",
+        ],
+      },
+    ],
   },
 ];

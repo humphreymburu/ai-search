@@ -1,6 +1,4 @@
-import type {
-  Result,
-} from "@unep/utils/types/search-result.type";
+import type { Result } from "@unep/utils/types/search-result.type";
 /**
  * Get the correct image url depending on the node type.
  *
@@ -10,9 +8,16 @@ export const parseImageURL = (node: Result) => {
   let url;
 
   if (
-    ["press_release", "article", "event_item", "report_flagship"].includes(
-      node._source.type
-    )
+    [
+      "press_release",
+      "article",
+      "event_item",
+      "report_flagship",
+      "landing_page",
+      "our_work",
+      "regional_program_activity_work",
+      "page",
+    ].includes(node._source.type)
   ) {
     url = node._source.billboard_image ? node._source.billboard_image?.url : "";
   } else if (["resource"].includes(node._source.type)) {
@@ -36,7 +41,7 @@ export const parseContentType = (node: Result) => {
   }
 
   if (node._source.story_type !== undefined) {
-    type = node._source.story_type?.name;
+    type = node._source.story_type?.name || node._source.story_type?.[0].name;
   }
 
   if (node._source.type === "press_release") {
@@ -48,7 +53,7 @@ export const parseContentType = (node: Result) => {
   }
 
   if (node._source.type === "resource") {
-    return node._source.resource_type?.name;
+    return node._source.resource_type?.name || node._source.resource_type?.[0].name;
   }
 
   if (node._source.type === "event_item") {
@@ -61,6 +66,17 @@ export const parseContentType = (node: Result) => {
 
   if (node._source.type === "report_flagship") {
     return "Flagship Report";
+  }
+
+  if (
+    node._source.type === "landing_page" ||
+    node._source.type === "our_work" ||
+    node._source.type === "feature_portal" ||
+    node._source.type === "stub_content" ||
+    node._source.type === "regional_program_activity_work" ||
+    node._source.type === "page"
+  ) {
+    return "Topic";
   }
 
   return type;

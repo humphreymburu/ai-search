@@ -9,6 +9,11 @@ function CurrentPosition({
   current_page,
   items_per_page,
 }: CurrentPositionProps) {
+  
+  if (total_items <= 0) {
+    return null; // Return null to prevent rendering anything
+  }
+  
   const computedCurrentPageStart = () => {
     if (current_page > 1) {
       return (items_per_page ?? 20) * (current_page - 1) + 1;
@@ -18,11 +23,12 @@ function CurrentPosition({
   };
 
   const computedPageEnd = () => {
+
     if (current_page > 1) {
       return (items_per_page ?? 20) * current_page;
     }
 
-    return items_per_page ?? 20;
+    return items_per_page ?? total_items < 20 ? total_items : 20;
   };
 
   return (
