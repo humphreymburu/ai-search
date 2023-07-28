@@ -115,11 +115,11 @@ const query = (filterObject: FilterObject) => {
         {
           multi_match: {
             query: "keywords" in filterObject ? filterObject.keywords : "",
+            analyzer: "standard",
             type: "cross_fields",
             operator: "and",
             minimum_should_match: "75%",
             slop: 100,
-            analyzer: "standard",
             fields: [
               "title^50",
               "body^15",
@@ -238,10 +238,18 @@ const query = (filterObject: FilterObject) => {
               multi_match: {
                 query: "keywords" in filterObject ? filterObject.keywords : "",
                 type: "cross_fields",
-                analyzer: "standard",
                 operator: "and",
+                analyzer: "standard",
                 auto_generate_synonyms_phrase_query: true,
-                fields: ["title^50", "body^15"],
+                fields: ["title^50"],
+              },
+            },
+            {
+              match_phrase: {
+                title: {
+                  query: "keywords" in filterObject ? filterObject.keywords : "",
+                  analyzer: "standard",
+                },
               },
             },
             {
@@ -263,17 +271,10 @@ const query = (filterObject: FilterObject) => {
                 query: "keywords" in filterObject ? filterObject.keywords : "",
                 type: "phrase",
                 fields: ["title^50", "body^15"],
+                analyzer: "standard",
               },
             },
-            {
-              match_phrase: {
-                title: {
-                  query:
-                    "keywords" in filterObject ? filterObject.keywords : "",
-                  analyzer: "standard",
-                },
-              },
-            },
+            
             {
               match: { langcode: "en" },
             },
@@ -291,6 +292,7 @@ const query = (filterObject: FilterObject) => {
           ],
         },
       },
+      sort: sort_by()
     })
 
     .query({
@@ -331,7 +333,7 @@ const query = (filterObject: FilterObject) => {
             },
           ],
         },
-      },
+      }
     })
 
     .query({
@@ -346,16 +348,7 @@ const query = (filterObject: FilterObject) => {
                 //"fuzzy_transpositions": true,
                 analyzer: "standard",
                 auto_generate_synonyms_phrase_query: true,
-                fields: ["title^55", "body^10", "speech_details.person_name"],
-              },
-            },
-            {
-              match_phrase: {
-                body: {
-                  query:
-                    "keywords" in filterObject ? filterObject.keywords : "",
-                  boost: 0.9,
-                },
+                fields: ["title^55", "body^5", "speech_details.person_name"],
               },
             },
             {
@@ -365,8 +358,19 @@ const query = (filterObject: FilterObject) => {
               match: { langcode: "en" },
             },
           ],
+          should:[
+            {
+              match_phrase: {
+                title: {
+                  query: "keywords" in filterObject ? filterObject.keywords : "",
+                  analyzer: "standard",
+                },
+              },
+            },
+          ]
         },
       },
+      sort: sort_by()
     })
 
     .build();
