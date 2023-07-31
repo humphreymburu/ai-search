@@ -14,8 +14,7 @@ function SearchBox({ filterObject, router }) {
     const newPath = { ...filterObject, ...{ keywords: removeSpaces(val) } };
 
     // if the keywords are blank omit them from the url
-    const pickedItems =
-      keywords.length > 0 ? newPath : omit(newPath, ["keywords"]);
+    const pickedItems = val.length > 0 ? newPath : omit(newPath, ["keywords"]);
 
     router.push(
       `/resources/filter/${convertFilterObjectToUrl(pickedItems).join("/")}`,

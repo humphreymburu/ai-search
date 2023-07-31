@@ -1,0 +1,158 @@
+{
+    "jsonapi": {
+        "version": "1.0",
+        "meta": {
+            "links": {
+                "self": {
+                    "href": "http:\/\/jsonapi.org\/format\/1.0\/"
+                }
+            }
+        }
+    },
+    "data": [
+        {
+            "type": "node--homepage_content",
+            "id": "4b846235-f7bc-401c-8b05-d33acf083d58",
+            "links": {
+                "self": {
+                    "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58?resourceVersion=id%3A3295"
+                }
+            },
+            "attributes": {
+                "drupal_internal__nid": 1698,
+                "drupal_internal__vid": 3295,
+                "langcode": "en",
+                "revision_timestamp": "2023-03-16T11:08:46+00:00",
+                "revision_log": null,
+                "status": true,
+                "title": "The UN\u0027s highest environmental honour",
+                "created": "2020-10-16T09:25:57+00:00",
+                "changed": "2023-03-14T03:19:48+00:00",
+                "promote": false,
+                "sticky": false,
+                "default_langcode": true,
+                "revision_translation_affected": null,
+                "metatag": null,
+                "path": {
+                    "alias": null,
+                    "pid": null,
+                    "langcode": "en"
+                },
+                "content_translation_source": "und",
+                "content_translation_outdated": false,
+                "body": {
+                    "value": "\u003Cp\u003EIn 2023, UNEP seeks\u003Cstrong\u003E \u003C\/strong\u003Enominations of individuals, organisations, and governments working on sustainable solutions to eliminate plastic pollution.\u0026nbsp;\u003Cstrong\u003ENominations are open to everyone from 14 March to 14 April 2023. \u003C\/strong\u003E\u003C\/p\u003E\r\n",
+                    "format": "basic_html",
+                    "processed": "",
+                    "summary": ""
+                },
+                "field_billboard_sub_title": "2020 Laureates will be announced in December",
+                "field_compilation_text": "Champions of the Earth inspire, mobilize and act to tackle the greatest environmental challenges of our time.",
+                "field_compilation_video": {
+                    "uri": "https:\/\/youtu.be\/QV82Mgg9WVc",
+                    "title": "",
+                    "options": []
+                },
+                "field_cta_link": {
+                    "uri": "https:\/\/flipboard.com\/@unep\/champions-of-the-earth-6hbg1n1az",
+                    "title": "",
+                    "options": {
+                        "attributes": {
+                            "target": "_blank"
+                        }
+                    }
+                },
+                "field_cta_title": "See what the media is saying about Champions of the Earth",
+                "field_photo_credit": {
+                    "uri": "internal:#",
+                    "title": "UNEP",
+                    "options": []
+                },
+                "field_readmore_link": {
+                    "uri": "internal:\/championsofearth\/laureates",
+                    "title": "View Past Winners",
+                    "options": []
+                },
+                "field_slider_link": {
+                    "uri": "internal:\/championsofearth\/how-we-find-our-champions",
+                    "title": "Nominate a Champion",
+                    "options": []
+                }
+            },
+            "relationships": {
+                "node_type": {
+                    "data": null,
+                    "links": {
+                        "self": {
+                            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58\/relationships\/node_type?resourceVersion=id%3A3295"
+                        }
+                    }
+                },
+                "revision_uid": {
+                    "data": null,
+                    "links": {
+                        "self": {
+                            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58\/relationships\/revision_uid?resourceVersion=id%3A3295"
+                        }
+                    }
+                },
+                "uid": {
+                    "data": null,
+                    "links": {
+                        "self": {
+                            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58\/relationships\/uid?resourceVersion=id%3A3295"
+                        }
+                    }
+                },
+                "field_act_for_nature": {
+                    "data": null,
+                    "links": {
+                        "self": {
+                            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58\/relationships\/field_act_for_nature?resourceVersion=id%3A3295"
+                        }
+                    }
+                },
+                "field_award_categories": {
+                    "data": [],
+                    "links": {
+                        "self": {
+                            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58\/relationships\/field_award_categories?resourceVersion=id%3A3295"
+                        }
+                    }
+                },
+                "field_banner_image": {
+                    "data": [],
+                    "links": {
+                        "self": {
+                            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58\/relationships\/field_banner_image?resourceVersion=id%3A3295"
+                        }
+                    }
+                },
+                "field_compilation_image": {
+                    "data": null,
+                    "links": {
+                        "self": {
+                            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58\/relationships\/field_compilation_image?resourceVersion=id%3A3295"
+                        }
+                    }
+                },
+                "field_cta_image": {
+                    "data": null,
+                    "links": {
+                        "self": {
+                            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content\/4b846235-f7bc-401c-8b05-d33acf083d58\/relationships\/field_cta_image?resourceVersion=id%3A3295"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "meta": {
+        "count": 1
+    },
+    "links": {
+        "self": {
+            "href": "https:\/\/champions-d8.ddev.site\/content\/api\/SGmdGvEhu6HEY0gTFFS4\/node\/homepage_content"
+        }
+    }
+}
