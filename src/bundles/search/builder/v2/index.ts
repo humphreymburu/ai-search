@@ -247,7 +247,8 @@ const query = (filterObject: FilterObject) => {
             {
               match_phrase: {
                 title: {
-                  query: "keywords" in filterObject ? filterObject.keywords : "",
+                  query:
+                    "keywords" in filterObject ? filterObject.keywords : "",
                   analyzer: "standard",
                 },
               },
@@ -274,7 +275,7 @@ const query = (filterObject: FilterObject) => {
                 analyzer: "standard",
               },
             },
-            
+
             {
               match: { langcode: "en" },
             },
@@ -292,7 +293,7 @@ const query = (filterObject: FilterObject) => {
           ],
         },
       },
-      sort: sort_by()
+      sort: sort_by(),
     })
 
     .query({
@@ -333,7 +334,7 @@ const query = (filterObject: FilterObject) => {
             },
           ],
         },
-      }
+      },
     })
 
     .query({
@@ -348,7 +349,12 @@ const query = (filterObject: FilterObject) => {
                 //"fuzzy_transpositions": true,
                 analyzer: "standard",
                 auto_generate_synonyms_phrase_query: true,
-                fields: ["title^55", "body^5", "speech_details.person_name"],
+                fields: [
+                  "title^55",
+                  "body^5",
+                  "speech_details.person_name",
+                  "synopsis",
+                ],
               },
             },
             {
@@ -358,19 +364,20 @@ const query = (filterObject: FilterObject) => {
               match: { langcode: "en" },
             },
           ],
-          should:[
+          should: [
             {
               match_phrase: {
                 title: {
-                  query: "keywords" in filterObject ? filterObject.keywords : "",
+                  query:
+                    "keywords" in filterObject ? filterObject.keywords : "",
                   analyzer: "standard",
                 },
               },
             },
-          ]
+          ],
         },
       },
-      sort: sort_by()
+      sort: sort_by(),
     })
 
     .build();
