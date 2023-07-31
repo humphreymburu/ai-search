@@ -353,7 +353,7 @@ const query = (filterObject: FilterObject) => {
                   "title^55",
                   "body^5",
                   "speech_details.person_name",
-                  "synopsis",
+                  "synopsis^10",
                 ],
               },
             },
