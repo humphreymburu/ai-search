@@ -1,9 +1,9 @@
-const ChampionsOfEarth = () => {
+async function ChampionsOfEarthHomepage() {
   return (
     <div>
-      <h1>Champions of Earth</h1>
+      <h1>Champions of Earth Homepage</h1>
     </div>
   );
-};
+}
 
-export default ChampionsOfEarth;
+export default ChampionsOfEarthHomepage;
