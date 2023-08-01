@@ -48,6 +48,7 @@ const Resources: NextPage<ResourcesProps> = (props) => {
   });
 
   useEffect(() => {
+    filterObject.langcode = locale;
     setSearchQuery(UnepSearchQuery(filterObject));
   }, [filterObject]);
 
