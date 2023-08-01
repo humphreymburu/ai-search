@@ -1,5 +1,8 @@
 import { useTranslation } from "next-i18next";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { convertFilterObjectToUrl } from "@unep/bundles/search/filters/utils";
+import withSearchParameters from "@unep/bundles/search/withSearchParameters";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
 import type { RootState } from "@unep/store/Store";
 
@@ -10,7 +13,7 @@ import type { RootState } from "@unep/store/Store";
  *
  * @constructor
  */
-export default function Pagination() {
+function Pagination({ filterObject, router }) {
   const { t } = useTranslation();
 
   const dispatch = useDispatch();
@@ -25,7 +28,7 @@ export default function Pagination() {
     const total = search.pagination?.total;
 
     if (total) {
-      return Math.ceil(total / 25);
+      return Math.ceil(total / 20);
     }
     return 1;
   };
@@ -37,6 +40,18 @@ export default function Pagination() {
   const handlePrev = (offset) => {
     dispatch(setPaginationPayload({ offset: offset }));
   };
+
+  useEffect(() => {
+    const newPath = { ...filterObject, ...{ page: offset } };
+
+    router.push(
+      `/resources/filter/${convertFilterObjectToUrl(newPath).join("/")}`,
+      null,
+      {
+        shallow: true,
+      }
+    );
+  }, [offset]);
 
   return (
     <div className={"flex"}>
@@ -79,3 +94,5 @@ export default function Pagination() {
     </div>
   );
 }
+
+export default withSearchParameters(Pagination);

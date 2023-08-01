@@ -7,7 +7,6 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
-import PropTypes from "prop-types";
 import React from "react";
 import { useDetectClickOutside } from "react-detect-click-outside";
 import LanguageLink from "./LanguageLink";
@@ -18,7 +17,7 @@ library.add(faChevronUp, faChevronDown, faSearch);
 function LanguageSwitcher({ menuStatus, toggleMenuStatus }) {
   const router = useRouter();
 
-  const { pathname, locale } = router;
+  const { locale } = router;
 
   const { t } = useTranslation();
 
@@ -97,8 +96,8 @@ function LanguageSwitcher({ menuStatus, toggleMenuStatus }) {
                 name={t(parseLanguageAbbreviations(language))}
                 href={
                   language === "en"
-                    ? `${pathname}`
-                    : `/${language.replace(`/${locale}`, "")}${pathname}`
+                    ? `/resources/filter`
+                    : `/${language.replace(`/${locale}`, "")}/resources/filter`
                 }
                 key={key}
               />
@@ -109,11 +108,5 @@ function LanguageSwitcher({ menuStatus, toggleMenuStatus }) {
     </div>
   );
 }
-
-LanguageSwitcher.propTypes = {
-  menuStatus: PropTypes.bool,
-  toggleMenuStatus: PropTypes.func,
-  pageContext: PropTypes.object,
-};
 
 export default LanguageSwitcher;
