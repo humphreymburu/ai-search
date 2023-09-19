@@ -197,7 +197,7 @@ const query = (filterObject: FilterObject) => {
   return QueryBuilder()
     .index("v5")
     .query({
-      from: "page" in filterObject ? filterObject.page! * 20 + 1 : 0,
+      from: "page" in filterObject ? filterObject.page! * 20 : 0,
       size: 20,
       query: {
         bool: {
