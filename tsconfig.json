@@ -31,6 +31,9 @@
       ],
       "@unep/utils/*": [
         "src/utils/*"
+      ],
+      "@unep/styles/*": [
+        "src/styles/*"
       ]
     },
     "incremental": true,

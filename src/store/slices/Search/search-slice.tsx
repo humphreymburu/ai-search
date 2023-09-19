@@ -56,7 +56,7 @@ export const searchSlice = createSlice({
     },
     pagination: {
       offset: 0,
-      limit: 25,
+      limit: 20,
       total: 0,
     },
   } as SearchSliceState,

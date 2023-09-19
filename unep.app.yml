@@ -9,6 +9,20 @@ ingress:
         path: /resources
       - pathType: Prefix
         path: /resources/filter
+      - pathType: Prefix
+        path: /fr/resources/filter
+      - pathType: Prefix
+        path: /es/resources/filter
+      - pathType: Prefix
+        path: /ru/resources/filter
+      - pathType: Prefix
+        path: /sw/resources/filter
+      - pathType: Prefix
+        path: /zh-hans/resources/filter
+      - pathType: Prefix
+        path: /pt-br/resources/filter
+      - pathType: Prefix
+        path: /ar/resources/filter
       - pathType: Exact
         path: /fr/resources
       - pathType: Exact
