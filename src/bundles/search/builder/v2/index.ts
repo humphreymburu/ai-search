@@ -11,6 +11,7 @@ export const ConcreteFilterObject = z.strictObject({
   page: z.number().optional(),
   tags: z.string().optional(),
   main_tag: z.string().optional(),
+  secondary_topics: z.string().optional(),
   topics: z.string().optional(),
   resource_type: z.string().optional(),
   story_type: z.string().optional(),
@@ -62,13 +63,29 @@ const query = (filterObject: FilterObject) => {
   };
 
   const main_topic = () => {
-    if ("main_topic" in filterObject) {
+    if ("topics" in filterObject) {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-expect-error
-      return filterObject.main_topic.split(",").map((tag) => {
+      return filterObject.topics.split(",").map((tag) => {
         return {
           match: {
-            "main_topic.id": tag,
+            "topics.id": tag,
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
+  const secondary_topic = () => {
+    if ("secondary_topics" in filterObject) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
+      return filterObject.secondary_topics.split(",").map((tag) => {
+        return {
+          match: {
+            "secondary_topics.id": tag,
           },
         };
       });
@@ -210,6 +227,7 @@ const query = (filterObject: FilterObject) => {
             ...filterByType(),
             ...tags(),
             ...main_topic(),
+            ...secondary_topic(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
