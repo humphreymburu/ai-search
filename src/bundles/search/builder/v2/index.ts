@@ -211,207 +211,194 @@ const query = (filterObject: FilterObject) => {
     return;
   };
 
-  return (
-    QueryBuilder()
-      // const queryBuilder = QueryBuilder()
-
-      .index("v5")
-      .query({
-        from: "page" in filterObject ? filterObject.page! * 20 : 0,
-        size: 20,
-        query: {
-          bool: {
-            // minimum_should_match: 1,
-            must: [
-              ...keywords(),
-              ...mainTag(),
-              ...resource_type(),
-              ...story_type(),
-              ...filterByType(),
-              ...tags(),
-              ...main_topic(),
-              ...secondary_topic(),
-              {
-                match: {
-                  langcode: filterObject.langcode ?? "en",
-                },
+  return QueryBuilder()
+    .index("v5")
+    .query({
+      from: "page" in filterObject ? filterObject.page! * 20 : 0,
+      size: 20,
+      query: {
+        bool: {
+          // minimum_should_match: 1,
+          must: [
+            ...keywords(),
+            ...mainTag(),
+            ...resource_type(),
+            ...story_type(),
+            ...filterByType(),
+            ...tags(),
+            ...main_topic(),
+            ...secondary_topic(),
+            {
+              match: {
+                langcode: filterObject.langcode ?? "en",
               },
-              {
-                match: {
-                  status: true,
-                },
+            },
+            {
+              match: {
+                status: true,
               },
-            ],
-            should: [],
-            must_not: [],
-          },
+            },
+          ],
+          should: [],
+          must_not: [],
         },
-        sort: sort_by(),
-      })
+      },
+      sort: sort_by(),
+    })
 
-      .query({
-        from: 0,
-        size: 20,
-        query: {
-          bool: {
-            must: [
-              {
-                multi_match: {
+    .query({
+      from: 0,
+      size: 20,
+      query: {
+        bool: {
+          must: [
+            {
+              multi_match: {
+                query: "keywords" in filterObject ? filterObject.keywords : "",
+                type: "cross_fields",
+                operator: "and",
+                analyzer: "standard",
+                auto_generate_synonyms_phrase_query: true,
+                fields: ["title^50"],
+              },
+            },
+            {
+              match_phrase: {
+                title: {
                   query:
                     "keywords" in filterObject ? filterObject.keywords : "",
-                  type: "cross_fields",
-                  operator: "and",
-                  analyzer: "standard",
-                  auto_generate_synonyms_phrase_query: true,
-                  fields: ["title^50"],
-                },
-              },
-              {
-                match_phrase: {
-                  title: {
-                    query:
-                      "keywords" in filterObject ? filterObject.keywords : "",
-                    analyzer: "standard",
-                  },
-                },
-              },
-              {
-                bool: {
-                  should: [
-                    {
-                      match: { type: "report_flagship" },
-                    },
-                    {
-                      match: { type: "resource" },
-                    },
-                  ],
-                },
-              },
-            ],
-            should: [
-              {
-                multi_match: {
-                  query:
-                    "keywords" in filterObject ? filterObject.keywords : "",
-                  type: "phrase",
-                  fields: ["title^50", "body^15"],
                   analyzer: "standard",
                 },
               },
-
-              {
-                match: { langcode: "en" },
-              },
-            ],
-            must_not: [
-              {
-                wildcard: {
-                  title: {
-                    value: "CPR*",
-                    boost: 1.0,
-                    rewrite: "constant_score",
+            },
+            {
+              bool: {
+                should: [
+                  {
+                    match: { type: "report_flagship" },
                   },
-                },
+                  {
+                    match: { type: "resource" },
+                  },
+                ],
               },
-            ],
-          },
-        },
-        sort: sort_by(),
-      })
+            },
+          ],
+          should: [
+            {
+              multi_match: {
+                query: "keywords" in filterObject ? filterObject.keywords : "",
+                type: "phrase",
+                fields: ["title^50", "body^15"],
+                analyzer: "standard",
+              },
+            },
 
-      .query({
-        from: 0,
-        size: 20,
-        query: {
-          bool: {
-            must: [
-              {
-                multi_match: {
-                  query:
-                    "keywords" in filterObject ? filterObject.keywords : "",
-                  fields: ["name"],
-                  operator: "and",
-                  fuzziness: 3,
-                  fuzzy_transpositions: false,
-                  prefix_length: 2,
-                  max_expansions: 3,
+            {
+              match: { langcode: "en" },
+            },
+          ],
+          must_not: [
+            {
+              wildcard: {
+                title: {
+                  value: "CPR*",
+                  boost: 1.0,
+                  rewrite: "constant_score",
                 },
               },
-              {
-                match: { langcode: "en" },
-              },
-              {
-                match: { include_profile: "true" },
-              },
-            ],
-            should: [
-              {
-                multi_match: {
-                  query:
-                    "keywords" in filterObject ? filterObject.keywords : "",
-                  fields: ["name"],
-                  operator: "or",
-                  fuzzy_transpositions: false,
-                  fuzziness: 3,
-                  prefix_length: 2,
-                  max_expansions: 3,
-                },
-              },
-            ],
-          },
+            },
+          ],
         },
-      })
+      },
+      sort: sort_by(),
+    })
 
-      .query({
-        query: {
-          bool: {
-            must: [
-              {
-                multi_match: {
+    .query({
+      from: 0,
+      size: 20,
+      query: {
+        bool: {
+          must: [
+            {
+              multi_match: {
+                query: "keywords" in filterObject ? filterObject.keywords : "",
+                fields: ["name"],
+                operator: "and",
+                fuzziness: 3,
+                fuzzy_transpositions: false,
+                prefix_length: 2,
+                max_expansions: 3,
+              },
+            },
+            {
+              match: { langcode: "en" },
+            },
+            {
+              match: { include_profile: "true" },
+            },
+          ],
+          should: [
+            {
+              multi_match: {
+                query: "keywords" in filterObject ? filterObject.keywords : "",
+                fields: ["name"],
+                operator: "or",
+                fuzzy_transpositions: false,
+                fuzziness: 3,
+                prefix_length: 2,
+                max_expansions: 3,
+              },
+            },
+          ],
+        },
+      },
+    })
+
+    .query({
+      query: {
+        bool: {
+          must: [
+            {
+              multi_match: {
+                query: "keywords" in filterObject ? filterObject.keywords : "",
+                type: "cross_fields",
+                //"fuzziness": "AUTO",
+                //"fuzzy_transpositions": true,
+                analyzer: "standard",
+                auto_generate_synonyms_phrase_query: true,
+                fields: [
+                  "title^55",
+                  "body^5",
+                  "speech_details.person_name",
+                  "synopsis^10",
+                ],
+              },
+            },
+            {
+              match: { "story_type.name": "Speech" },
+            },
+            {
+              match: { langcode: "en" },
+            },
+          ],
+          should: [
+            {
+              match_phrase: {
+                title: {
                   query:
                     "keywords" in filterObject ? filterObject.keywords : "",
-                  type: "cross_fields",
-                  //"fuzziness": "AUTO",
-                  //"fuzzy_transpositions": true,
                   analyzer: "standard",
-                  auto_generate_synonyms_phrase_query: true,
-                  fields: [
-                    "title^55",
-                    "body^5",
-                    "speech_details.person_name",
-                    "synopsis^10",
-                  ],
                 },
               },
-              {
-                match: { "story_type.name": "Speech" },
-              },
-              {
-                match: { langcode: "en" },
-              },
-            ],
-            should: [
-              {
-                match_phrase: {
-                  title: {
-                    query:
-                      "keywords" in filterObject ? filterObject.keywords : "",
-                    analyzer: "standard",
-                  },
-                },
-              },
-            ],
-          },
+            },
+          ],
         },
-        sort: sort_by(),
-      })
+      },
+      sort: sort_by(),
+    })
 
-      .build()
-  );
-  //const builtQuery = queryBuilder.build();
-  //console.log("Generated Query:", JSON.stringify(builtQuery, null, 2));
-
-  //return builtQuery;
+    .build();
 };
 
 export { query as UnepSearchQuery };
