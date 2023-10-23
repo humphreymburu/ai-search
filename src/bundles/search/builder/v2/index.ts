@@ -30,6 +30,31 @@ export type FilterObject = z.infer<typeof ConcreteFilterObject>;
  * With a more settled DSL this will keep improving on readability and usability.
  */
 const query = (filterObject: FilterObject) => {
+  const allTags = () => {
+    if ("alltags" in filterObject) {
+      return filterObject.alltags.split(",").map((tag) => {
+        return {
+          bool: {
+            should: [
+              {
+                match: {
+                  "tags.id": tag,
+                },
+              },
+              {
+                match: {
+                  "main_tags.id": tag,
+                },
+              },
+            ],
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
   const tags = () => {
     if ("tags" in filterObject) {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -245,6 +270,7 @@ const query = (filterObject: FilterObject) => {
             ...main_topic(),
             ...secondary_topic(),
             ...regions(),
+            ...allTags(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
