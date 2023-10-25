@@ -43,7 +43,7 @@ const query = (filterObject: FilterObject) => {
               },
               {
                 match: {
-                  "main_tags.id": tag,
+                  "main_tag.id": tag,
                 },
               },
             ],
