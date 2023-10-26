@@ -11,6 +11,7 @@ export const ConcreteFilterObject = z.strictObject({
   page: z.number().optional(),
   tags: z.string().optional(),
   main_tag: z.string().optional(),
+  alltags: z.string().optional(),
   secondary_topics: z.string().optional(),
   topics: z.string().optional(),
   resource_type: z.string().optional(),
