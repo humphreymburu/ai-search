@@ -31,6 +31,7 @@ export type Node = {
   available_translations_links: string;
   nid: number;
   include_profile?: boolean;
+  type_event: string;
 };
 
 export type Result = {

@@ -43,14 +43,27 @@ function Pagination({ filterObject, router }) {
 
   useEffect(() => {
     const newPath = { ...filterObject, ...{ page: offset } };
+    const isResourcesPage = router.route === "/resources/[...filter]";
+    const isEventsPage = router.route === "/events/[...filter]";
 
-    router.push(
-      `/resources/filter/${convertFilterObjectToUrl(newPath).join("/")}`,
-      null,
-      {
-        shallow: true,
-      }
-    );
+    if (isResourcesPage) {
+      router.push(
+        `/resources/filter/${convertFilterObjectToUrl(newPath).join("/")}`,
+        null,
+        {
+          shallow: true,
+        }
+      );
+    } else if (isEventsPage) {
+      // Logic for the "events" page
+      router.push(
+        `/events/filter/${convertFilterObjectToUrl(newPath).join("/")}`,
+        null,
+        {
+          shallow: true,
+        }
+      );
+    }
   }, [offset]);
 
   return (
