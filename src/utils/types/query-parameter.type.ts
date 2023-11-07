@@ -21,6 +21,7 @@ export type QueryParameterType = {
   region?: number[];
   resource_type?: number[];
   story_type?: number[];
+  event_type?: number[];
   topic?: number[];
   type: string;
   sort: string;
