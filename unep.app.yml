@@ -2,46 +2,44 @@ name: headless-v0
 stack: nextjs
 version: 13
 ingress:
-    host: www.unep.org
-    weight: 799
-    paths:
-      - pathType: Exact
-        path: /resources
-      - pathType: Prefix
-        path: /resources/filter
-      - pathType: Prefix
-        path: /fr/resources/filter
-      - pathType: Prefix
-        path: /es/resources/filter
-      - pathType: Prefix
-        path: /ru/resources/filter
-      - pathType: Prefix
-        path: /sw/resources/filter
-      - pathType: Prefix
-        path: /zh-hans/resources/filter
-      - pathType: Prefix
-        path: /pt-br/resources/filter
-      - pathType: Prefix
-        path: /ar/resources/filter
-      - pathType: Exact
-        path: /fr/resources
-      - pathType: Exact
-        path: /ru/resources
-      - pathType: Exact
-        path: /zh-hans/resources
-      - pathType: Exact
-        path: /pt-br/resources
-      - pathType: Exact
-        path: /es/resources
-      - pathType: Exact
-        path: /ar/resources
-      - pathType: Exact
-        path: /sw/resources
-      - pathType: Prefix
-        path: /api
-      - pathType: Prefix
-        path: /widgets
-      - pathType: Exact
-        path: /beta/resources
+  host: www.unep.org
+  weight: 799
+  paths:
+    - pathType: Exact
+      path: /resources
+    - pathType: Prefix
+      path: /resources/filter
+    - pathType: Prefix
+      path: /fr/resources/filter
+    - pathType: Prefix
+      path: /es/resources/filter
+    - pathType: Prefix
+      path: /ru/resources/filter
+    - pathType: Prefix
+      path: /sw/resources/filter
+    - pathType: Prefix
+      path: /zh-hans/resources/filter
+    - pathType: Prefix
+      path: /pt-br/resources/filter
+    - pathType: Prefix
+      path: /ar/resources/filter
+    - pathType: Exact
+      path: /fr/resources
+    - pathType: Exact
+      path: /ru/resources
+    - pathType: Exact
+      path: /zh-hans/resources
+    - pathType: Exact
+      path: /pt-br/resources
+    - pathType: Exact
+      path: /es/resources
+    - pathType: Exact
+      path: /ar/resources
+    - pathType: Exact
+      path: /sw/resources
+    - pathType: Prefix
+      path: /api
+    - pathType: Prefix
+      path: /events
 analytics:
   gtm_tag: "GTM-KGV3SQ"
