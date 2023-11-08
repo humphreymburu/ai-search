@@ -40,7 +40,6 @@ function DefaultSortBox({ filterObject, router }: DefaultSearchProps) {
     const newPath = { ...filterObject, ...{ sort_by: selectedOption.value } };
 
     setDefaultOption(selectedOption.value);
-
     router.push(
       `/events/filter/${convertFilterObjectToUrl(newPath).join("/")}`,
       undefined,
