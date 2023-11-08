@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import SearchBox from "@unep/bundles/events/filters/SearchBox";
-import { getActiveFilter } from "@unep/bundles/search/filters/utils";
-import { PreviewItems } from "@unep/bundles/search/results/preview-items";
-import DefaultSortBox from "@unep/bundles/search/sort";
+import { getActiveFilter } from "@unep/bundles/events/filters/utils";
+import { PreviewItems } from "@unep/bundles/events/results/preview-items";
+import DefaultSortBox from "@unep/bundles/events/sort";
 import UnepImage from "@unep/components/Images/UnepImage";
 import Pagination from "@unep/components/pagination";
 import type { RootState } from "@unep/store/Store";
