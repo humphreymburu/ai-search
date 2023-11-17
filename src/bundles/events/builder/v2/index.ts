@@ -22,6 +22,7 @@ export const ConcreteFilterObject = z.strictObject({
   sort_order: z.string().default("desc"),
   country: z.string().optional(),
   regions: z.string().optional(),
+  event_month: z.string().default(),
 });
 
 export type FilterObject = z.infer<typeof ConcreteFilterObject>;
@@ -39,6 +40,45 @@ const query = (filterObject: FilterObject) => {
       "event_type.name": entityType,
     },
   }));
+
+  const getMonthFilter = (targetMonth, targetYear) => {
+    const monthMap = {
+      January: "01",
+      February: "02",
+      March: "03",
+      April: "04",
+      May: "05",
+      June: "06",
+      July: "07",
+      August: "08",
+      September: "09",
+      October: "10",
+      November: "11",
+      December: "12",
+    };
+
+    const targetMonthNumeric = monthMap[targetMonth];
+    const startDate = `${targetYear}-${targetMonthNumeric}-01T00:00:00+03:00`;
+
+    const end = new Date(startDate);
+    const endDateTimestamp = end.setMonth(end.getMonth() + 1);
+    const endDateFinal = new Date(endDateTimestamp).toISOString();
+
+    return [
+      {
+        bool: {
+          filter: {
+            range: {
+              event_start_date: {
+                gte: startDate,
+                lte: endDateFinal,
+              },
+            },
+          },
+        },
+      },
+    ];
+  };
 
   const regions = () => {
     if ("region" in filterObject) {
@@ -118,6 +158,15 @@ const query = (filterObject: FilterObject) => {
     return [];
   };
 
+  const dateFilterByMonth = () => {
+    if ("event_month" in filterObject) {
+      const [month, year] = filterObject.event_month.split("&");
+      return getMonthFilter(month, year);
+    }
+
+    return [];
+  };
+
   const dateFilterLatest = () => {
     if ("filter_by" in filterObject) {
       const filterOptions = filterObject.filter_by.split(",").map((filter) => {
@@ -176,6 +225,7 @@ const query = (filterObject: FilterObject) => {
             ...regions(),
             ...dateFilterPast(),
             ...dateFilterLatest(),
+            ...dateFilterByMonth(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
@@ -207,6 +257,17 @@ const query = (filterObject: FilterObject) => {
           terms: {
             field: "regions.name.keyword", // Replace with the actual field name in your index
             size: 10, // Adjust the size as needed
+          },
+        },
+        event_months: {
+          date_histogram: {
+            field: "event_start_date",
+            interval: "month", // Aggregate by month
+            format: "yyyy-MM-dd", // Format the month as "MM-yyyy"
+            min_doc_count: 0, // Include months with no events
+            order: {
+              _key: "asc", // Order by month in ascending order
+            },
           },
         },
       },

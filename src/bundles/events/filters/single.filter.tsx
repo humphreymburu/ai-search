@@ -65,7 +65,9 @@ function SingleFilter({ filter, filterObject }: SingleFilterProps) {
             (item) => item !== value
           ); // Remove the value
 
-          updatedFilterObjectsToApply[field.field_name] = updatedValuesArray;
+          // Join the updatedValuesArray into a single string
+          updatedFilterObjectsToApply[field.field_name] =
+            updatedValuesArray.join(",");
 
           // Remove the field if it has no values
           if (updatedFilterObjectsToApply[field.field_name].length === 0) {
@@ -111,7 +113,11 @@ function SingleFilter({ filter, filterObject }: SingleFilterProps) {
           key={field.value.toString()}
           label={t(filter.name)}
           value={field.value} // Use the field_name as the name for the checkbox
-          checked={filterObject && filterObject[filter.name]} // Check if the filter is active
+          checked={
+            filterObject &&
+            (filterObject[field.field_name]?.includes(field.value.toString()) ||
+              false) // Ensure checked is always defined
+          } // Check if the filter is active
           onChange={updateFilters}
         />
       ))}

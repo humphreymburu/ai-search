@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import SelectBox from "@unep/bundles/search/Form/SelectBox";
+import SelectBox from "@unep/bundles/events/Form/SelectBox";
 import { convertFilterObjectToUrl } from "../filters/utils";
 import type { DefaultSearchProps } from "../withSearchParameters";
 import withSearchParameters from "../withSearchParameters";

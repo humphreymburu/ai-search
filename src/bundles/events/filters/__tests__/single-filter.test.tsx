@@ -17,9 +17,17 @@ const singleFilterProps: SingleFilterProps = {
       },
     ],
   },
+
   filterObject: {
-    sort_by: "publication_date",
-    sort_order: "desc",
+    sort_by: "defaultSort", // provide a valid value for sort_by
+    sort_order: "asc", // provide a valid value for sort_order
+    // Add other properties as needed
+    keywords: undefined,
+    langcode: undefined,
+    page: undefined,
+    tags: undefined,
+    main_tag: undefined,
+    regions: undefined, // Add other properties as needed
   },
 };
 

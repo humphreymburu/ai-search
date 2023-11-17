@@ -101,29 +101,11 @@ export const eventTypeFilter: QueryFilter[] = [
     ],
   },
   {
-    name: "Working Group",
-    fields: [
-      {
-        field_name: "event_type",
-        value: ["511"],
-      },
-    ],
-  },
-  {
     name: "Workshop",
     fields: [
       {
         field_name: "event_type",
         value: ["171"],
-      },
-    ],
-  },
-  {
-    name: "Working Group Meeting",
-    fields: [
-      {
-        field_name: "event_type",
-        value: ["384"],
       },
     ],
   },
@@ -202,4 +184,8 @@ export const regionFilter: QueryFilter[] = [
       },
     ],
   },
+];
+
+export const eventDurationFilter = [
+  { name: "6 Months", fields: [{ field_name: "duration", value: "6" }] },
 ];

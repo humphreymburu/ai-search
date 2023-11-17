@@ -2,13 +2,10 @@ import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import type { FC } from "react";
 import { useSelector } from "react-redux";
-import {
-  eventTypeFilter,
-  regionFilter,
-} from "@unep/bundles/events/filters/data";
 import EventTypeFilter from "@unep/bundles/events/filters/EventTypeFilter";
 import CurrentPosition from "@unep/components/pagination/current-items";
 import type { RootState } from "@unep/store/Store";
+import DurationTypeFilter from "./DurationTypeFilter";
 import RegionFilter from "./RegionFilter";
 
 interface EventTypeFilter {
@@ -20,30 +17,24 @@ const FiltersWrapper: FC = () => {
   const router = useRouter();
   const { locale } = router;
   const { search, search_results } = useSelector((state: RootState) => state);
-  const eventTypesBuckets: { key: string; doc_count: number }[] =
-    search_results.aggregations.event_types.buckets;
-  const regionBuckets: { key: string; doc_count: number }[] =
-    search_results.aggregations.regions.buckets;
 
-  let filtersToRender: JSX.Element[] = [];
-  //let filterLabel = "Filter by Type"; // Default label
-  filtersToRender = [
-    <div key="eventTypeFilter">
-      <div className={"font-semibold uppercase text-sm my-4"}>
-        {t("Filter by Event Type")}
-      </div>
-      <EventTypeFilter
-        filters={eventTypeFilter}
-        eventTypesBuckets={eventTypesBuckets}
-      />
-    </div>,
-    <div key="regionFilter">
-      <div className={"font-semibold uppercase text-sm my-4"}>
-        {t("Filter by Region ")}
-      </div>
-      <RegionFilter filters={regionFilter} regionBuckets={regionBuckets} />
-    </div>,
-  ];
+  const eventMonthBuckets: { key: string | any; doc_count: number }[] =
+    search_results.aggregations.event_months.buckets;
+  const currentDate = new Date();
+  const sixMonthsAgo = new Date();
+  const filterBy = router.query.filter?.[3]?.split("=")[1];
+
+  // Filter the eventMonthBuckets based on the date range
+  const filteredEventMonthBuckets = eventMonthBuckets.filter((bucket) => {
+    const bucketDate = new Date(bucket.key);
+    if (filterBy === "latest") {
+      sixMonthsAgo.setMonth(currentDate.getMonth() + 6);
+      return bucketDate >= currentDate && bucketDate <= sixMonthsAgo;
+    } else {
+      sixMonthsAgo.setMonth(currentDate.getMonth() - 6);
+      return bucketDate <= currentDate && bucketDate >= sixMonthsAgo;
+    }
+  });
 
   return (
     <div
@@ -59,9 +50,28 @@ const FiltersWrapper: FC = () => {
         )}
       </div>
 
-      {filtersToRender.map((filterElement, key) => (
-        <div key={key}>{filterElement}</div>
-      ))}
+      <div key="eventTypeFilter">
+        <div className={"font-semibold uppercase text-sm my-4"}>
+          {t("Filter by Event Type")}
+        </div>
+        <EventTypeFilter />
+      </div>
+
+      <div key="regionFilter">
+        <div className={"font-semibold uppercase text-sm my-4"}>
+          {t("Filter by Region ")}
+        </div>
+        <RegionFilter />
+      </div>
+
+      {locale !== "ru" && locale !== "ar" && (
+        <div key="rangeFilter">
+          <div className={"font-semibold uppercase text-sm my-4"}>
+            {t("Filter by Duration ")}
+          </div>
+          <DurationTypeFilter eventMonthBuckets={filteredEventMonthBuckets} />
+        </div>
+      )}
     </div>
   );
 };
