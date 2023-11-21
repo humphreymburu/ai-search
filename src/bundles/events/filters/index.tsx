@@ -22,7 +22,16 @@ const FiltersWrapper: FC = () => {
     search_results.aggregations.event_months.buckets;
   const currentDate = new Date();
   const sixMonthsAgo = new Date();
-  const filterBy = router.query.filter?.[3]?.split("=")[1];
+
+  const queryParams = router.query.filter as string[] | undefined;
+
+  // Use conditional check to ensure queryParams is defined and has the "filter_by" property
+  const filterBy =
+    queryParams && queryParams.some((param) => param.startsWith("filter_by="))
+      ? Object.fromEntries(queryParams.map((param) => param.split("=")))[
+          "filter_by"
+        ]
+      : undefined;
 
   // Filter the eventMonthBuckets based on the date range
   const filteredEventMonthBuckets = eventMonthBuckets.filter((bucket) => {
