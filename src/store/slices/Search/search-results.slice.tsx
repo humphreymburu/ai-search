@@ -14,6 +14,9 @@ export const searchResultsSlice = createSlice({
       regions: {
         buckets: [],
       },
+      event_months: {
+        buckets: [],
+      },
     },
   },
   reducers: {

@@ -8,3 +8,11 @@ export function filterFilterArray(filterArray, keysSet) {
     (filter) => keysSet.has(filter.name) || filter.name === "All"
   );
 }
+
+export const formatMonthObject = (monthString) => {
+  const [year, month] = monthString.split("-");
+  const formattedDate = new Date(`${year}-${month}-01`);
+  const monthName = formattedDate.toLocaleString("default", { month: "long" });
+
+  return `${monthName}&${year}`;
+};
