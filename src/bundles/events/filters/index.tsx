@@ -73,14 +73,16 @@ const FiltersWrapper: FC = () => {
         <RegionFilter />
       </div>
 
-      {locale !== "ru" && locale !== "ar" && (
-        <div key="rangeFilter">
-          <div className={"font-semibold uppercase text-sm my-4"}>
-            {t("Filter by Duration ")}
+      {locale !== "ru" &&
+        locale !== "ar" &&
+        filteredEventMonthBuckets.length > 0 && (
+          <div key="rangeFilter">
+            <div className={"font-semibold uppercase text-sm my-4"}>
+              {t("Filter by Duration ")}
+            </div>
+            <DurationTypeFilter eventMonthBuckets={filteredEventMonthBuckets} />
           </div>
-          <DurationTypeFilter eventMonthBuckets={filteredEventMonthBuckets} />
-        </div>
-      )}
+        )}
     </div>
   );
 };
