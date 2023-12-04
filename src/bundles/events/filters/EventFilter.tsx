@@ -51,7 +51,9 @@ function EventFilter({ filterObject, router }: DefaultSearchProps) {
         onClick={handleClick}
         className="leading-8 transition-opacity hover:opacity-80 inline-block text-white border border-white text-sm uppercase font-normal px-4 py-1 no-underline w-60"
       >
-        {isUpcoming ? "View Upcoming" : "Revisit Past Events"}
+        {filterObject.filter_by === "latest"
+          ? "Revisit Past Events"
+          : "View Upcoming"}
       </button>
     </>
   );
