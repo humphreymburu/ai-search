@@ -143,10 +143,24 @@ const query = (filterObject: FilterObject) => {
       const filterOptions = filterObject.filter_by.split(",").map((filter) => {
         if (filter === "past") {
           return {
-            range: {
-              event_start_date: {
-                lte: "now-2d/d",
-              },
+            bool: {
+              should: [
+                {
+                  range: {
+                    event_end_date: {
+                      lte: "now-2d/d",
+                    },
+                  },
+                },
+                {
+                  range: {
+                    event_start_date: {
+                      lte: "now-2d/d",
+                    },
+                  },
+                },
+              ],
+              // minimum_should_match: 1,
             },
           };
         }
@@ -172,10 +186,24 @@ const query = (filterObject: FilterObject) => {
       const filterOptions = filterObject.filter_by.split(",").map((filter) => {
         if (filter === "latest") {
           return {
-            range: {
-              event_start_date: {
-                gte: "now-2d/d",
-              },
+            bool: {
+              should: [
+                {
+                  range: {
+                    event_end_date: {
+                      gte: "now-1d/d",
+                    },
+                  },
+                },
+                {
+                  range: {
+                    event_start_date: {
+                      gte: "now-2d/d",
+                    },
+                  },
+                },
+              ],
+              // minimum_should_match: 1,
             },
           };
         }
