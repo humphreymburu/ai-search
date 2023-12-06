@@ -7,6 +7,7 @@ import CurrentPosition from "@unep/components/pagination/current-items";
 import type { RootState } from "@unep/store/Store";
 import DurationTypeFilter from "./DurationTypeFilter";
 import RegionFilter from "./RegionFilter";
+import YearTypeFilter from "./YearTypeFilter";
 
 interface EventTypeFilter {
   name: string;
@@ -20,8 +21,9 @@ const FiltersWrapper: FC = () => {
 
   const eventMonthBuckets: { key: string | any; doc_count: number }[] =
     search_results.aggregations.event_months.buckets;
+
   const currentDate = new Date();
-  const sixMonthsAgo = new Date();
+  const newDate = new Date();
 
   const queryParams = router.query.filter as string[] | undefined;
 
@@ -36,14 +38,47 @@ const FiltersWrapper: FC = () => {
   // Filter the eventMonthBuckets based on the date range
   const filteredEventMonthBuckets = eventMonthBuckets.filter((bucket) => {
     const bucketDate = new Date(bucket.key);
+    newDate.setMonth(currentDate.getMonth() - 1); // Subtract one month
+
     if (filterBy === "latest") {
-      sixMonthsAgo.setMonth(currentDate.getMonth() + 6);
-      return bucketDate >= currentDate && bucketDate <= sixMonthsAgo;
-    } else {
-      sixMonthsAgo.setMonth(currentDate.getMonth() - 6);
-      return bucketDate <= currentDate && bucketDate >= sixMonthsAgo;
+      const sixMonthsAhead = new Date(currentDate);
+      sixMonthsAhead.setMonth(currentDate.getMonth() + 7);
+
+      return bucketDate >= newDate && bucketDate <= sixMonthsAhead;
     }
+
+    return true;
   });
+
+  // Function to extract unique years and use doc_count as the count for each year
+  const getDistinctYearsAndEventCounts = (eventDayBuckets) => {
+    const yearMap = new Map();
+
+    eventDayBuckets.forEach((bucket) => {
+      const bucketDate = new Date(bucket.key_as_string);
+      const year = bucketDate.getFullYear();
+      const eventCount = bucket.doc_count;
+
+      if (!yearMap.has(year)) {
+        yearMap.set(year, eventCount);
+      } else {
+        yearMap.set(year, yearMap.get(year) + eventCount);
+      }
+    });
+
+    const distinctYears = Array.from(yearMap.entries()).map(
+      ([year, count]) => ({
+        key_as_year: year,
+        doc_count: count,
+      })
+    );
+
+    return distinctYears;
+  };
+
+  const distinctYearsAndEventCounts = getDistinctYearsAndEventCounts(
+    filteredEventMonthBuckets
+  );
 
   return (
     <div
@@ -75,14 +110,24 @@ const FiltersWrapper: FC = () => {
 
       {locale !== "ru" &&
         locale !== "ar" &&
-        filteredEventMonthBuckets.length > 0 && (
+        filteredEventMonthBuckets.length > 0 &&
+        filterBy !== "past" && (
           <div key="rangeFilter">
             <div className={"font-semibold uppercase text-sm my-4"}>
-              {t("Filter by Duration ")}
+              {t("Filter by Month ")}
             </div>
             <DurationTypeFilter eventMonthBuckets={filteredEventMonthBuckets} />
           </div>
         )}
+
+      {filterBy === "past" && (
+        <div key="yearFilter">
+          <div className={"font-semibold uppercase text-sm my-4"}>
+            {t("Filter by Year ")}
+          </div>
+          <YearTypeFilter eventMonthBuckets={distinctYearsAndEventCounts} />
+        </div>
+      )}
     </div>
   );
 };

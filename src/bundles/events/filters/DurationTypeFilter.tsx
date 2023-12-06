@@ -4,12 +4,12 @@ import SingleFilter from "@unep/bundles/events/filters/single.filter";
 import { formatMonthObject } from "@unep/bundles/events/filters/utils/filterUtils";
 
 const DurationTypeFilter = ({ eventMonthBuckets }) => {
-  const convertToFilterFormat = (singleFilter) => {
+  const convertToFilterFormat = (singleFilter, includeYear) => {
     const formattedValue = formatMonthObject(singleFilter.key_as_string);
     const [monthName, year] = formattedValue.split("&");
 
     return {
-      name: monthName,
+      name: includeYear ? `${monthName} (${year})` : monthName,
       year,
       fields: [
         {
@@ -23,7 +23,11 @@ const DurationTypeFilter = ({ eventMonthBuckets }) => {
   return (
     <div>
       {eventMonthBuckets.map((singleFilter, key) => {
-        const convertedSingleFilter = convertToFilterFormat(singleFilter);
+        const includeYear = key < 2; // Include year for the first two months
+        const convertedSingleFilter = convertToFilterFormat(
+          singleFilter,
+          includeYear
+        );
         return <SingleFilter filter={convertedSingleFilter} key={key} />;
       })}
     </div>

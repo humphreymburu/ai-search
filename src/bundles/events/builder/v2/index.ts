@@ -80,6 +80,26 @@ const query = (filterObject: FilterObject) => {
     ];
   };
 
+  const getYearFilter = (targetYear) => {
+    const startDate = `${targetYear}-01-01T00:00:00+03:00`;
+    const endDate = `${targetYear}-12-31T23:59:59+03:00`;
+
+    return [
+      {
+        bool: {
+          filter: {
+            range: {
+              event_start_date: {
+                gte: startDate,
+                lte: endDate,
+              },
+            },
+          },
+        },
+      },
+    ];
+  };
+
   const regions = () => {
     if ("region" in filterObject) {
       const regionIds = filterObject.region.split(",");
@@ -181,6 +201,15 @@ const query = (filterObject: FilterObject) => {
     return [];
   };
 
+  const dateFilterByYear = () => {
+    if ("year" in filterObject) {
+      const year = filterObject.year;
+      return getYearFilter(year);
+    }
+
+    return [];
+  };
+
   const dateFilterLatest = () => {
     if ("filter_by" in filterObject) {
       const filterOptions = filterObject.filter_by.split(",").map((filter) => {
@@ -254,6 +283,7 @@ const query = (filterObject: FilterObject) => {
             ...dateFilterPast(),
             ...dateFilterLatest(),
             ...dateFilterByMonth(),
+            ...dateFilterByYear(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",
