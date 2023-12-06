@@ -16,3 +16,8 @@ export const formatMonthObject = (monthString) => {
 
   return `${monthName}&${year}`;
 };
+
+export const formatYear = (monthString) => {
+  const [year] = monthString.split("-");
+  return parseInt(year, 10);
+};
