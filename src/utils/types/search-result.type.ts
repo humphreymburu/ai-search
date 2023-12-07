@@ -14,6 +14,7 @@ export type Node = {
   name: string;
   publication_date: string;
   event_start_date: string;
+  event_end_date: string;
   synopsis: string;
   body: string;
   biography: string;

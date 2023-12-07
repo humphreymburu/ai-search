@@ -93,6 +93,17 @@ function SearchResults({ filterObject, router }) {
                         ? node._source.event_start_date
                         : node._source.publication_date
                     ).toLocaleDateString("en-GB", options)}
+                    {node._source.type === "event_item" &&
+                      node._source.event_end_date &&
+                      node._source.event_end_date.length > 0 && (
+                        <>
+                          {" "}
+                          -{" "}
+                          {new Date(
+                            node._source.event_end_date
+                          ).toLocaleDateString("en-GB", options)}
+                        </>
+                      )}
                   </div>
                   {parseEventType(node) !== undefined && (
                     <>
