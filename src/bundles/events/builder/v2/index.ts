@@ -173,14 +173,22 @@ const query = (filterObject: FilterObject) => {
                   },
                 },
                 {
-                  range: {
-                    event_start_date: {
-                      lte: "now-2d/d",
+                  bool: {
+                    must_not: {
+                      exists: {
+                        field: "event_end_date",
+                      },
+                    },
+                    filter: {
+                      range: {
+                        event_start_date: {
+                          lte: "now-2d/d",
+                        },
+                      },
                     },
                   },
                 },
               ],
-              // minimum_should_match: 1,
             },
           };
         }
