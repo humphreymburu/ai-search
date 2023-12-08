@@ -52,11 +52,16 @@ export const parseContentType = (node: Result) => {
     return "Technical Highlight";
   }
 
-  if (node._source.type === "resource") {
-    return node._source.resource_type?.name || node._source.resource_type?.[0].name;
+  if (
+    node._source.type === "resource" ||
+    node._source.type === "resources_publications"
+  ) {
+    return (
+      node._source.resource_type?.name || node._source.resource_type?.[0].name
+    );
   }
 
-  if (node._source.type === "event_item") {
+  if (node._source.type === "event_item" || node._source.type === "events") {
     return "Event";
   }
 
