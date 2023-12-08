@@ -79,7 +79,7 @@ export const sidebarFilters: QueryFilter[] = [
     fields: [
       {
         field_name: "type",
-        value: ["event_item"],
+        value: ["event_item", "events"],
       },
     ],
   },

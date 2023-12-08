@@ -33,6 +33,7 @@ export type Node = {
   nid: number;
   include_profile?: boolean;
   type_event: string;
+  site_name: string;
 };
 
 export type Result = {
