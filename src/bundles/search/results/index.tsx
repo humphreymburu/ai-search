@@ -98,9 +98,6 @@ function SearchResults({ filterObject, router }) {
                   </div>
                   {parseContentType(node) !== undefined && (
                     <>
-                      <span className={"mx-2"}>|</span>
-                      <div>{parseContentType(node)}</div>
-
                       {node._source.type === "events" ||
                       node._source.type === "resources_publications" ||
                       node._source.type === "news_articles" ? (
@@ -111,6 +108,9 @@ function SearchResults({ filterObject, router }) {
                       ) : (
                         ""
                       )}
+                      <span className={"mx-2"}>|</span>
+
+                      <div>{parseContentType(node)}</div>
                     </>
                   )}
                 </div>
