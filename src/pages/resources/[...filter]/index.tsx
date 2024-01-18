@@ -95,9 +95,9 @@ const Resources: NextPage<ResourcesProps> = (props) => {
         <div
           className={"container sub-container mx-auto leading-19 pl-4 sm:pl-0"}
         >
-          {`${t("Resources")} ${t(
-            getPageTitleFromFilterObject(props.filterObject)
-          )}`}
+          <h1 className="tracking-wide font-bold">{`${t(
+            "Resources"
+          )}${getPageTitleFromFilterObject(props.filterObject)}`}</h1>
         </div>
       </div>
 

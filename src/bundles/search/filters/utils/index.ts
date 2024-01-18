@@ -32,7 +32,7 @@ export const getPageTitleFromFilterObject = (filterObject: FilterObject) => {
   const activeFilter = getActiveFilter(filterObject);
 
   if (activeFilter.length > 0 && activeFilter[0].name !== "All") {
-    return `: ${activeFilter[0].name.toLowerCase()}`;
+    return `:${activeFilter[0].name.toLowerCase()}`;
   }
 
   return "";
