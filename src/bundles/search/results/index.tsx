@@ -130,7 +130,7 @@ function SearchResults({ filterObject, router }) {
                           node._source.path
                             ? node._source.site_name === "Ozonaction"
                               ? `https://www.unep.org/ozonaction${node._source.path}`
-                              : `https://www.uneps.org${node._source.path}`
+                              : `https://www.unep.org${node._source.path}`
                             : `https://www.unep.org/node/${node._source.nid}`
                         }
                       >
