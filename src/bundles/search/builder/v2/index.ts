@@ -11,6 +11,7 @@ export const ConcreteFilterObject = z.strictObject({
   page: z.number().optional(),
   tags: z.string().optional(),
   main_tag: z.string().optional(),
+  alltags: z.string().optional(),
   secondary_topics: z.string().optional(),
   topics: z.string().optional(),
   resource_type: z.string().optional(),
@@ -30,6 +31,31 @@ export type FilterObject = z.infer<typeof ConcreteFilterObject>;
  * With a more settled DSL this will keep improving on readability and usability.
  */
 const query = (filterObject: FilterObject) => {
+  const allTags = () => {
+    if ("alltags" in filterObject) {
+      return filterObject.alltags.split(",").map((tag) => {
+        return {
+          bool: {
+            should: [
+              {
+                match: {
+                  "tags.id": tag,
+                },
+              },
+              {
+                match: {
+                  "main_tag.id": tag,
+                },
+              },
+            ],
+          },
+        };
+      });
+    }
+
+    return [];
+  };
+
   const tags = () => {
     if ("tags" in filterObject) {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -162,6 +188,17 @@ const query = (filterObject: FilterObject) => {
             ],
           },
         },
+        {
+          bool: {
+            must_not: [
+              {
+                match: {
+                  site_name: "Ozonaction",
+                },
+              },
+            ],
+          },
+        },
       ];
     }
 
@@ -245,6 +282,7 @@ const query = (filterObject: FilterObject) => {
             ...main_topic(),
             ...secondary_topic(),
             ...regions(),
+            ...allTags(),
             {
               match: {
                 langcode: filterObject.langcode ?? "en",

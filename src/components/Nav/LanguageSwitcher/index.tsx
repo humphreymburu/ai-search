@@ -91,17 +91,34 @@ function LanguageSwitcher({ menuStatus, toggleMenuStatus }) {
           ${menuStatus ? "block" : "hidden"}`}
         >
           {langs.langs.map((language, key) => {
-            return (
-              <LanguageLink
-                name={t(parseLanguageAbbreviations(language))}
-                href={
-                  language === "en"
-                    ? `/resources/filter`
-                    : `/${language.replace(`/${locale}`, "")}/resources/filter`
-                }
-                key={key}
-              />
-            );
+            if (router.pathname.includes("/resources")) {
+              return (
+                <LanguageLink
+                  name={t(parseLanguageAbbreviations(language))}
+                  href={
+                    language === "en"
+                      ? `/resources/filter`
+                      : `/${language.replace(
+                          `/${locale}`,
+                          ""
+                        )}/resources/filter`
+                  }
+                  key={key}
+                />
+              );
+            } else {
+              return (
+                <LanguageLink
+                  name={t(parseLanguageAbbreviations(language))}
+                  href={
+                    language === "en"
+                      ? `/events/filter`
+                      : `/${language.replace(`/${locale}`, "")}/events/filter`
+                  }
+                  key={key}
+                />
+              );
+            }
           })}
         </ul>
       </>
