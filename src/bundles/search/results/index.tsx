@@ -12,12 +12,12 @@ import type {
   Result,
 } from "@unep/utils/types/search-result.type";
 import { DefaultResults } from "./default-results";
+import Searching from "./searching-results";
 import { parseContentType, parseImageURL } from "./utils";
 import withSearchParameters from "../withSearchParameters";
 
 function SearchResults({ filterObject, router }) {
   const { search_results } = useSelector((state: RootState) => state);
-
   /**
    * @todo base categories should not be hardcoded
    */
@@ -77,7 +77,10 @@ function SearchResults({ filterObject, router }) {
 
       <DefaultSortBox />
 
-      {search_results.data.length > 0 &&
+      {search_results.data.length === 0 &&
+      filterObject.keywords == undefined ? (
+        <Searching />
+      ) : search_results.data.length > 0 ? (
         search_results.data.map((node: Result) => {
           if (node._source.nid > 0) {
             return (
@@ -161,10 +164,11 @@ function SearchResults({ filterObject, router }) {
               </div>
             );
           }
-        })}
-
-      {search_results.data.length === 0 && <DefaultResults />}
-
+        })
+      ) : (
+        search_results.data.length === 0 &&
+        filterObject.keywords !== " " && <DefaultResults />
+      )}
       {search_results.data.length > 0 && <Pagination />}
     </div>
   );
