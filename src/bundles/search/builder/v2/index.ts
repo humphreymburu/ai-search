@@ -188,6 +188,17 @@ const query = (filterObject: FilterObject) => {
             ],
           },
         },
+        {
+          bool: {
+            must_not: [
+              {
+                match: {
+                  site_name: "Ozonaction",
+                },
+              },
+            ],
+          },
+        },
       ];
     }
 
