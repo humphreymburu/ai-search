@@ -39,7 +39,7 @@ ingress:
       path: /sw/resources
     - pathType: Prefix
       path: /api
-    - pathType: Prefix
+    - pathType: Exact
       path: /events
     - pathType: Prefix
       path: /events/filter
@@ -71,6 +71,7 @@ ingress:
       path: /ar/events
     - pathType: Exact
       path: /sw/events
+    
 
 analytics:
   gtm_tag: "GTM-KGV3SQ"
