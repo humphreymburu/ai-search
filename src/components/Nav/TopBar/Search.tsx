@@ -21,10 +21,17 @@ function Search({ filterObject, router }) {
     const pathAsString = Object.keys(newPath).map((key) => {
       return `${key}=${newPath[key]}`;
     });
-
-    router.push(`/resources/filter/${pathAsString.join("/")}`, null, {
-      shallow: true,
-    });
+    if (router.pathname.includes("/resources")) {
+      router.push(`/resources/filter/${pathAsString.join("/")}`, null, {
+        shallow: true,
+      });
+    } else {
+      if (router.pathname.includes("/events")) {
+        router.push(`/events/filter/${pathAsString.join("/")}`, null, {
+          shallow: true,
+        });
+      }
+    }
   }, 500);
 
   const handleChange = (e) => {

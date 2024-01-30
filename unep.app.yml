@@ -41,5 +41,36 @@ ingress:
       path: /api
     - pathType: Prefix
       path: /events
+    - pathType: Prefix
+      path: /events/filter
+    - pathType: Prefix
+      path: /fr/events/filter
+    - pathType: Prefix
+      path: /es/events/filter
+    - pathType: Prefix
+      path: /ru/events/filter
+    - pathType: Prefix
+      path: /sw/events/filter
+    - pathType: Prefix
+      path: /zh-hans/events/filter
+    - pathType: Prefix
+      path: /pt-br/events/filter
+    - pathType: Prefix
+      path: /ar/events/filter
+    - pathType: Exact
+      path: /fr/events
+    - pathType: Exact
+      path: /ru/events
+    - pathType: Exact
+      path: /zh-hans/events
+    - pathType: Exact
+      path: /pt-br/events
+    - pathType: Exact
+      path: /es/events
+    - pathType: Exact
+      path: /ar/events
+    - pathType: Exact
+      path: /sw/events
+
 analytics:
   gtm_tag: "GTM-KGV3SQ"
