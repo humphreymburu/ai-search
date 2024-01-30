@@ -36,6 +36,8 @@ function SearchResults({ filterObject, router }) {
       "regional_program_activity_work",
       "technical_highlight",
       "page",
+      "news_articles",
+      "resources_publications",
     ];
 
     if (
@@ -96,7 +98,18 @@ function SearchResults({ filterObject, router }) {
                   </div>
                   {parseContentType(node) !== undefined && (
                     <>
-                      <span className={"mr-2"}>|</span>
+                      {node._source.type === "events" ||
+                      node._source.type === "resources_publications" ||
+                      node._source.type === "news_articles" ? (
+                        <>
+                          <span className={"mx-2"}>|</span>
+                          <div>{node._source.site_name}</div>
+                        </>
+                      ) : (
+                        ""
+                      )}
+                      <span className={"mx-2"}>|</span>
+
                       <div>{parseContentType(node)}</div>
                     </>
                   )}
@@ -115,7 +128,9 @@ function SearchResults({ filterObject, router }) {
                       <a
                         href={
                           node._source.path
-                            ? `https://www.unep.org${node._source.path}`
+                            ? node._source.site_name === "Ozonaction"
+                              ? `https://www.unep.org/ozonaction${node._source.path}`
+                              : `https://www.unep.org${node._source.path}`
                             : `https://www.unep.org/node/${node._source.nid}`
                         }
                       >

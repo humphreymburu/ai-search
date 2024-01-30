@@ -17,7 +17,18 @@ const singleFilterProps: SingleFilterProps = {
       },
     ],
   },
-  filterObject: {},
+  filterObject: {
+    sort_by: "defaultSort", // provide a valid value for sort_by
+    sort_order: "asc", // provide a valid value for sort_order
+    // Add other properties as needed
+    keywords: "climate",
+    langcode: "en",
+    page: undefined,
+    tags: undefined,
+    main_tag: undefined,
+    regions: undefined,
+    // Add other properties as needed
+  },
 };
 
 describe("single filter display", () => {

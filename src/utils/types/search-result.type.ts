@@ -14,6 +14,7 @@ export type Node = {
   name: string;
   publication_date: string;
   event_start_date: string;
+  event_end_date: string;
   synopsis: string;
   body: string;
   biography: string;
@@ -31,6 +32,8 @@ export type Node = {
   available_translations_links: string;
   nid: number;
   include_profile?: boolean;
+  type_event: string;
+  site_name: string;
 };
 
 export type Result = {
