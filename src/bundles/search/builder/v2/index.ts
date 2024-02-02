@@ -176,8 +176,7 @@ const query = (filterObject: FilterObject) => {
             query: "keywords" in filterObject ? filterObject.keywords : "",
             analyzer: "standard",
             type: "cross_fields",
-            operator: "and",
-            minimum_should_match: "75%",
+            operator: "or",
             slop: 100,
             fields: [
               "title^50",
@@ -411,6 +410,8 @@ const query = (filterObject: FilterObject) => {
                 //"fuzzy_transpositions": true,
                 analyzer: "standard",
                 auto_generate_synonyms_phrase_query: true,
+                operator: "or",
+                minimum_should_match: "1",
                 fields: [
                   "title^55",
                   "body^5",
