@@ -25,6 +25,15 @@ function SearchResults({ filterObject, router }) {
     return [];
   };
 
+  const cleanHTML = (html) => {
+    const withoutImages = html.replace(/<img[^>]*>/g, "");
+    const withoutStrong = withoutImages
+      .replace(/<strong[^>]*>/g, "")
+      .replace(/<\/strong>/g, "");
+
+    return withoutStrong;
+  };
+
   const nodebody = (node: Result) => {
     const supportedContentWithBody = [
       "resource",
@@ -45,7 +54,9 @@ function SearchResults({ filterObject, router }) {
       supportedContentWithBody.includes(node._source.type) &&
       typeof node._source.body === "string"
     ) {
-      return node._source.body?.substring(0, 350).split(".").join(" ") + "...";
+      return cleanHTML(
+        node._source.body?.substring(0, 350).split(".").join(" ") + "..."
+      );
     }
 
     return node._source.synopsis;
@@ -135,6 +146,11 @@ function SearchResults({ filterObject, router }) {
                               ? `https://www.unep.org/ozonaction${node._source.path}`
                               : `https://www.unep.org${node._source.path}`
                             : `https://www.unep.org/node/${node._source.nid}`
+                        }
+                        target={
+                          node._source.site_name === "Ozonaction"
+                            ? "_blank"
+                            : ""
                         }
                       >
                         {node._source.title}
