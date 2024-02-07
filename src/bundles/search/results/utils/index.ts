@@ -17,10 +17,16 @@ export const parseImageURL = (node: Result) => {
       "our_work",
       "regional_program_activity_work",
       "page",
+      "news_articles",
+      "events",
     ].includes(node._source.type)
   ) {
     url = node._source.billboard_image ? node._source.billboard_image?.url : "";
   } else if (["resource"].includes(node._source.type)) {
+    url = node._source?.resource_cover_image
+      ? node._source.resource_cover_image?.url
+      : "";
+  } else if (["resources_publications"].includes(node._source.type)) {
     url = node._source?.resource_cover_image
       ? node._source.resource_cover_image?.url
       : "";
