@@ -18,10 +18,12 @@ import {
   setAggregations,
 } from "@unep/store/slices/Search/search-results.slice";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
+import OpensearchClient from "@unep/utils/services/op/Client";
 
 type eventsProps = {
   router: NextRouter;
   filterObject: FilterObject;
+  stickyEvent: any[];
 };
 
 /**
@@ -96,7 +98,7 @@ const Events: NextPage<eventsProps> = (props) => {
           "container sub-container flex flex-col-reverse md:flex-row-reverse mx-auto bg-white font-sans min-h-screen"
         }
       >
-        <SearchResults />
+        <SearchResults stickyEvent={props.stickyEvent} />
         <FiltersWrapper />
       </div>
     </Layout>
@@ -104,9 +106,21 @@ const Events: NextPage<eventsProps> = (props) => {
 };
 
 export async function getServerSideProps({ locale }) {
+  const stickyEvent = await OpensearchClient().search({
+    index: "v5",
+    body: {
+      query: {
+        match: {
+          nid: 36858,
+        },
+      },
+    },
+  });
+
   return {
     props: {
       results: [],
+      stickyEvent: stickyEvent.body.hits.hits,
       ...(await serverSideTranslations(locale, ["common"])),
     },
   };
