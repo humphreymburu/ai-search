@@ -2,6 +2,7 @@ import { debounce } from "lodash";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import withSearchParameters from "@unep/bundles/search/withSearchParameters";
 import { ChatWindow } from "./ChatWindow";
+import Loader from "./components/ui/Loader";
 import useChat from "./useChat";
 import Logo from "../Nav/TopBar/Logo";
 
@@ -78,30 +79,19 @@ export function Chat({ filterObject }) {
     return () => handleDebouncedValue.cancel();
   }, [searchValue, handleDebouncedValue]);
 
-  const [finalAiMessage, setFinalAiMessage] = useState("");
-
   const finalMessage = messages[messages.length - 1];
 
-  useEffect(() => {
-    let aiMessage = "";
-    if (finalMessage) {
-      finalMessage.content.split(" ").forEach((word) => {
-        aiMessage += word + " ";
-      });
-    }
-    setFinalAiMessage(aiMessage);
-  }, [finalMessage]);
-
-  // console.log(isLoading, "loading")
   return (
     <>
-      <div className="flex flex-col">
-        {!isLoading && filterObject.keywords && (
+      <div className="flex flex-col container mx-auto max-w-screen-lg mb-6 min-h-52">
+        {isLoading && <Loader count={4} />}
+
+        {!isLoading && finalMessage?.content.length >= 300 && (
           <div className="relative summarizer w-full pb-6">
-            <div className="max-h-28 h-28 overflow-hidden relative">
+            <div className="overflow-hidden relative ">
               <div className="transition-all duration-660 ease-[cubic-bezier(0.4,0,0,1)]">
                 <p>
-                  {finalAiMessage
+                  {finalMessage?.content
                     .substring(0, 350)
                     .split(/\.(?=\s)/)
                     .slice(0, -1)
