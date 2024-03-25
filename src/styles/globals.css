@@ -45,3 +45,61 @@ html{
     width: 100%;
     border: none;
 }
+
+.fade.top {
+    height: 96px;
+    top: 0px;
+    mask-image: linear-gradient(black 72px, transparent 96px);
+    display: block;
+}
+
+.fade.top {
+    transition-property: transform;
+    transition-duration: var(--cib-motion-duration-slowest);
+    transition-timing-function: var(--cib-motion-easing-transition);
+}
+
+.fade {
+    display: none;
+    position: fixed;
+    height: 104px;
+    width: calc(100% - 20px);
+    z-index: 2;
+    overflow: hidden;
+    clip-path: inset(0px);
+    pointer-events: none;
+}
+
+
+.fade.bottom {
+    display: block;
+    bottom: 0px;
+    --fade-bottom-height: 140px;
+    --fade-bottom-mask-stop: 118px;
+    height: 100px;
+    mask-image: linear-gradient(transparent 72px, black 96px);
+}
+
+
+
+@layer utilities {
+    .gradient-mask {
+        --fade-bottom-height: 140px;
+        /* Adjust as needed */
+        --fade-bottom-mask-stop: 118px;
+        /* Adjust as needed */
+        --text-input-multiple-lines-adjustment: 0;
+        /* Adjust as needed */
+        height:calc(var(--fade-bottom-height) + var(--text-input-multiple-lines-adjustment));
+        mask-image: linear-gradient(transparent calc(100% - calc(var(--fade-bottom-height) + var(--text-input-multiple-lines-adjustment))),
+                black calc(100% - calc(var(--fade-bottom-mask-stop) + var(--text-input-multiple-lines-adjustment))));
+    }
+}
+
+.effect {
+    mask-image: linear-gradient(transparent 0.1px, black 20px);
+}
+.prose p{
+    font-family: Helvetica Neue,Arial,sans-serif;
+    color: #1e1e1e;
+}
