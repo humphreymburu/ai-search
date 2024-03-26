@@ -52,9 +52,11 @@ export default function useChat({
   const { data: streamData, mutate: mutateStreamData } = useSWR<
     JSONValue[] | undefined
   >([chatKey, "streamData"], null);
+
   const { data: error = undefined, mutate: setError } = useSWR<
     undefined | Error
   >([chatKey, "error"], null);
+
   const { data: isLoading = false, mutate: mutateLoading } = useSWR<boolean>(
     [chatKey, "loading"],
     null
@@ -71,6 +73,10 @@ export default function useChat({
     },
     [mutate]
   );
+
+  const clearMessages = () => {
+    mutate([]);
+  };
 
   const triggerRequest = useCallback(
     async (chatRequest: ChatRequest) => {
@@ -206,6 +212,7 @@ export default function useChat({
     stop,
     append,
     reload,
+    clearMessages,
   };
 }
 

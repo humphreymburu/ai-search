@@ -104,13 +104,13 @@ export function Chat({ filterObject }) {
       <div className="flex flex-col container mx-auto max-w-screen-lg mb-6 min-h-52">
         {isLoading && <Loader count={4} />}
 
-        {!isLoading && finalAiMessage.content.length >= 450 && (
+        {!isLoading && finalAiMessage.content.length >= 550 && (
           <div className="relative summarizer w-full pb-6">
             <div className="overflow-hidden relative ">
               <div className="transition-all duration-660 ease-[cubic-bezier(0.4,0,0,1)] mb-2.5	">
                 <p>
                   {finalAiMessage?.content
-                    .substring(0, 400)
+                    .substring(0, 600)
                     .split(/\.(?=\s)/)
                     .slice(0, -1)
                     .join(". ") + "..."}
@@ -118,7 +118,7 @@ export function Chat({ filterObject }) {
               </div>
               <div className="container flex flex-col items-start mb-2.5">
                 <div className="flex flex-nowrap min-w-max max-w-max mr-2">
-                  <h6 className="text-sm p-2 font-bold">Sources: </h6>
+                  <h6 className="text-base font-bold">Sources: </h6>
                 </div>
 
                 {filteredSources.map((source, index) => (

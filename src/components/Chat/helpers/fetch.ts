@@ -59,6 +59,7 @@ export async function fetch({
   };
 
   const previousMessages = messageContainerRef.current;
+
   const chatHistory = previousMessages.reduce((result, message) => {
     if (message.role === "user") {
       result.push({ human: message.content });

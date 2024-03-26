@@ -1,35 +1,25 @@
 import React from "react";
+import { type Source } from "../types";
 
-export type Source = {
-  url: string;
-  title: string;
-};
 export type sourceAction = {
   source: Source;
   highlighted?: boolean;
   onMouseEnter?: () => any;
   onMouseLeave?: () => any;
 };
-const truncate = (text, maxLength) =>
-  `${text?.slice(0, text?.substring(0, maxLength).lastIndexOf(" "))}...`;
 
 function SourceBox({ source }: sourceAction) {
-  const slicedText = truncate(source.title!, 300);
   return (
-    <ul className="max-w-md space-y-1">
-      <li>
-        <div
-          className="items-left bg-white"
-          onClick={async () => {
-            window.open(source.url, "_blank");
-          }}
-        >
-          <a className="cursor-pointer no-underline">
-            <li className="max-w-md space-y-1 text-unep-blue list-disc list-inside dark:text-gray-400 font-normaltext-sm">
-              {slicedText}
-            </li>
-          </a>
-        </div>
+    <ul className="w-full ml-2">
+      <li
+        className="list-disc list-inside dark:text-gray-400 font-semibold"
+        onClick={async () => {
+          window.open(source.url, "_blank");
+        }}
+      >
+        <a className="cursor-pointer no-underline w-full space-y-1 dark:text-gray-400 text-sm tracking-wide	text-blue-100 hover:text-opacity-75">
+          {source.title}
+        </a>
       </li>
     </ul>
   );

@@ -1,5 +1,5 @@
 import { debounce, omit } from "lodash";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useRef, type RefObject, useEffect } from "react";
 import Textarea from "react-textarea-autosize";
 import useSWR from "swr";
@@ -38,6 +38,7 @@ export function PromptForm({
   isLoading,
   filterObject,
   router,
+  clearMessages,
 }: {
   onSubmit: (value: string) => void; // eslint-disable-line no-unused-vars
   isLoading: boolean;
@@ -46,10 +47,12 @@ export function PromptForm({
   input: string;
   /** setState-powered method to update the input value */
   setInput: React.Dispatch<React.SetStateAction<string>>;
+  clearMessages: () => void;
 }) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const routerNext = useRouter();
   const { formRef, onKeyDown } = useEnterSubmit();
+  const routerNext = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (inputRef.current) {
@@ -64,11 +67,10 @@ export function PromptForm({
 
   const handleDebouncedChange = debounce((val) => {
     const newPath = { ...filterObject, ...{ keywords: removeSpaces(val) } };
-
     // if the keywords are blank omit them from the url
     const pickedItems = val.length > 0 ? newPath : omit(newPath, ["keywords"]);
 
-    router.push(
+    router?.push(
       `/resources/filter/${convertFilterObjectToUrl(pickedItems).join("/")}`,
       null,
       {
@@ -77,19 +79,34 @@ export function PromptForm({
     );
   }, 10000);
 
+  const handleEmptyDebouncedChange = debounce(() => {
+    const regex = /\/keywords=.*$/;
+
+    // Replace the matched substring with an empty string
+    const path = pathname?.replace(regex, "");
+
+    routerNext.push(path!);
+  });
+
+  // Function to handle click event and clear messages
+  const handleClearMessages = () => {
+    clearMessages();
+    setKeywords("");
+    handleEmptyDebouncedChange();
+  };
+
   return (
     <>
       <button
         onClick={(e) => {
           e.preventDefault();
-          routerNext.refresh();
-          routerNext.push("/");
+          inputRef.current?.focus();
+          handleClearMessages();
         }}
         type="button"
         className="text-white bg-unep-blue before:focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg 
           text-sm px-2 py-2.5 text-center inline-flex items-center max-w-max transition delay-150 duration-300 ease-in-out"
       >
-        <span className="truncate">New Topic</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -104,6 +121,7 @@ export function PromptForm({
             d="M19 11H13V5c0-.6-.4-1-1-1s-1 .4-1 1v6H5c-.6 0-1 .4-1 1s.4 1 1 1h6v6c0 .6.4 1 1 1s1-.4 1-1v-6h6c.6 0 1-.4 1-1s-.4-1-1-1z"
           />
         </svg>
+        <span className="truncate">New Topic</span>
       </button>
       <div
         className="w-full mb-0"
@@ -131,20 +149,28 @@ export function PromptForm({
                 filterObject?.keywords ? keywords?.replace("+", " ") : input
               }
               onChange={(e) => {
-                setInput(e.target.value);
-                setKeywords(e.target.value); // Update the keywords using setKeywords
-                handleDebouncedChange(e.target.value); // Call the debounced change handler
+                const inputValue = e.target.value;
+                if (inputValue.length <= 1000) {
+                  setInput(inputValue);
+                  setKeywords(inputValue);
+                  handleDebouncedChange(inputValue);
+                }
               }}
               placeholder="Ask me anything..."
               spellCheck={false}
-              className="min-h-[90px] w-full resize-none bg-transparent px-4 py-[1.3rem] focus-within:outline-none sm:text-sm"
+              className="min-h-[90px] w-full resize-none px-4 py-[1.3rem] focus-within:outline-none sm:text-sm"
             />
+            <div className="absolute bottom-2 right-2">
+              <span className="text-unep-blue text-sm font-normal">
+                {input.length}/1000
+              </span>
+            </div>
             <div className="absolute right-0 top-4 sm:right-4">
               <button
                 type="submit"
                 className={`text-unep-blue rounded-full p-2 ${
                   isLoading || input === ""
-                    ? "opacity-50 cursor-not-allowed"
+                    ? "cursor-not-allowed"
                     : "hover:text-unep-blue"
                 }`}
                 disabled={isLoading || input === ""}

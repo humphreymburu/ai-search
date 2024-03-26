@@ -18,6 +18,7 @@ export interface ChatPanelProps {
   isLoading: boolean;
   id?: string;
   title?: string;
+  clearMessages: () => void;
 }
 
 export function ChatPanel({
@@ -29,6 +30,7 @@ export function ChatPanel({
   input,
   setInput,
   messages,
+  clearMessages,
 }: ChatPanelProps) {
   return (
     <>
@@ -66,7 +68,7 @@ export function ChatPanel({
             )}
           </div>
 
-          <div className="px-4 py-2 space-y-4 md:py-4 flex items-center justify-start bg-slate-50 effect">
+          <div className="px-4 py-2 md:py-4 flex items-start justify-start bg-slate-50 effect">
             <PromptForm
               onSubmit={async (value) => {
                 await append({
@@ -78,6 +80,7 @@ export function ChatPanel({
               input={input}
               setInput={setInput}
               isLoading={isLoading}
+              clearMessages={clearMessages}
             />
           </div>
         </div>

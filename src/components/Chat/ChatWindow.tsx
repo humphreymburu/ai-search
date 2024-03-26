@@ -12,15 +12,21 @@ export interface ChatProps extends React.ComponentProps<"div"> {
   placeholder?: string;
   searchMessages?: Message[];
 }
-
 export function ChatWindow({ id, searchMessages }: ChatProps) {
-  const { messages, append, reload, isLoading, input, stop, setInput } =
-    useChat({
-      initialMessages: searchMessages,
-      //id,
-    });
+  const {
+    messages,
+    append,
+    reload,
+    isLoading,
+    input,
+    stop,
+    setInput,
+    clearMessages,
+  } = useChat({
+    initialMessages: searchMessages,
+    //id,
+  });
 
-  //console.log(isLoading, messages, "olala")
   return (
     <>
       <div className="pb-[200px] pt-4 md:pt-24">
@@ -44,6 +50,7 @@ export function ChatWindow({ id, searchMessages }: ChatProps) {
         messages={messages}
         input={input}
         setInput={setInput}
+        clearMessages={clearMessages}
       />
     </>
   );
