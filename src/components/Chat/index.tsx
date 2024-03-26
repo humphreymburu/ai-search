@@ -1,9 +1,12 @@
 import { debounce } from "lodash";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import withSearchParameters from "@unep/bundles/search/withSearchParameters";
+import { filterSources } from "./chat-message";
 import { ChatWindow } from "./ChatWindow";
+import SourceListBox from "./components/sourceListBox";
 import Loader from "./components/ui/Loader";
 import useChat from "./useChat";
+import type { Message } from "../Chat/types";
 import Logo from "../Nav/TopBar/Logo";
 
 const useDebounceState = (initialValue, delay) => {
@@ -79,30 +82,56 @@ export function Chat({ filterObject }) {
     return () => handleDebouncedValue.cancel();
   }, [searchValue, handleDebouncedValue]);
 
-  const finalMessage = messages[messages.length - 1];
+  const [finalAiMessage, setFinalAiMessage] = useState<Message>({
+    id: "",
+    content: "",
+    role: "assistant",
+    sources: [],
+  });
+
+  const allSources = finalAiMessage.sources ?? [];
+  const { filtered: filteredSources } = filterSources(allSources);
+
+  useEffect(() => {
+    if (messages.length > 0) {
+      const finalMessage = messages[messages.length - 1];
+      setFinalAiMessage(finalMessage);
+    }
+  }, [messages]);
 
   return (
     <>
       <div className="flex flex-col container mx-auto max-w-screen-lg mb-6 min-h-52">
         {isLoading && <Loader count={4} />}
 
-        {!isLoading && finalMessage?.content.length >= 300 && (
+        {!isLoading && finalAiMessage.content.length >= 450 && (
           <div className="relative summarizer w-full pb-6">
             <div className="overflow-hidden relative ">
-              <div className="transition-all duration-660 ease-[cubic-bezier(0.4,0,0,1)]">
+              <div className="transition-all duration-660 ease-[cubic-bezier(0.4,0,0,1)] mb-2.5	">
                 <p>
-                  {finalMessage?.content
-                    .substring(0, 350)
+                  {finalAiMessage?.content
+                    .substring(0, 400)
                     .split(/\.(?=\s)/)
                     .slice(0, -1)
                     .join(". ") + "..."}
                 </p>
               </div>
+              <div className="container flex flex-col items-start mb-2.5">
+                <div className="flex flex-nowrap min-w-max max-w-max mr-2">
+                  <h6 className="text-sm p-2 font-bold">Sources: </h6>
+                </div>
+
+                {filteredSources.map((source, index) => (
+                  <div className="w-full mx-4" key={index}>
+                    <SourceListBox source={source} />
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="flex items-center justify-center min-w-fit">
               <button
                 type="button"
-                className="justify-center py-1 px-5 me-2 mb-2 text-sm font-normal text-unep-blue focus:outline-none bg-white rounded border border-gray-200 hover:bg-gray-100 hover:text-unep-blue focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-100"
+                className="inline-block bg-green-600 hover:bg-green-800 text-white font-semibold uppercase py-2 px-4 justify-center me-2 my-4 text-sm focus:outline-none"
                 onClick={handleShowModal}
               >
                 Show more

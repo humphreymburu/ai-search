@@ -18,7 +18,7 @@ export type Source = {
   title: string;
 };
 
-const filterSources = (sources: Source[]) => {
+export const filterSources2 = (sources: Source[]) => {
   const filtered: Source[] = [];
   const urlMap = new Map<string, number>();
   const indexMap = new Map<number, number>();
@@ -33,6 +33,29 @@ const filterSources = (sources: Source[]) => {
       const resolvedIndex = indexMap.get(index);
       if (resolvedIndex !== undefined) {
         indexMap.set(i, resolvedIndex);
+      }
+    }
+  });
+  return { filtered, indexMap };
+};
+
+export const filterSources = (sources: Source[]) => {
+  const filtered: Source[] = [];
+  const urlMap = new Map<string, number>();
+  const indexMap = new Map<number, number>();
+  sources.forEach((source, i) => {
+    const { url, title } = source;
+    if (title !== undefined) {
+      const index = urlMap.get(url);
+      if (index === undefined) {
+        urlMap.set(url, i);
+        indexMap.set(i, filtered.length);
+        filtered.push(source);
+      } else {
+        const resolvedIndex = indexMap.get(index);
+        if (resolvedIndex !== undefined) {
+          indexMap.set(i, resolvedIndex);
+        }
       }
     }
   });
