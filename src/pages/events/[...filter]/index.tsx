@@ -18,7 +18,6 @@ import {
   setAggregations,
 } from "@unep/store/slices/Search/search-results.slice";
 import { setPaginationPayload } from "@unep/store/slices/Search/search-slice";
-import OpensearchClient from "@unep/utils/services/op/Client";
 
 type eventsProps = {
   router: NextRouter;
