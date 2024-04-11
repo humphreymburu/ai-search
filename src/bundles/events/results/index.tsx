@@ -16,7 +16,7 @@ import Searching from "./searching-results";
 import { parseEventType, parseImageURL } from "./utils";
 import withSearchParameters from "../withSearchParameters";
 
-function SearchResults({ filterObject, router, stickyEvent }) {
+function SearchResults({ filterObject, router }) {
   const { search_results } = useSelector((state: RootState) => state);
 
   /**
