@@ -70,51 +70,6 @@ function SearchResults({ filterObject, router, stickyEvent }) {
     >
       <SearchBox />
 
-      {stickyEvent.length > 0 && (
-        <div className="border-blue-200 my-6 border rounded-md">
-          {stickyEvent.map((e: any) => {
-            return (
-              <div className="flex flex-col md:flex-row" key={e._source.nid}>
-                <div className="w-full md:w-1/2">
-                  <UnepImage
-                    imageUrl={`${parseImageURL(e)}`}
-                    nodeType={e._source.type}
-                    alt={e._source.title}
-                    height="300"
-                  />
-                </div>
-                <div className="w-full md:w-1/2 p-4 flex flex-col md:items-center justify-start md:justify-center">
-                  <div className="text-2xl">{e._source.title}</div>
-                  <div className="flex gap-1 mt-4 font-medium">
-                    <span>
-                      {new Date(e._source.event_start_date).toLocaleDateString(
-                        "en-GB",
-                        options
-                      )}
-                    </span>
-                    <span>-</span>
-                    <span>
-                      {new Date(e._source.event_end_date).toLocaleDateString(
-                        "en-GB",
-                        options
-                      )}
-                    </span>
-                  </div>
-                  <div className="mt-4">
-                    <a
-                      href="https://www.unep.org/environmentassembly/unea6/programme"
-                      className="border-2 border-gray-700 rounded-md hover:border-green-600 px-4 h-10 flex w-40 items-center justify-center"
-                    >
-                      Programme
-                    </a>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
       {filterObject.keywords && filterObject.keywords !== "" && (
         <PreviewItems scope={getActiveFilter(filterObject)} />
       )}
