@@ -73,21 +73,6 @@ export type UseChatOptions = {
   initialInput?: string;
 
   /**
-   * Callback function to be called when the API response is received.
-   */
-  //onResponse?: (response: Response) => void | Promise<void>;
-
-  /**
-   * Callback function to be called when the chat is finished streaming.
-   */
-  //onFinish?: (message: Message) => void;
-
-  /**
-   * Callback function to be called when an error is encountered.
-   */
-  //onError?: (error: Error) => void;
-
-  /**
    * A way to provide a function that is going to be used for ids for messages.
    * If not provided nanoid is used by default.
    */
@@ -120,11 +105,9 @@ export type UseChatOptions = {
   body?: object;
 
   /**
-   * Whether to send extra message fields such as `message.id` and `message.createdAt` to the API.
-   * Defaults to `false`. When set to `true`, the API endpoint might need to
-   * handle the extra fields before forwarding the request to the AI service.
+   * Callback function to be called when the chat is finished streaming.
    */
-  sendExtraMessageFields?: boolean;
+  onFinish?: (message: Message) => void; // eslint-disable-line no-unused-vars
 };
 
 export type JSONValue =

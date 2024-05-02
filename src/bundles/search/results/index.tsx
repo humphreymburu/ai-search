@@ -4,6 +4,7 @@ import SearchBox from "@unep/bundles/search/filters/SearchBox";
 import { getActiveFilter } from "@unep/bundles/search/filters/utils";
 import { PreviewItems } from "@unep/bundles/search/results/preview-items";
 import DefaultSortBox from "@unep/bundles/search/sort";
+import Chat from "@unep/components/Chat";
 import UnepImage from "@unep/components/Images/UnepImage";
 import Pagination from "@unep/components/pagination";
 import type { RootState } from "@unep/store/Store";
@@ -76,6 +77,8 @@ function SearchResults({ filterObject, router }) {
       )}
 
       <DefaultSortBox />
+
+      {filterObject.ai !== "" && filterObject.ai && <Chat />}
 
       {search_results.data.length === 0 &&
       filterObject.keywords == undefined ? (

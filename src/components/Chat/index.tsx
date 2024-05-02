@@ -128,7 +128,7 @@ export function Chat({ filterObject }) {
                 ))}
               </div>
             </div>
-            <div className="flex items-center justify-center min-w-fit">
+            <div className="flex items-center justify-center min-w-fit ">
               <button
                 type="button"
                 className="inline-block bg-green-600 hover:bg-green-800 text-white font-semibold uppercase py-2 px-4 justify-center me-2 my-4 text-sm focus:outline-none"
@@ -141,7 +141,7 @@ export function Chat({ filterObject }) {
         )}
 
         {showModal && (
-          <div className="relative z-20 w-full h-full opacity-100 visible chat delay-0">
+          <div className="relative z-20 w-full h-dvh opacity-100 visible chat delay-0">
             <div className="fixed inset-0 transition-opacity bg-slate-50"></div>
             <div className="fixed inset-0 z-10 overflow-y-auto">
               <div className="relative flex h-[calc(100vh_-_theme(spacing.16))] overflow-hidden">
@@ -158,15 +158,15 @@ export function Chat({ filterObject }) {
                   ></ChatWindow>
                 </div>
               </div>
-              <div className="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+              <div className="bg-transparent px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 absolute top-4 right-8 z-20">
                 <button
                   type="button"
-                  className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                  className="text-unep-blue bg-transparent hover:bg-gray-200 hover:text-blue-600 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
                   data-modal-hide="default-modal"
                   onClick={handleCloseModal}
                 >
                   <svg
-                    className="w-3 h-3"
+                    className="w-5 h-5"
                     aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"

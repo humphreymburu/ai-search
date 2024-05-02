@@ -21,6 +21,7 @@ export const ConcreteFilterObject = z.strictObject({
   sort_order: z.string().default("desc"),
   country: z.string().optional(),
   regions: z.string().optional(),
+  ai: z.string().optional(),
 });
 
 export type FilterObject = z.infer<typeof ConcreteFilterObject>;

@@ -1,5 +1,4 @@
 import * as React from "react";
-import { ButtonScrollToBottom } from "@unep/components/Chat/components/button-scroll-to-bottom";
 import { PromptForm } from "@unep/components/Chat/promp-form";
 import type { CreateMessage, Message } from "@unep/components/Chat/types";
 import { IconStop } from "./components/ui/icons";
@@ -35,8 +34,6 @@ export function ChatPanel({
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 w-full animate-in duration-300 ease-in-out">
-        <ButtonScrollToBottom />
-
         <div className="container sm:mx-auto lg:mx-0 xl:pl-6 sm:max-w-6xl sm:px-2">
           <div className="flex items-center justify-center h-12">
             {isLoading ? (
@@ -68,7 +65,7 @@ export function ChatPanel({
             )}
           </div>
 
-          <div className="px-4 py-2 md:py-4 flex items-start justify-start bg-slate-50 effect">
+          <div className="px-4 py-2 md:py-4 flex items-start justify-start bg-slate-50 effect duration-300 ease-in-out">
             <PromptForm
               onSubmit={async (value) => {
                 await append({
