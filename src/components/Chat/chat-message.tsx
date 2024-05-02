@@ -49,20 +49,26 @@ export function ChatMessage({ message, ...props }: ChatMessageProps) {
       <div className="flex flex-row" {...props}>
         <div
           className={cn(
-            "flex h-8 w-8 shrink-0 select-none items-center justify-center",
+            "flex h-8 w-8 shrink-0 select-none items-center justify-center transition duration-300",
             message.role === "user"
               ? "bg-background text-unep-black"
               : "bg-primary text-unep-black"
           )}
         >
-          {message.role === "user" ? <IconUser /> : <IconOpenAI />}
+          {message.role === "user" ? (
+            <IconUser />
+          ) : (
+            message.content.length > 1 && <IconOpenAI />
+          )}
         </div>
 
         <div className="flex-1 px-1 ml-4 space-y-6 overflow-hidden">
           {message.role === "user" ? (
             <p className="font-bold mt-1">You</p>
           ) : (
-            <p className="font-bold mt-1">AI</p>
+            message.content.length > 1 && (
+              <p className="font-bold mt-1 transition">AI</p>
+            )
           )}
 
           <MemoizedReactMarkdown
@@ -70,40 +76,39 @@ export function ChatMessage({ message, ...props }: ChatMessageProps) {
             remarkPlugins={[remarkGfm, remarkMath]}
             components={{
               p({ children }) {
-                return (
-                  <p className="mb-2 last:mb-0 font-light text-base">
-                    {children}
-                  </p>
-                );
+                return <p className="mb-2 last:mb-0 text-base">{children}</p>;
               },
-              ul({ children }) {
+              ol({ children }) {
+                // Custom component for <ol>
                 return (
-                  <ul className="list-disc list-inside pl-4">{children}</ul>
+                  <ol className="list-decimal ml-8 mb-4">{children}</ol> // Apply your custom styling or attributes here
                 );
               },
               li({ children }) {
-                let boldFirstWord;
                 if (typeof children === "string") {
-                  boldFirstWord = children.replace(
-                    /^(\w+):/,
-                    "<strong>$1</strong>:"
-                  );
-                } else {
-                  boldFirstWord = children;
+                  const parts = children.split(":");
+                  if (parts.length > 1) {
+                    const title = parts[0].trim();
+                    const content = parts.slice(1).join(":").trim();
+                    if (content) {
+                      return (
+                        <li>
+                          <p>
+                            <strong>{title}:</strong> {content}
+                          </p>
+                        </li>
+                      );
+                    }
+                  }
                 }
-                return (
-                  <li
-                    className="mb-2 last:mb-0 text-gray-700 dark:text-gray-300"
-                    dangerouslySetInnerHTML={{ __html: boldFirstWord }}
-                  />
-                );
+                return <li>{children}</li>;
               },
             }}
           >
             {message.content}
           </MemoizedReactMarkdown>
-          {message.role !== "user" && (
-            <div className="flex flex-col">
+          {message.role !== "user" && message.content.length > 10 && (
+            <div className="flex flex-col transition duration-300">
               <div className="flex flex-nowrap min-w-max max-w-max mr-2">
                 <h6 className="text-base font-bold">Sources: </h6>
               </div>

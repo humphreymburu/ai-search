@@ -12,6 +12,7 @@ export type QueryFilter = {
 export type QueryParameterType = {
   keywords?: string;
   langcode: string;
+  ai: string;
   offset: number;
   category: string[];
   tag: number[];

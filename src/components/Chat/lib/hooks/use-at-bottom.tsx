@@ -1,21 +1,31 @@
-import * as React from "react";
+import { useState, useEffect } from "react";
 
 export function useAtBottom(offset = 0) {
-  const [isAtBottom, setIsAtBottom] = React.useState(false);
+  const [isAtBottom, setIsAtBottom] = useState(false);
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsAtBottom(
-        window.innerHeight + window.scrollY >=
-          document.body.offsetHeight - offset
-      );
+  useEffect(() => {
+    const handleIntersection = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setIsAtBottom(true);
+        } else {
+          setIsAtBottom(false);
+        }
+      });
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    const options = {
+      root: null,
+      rootMargin: `0px 0px -${offset}px 0px`,
+      threshold: 0,
+    };
+
+    const observer = new IntersectionObserver(handleIntersection, options);
+
+    observer.observe(document.documentElement);
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
     };
   }, [offset]);
 
