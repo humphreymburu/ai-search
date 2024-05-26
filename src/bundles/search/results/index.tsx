@@ -112,15 +112,6 @@ function SearchResults({ filterObject, router }) {
                         ""
                       )}
                       <span className={"mx-2"}>|</span>
-                      <div>
-                        {node._source.publication_type && (
-                          <>
-                            {" "}
-                            <span>{node._source.publication_type[0].name}</span>
-                            <span className={"mx-2"}>|</span>
-                          </>
-                        )}
-                      </div>
                       <div>{parseContentType(node)}</div>
                     </>
                   )}
