@@ -112,7 +112,6 @@ function SearchResults({ filterObject, router }) {
                         ""
                       )}
                       <span className={"mx-2"}>|</span>
-
                       <div>{parseContentType(node)}</div>
                     </>
                   )}

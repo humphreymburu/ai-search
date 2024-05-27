@@ -70,6 +70,9 @@ export const parseContentType = (node: Result) => {
   }
 
   if (node._source.type === "report_flagship") {
+    if (node._source.publication_type?.[0].name) {
+      return node._source.publication_type?.[0]?.name;
+    }
     return "Flagship Report";
   }
 
