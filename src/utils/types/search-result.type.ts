@@ -4,6 +4,12 @@ type ResourceType = {
   url: string;
 };
 
+type PublicationType = {
+  id: number;
+  name: string;
+  url: string;
+};
+
 type Image = {
   url: string;
   image_credit: string;
@@ -21,6 +27,7 @@ export type Node = {
   resource_type?: ResourceType;
   story_type?: ResourceType;
   event_type?: ResourceType;
+  publication_type: PublicationType;
   postType?: ResourceType;
   type: string;
   pageSize: number;
