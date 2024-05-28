@@ -79,6 +79,8 @@ export const PreviewItems = ({ scope }: PreviewItemsProps) => {
   useEffect(() => {
     if (scope.length > 0 && scope[0].name === "All") {
       setCanRunPreview(true);
+    } else {
+      setCanRunPreview(false);
     }
   }, [scope]);
 
