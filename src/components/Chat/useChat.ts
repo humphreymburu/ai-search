@@ -26,7 +26,7 @@ export interface ChatProps extends React.ComponentProps<"div"> {
 }
 
 export default function useChat({
-  api = "http://127.0.0.1:8000/chat/stream_log",
+  api = "https://ai.unenvironment.xyz/chat/stream_log",
   generateId = nanoid,
   initialMessages = [],
   initialInput = "",
