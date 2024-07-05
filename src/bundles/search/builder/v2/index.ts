@@ -169,21 +169,52 @@ const query = (filterObject: FilterObject) => {
   };
 
   const keywords = () => {
-    if ("keywords" in filterObject) {
+    if ("keywords" in filterObject && filterObject.keywords) {
+      const keywordArray = filterObject.keywords.toLowerCase().split(" ");
+
       return [
         {
-          multi_match: {
-            query: "keywords" in filterObject ? filterObject.keywords : "",
-            analyzer: "standard",
-            type: "cross_fields",
-            operator: "or",
-            slop: 100,
-            fields: [
-              "title^50",
-              "body^15",
-              "tags.name",
-              "speech_details.person_name",
-              "topic.name",
+          bool: {
+            must: [
+              {
+                multi_match: {
+                  query: filterObject.keywords,
+                  fields: [
+                    "title^50",
+                    "body^15",
+                    "tags.name",
+                    "speech_details.person_name",
+                    "topic.name",
+                  ],
+                  operator: "or",
+                  minimum_should_match: "75%",
+                  type: "cross_fields",
+                },
+              },
+            ],
+            should: [
+              {
+                match_phrase: {
+                  title: {
+                    query: filterObject.keywords,
+                    slop: 1,
+                    boost: 2,
+                  },
+                },
+              },
+              ...keywordArray.map((word) => ({
+                multi_match: {
+                  query: word,
+                  fields: [
+                    "title^3",
+                    "body",
+                    "tags.name",
+                    "speech_details.person_name",
+                    "topic.name",
+                  ],
+                  boost: 1.5,
+                },
+              })),
             ],
           },
         },
