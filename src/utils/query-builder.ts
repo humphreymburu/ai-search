@@ -355,15 +355,15 @@ class QueryBuilder {
   }
 
   private setResourceType() {
-    const selectedResource = this.payload.resource_type!;
-    const resources = selectedResource || [];
+    const selectedResources = this.payload.resource_type;
+    const resources = Array.isArray(selectedResources) ? selectedResources : [];
 
-    if (resources && Array.isArray(resources) && resources.length > 0) {
+    if (resources.length > 0) {
       const typeQuery = {
         nested: {
           path: "resource_type",
           query: {
-            match: { "resource_type.id": resources[0] },
+            terms: { "resource_type.id": resources },
           },
           ignore_unmapped: true,
         },
