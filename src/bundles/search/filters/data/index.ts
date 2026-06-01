@@ -11,6 +11,8 @@ export const BaseFieldPicks = [
   "langcode",
   "sort_by",
   "sort_order",
+  "mode",
+  "ai",
 ];
 
 export const sidebarFilters: QueryFilter[] = [

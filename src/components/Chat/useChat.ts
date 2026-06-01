@@ -26,7 +26,8 @@ export interface ChatProps extends React.ComponentProps<"div"> {
 }
 
 export default function useChat({
-  api = "https://ai.unenvironment.xyz/chat/stream_log",
+  api = process.env.NEXT_PUBLIC_UNEP_AI_CHAT_URL ||
+    "http://127.0.0.1:8000/chat/stream_log",
   generateId = nanoid,
   initialMessages = [],
   initialInput = "",
@@ -94,7 +95,8 @@ export default function useChat({
           streamData!,
           extraMetadataRef,
           messageContainerRef,
-          generateId
+          generateId,
+          abortController.signal
         );
 
         abortControllerRef.current = null;
@@ -224,7 +226,8 @@ const makeChatRequest = async (
   existingData: JSONValue[] | undefined,
   extraMetadataRef: React.MutableRefObject<any>,
   messageContainerRef: React.MutableRefObject<Message[]>,
-  generateId: IdGenerator
+  generateId: IdGenerator,
+  signal?: AbortSignal
 ) => {
   const previousMessages = messageContainerRef.current;
   mutate(chatRequest.messages, false);
@@ -243,6 +246,7 @@ const makeChatRequest = async (
   await fetch({
     api,
     messages: constructedMessagesPayload,
+    signal,
     body: {
       data: chatRequest.data,
       ...extraMetadataRef.current.body,

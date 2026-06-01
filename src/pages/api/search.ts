@@ -12,9 +12,12 @@ export default async function handler(req: NextApiRequest, res: any) {
    *
    * Serialize and store in Redis for 30 minutes
    */
+  if (!Array.isArray(req.body?.body) || req.body.body.length === 0) {
+    return res.status(400).json({ error: "Invalid or empty search query" });
+  }
+
   const cacheKey = `search_${hashQuery(req.body)}`;
 
-  // @todo would be nice to have a build
   const results = await OpensearchClient().msearch(req.body);
 
   // Cache the results

@@ -10,26 +10,18 @@ export async function fetch({
   api,
   messages,
   body,
-  //credentials,
-  //headers,
-  //abortController,
+  signal,
   appendMessage,
   restoreMessagesOnFailure,
-  //onResponse,
-  //onFinish,
   generateId,
   messageContainerRef,
 }: {
   api: string;
   messages: Message[];
   body: Record<string, any>;
-  //credentials?: RequestCredentials;
-  //headers?: HeadersInit;
-  //abortController?: () => AbortController | null;
+  signal?: AbortSignal;
   restoreMessagesOnFailure: () => void;
   appendMessage: (message: Message) => void; // eslint-disable-line no-unused-vars
-  //onResponse?: (response: Response) => void | Promise<void>;
-  //onFinish?: (message: Message) => void;
   generateId: IdGenerator;
   messageContainerRef: React.MutableRefObject<Message[]>;
 }) {
@@ -75,6 +67,7 @@ export async function fetch({
     let streamedResponse: Record<string, any> = {};
     await fetchEventSource(api, {
       method: "POST",
+      signal,
       body: JSON.stringify({
         input: {
           question: messages[messages.length - 1]?.content || "",
@@ -134,14 +127,23 @@ export async function fetch({
       },
 
       onclose() {
-        //close connection
+        // connection closed normally
       },
-      onerror() {
+      onerror(err) {
+        // On abort keep the partial response — don't restore previous messages.
+        // Rethrow so fetchEventSource stops retrying.
+        if ((err as any)?.name === "AbortError") {
+          throw err;
+        }
         restoreMessagesOnFailure();
+        throw err;
       },
     });
   } catch (error) {
-    restoreMessagesOnFailure();
+    // Don't wipe partial response on user-initiated abort
+    if ((error as any)?.name !== "AbortError") {
+      restoreMessagesOnFailure();
+    }
   }
 
   return responseMessage;

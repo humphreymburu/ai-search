@@ -101,13 +101,9 @@ const Resources: NextPage<ResourcesProps> = (props) => {
         </div>
       </div>
 
-      <div
-        className={
-          "container sub-container flex flex-col-reverse md:flex-row-reverse mx-auto bg-white font-sans min-h-screen"
-        }
-      >
+      <div className="container sub-container mx-auto flex flex-col-reverse bg-white font-sans min-h-screen md:flex-row-reverse">
         <SearchResults />
-        <FiltersWrapper />
+        {filterObject.mode !== "chat" && !filterObject.ai && <FiltersWrapper />}
       </div>
     </Layout>
   );

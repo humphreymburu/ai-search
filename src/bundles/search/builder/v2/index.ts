@@ -22,6 +22,7 @@ export const ConcreteFilterObject = z.strictObject({
   country: z.string().optional(),
   regions: z.string().optional(),
   ai: z.string().optional(),
+  mode: z.string().optional(),
 });
 
 export type FilterObject = z.infer<typeof ConcreteFilterObject>;
@@ -287,7 +288,7 @@ const query = (filterObject: FilterObject) => {
   return QueryBuilder()
     .index("v5")
     .query({
-      from: "page" in filterObject ? filterObject.page! * 20 : 0,
+      from: filterObject.page ? filterObject.page * 20 : 0,
       size: 20,
       query: {
         bool: {
