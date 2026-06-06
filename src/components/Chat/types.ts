@@ -26,6 +26,7 @@ export type Feedback = {
 export type Source = {
   url: string;
   title: string;
+  source?: string;
 };
 
 export type CreateMessage = Omit<Message, "id"> & {

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KB Pages — GreenBin Design Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* ── Reset & base ── */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#F0FAF4;
+  --surface:#FFFFFF;
+  --primary:#3A7D52;
+  --primary-hover:#2D6241;
+  --primary-light:#D6EFE0;
+  --pale:#F0FAF4;
+  --border:rgba(58,125,82,0.15);
+  --divider:#E8F5ED;
+  --text:#1A1A1A;
+  --muted:#6B7280;
+  --dark-card:#1C1C1E;
+  --tag-bg:#F0FAF4;
+  --tag-border:rgba(58,125,82,0.25);
+  --tag-text:#3A7D52;
+}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);font-size:14px;position:relative;overflow-x:hidden;}
+
+/* ── Blobs ── */
+body::before,body::after{
+  content:'';position:fixed;border-radius:50%;pointer-events:none;z-index:0;opacity:.45;
+}
+body::before{width:380px;height:380px;background:#B7DFC7;top:-120px;left:-120px;}
+body::after{width:280px;height:280px;background:#B7DFC7;top:-80px;right:-80px;}
+
+/* ── Nav ── */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:56px;background:#fff;
+  box-shadow:0 1px 12px rgba(58,125,82,0.08);
+  position:sticky;top:0;z-index:50;
+}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;}
+.nav-leaf{font-size:20px;line-height:1;}
+.nav-name{font-weight:700;font-size:16px;letter-spacing:-0.3px;color:var(--text);}
+.nav-name span{color:var(--primary);}
+.nav-links{display:flex;gap:24px;}
+.nav-link{
+  font-size:13px;color:var(--muted);font-weight:400;
+  cursor:pointer;background:none;border:none;font-family:'Poppins',sans-serif;
+  padding:0;text-decoration:none;transition:color .15s;
+}
+.nav-link:hover{color:var(--primary);}
+.nav-link.active{color:var(--primary);font-weight:600;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-pill{
+  border:1.5px solid var(--primary);border-radius:50px;padding:6px 16px;
+  font-size:12px;font-weight:500;background:transparent;
+  cursor:pointer;font-family:'Poppins',sans-serif;color:var(--primary);
+  text-decoration:none;transition:all .15s;
+}
+.nav-pill:hover{background:var(--primary);color:#fff;}
+
+/* ── Sections ── */
+.page-section{display:none;position:relative;z-index:1;}
+.page-section.active{display:block;}
+.wrap{max-width:720px;margin:0 auto;padding:52px 40px 64px;}
+
+/* ── Hero ── */
+.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:center;}
+.hero-h1{font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:12px;text-align:center;color:var(--text);}
+.hero-h1 em{font-style:normal;color:var(--primary);}
+.hero-sub{font-size:13px;color:var(--muted);font-weight:300;line-height:1.7;margin-bottom:32px;max-width:440px;text-align:center;margin-left:auto;margin-right:auto;}
+
+/* ── Search box ── */
+.search-box{background:var(--surface);border-radius:20px;border:.5px solid var(--border);overflow:hidden;margin-bottom:20px;box-shadow:0 2px 16px rgba(58,125,82,0.06);}
+.search-top{display:flex;align-items:center;gap:10px;padding:14px 18px;}
+.search-icon{color:var(--primary);font-size:15px;opacity:.7;}
+.search-input{flex:1;border:none;outline:none;font-size:14px;font-family:'Poppins',sans-serif;background:transparent;color:var(--text);}
+.search-input::placeholder{color:#bbb;}
+.search-btn{
+  background:var(--primary);color:#fff;border:none;border-radius:50px;
+  padding:8px 20px;font-size:12px;font-weight:600;cursor:pointer;
+  font-family:'Poppins',sans-serif;white-space:nowrap;transition:background .15s;
+}
+.search-btn:hover{background:var(--primary-hover);}
+.sdivider{height:.5px;background:var(--divider);margin:0 18px;}
+.filters{padding:12px 18px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.filter-label{font-size:11px;color:var(--muted);margin-right:4px;}
+.tag{
+  font-size:11px;color:var(--tag-text);border:.5px solid var(--tag-border);
+  border-radius:50px;padding:4px 12px;cursor:pointer;
+  background:var(--tag-bg);font-family:'Poppins',sans-serif;transition:all .12s;
+}
+.tag.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+.tag:hover:not(.on){background:var(--primary-light);border-color:var(--primary);}
+.search-meta{padding:10px 18px 14px;display:flex;justify-content:space-between;align-items:center;border-top:.5px solid var(--divider);}
+.meta-left{font-size:11px;color:var(--muted);}
+.sort-sel{border:.5px solid var(--tag-border);border-radius:50px;padding:4px 10px;font-size:11px;font-family:'Poppins',sans-serif;background:var(--tag-bg);color:var(--primary);outline:none;}
+
+/* ── Results ── */
+.results{display:flex;flex-direction:column;border:.5px solid var(--border);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 2px 16px rgba(58,125,82,0.06);}
+.result-row{
+  padding:18px 22px;border-bottom:.5px solid var(--divider);
+  display:flex;gap:16px;align-items:flex-start;cursor:pointer;transition:background .15s;
+  text-decoration:none;color:inherit;
+}
+.result-row:last-child{border-bottom:none;}
+.result-row:hover{background:var(--pale);}
+.rr-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.rr-body{flex:1;}
+.rr-type{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.rr-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:4px;}
+.rr-snippet{font-size:12px;color:var(--muted);line-height:1.5;font-weight:300;}
+.rr-date{font-size:11px;color:#bbb;margin-top:6px;}
+.rr-arrow{font-size:15px;color:var(--primary);opacity:.4;flex-shrink:0;align-self:center;}
+.pagination{display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+.pag-info{font-size:12px;color:var(--muted);}
+.pag-btns{display:flex;gap:6px;}
+.pag-btn{border:.5px solid var(--tag-border);border-radius:50px;padding:6px 14px;font-size:12px;background:var(--surface);cursor:pointer;font-family:'Poppins',sans-serif;color:var(--text);transition:all .15s;}
+.pag-btn:hover{border-color:var(--primary);color:var(--primary);}
+.pag-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+/* ── Summary ── */
+.sum-box{background:var(--surface);border-radius:20px;border:.5px solid var(--border);overflow:hidden;margin-bottom:20px;box-shadow:0 2px 16px rgba(58,125,82,0.06);}
+.sum-top{display:flex;align-items:center;gap:10px;padding:16px 18px;}
+.sum-spark{font-size:16px;color:var(--primary);}
+.sum-input{flex:1;border:none;outline:none;font-size:14px;font-family:'Poppins',sans-serif;background:transparent;color:var(--text);}
+.sum-input::placeholder{color:#bbb;}
+.chips-row{padding:12px 18px;border-top:.5px solid var(--divider);display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.chips-label{font-size:11px;color:var(--muted);margin-right:2px;}
+.sum-footer-row{padding:10px 18px;border-top:.5px solid var(--divider);display:flex;justify-content:space-between;align-items:center;}
+.sum-hint{font-size:11px;color:var(--muted);font-style:italic;}
+.sum-credit{font-size:11px;color:#bbb;}
+
+/* Stats grid */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+.stat-card{background:var(--surface);border-radius:16px;padding:16px 12px;text-align:center;border:.5px solid var(--border);box-shadow:0 2px 8px rgba(58,125,82,0.05);}
+.stat-icon{font-size:18px;color:var(--primary);margin-bottom:6px;}
+.stat-val{font-size:22px;font-weight:700;color:var(--text);line-height:1;}
+.stat-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+/* AI output box */
+.ai-output{background:var(--dark-card);border-radius:20px;padding:24px 26px;margin-bottom:20px;}
+.ai-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6B9E7A;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.ai-live-dot{width:6px;height:6px;border-radius:50%;background:#52A96E;}
+.ai-text{font-size:13px;color:#A8C4B0;line-height:1.8;font-weight:300;}
+.ai-text b{color:#fff;font-weight:500;}
+.ai-sources{margin-top:16px;padding-top:14px;border-top:.5px solid #2a2a2a;}
+.ai-sources-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#444;margin-bottom:10px;}
+.source-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.source-pill{font-size:11px;color:#7DC49A;border:.5px solid rgba(82,169,110,0.3);border-radius:10px;padding:4px 10px;cursor:pointer;text-decoration:none;transition:all .12s;}
+.source-pill:hover{color:#fff;border-color:#52A96E;}
+.ai-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.ai-act{border:.5px solid rgba(82,169,110,0.3);border-radius:50px;padding:6px 14px;font-size:11px;color:#7DC49A;background:transparent;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .15s;}
+.ai-act:hover{border-color:#52A96E;color:#fff;}
+
+/* Section body text */
+.section-body-box{background:var(--surface);border-radius:20px;border:.5px solid var(--border);padding:24px 28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(58,125,82,0.05);}
+.section-body-heading{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.section-body-query{font-size:18px;font-weight:700;color:var(--text);margin-bottom:20px;line-height:1.35;letter-spacing:-.3px;}
+.section-body-text{font-size:13px;color:#374151;line-height:1.8;font-weight:300;}
+.section-body-text p{margin-bottom:12px;}
+.section-body-text p:last-child{margin-bottom:0;}
+.section-body-text strong{font-weight:600;color:var(--primary);}
+
+/* Doc cards */
+.doc-list-box{background:var(--surface);border-radius:20px;border:.5px solid var(--border);padding:24px 28px;box-shadow:0 2px 12px rgba(58,125,82,0.05);}
+.doc-list-head{display:flex;align-items:center;gap:8px;padding-bottom:14px;border-bottom:.5px solid var(--divider);margin-bottom:18px;}
+.doc-list-title{font-size:16px;font-weight:700;color:var(--text);}
+.doc-count{font-size:11px;color:var(--muted);margin-left:auto;}
+.doc-card{display:flex;gap:18px;padding:18px 0;border-bottom:.5px solid var(--divider);}
+.doc-card:last-child{border-bottom:none;padding-bottom:0;}
+.doc-thumb{width:90px;height:90px;flex-shrink:0;background:var(--primary-light);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:22px;}
+.doc-thumb img{width:100%;height:100%;object-fit:cover;}
+.doc-body{flex:1;min-width:0;}
+.doc-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:4px;text-decoration:none;}
+a.doc-title:hover{color:var(--primary);}
+.doc-meta{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.doc-rel-bar{width:100%;height:3px;background:var(--primary-light);border-radius:2px;margin-bottom:8px;overflow:hidden;}
+.doc-rel-fill{height:100%;background:var(--primary);border-radius:2px;}
+.doc-topics{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+.doc-topic{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--primary);border:.5px solid var(--tag-border);border-radius:50px;padding:2px 8px;background:var(--tag-bg);}
+.doc-desc{font-size:12px;color:var(--muted);line-height:1.6;font-weight:300;}
+
+/* Sample questions */
+.suggest-label{font-size:11px;color:var(--muted);margin-bottom:10px;text-align:center;}
+.suggest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.suggest-card{background:var(--surface);border:.5px solid var(--border);border-radius:16px;padding:12px 14px;cursor:pointer;transition:border-color .15s;box-shadow:0 1px 6px rgba(58,125,82,0.04);}
+.suggest-card:hover{border-color:var(--primary);}
+.suggest-card p{font-size:12px;color:var(--muted);line-height:1.5;font-weight:300;font-style:italic;}
+.suggest-card span{font-size:10px;color:#bbb;margin-top:6px;display:block;}
+
+/* ── Chat ── */
+.chat-layout{display:grid;grid-template-columns:210px 1fr;gap:16px;}
+.chat-sidebar{background:var(--surface);border-radius:20px;border:.5px solid var(--border);overflow:hidden;box-shadow:0 2px 12px rgba(58,125,82,0.05);}
+.cs-header{padding:14px 16px;border-bottom:.5px solid var(--divider);display:flex;justify-content:space-between;align-items:center;}
+.cs-title{font-size:12px;font-weight:600;color:var(--text);}
+.cs-new{font-size:11px;color:var(--primary);cursor:pointer;border:.5px solid var(--tag-border);border-radius:50px;padding:3px 10px;background:transparent;font-family:'Poppins',sans-serif;transition:all .15s;}
+.cs-new:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.cs-list{padding:8px;}
+.cs-item{padding:10px 12px;border-radius:12px;cursor:pointer;margin-bottom:2px;transition:background .15s;}
+.cs-item:hover{background:var(--divider);}
+.cs-item.active{background:var(--pale);}
+.cs-item-title{font-size:12px;color:var(--text);font-weight:500;line-height:1.3;}
+.cs-item-meta{font-size:10px;color:var(--muted);margin-top:3px;}
+.cs-divider{height:.5px;background:var(--divider);margin:6px 12px;}
+.cs-scope{padding:12px 16px;border-top:.5px solid var(--divider);}
+.cs-scope-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.cs-chip{
+  font-size:11px;color:var(--primary);border:.5px solid var(--tag-border);border-radius:50px;
+  padding:4px 10px;display:block;margin-bottom:5px;cursor:pointer;
+  font-family:'Poppins',sans-serif;background:transparent;text-align:left;width:100%;transition:all .15s;
+}
+.cs-chip.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+.chat-main{background:var(--surface);border-radius:20px;border:.5px solid var(--border);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(58,125,82,0.05);}
+.chat-top-bar{padding:13px 18px;border-bottom:.5px solid var(--divider);display:flex;align-items:center;gap:8px;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);}
+.chat-top-title{font-size:12px;font-weight:600;color:var(--text);}
+.chat-top-ctx{font-size:11px;color:var(--muted);margin-left:auto;}
+.chat-top-clear{font-size:11px;color:var(--muted);cursor:pointer;border:none;background:none;font-family:'Poppins',sans-serif;transition:color .15s;}
+.chat-top-clear:hover{color:var(--primary);}
+.chat-msgs{padding:20px 18px;display:flex;flex-direction:column;gap:14px;min-height:260px;}
+.cmsg{display:flex;gap:10px;align-items:flex-start;}
+.cmsg.you{flex-direction:row-reverse;}
+.cav{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.cav.ai{background:var(--primary);color:#fff;font-size:13px;}
+.cav.you{background:var(--primary-light);color:var(--primary);}
+.cbub{border-radius:0 14px 14px 14px;padding:10px 14px;font-size:12px;line-height:1.65;font-weight:300;max-width:420px;}
+.cbub.ai{background:var(--pale);color:#374151;border:0.5px solid var(--border);}
+.cbub.you{background:var(--primary);color:#fff;border-radius:14px 0 14px 14px;margin-left:auto;}
+.cbub b{font-weight:600;}
+.cbub.ai b{color:var(--primary);}
+.cite-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
+.cite{font-size:10px;color:var(--primary);border:.5px solid var(--tag-border);border-radius:8px;padding:2px 8px;cursor:pointer;text-decoration:none;background:var(--tag-bg);}
+.cite:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.chat-suggs{padding:0 18px 14px;display:flex;gap:6px;flex-wrap:wrap;}
+.csugg{font-size:11px;color:var(--primary);border:.5px solid var(--tag-border);border-radius:50px;padding:5px 12px;cursor:pointer;font-family:'Poppins',sans-serif;background:var(--tag-bg);transition:all .15s;}
+.csugg:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.chat-input-bar{border-top:.5px solid var(--divider);padding:12px 16px;display:flex;align-items:center;gap:8px;}
+.chat-inp{flex:1;border:none;outline:none;font-size:13px;font-family:'Poppins',sans-serif;background:transparent;color:var(--text);}
+.chat-inp::placeholder{color:#ccc;}
+.chat-send{width:32px;height:32px;background:var(--primary);border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:#fff;transition:background .15s;}
+.chat-send:hover{background:var(--primary-hover);}
+
+/* ── Typing dots ── */
+.typing{display:flex;gap:4px;align-items:center;}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--primary);opacity:.6;animation:bounce 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-5px);}}
+
+/* ── Section dividers ── */
+.section-label-bar{display:flex;align-items:center;gap:16px;padding:40px 40px 0;position:relative;z-index:1;}
+.slb-num{font-size:32px;font-weight:800;color:var(--primary-light);line-height:1;}
+.slb-label{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);}
+.page-divider{height:.5px;background:var(--border);margin:0 40px;position:relative;z-index:1;}
+
+/* ── Footer ── */
+footer.kb-footer{background:var(--dark-card);padding:36px 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;position:relative;z-index:1;}
+.ft-brand{font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;}
+.ft-brand span{color:#52A96E;}
+.ft-tag{font-size:12px;color:#444;line-height:1.7;font-weight:300;}
+.ft-col h5{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#333;margin-bottom:12px;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.ft-col ul li a{font-size:12px;color:#555;text-decoration:none;font-weight:300;}
+.ft-col ul li a:hover{color:#52A96E;}
+.footer-bar{background:#111;padding:12px 40px;display:flex;justify-content:space-between;position:relative;z-index:1;}
+.footer-bar span{font-size:11px;color:#333;}
+
+/* ── Page tab nav ── */
+.page-tabs{display:flex;gap:6px;justify-content:center;padding:16px 0 0;position:relative;z-index:1;}
+.pt{border:.5px solid var(--tag-border);border-radius:50px;padding:6px 16px;font-size:11px;font-weight:500;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--primary);background:var(--surface);transition:all .15s;}
+.pt.active,.pt:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-leaf">🌿</span>
+    <span class="nav-name">UNEP <span>Knowledge</span></span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="show('search',this)">Keyword Search</button>
+    <button class="nav-link" onclick="show('summary',this)">AI Summary</button>
+    <button class="nav-link" onclick="show('chat',this)">Chat</button>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-pill">Classic search</a>
+  </div>
+</nav>
+
+<!-- ── Page switcher ── -->
+<div class="page-tabs">
+  <button class="pt active" onclick="show('search',null)">① Search</button>
+  <button class="pt" onclick="show('summary',null)">② Summary</button>
+  <button class="pt" onclick="show('chat',null)">③ Chat</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — KEYWORD SEARCH
+══════════════════════════════════════════ -->
+<div id="search" class="page-section active">
+  <div class="wrap">
+    <div class="eyebrow">01 — Keyword Search</div>
+    <h1 class="hero-h1">Find exactly <em>what you need.</em></h1>
+    <p class="hero-sub">Search across 10,000+ publications, speeches, press releases, and reports.</p>
+
+    <div class="search-box">
+      <div class="search-top">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" placeholder="e.g. climate policy Europe 2025…" />
+        <button class="search-btn">Search</button>
+      </div>
+      <div class="sdivider"></div>
+      <div class="filters">
+        <span class="filter-label">Type:</span>
+        <button class="tag on" onclick="this.classList.toggle('on')">All</button>
+        <button class="tag" onclick="this.classList.toggle('on')">Publications</button>
+        <button class="tag" onclick="this.classList.toggle('on')">Speeches</button>
+        <button class="tag" onclick="this.classList.toggle('on')">Press Releases</button>
+        <button class="tag" onclick="this.classList.toggle('on')">Stories</button>
+        <button class="tag" onclick="this.classList.toggle('on')">Events</button>
+      </div>
+      <div class="search-meta">
+        <span class="meta-left">Showing 1–10 of 10,000 records</span>
+        <select class="sort-sel"><option>Relevance</option><option>Newest first</option><option>Oldest first</option></select>
+      </div>
+    </div>
+
+    <div class="results">
+      <a href="#" class="result-row">
+        <div class="rr-dot" style="background:#3A7D52;"></div>
+        <div class="rr-body">
+          <div class="rr-type">Publication</div>
+          <div class="rr-title">Biodiversity Loss in European Wetlands Under Climate Pressure</div>
+          <div class="rr-snippet">Rising temperatures are disrupting ecosystems across Northern and Central Europe, with knock-on effects on water systems and food security.</div>
+          <div class="rr-date">26 Mar 2026</div>
+        </div>
+        <span class="rr-arrow">→</span>
+      </a>
+      <a href="#" class="result-row">
+        <div class="rr-dot" style="background:#e8394e;"></div>
+        <div class="rr-body">
+          <div class="rr-type">Press Release</div>
+          <div class="rr-title">New Coastal Adaptation Framework for European Communities</div>
+          <div class="rr-snippet">Governments commit to updated policies addressing sea level rise and extreme weather events along the Atlantic coast.</div>
+          <div class="rr-date">14 Feb 2026</div>
+        </div>
+        <span class="rr-arrow">→</span>
+      </a>
+      <a href="#" class="result-row">
+        <div class="rr-dot" style="background:#52A96E;"></div>
+        <div class="rr-body">
+          <div class="rr-type">Story</div>
+          <div class="rr-title">Farmers on the Frontlines: Agriculture Adapts Across Europe</div>
+          <div class="rr-snippet">Personal accounts and data from rural communities managing erratic rainfall, heat stress, and shifting growing seasons.</div>
+          <div class="rr-date">08 Jan 2026</div>
+        </div>
+        <span class="rr-arrow">→</span>
+      </a>
+      <a href="#" class="result-row">
+        <div class="rr-dot" style="background:#f5c542;"></div>
+        <div class="rr-body">
+          <div class="rr-type">Speech</div>
+          <div class="rr-title">Statement on the 2030 European Climate Law Progress</div>
+          <div class="rr-snippet">A review of milestones reached and gaps remaining in the EU's flagship legislation for achieving carbon neutrality.</div>
+          <div class="rr-date">10 Dec 2025</div>
+        </div>
+        <span class="rr-arrow">→</span>
+      </a>
+      <a href="#" class="result-row">
+        <div class="rr-dot" style="background:#3A7D52;"></div>
+        <div class="rr-body">
+          <div class="rr-type">Publication</div>
+          <div class="rr-title">Mediterranean Drought Risk: A 2025 Assessment</div>
+          <div class="rr-snippet">Comprehensive modelling of long-term drought cycles across southern Europe with projections extending to 2050.</div>
+          <div class="rr-date">03 Nov 2025</div>
+        </div>
+        <span class="rr-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="pagination" style="margin-top:16px;">
+      <span class="pag-info">Page 1 of 1,000</span>
+      <div class="pag-btns">
+        <button class="pag-btn active">1</button>
+        <button class="pag-btn">2</button>
+        <button class="pag-btn">3</button>
+        <button class="pag-btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="kb-footer">
+    <div><div class="ft-brand">UNEP <span>Knowledge</span></div><div class="ft-tag">Research at the speed<br>of curiosity.</div></div>
+    <div class="ft-col"><h5>Navigate</h5><ul><li><a href="#">Search</a></li><li><a href="#">AI Summary</a></li><li><a href="#">Chat</a></li></ul></div>
+    <div class="ft-col"><h5>Platform</h5><ul><li><a href="#">Classic search</a></li><li><a href="#">API access</a></li></ul></div>
+    <div class="ft-col"><h5>Legal</h5><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Contact</a></li></ul></div>
+  </footer>
+  <div class="footer-bar"><span>© 2026 UNEP Knowledge Platform.</span><span>Built for researchers, policymakers, and curious minds.</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — AI SUMMARY
+══════════════════════════════════════════ -->
+<div id="summary" class="page-section">
+  <div class="wrap">
+    <div class="eyebrow">02 — AI Summary</div>
+    <h1 class="hero-h1">Understand, <em>not just find.</em></h1>
+    <p class="hero-sub">Ask a research question. The AI reads hundreds of matching documents and returns a concise, cited answer — in seconds.</p>
+
+    <div class="sum-box">
+      <div class="sum-top">
+        <span class="sum-spark">✦</span>
+        <input class="sum-input" placeholder="What are the main drivers of biodiversity loss?" />
+        <button class="search-btn">Summarise</button>
+      </div>
+      <div class="chips-row">
+        <span class="chips-label">Scope:</span>
+        <button class="tag on" onclick="this.classList.toggle('on')">All documents</button>
+        <button class="tag" onclick="this.classList.toggle('on')">Publications only</button>
+        <button class="tag" onclick="this.classList.toggle('on')">Last 12 months</button>
+        <button class="tag" onclick="this.classList.toggle('on')">Policy docs</button>
+      </div>
+      <div class="sum-footer-row">
+        <span class="sum-hint">AI reads matching docs and returns a cited synthesis.</span>
+        <span class="sum-credit">Powered by Claude</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">⊕</div><div class="stat-val">47</div><div class="stat-lbl">Results found</div></div>
+      <div class="stat-card"><div class="stat-icon">◈</div><div class="stat-val">41,504</div><div class="stat-lbl">Resources scanned</div></div>
+      <div class="stat-card"><div class="stat-icon">⬡</div><div class="stat-val">12</div><div class="stat-lbl">Knowledge hubs</div></div>
+      <div class="stat-card"><div class="stat-icon">◷</div><div class="stat-val">2.4s</div><div class="stat-lbl">Search time</div></div>
+    </div>
+
+    <!-- Summary sections -->
+    <div class="section-body-box">
+      <div class="section-body-heading">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--primary);display:inline-block;"></span>
+        AI Generated Response
+      </div>
+      <div class="section-body-query">What are the main drivers of biodiversity loss in Europe?</div>
+      <div class="section-body-text">
+        <p><strong>Executive Summary:</strong> Climate change in Europe is driving biodiversity loss through three primary mechanisms: habitat fragmentation, rising temperatures displacing native species, and increasing frequency of extreme weather events [1][2].</p>
+        <p><strong>Insights for Policymakers:</strong> The EU Biodiversity Strategy 2030 and national habitat restoration laws introduced across 11 member states represent the primary policy responses. Emergency Heat Protocols were activated in 6 nations in 2025 [3].</p>
+        <p><strong>Insights for Interested People:</strong> Northern regions show the fastest warming rates while Mediterranean coastlines face the most severe drought and desertification risk. Key facts for the public include the loss of 30% of native species ranges by 2040 under current trajectories [4].</p>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div class="doc-list-box">
+      <div class="doc-list-head">
+        <span style="font-size:16px;">◫</span>
+        <span class="doc-list-title">Search Results</span>
+        <span class="doc-count">4 documents</span>
+      </div>
+      <div class="doc-card">
+        <div class="doc-thumb">🌿</div>
+        <div class="doc-body">
+          <a href="#" class="doc-title">Biodiversity Loss in European Wetlands Under Climate Pressure</a>
+          <div class="doc-meta">UNEP · 26 Mar 2026</div>
+          <div class="doc-rel-bar"><div class="doc-rel-fill" style="width:92%;"></div></div>
+          <div class="doc-topics"><span class="doc-topic">Biodiversity</span><span class="doc-topic">Climate</span><span class="doc-topic">Europe</span></div>
+          <p class="doc-desc">Rising temperatures are disrupting ecosystems across Northern and Central Europe, with significant knock-on effects on water systems and food security systems.</p>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-thumb">🌊</div>
+        <div class="doc-body">
+          <a href="#" class="doc-title">Mediterranean Drought Risk: A 2025 Assessment</a>
+          <div class="doc-meta">UNEP · 03 Nov 2025</div>
+          <div class="doc-rel-bar"><div class="doc-rel-fill" style="width:78%;"></div></div>
+          <div class="doc-topics"><span class="doc-topic">Drought</span><span class="doc-topic">Mediterranean</span></div>
+          <p class="doc-desc">Comprehensive modelling of long-term drought cycles across southern Europe with projections extending to 2050 under multiple emissions scenarios.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="kb-footer">
+    <div><div class="ft-brand">UNEP <span>Knowledge</span></div><div class="ft-tag">Research at the speed<br>of curiosity.</div></div>
+    <div class="ft-col"><h5>Navigate</h5><ul><li><a href="#">Search</a></li><li><a href="#">AI Summary</a></li><li><a href="#">Chat</a></li></ul></div>
+    <div class="ft-col"><h5>Platform</h5><ul><li><a href="#">Classic search</a></li><li><a href="#">API access</a></li></ul></div>
+    <div class="ft-col"><h5>Legal</h5><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Contact</a></li></ul></div>
+  </footer>
+  <div class="footer-bar"><span>© 2026 UNEP Knowledge Platform.</span><span>Built for researchers, policymakers, and curious minds.</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — CHAT
+══════════════════════════════════════════ -->
+<div id="chat" class="page-section">
+  <div style="padding:52px 40px 64px;position:relative;z-index:1;">
+    <div style="max-width:720px;margin:0 auto;">
+      <div class="eyebrow">03 — AI Research Chat</div>
+      <h1 class="hero-h1">Ask anything, <em>go deeper.</em></h1>
+      <p class="hero-sub">Multi-turn conversation with an AI that has read the entire library. Cites sources, remembers context.</p>
+    </div>
+
+    <div style="max-width:900px;margin:0 auto;">
+      <div class="chat-layout">
+        <!-- Sidebar -->
+        <div class="chat-sidebar">
+          <div class="cs-header">
+            <span class="cs-title">Conversations</span>
+            <button class="cs-new">+ New</button>
+          </div>
+          <div class="cs-list">
+            <div class="cs-item active">
+              <div class="cs-item-title">European drought risk & policy</div>
+              <div class="cs-item-meta">Today · 4 messages</div>
+            </div>
+            <div class="cs-item">
+              <div class="cs-item-title">Marine biodiversity treaties</div>
+              <div class="cs-item-meta">Yesterday · 7 messages</div>
+            </div>
+            <div class="cs-divider"></div>
+            <div class="cs-item">
+              <div class="cs-item-title">G20 emissions pledges 2025</div>
+              <div class="cs-item-meta">Jun 28 · 3 messages</div>
+            </div>
+          </div>
+          <div class="cs-scope">
+            <div class="cs-scope-lbl">Search scope</div>
+            <button class="cs-chip on" onclick="this.classList.toggle('on')">All documents</button>
+            <button class="cs-chip" onclick="this.classList.toggle('on')">Publications only</button>
+            <button class="cs-chip" onclick="this.classList.toggle('on')">Last 12 months</button>
+          </div>
+        </div>
+
+        <!-- Main chat -->
+        <div class="chat-main">
+          <div class="chat-top-bar">
+            <div class="live-dot"></div>
+            <span class="chat-top-title">European drought risk & policy</span>
+            <span class="chat-top-ctx">10,000+ docs in context</span>
+            <button class="chat-top-clear">Clear</button>
+          </div>
+          <div class="chat-msgs">
+            <div class="cmsg">
+              <div class="cav ai">✦</div>
+              <div class="cbub ai">Hello — I have access to <b>10,000+ documents</b> across the full UNEP library. Ask me anything about climate, biodiversity, or policy.</div>
+            </div>
+            <div class="cmsg you">
+              <div class="cav you">You</div>
+              <div class="cbub you">Which European countries face the highest long-term drought risk?</div>
+            </div>
+            <div class="cmsg">
+              <div class="cav ai">✦</div>
+              <div>
+                <div class="cbub ai">Based on the <b>2025 Mediterranean Drought Assessment</b>, <b>Spain, Portugal, and Italy</b> face the highest risk — with projections worsening significantly after 2035. Southern France and Greece are classified high-risk from 2040 onwards.</div>
+                <div class="cite-chips">
+                  <a href="#" class="cite">Mediterranean Assessment 2025</a>
+                  <a href="#" class="cite">EU Climate Outlook 2024</a>
+                  <a href="#" class="cite">Alpine Water Report 2025</a>
+                </div>
+              </div>
+            </div>
+            <div class="cmsg you">
+              <div class="cav you">You</div>
+              <div class="cbub you">What policy responses exist specifically for Spain?</div>
+            </div>
+            <div class="cmsg">
+              <div class="cav ai">✦</div>
+              <div>
+                <div class="cbub ai">Spain's <b>National Adaptation Plan (PNACC 2021–2030)</b> addresses drought through three pillars: water demand management, ecosystem-based adaptation in river basins, and agricultural transition subsidies.</div>
+                <div class="cite-chips">
+                  <a href="#" class="cite">PNACC Report 2023</a>
+                  <a href="#" class="cite">Ministry Speech Dec 2024</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-suggs">
+            <button class="csugg">How does this compare to North Africa?</button>
+            <button class="csugg">What funding mechanisms exist?</button>
+            <button class="csugg">Show me the source documents</button>
+          </div>
+          <div class="chat-input-bar">
+            <input class="chat-inp" placeholder="Ask a follow-up question…" />
+            <button class="chat-send">↑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="kb-footer">
+    <div><div class="ft-brand">UNEP <span>Knowledge</span></div><div class="ft-tag">Research at the speed<br>of curiosity.</div></div>
+    <div class="ft-col"><h5>Navigate</h5><ul><li><a href="#">Search</a></li><li><a href="#">AI Summary</a></li><li><a href="#">Chat</a></li></ul></div>
+    <div class="ft-col"><h5>Platform</h5><ul><li><a href="#">Classic search</a></li><li><a href="#">API access</a></li></ul></div>
+    <div class="ft-col"><h5>Legal</h5><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Contact</a></li></ul></div>
+  </footer>
+  <div class="footer-bar"><span>© 2026 UNEP Knowledge Platform.</span><span>Built for researchers, policymakers, and curious minds.</span></div>
+</div>
+
+<script>
+function show(page, btn) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.querySelectorAll('.pt').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const idx = {search:0,summary:1,chat:2}[page];
+  document.querySelectorAll('.pt')[idx]?.classList.add('active');
+  document.querySelectorAll('.nav-link')[idx]?.classList.add('active');
+}
+</script>
+</body>
+</html>

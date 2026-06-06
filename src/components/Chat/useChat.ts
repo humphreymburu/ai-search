@@ -27,13 +27,15 @@ export interface ChatProps extends React.ComponentProps<"div"> {
 
 export default function useChat({
   api = process.env.NEXT_PUBLIC_UNEP_AI_CHAT_URL ||
-    "http://127.0.0.1:8000/chat/stream_log",
+    "http://127.0.0.1:8000/chat/stream",
+  id,
+  body,
   generateId = nanoid,
   initialMessages = [],
   initialInput = "",
 }: Omit<UseChatOptions, "api"> & { api?: string } = {}) {
   const Id = useId();
-  const chatKey = [api, Id];
+  const chatKey = [api, id ?? Id];
 
   const [initialMessagesFallback] = useState([]);
 
@@ -67,6 +69,13 @@ export default function useChat({
     messageContainerRef.current = messages || [];
   }, [messages]);
 
+  useEffect(() => {
+    extraMetadataRef.current = {
+      ...extraMetadataRef.current,
+      body: body ?? {},
+    };
+  }, [body]);
+
   const setMessages = useCallback(
     (newMessages: Message[]) => {
       mutate(newMessages, false);
@@ -77,6 +86,7 @@ export default function useChat({
 
   const clearMessages = () => {
     mutate([]);
+    messageContainerRef.current = [];
   };
 
   const triggerRequest = useCallback(
@@ -259,6 +269,5 @@ const makeChatRequest = async (
       mutate(previousMessages, false);
     },
     generateId,
-    messageContainerRef,
   });
 };
